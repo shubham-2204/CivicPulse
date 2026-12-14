@@ -120,3 +120,6 @@ dotnet_naming_rule.locals_and_parameters_are_camel_case.symbols = locals_and_par
 dotnet_naming_rule.locals_and_parameters_are_camel_case.style = camel_case
 dotnet_naming_rule.locals_and_parameters_are_camel_case.severity = error
 
+# Test methods are named Subject_Condition_Result (TRD 27.1), so CA1707 (no underscores) is off for tests only.
+[backend/tests/**/*.cs]
+dotnet_diagnostic.CA1707.severity = none
