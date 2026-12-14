@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CivicPulse.Application\CivicPulse.Application.csproj" />
+    <ProjectReference Include="..\CivicPulse.Domain\CivicPulse.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
