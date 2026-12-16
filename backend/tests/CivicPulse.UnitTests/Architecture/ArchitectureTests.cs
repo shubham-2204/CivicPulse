@@ -15,12 +15,13 @@ public sealed partial class ArchitectureTests
         [ApiProject] = [ApplicationProject, InfrastructureProject, DomainProject],
     };
 
-    // The permitted readers of the fingerprint key (TRD 12.2). The key is not read by anything yet:
-    // both classes are created in Phase 3, which completes this rule.
+    // Permitted references to the fingerprint key name (TRD 12.2):
+    // HMAC reader and start-up validator (Phase 3), plus the options binding surface (IMP-043).
     private static readonly string[] _fingerprintKeyReaders =
     [
         "HmacReporterFingerprint.cs",
         "SecretsStartupValidator.cs",
+        "SecurityOptions.cs",
     ];
 
     [Theory]
