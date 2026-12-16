@@ -16,13 +16,11 @@ public sealed class AppExceptionTests
             new ForbiddenException(_sampleCode),
             new NotFoundException(_sampleCode),
             new ConflictException(_sampleCode),
+            new UnauthenticatedException(_sampleCode),
         ];
 
         Assert.All(exceptions, exception => Assert.Equal(_sampleCode, exception.ErrorCode));
-        Assert.IsAssignableFrom<AppException>(exceptions[0]);
-        Assert.IsAssignableFrom<AppException>(exceptions[1]);
-        Assert.IsAssignableFrom<AppException>(exceptions[2]);
-        Assert.IsAssignableFrom<AppException>(exceptions[3]);
+        Assert.All(exceptions, exception => Assert.IsAssignableFrom<AppException>(exception));
     }
 
     [Fact]
