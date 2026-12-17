@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
@@ -8,6 +9,7 @@ namespace CivicPulse.Api.Controllers;
 public sealed class HealthController : ControllerBase
 {
     [HttpGet("health")]
+    [AllowAnonymous]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public IActionResult Get()
     {

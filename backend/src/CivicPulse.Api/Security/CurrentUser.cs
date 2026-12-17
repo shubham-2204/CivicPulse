@@ -30,6 +30,12 @@ public sealed class CurrentUser : ICurrentUser
     public Guid SessionId =>
         Guid.Parse(RequireClaim(SessionAuthenticationHandler.SessionIdClaimType));
 
+    public Language Language =>
+        LanguageLiteral.FromLiteral(RequireClaim("language"));
+
+    public ThemePreference Theme =>
+        ThemePreferenceLiteral.FromLiteral(RequireClaim("theme"));
+
     private string RequireClaim(string type)
     {
         var user = _httpContextAccessor.HttpContext?.User
