@@ -48,6 +48,11 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
 
         httpContext.Response.StatusCode = status;
         httpContext.Response.ContentType = "application/problem+json";
+        if (status == StatusCodes.Status405MethodNotAllowed)
+        {
+            httpContext.Response.Headers["Allow"] = "GET";
+        }
+
         await JsonSerializer.SerializeAsync(
             httpContext.Response.Body,
             problem,
@@ -86,6 +91,13 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
                     StatusCodes.Status409Conflict,
                     conflict.ErrorCode.Value,
                     _catalogue.GetEnglishDetail(conflict.ErrorCode),
+                    null);
+
+            case MethodNotAllowedException methodNotAllowed:
+                return (
+                    StatusCodes.Status405MethodNotAllowed,
+                    methodNotAllowed.ErrorCode.Value,
+                    _catalogue.GetEnglishDetail(methodNotAllowed.ErrorCode),
                     null);
 
             case UnauthenticatedException unauthenticated:
@@ -141,6 +153,7 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
             or StatusCodes.Status401Unauthorized
             or StatusCodes.Status403Forbidden
             or StatusCodes.Status404NotFound
+            or StatusCodes.Status405MethodNotAllowed
             or StatusCodes.Status409Conflict
             or StatusCodes.Status413PayloadTooLarge)
         {

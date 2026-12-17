@@ -32,7 +32,7 @@ public sealed class MappingRoundTripTests
         var complaintId = await SqlTestData.InsertComplaintAsync(
             connection, userId, "CP-2026-ENUMROUND001", "ASSIGNED",
             await SqlTestData.InsertOfficerAsync(connection, "enum-o@example.com", 1, TestContext.Current.CancellationToken),
-            TestContext.Current.CancellationToken);
+            cancellationToken: TestContext.Current.CancellationToken);
 
         await using (var command = connection.CreateCommand())
         {
