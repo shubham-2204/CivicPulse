@@ -1,6 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import type { CatalogueView } from './contracts/catalogue';
+import type {
+  SimilarComplaintsView,
+  SubmitComplaintResult,
+} from './contracts/complaints';
+import type { ProfileView, UpdateProfileBody } from './contracts/profile';
 import type { SessionView } from './contracts/session';
 
 const API_V1 = '/api/v1';
@@ -40,6 +46,41 @@ export class ApiClient {
       `${API_V1}/preferences`,
       body,
     );
+  }
+
+  getCatalogue(): Observable<CatalogueView> {
+    return this.http.get<CatalogueView>(`${API_V1}/catalogue`);
+  }
+
+  getProfile(): Observable<ProfileView> {
+    return this.http.get<ProfileView>(`${API_V1}/profile`);
+  }
+
+  updateProfile(body: UpdateProfileBody): Observable<ProfileView> {
+    return this.http.put<ProfileView>(`${API_V1}/profile`, body);
+  }
+
+  findSimilar(categoryId: number, lat: number, lon: number): Observable<SimilarComplaintsView> {
+    const params = new HttpParams()
+      .set('categoryId', String(categoryId))
+      .set('lat', String(lat))
+      .set('lon', String(lon));
+    return this.http.get<SimilarComplaintsView>(`${API_V1}/complaints/similar`, { params });
+  }
+
+  submitComplaint(form: FormData): Observable<SubmitComplaintResult> {
+    return this.http.post<SubmitComplaintResult>(`${API_V1}/complaints`, form);
+  }
+
+  searchAddresses(q: string): Observable<{
+    items: { label: string; lat: number; lon: number; source: string }[];
+    externalAvailable: boolean;
+  }> {
+    const params = new HttpParams().set('q', q);
+    return this.http.get<{
+      items: { label: string; lat: number; lon: number; source: string }[];
+      externalAvailable: boolean;
+    }>(`${API_V1}/locations/search`, { params });
   }
 
   url(path: string): string {

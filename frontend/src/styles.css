@@ -629,3 +629,30 @@ body {
     --cp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.55);
   }
 }
+
+/* IMP-125 acknowledgement print: hide chrome and action panels */
+@media print {
+  .cp-utility-bar,
+  .cp-shell-header,
+  .cp-shell-nav,
+  .cp-shell-notices,
+  .cp-no-print,
+  .cp-ack__actions,
+  .cp-report__nav,
+  button,
+  .cp-button,
+  .leaflet-control-container {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .cp-ack,
+  [data-print-ack] {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}

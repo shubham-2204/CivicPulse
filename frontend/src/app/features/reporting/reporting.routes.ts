@@ -1,12 +1,11 @@
 import { Routes } from '@angular/router';
 import { roleGuard } from '../../core/guards/role.guard';
-import { ScreenPlaceholderComponent } from '../../shared/screen-placeholder.component';
 
 export const REPORTING_ROUTES: Routes = [
   {
     path: 'report',
     canActivate: [roleGuard('CITIZEN')],
-    component: ScreenPlaceholderComponent,
+    loadComponent: () => import('./report-page.component').then((m) => m.ReportPageComponent),
     data: { title: 'Report an issue' },
   },
 ];
