@@ -8,14 +8,22 @@ import { TranslocoPipe } from '@jsverse/transloco';
   imports: [RouterLink, TranslocoPipe],
   template: `
     @if (variant() === 'interactive' && routerLink(); as link) {
-      <a class="cp-card cp-card--interactive" [class.cp-card--selected]="selected()" [routerLink]="link">
+      <a
+        class="cp-card cp-card--interactive"
+        [class.cp-card--selected]="selected()"
+        [routerLink]="link"
+      >
         @if (headingKey()) {
           <h3 class="cp-card__title">{{ headingKey()! | transloco }}</h3>
         }
         <ng-content />
       </a>
     } @else if (variant() === 'interactive' && href()) {
-      <a class="cp-card cp-card--interactive" [class.cp-card--selected]="selected()" [attr.href]="href()">
+      <a
+        class="cp-card cp-card--interactive"
+        [class.cp-card--selected]="selected()"
+        [attr.href]="href()"
+      >
         @if (headingKey()) {
           <h3 class="cp-card__title">{{ headingKey()! | transloco }}</h3>
         }

@@ -22,10 +22,7 @@ import {
         <h2>{{ 'report.duplicatesTitle' | transloco }}</h2>
         <ul class="cp-dup__list">
           @for (item of items(); track item.id) {
-            <li
-              class="cp-dup__card"
-              [class.cp-dup__card--linked]="linkedId() === item.id"
-            >
+            <li class="cp-dup__card" [class.cp-dup__card--linked]="linkedId() === item.id">
               <div class="cp-dup__head">
                 <strong>{{ item.title }}</strong>
                 <span class="cp-dup__ref">{{ item.reference }}</span>
@@ -34,7 +31,9 @@ import {
               <div class="cp-dup__meta">
                 <cp-status-chip [status]="asStatus(item.status)" />
                 <cp-priority-chip [priority]="asPriority(item.priority)" />
-                <span>{{ 'report.distanceMeters' | transloco: { meters: item.distanceMeters } }}</span>
+                <span>{{
+                  'report.distanceMeters' | transloco: { meters: item.distanceMeters }
+                }}</span>
                 <span>{{ 'report.supporters' | transloco: { count: item.supporterCount } }}</span>
               </div>
               @if (linkedId() === item.id) {

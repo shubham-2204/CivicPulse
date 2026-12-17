@@ -8,7 +8,11 @@ import type { CatalogueCategory, CatalogueDepartment } from '../../core/contract
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslocoPipe],
   template: `
-    <div class="cp-tile-grid" role="radiogroup" [attr.aria-label]="'report.serviceGroup' | transloco">
+    <div
+      class="cp-tile-grid"
+      role="radiogroup"
+      [attr.aria-label]="'report.serviceGroup' | transloco"
+    >
       @for (category of categories(); track category.id) {
         <button
           type="button"
@@ -16,10 +20,14 @@ import type { CatalogueCategory, CatalogueDepartment } from '../../core/contract
           role="radio"
           [attr.aria-checked]="selectedId() === category.id"
           [class.cp-category-tile--selected]="selectedId() === category.id"
-          (click)="select.emit(category.id)"
+          (click)="categorySelect.emit(category.id)"
         >
-          <span class="cp-category-tile__icon" aria-hidden="true">{{ iconGlyph(category.iconCode) }}</span>
-          <span class="cp-category-tile__name">{{ 'catalogue.categories.' + category.code | transloco }}</span>
+          <span class="cp-category-tile__icon" aria-hidden="true">{{
+            iconGlyph(category.iconCode)
+          }}</span>
+          <span class="cp-category-tile__name">{{
+            'catalogue.categories.' + category.code | transloco
+          }}</span>
           <span class="cp-category-tile__dept">{{ departmentName(category.departmentId) }}</span>
           <span class="cp-category-tile__hours">
             {{ 'report.targetHours' | transloco: { hours: category.targetHours } }}
@@ -82,7 +90,7 @@ export class CategoryTilesComponent {
   readonly categories = input.required<CatalogueCategory[]>();
   readonly departments = input.required<CatalogueDepartment[]>();
   readonly selectedId = input<number | null>(null);
-  readonly select = output<number>();
+  readonly categorySelect = output<number>();
 
   departmentName(departmentId: number): string {
     return this.departments().find((d) => d.id === departmentId)?.name ?? '';

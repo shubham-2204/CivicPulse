@@ -33,7 +33,7 @@ interface StageView {
           </span>
           <span class="cp-stepper__label">
             {{ stage.key | transloco }}
-            <span class="cp-visually-hidden">{{ ('stepper.state.' + stage.state) | transloco }}</span>
+            <span class="cp-visually-hidden">{{ 'stepper.state.' + stage.state | transloco }}</span>
           </span>
         </li>
       }

@@ -15,7 +15,9 @@ import type { CpIconName } from '../icons/icon-registry';
       }
       <p class="cp-empty__message">{{ messageKey() | transloco }}</p>
       @if (actionLabelKey() && routerLink()) {
-        <a class="cp-empty__action" [routerLink]="routerLink()">{{ actionLabelKey()! | transloco }}</a>
+        <a class="cp-empty__action" [routerLink]="routerLink()">{{
+          actionLabelKey()! | transloco
+        }}</a>
       } @else if (actionLabelKey() && href()) {
         <a class="cp-empty__action" [attr.href]="href()">{{ actionLabelKey()! | transloco }}</a>
       }

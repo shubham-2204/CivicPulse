@@ -16,7 +16,11 @@ export interface CpTableColumn {
   template: `
     <div class="cp-table" [attr.data-presentation]="presentation()">
       <table class="cp-table__grid">
-        <caption class="cp-table__caption">{{ captionKey() | transloco }}</caption>
+        <caption class="cp-table__caption">
+          {{
+            captionKey() | transloco
+          }}
+        </caption>
         <thead>
           <tr>
             @for (column of columns(); track column.id) {
@@ -32,7 +36,11 @@ export interface CpTableColumn {
               @for (column of columns(); track column.id) {
                 <td [class.cp-table__numeric]="column.numeric">
                   @if (linkColumnId() === column.id && rowHref()) {
-                    <a class="cp-table__link" [routerLink]="rowHref()!(row)" [attr.title]="cell(row, column.id)">
+                    <a
+                      class="cp-table__link"
+                      [routerLink]="rowHref()!(row)"
+                      [attr.title]="cell(row, column.id)"
+                    >
                       {{ cell(row, column.id) }}
                     </a>
                   } @else {

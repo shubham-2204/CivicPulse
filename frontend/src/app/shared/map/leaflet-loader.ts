@@ -47,9 +47,10 @@ export async function loadMarkerCluster(): Promise<{
   ensureStylesheet('/assets/leaflet/MarkerCluster.Default.css');
   const mod = await import('leaflet.markercluster');
   const Group =
-    (mod as { MarkerClusterGroup?: new (...args: unknown[]) => LeafletNS.Layer }).MarkerClusterGroup ??
-    (mod as { default?: { MarkerClusterGroup: new (...args: unknown[]) => LeafletNS.Layer } }).default
-      ?.MarkerClusterGroup;
+    (mod as { MarkerClusterGroup?: new (...args: unknown[]) => LeafletNS.Layer })
+      .MarkerClusterGroup ??
+    (mod as { default?: { MarkerClusterGroup: new (...args: unknown[]) => LeafletNS.Layer } })
+      .default?.MarkerClusterGroup;
 
   if (!Group) {
     throw new Error('MarkerClusterGroup unavailable');

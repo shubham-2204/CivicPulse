@@ -36,9 +36,7 @@
       </div>
       <cp-icon-button
         icon="theme"
-        [labelKey]="
-          effectiveTheme() === 'dark' ? 'shell.themeToLight' : 'shell.themeToDark'
-        "
+        [labelKey]="effectiveTheme() === 'dark' ? 'shell.themeToLight' : 'shell.themeToDark'"
         (click)="toggleTheme()"
       />
       <div class="cp-seg" role="group" [attr.aria-label]="'shell.language' | transloco">
@@ -94,7 +92,9 @@
       </a>
 
       <form class="cp-track cp-track--inline" (ngSubmit)="track()">
-        <label class="cp-track__label" for="cp-quick-track">{{ 'shell.trackLabel' | transloco }}</label>
+        <label class="cp-track__label" for="cp-quick-track">{{
+          'shell.trackLabel' | transloco
+        }}</label>
         <input
           id="cp-quick-track"
           class="cp-track__input"
@@ -116,9 +116,13 @@
             <span class="cp-account__role">{{ roleLabelKey() | transloco }}</span>
           </a>
         } @else {
-          <cp-button class="cp-header__sign-in" variant="secondary" size="sm" (click)="goSignIn()">{{
-            'shell.signIn' | transloco
-          }}</cp-button>
+          <cp-button
+            class="cp-header__sign-in"
+            variant="secondary"
+            size="sm"
+            (click)="goSignIn()"
+            >{{ 'shell.signIn' | transloco }}</cp-button
+          >
           <cp-button
             class="cp-header__register"
             variant="primary"
@@ -150,10 +154,7 @@
   </header>
 
   <div class="cp-shell__body">
-    <nav
-      class="cp-nav cp-nav--sidebar"
-      [attr.aria-label]="'shell.navigation' | transloco"
-    >
+    <nav class="cp-nav cp-nav--sidebar" [attr.aria-label]="'shell.navigation' | transloco">
       <ul class="cp-nav__list">
         @for (item of navItems(); track item.id) {
           @if (item.dividerBefore) {

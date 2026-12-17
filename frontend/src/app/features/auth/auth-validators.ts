@@ -49,7 +49,8 @@ export function passwordMatchValidator(passwordKey: string, confirmationKey: str
     }
     const confirmationControl = group.get(confirmationKey);
     if (confirmationControl?.hasError('passwordMatch')) {
-      const { passwordMatch: _, ...rest } = confirmationControl.errors ?? {};
+      const rest = { ...(confirmationControl.errors ?? {}) };
+      delete rest['passwordMatch'];
       confirmationControl.setErrors(Object.keys(rest).length ? rest : null);
     }
     return null;

@@ -21,7 +21,7 @@ export interface CpTimelineEvent {
         <li class="cp-timeline__item" [attr.data-status]="event.status ?? null">
           <span class="cp-timeline__marker" aria-hidden="true"></span>
           <div class="cp-timeline__content">
-            <h4 class="cp-timeline__label">{{ ('timeline.' + event.code) | transloco }}</h4>
+            <h4 class="cp-timeline__label">{{ 'timeline.' + event.code | transloco }}</h4>
             @if (event.status) {
               <cp-status-chip [status]="event.status" />
             }
