@@ -1,5 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   imports: [RouterOutlet],
@@ -8,5 +10,10 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.component.html',
 })
 export class App {
-  protected readonly title = signal('CivicPulse');
+  private readonly transloco = inject(TranslocoService);
+
+  /** Brand from i18n (DO-09 stand-in). */
+  protected readonly title = toSignal(this.transloco.selectTranslate('app.name'), {
+    initialValue: 'CivicPulse',
+  });
 }
