@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "CivicPulse",
-    "tagline": "[hi] Report civic issues and track their resolution"
+    "tagline": "[hi] Report civic issues and track their resolution",
+    "taglineOfficial": "[hi] Citizen grievance redressal portal"
   },
   "errors": {
     "AUTH_REQUIRED": "[hi] Your session has expired. Please sign in again.",
@@ -55,7 +56,18 @@
     "INVALID_LANGUAGE": "[hi] Choose a valid language.",
     "INVALID_THEME": "[hi] Choose a valid theme.",
     "INVALID_COORDINATE": "[hi] Choose a valid location on the map.",
-    "HOME_LOCATION_PAIR": "[hi] Provide both home coordinates together."
+    "HOME_LOCATION_PAIR": "[hi] Provide both home coordinates together.",
+    "page": {
+      "wrongRoleTitle": "[hi] This page needs a different permission",
+      "wrongRoleDetail": "[hi] This page needs a different permission.",
+      "actionFailedTitle": "[hi] We could not complete that action",
+      "notFoundTitle": "[hi] Page not found",
+      "conflictTitle": "[hi] This report has changed",
+      "unavailableTitle": "[hi] Service temporarily unavailable",
+      "unexpectedTitle": "[hi] Something needs our attention",
+      "reload": "[hi] Reload",
+      "home": "[hi] Return to the home page"
+    }
   },
   "timeline": {
     "REPORTED": "[hi] Reported",
@@ -108,7 +120,15 @@
     "RESOLVED": "[hi] Resolved",
     "CLOSED": "[hi] Closed",
     "REJECTED": "[hi] Rejected",
-    "OVERDUE": "[hi] Overdue"
+    "OVERDUE": "[hi] Overdue",
+    "chip": {
+      "REPORTED": "[hi] Awaiting review",
+      "ASSIGNED": "[hi] Assigned",
+      "IN_PROGRESS": "[hi] In progress",
+      "RESOLVED": "[hi] Ready to verify",
+      "CLOSED": "[hi] Verified closed",
+      "REJECTED": "[hi] Rejected"
+    }
   },
   "priority": {
     "HIGH": "[hi] High",
@@ -125,6 +145,112 @@
     "skipToContent": "[hi] Skip to content",
     "cookiesDisabled": "[hi] Cookies are disabled. Sign-in and preferences will not work.",
     "sessionExpired": "[hi] Your session has expired. Please sign in again.",
-    "signedOut": "[hi] You have been signed out."
+    "signedOut": "[hi] You have been signed out.",
+    "utilityBar": "[hi] Service controls",
+    "emergency": "[hi] Emergency: 112",
+    "textSize": "[hi] Text size",
+    "language": "[hi] Language",
+    "langEn": "English",
+    "langHi": "हिन्दी",
+    "themeToLight": "[hi] Switch to light theme",
+    "themeToDark": "[hi] Switch to dark theme",
+    "menu": "[hi] Menu",
+    "navigation": "[hi] Main navigation",
+    "trackLabel": "[hi] Track",
+    "trackPlaceholder": "[hi] Reference number",
+    "trackAction": "[hi] Track",
+    "signIn": "[hi] Sign in",
+    "register": "[hi] Register",
+    "signOut": "[hi] Sign out",
+    "signInRequired": "[hi] Sign-in required",
+    "nav": {
+      "home": "[hi] Home",
+      "services": "[hi] Services",
+      "track": "[hi] Track complaint",
+      "howItWorks": "[hi] How it works",
+      "report": "[hi] Report an issue",
+      "nearby": "[hi] Nearby feed",
+      "myReports": "[hi] My reports",
+      "map": "[hi] Community map",
+      "insights": "[hi] Insights",
+      "account": "[hi] Account",
+      "dashboard": "[hi] Dashboard",
+      "myWork": "[hi] My work",
+      "allReports": "[hi] All reports",
+      "officers": "[hi] Officers"
+    }
+  },
+  "common": {
+    "sending": "[hi] Sending…",
+    "loading": "[hi] Loading…",
+    "previous": "[hi] Previous",
+    "next": "[hi] Next",
+    "pageStatus": "[hi] Page {{page}} of {{total}}",
+    "firstPage": "[hi] Already on the first page",
+    "lastPage": "[hi] Already on the last page",
+    "pagination": "[hi] Pagination",
+    "notAvailable": "[hi] Not available",
+    "noData": "[hi] No data"
+  },
+  "forms": {
+    "required": "[hi] (required)",
+    "showPassword": "[hi] Show password",
+    "hidePassword": "[hi] Hide password",
+    "clearSearch": "[hi] Clear search",
+    "switchOn": "[hi] On",
+    "switchOff": "[hi] Off",
+    "choose": "[hi] Choose…"
+  },
+  "tags": {
+    "anonymous": "[hi] Anonymous",
+    "yours": "[hi] Yours",
+    "enabled": "[hi] Enabled",
+    "disabled": "[hi] Disabled"
+  },
+  "a11y": {
+    "clear": "[hi] Clear",
+    "menu": "[hi] Menu",
+    "close": "[hi] Close",
+    "progress": "[hi] Progress: {{percent}}%"
+  },
+  "dialogs": {
+    "deleteTitle": "[hi] Delete this report?",
+    "deleteBody": "[hi] You can restore it later from Deleted reports.",
+    "confirm": "[hi] Confirm",
+    "cancel": "[hi] Cancel"
+  },
+  "stepper": {
+    "label": "[hi] Progress stages",
+    "stage": {
+      "submitted": "[hi] Submitted",
+      "assigned": "[hi] Assigned",
+      "inProgress": "[hi] Work in progress",
+      "repairDone": "[hi] Repair done",
+      "verifiedClosed": "[hi] Verified closed",
+      "rejected": "[hi] Rejected"
+    },
+    "state": {
+      "completed": "[hi] completed",
+      "current": "[hi] current",
+      "notReached": "[hi] not reached",
+      "rejected": "[hi] rejected"
+    }
+  },
+  "progress": {
+    "explanation": "[hi] Shows the stage reached, not time remaining."
+  },
+  "filters": {
+    "label": "[hi] Filters",
+    "status": "[hi] Status",
+    "category": "[hi] Category",
+    "search": "[hi] Search",
+    "searchAction": "[hi] Search",
+    "clear": "[hi] Clear",
+    "anyStatus": "[hi] Any status",
+    "anyCategory": "[hi] Any category"
+  },
+  "tabs": {
+    "active": "[hi] Active reports",
+    "deleted": "[hi] Deleted reports"
   }
 }

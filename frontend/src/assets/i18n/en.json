@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "CivicPulse",
-    "tagline": "Report civic issues and track their resolution"
+    "tagline": "Report civic issues and track their resolution",
+    "taglineOfficial": "Citizen grievance redressal portal"
   },
   "errors": {
     "AUTH_REQUIRED": "Your session has expired. Please sign in again.",
@@ -55,7 +56,18 @@
     "INVALID_LANGUAGE": "Choose a valid language.",
     "INVALID_THEME": "Choose a valid theme.",
     "INVALID_COORDINATE": "Choose a valid location on the map.",
-    "HOME_LOCATION_PAIR": "Provide both home coordinates together."
+    "HOME_LOCATION_PAIR": "Provide both home coordinates together.",
+    "page": {
+      "wrongRoleTitle": "This page needs a different permission",
+      "wrongRoleDetail": "This page needs a different permission.",
+      "actionFailedTitle": "We could not complete that action",
+      "notFoundTitle": "Page not found",
+      "conflictTitle": "This report has changed",
+      "unavailableTitle": "Service temporarily unavailable",
+      "unexpectedTitle": "Something needs our attention",
+      "reload": "Reload",
+      "home": "Return to the home page"
+    }
   },
   "timeline": {
     "REPORTED": "Reported",
@@ -108,7 +120,15 @@
     "RESOLVED": "Resolved",
     "CLOSED": "Closed",
     "REJECTED": "Rejected",
-    "OVERDUE": "Overdue"
+    "OVERDUE": "Overdue",
+    "chip": {
+      "REPORTED": "Awaiting review",
+      "ASSIGNED": "Assigned",
+      "IN_PROGRESS": "In progress",
+      "RESOLVED": "Ready to verify",
+      "CLOSED": "Verified closed",
+      "REJECTED": "Rejected"
+    }
   },
   "priority": {
     "HIGH": "High",
@@ -125,6 +145,112 @@
     "skipToContent": "Skip to content",
     "cookiesDisabled": "Cookies are disabled. Sign-in and preferences will not work.",
     "sessionExpired": "Your session has expired. Please sign in again.",
-    "signedOut": "You have been signed out."
+    "signedOut": "You have been signed out.",
+    "utilityBar": "Service controls",
+    "emergency": "Emergency: 112",
+    "textSize": "Text size",
+    "language": "Language",
+    "langEn": "English",
+    "langHi": "हिन्दी",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "menu": "Menu",
+    "navigation": "Main navigation",
+    "trackLabel": "Track",
+    "trackPlaceholder": "Reference number",
+    "trackAction": "Track",
+    "signIn": "Sign in",
+    "register": "Register",
+    "signOut": "Sign out",
+    "signInRequired": "Sign-in required",
+    "nav": {
+      "home": "Home",
+      "services": "Services",
+      "track": "Track complaint",
+      "howItWorks": "How it works",
+      "report": "Report an issue",
+      "nearby": "Nearby feed",
+      "myReports": "My reports",
+      "map": "Community map",
+      "insights": "Insights",
+      "account": "Account",
+      "dashboard": "Dashboard",
+      "myWork": "My work",
+      "allReports": "All reports",
+      "officers": "Officers"
+    }
+  },
+  "common": {
+    "sending": "Sending…",
+    "loading": "Loading…",
+    "previous": "Previous",
+    "next": "Next",
+    "pageStatus": "Page {{page}} of {{total}}",
+    "firstPage": "Already on the first page",
+    "lastPage": "Already on the last page",
+    "pagination": "Pagination",
+    "notAvailable": "Not available",
+    "noData": "No data"
+  },
+  "forms": {
+    "required": "(required)",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "clearSearch": "Clear search",
+    "switchOn": "On",
+    "switchOff": "Off",
+    "choose": "Choose…"
+  },
+  "tags": {
+    "anonymous": "Anonymous",
+    "yours": "Yours",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  },
+  "a11y": {
+    "clear": "Clear",
+    "menu": "Menu",
+    "close": "Close",
+    "progress": "Progress: {{percent}}%"
+  },
+  "dialogs": {
+    "deleteTitle": "Delete this report?",
+    "deleteBody": "You can restore it later from Deleted reports.",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "stepper": {
+    "label": "Progress stages",
+    "stage": {
+      "submitted": "Submitted",
+      "assigned": "Assigned",
+      "inProgress": "Work in progress",
+      "repairDone": "Repair done",
+      "verifiedClosed": "Verified closed",
+      "rejected": "Rejected"
+    },
+    "state": {
+      "completed": "completed",
+      "current": "current",
+      "notReached": "not reached",
+      "rejected": "rejected"
+    }
+  },
+  "progress": {
+    "explanation": "Shows the stage reached, not time remaining."
+  },
+  "filters": {
+    "label": "Filters",
+    "status": "Status",
+    "category": "Category",
+    "search": "Search",
+    "searchAction": "Search",
+    "clear": "Clear",
+    "anyStatus": "Any status",
+    "anyCategory": "Any category"
+  },
+  "tabs": {
+    "active": "Active reports",
+    "deleted": "Deleted reports"
   }
 }

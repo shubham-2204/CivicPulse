@@ -21,7 +21,7 @@ module.exports = tseslint.config(
       ],
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'app', style: 'kebab-case' },
+        { type: 'element', prefix: ['app', 'cp'], style: 'kebab-case' },
       ],
       'no-restricted-syntax': [
         'error',
