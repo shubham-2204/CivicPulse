@@ -18,4 +18,26 @@ public sealed class AdministrationEvent
     public string? Note { get; private set; }
 
     public DateTime CreatedAt { get; private set; }
+
+    /// <summary>
+    /// Writes create/enable/disable audit (KL-12). Note stays null until DBO-02 is decided.
+    /// </summary>
+    public static AdministrationEvent Create(
+        AdministrationEventCode eventCode,
+        long actorUserId,
+        long targetUserId,
+        DateTime createdAtUtc)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(actorUserId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(targetUserId);
+
+        return new AdministrationEvent
+        {
+            EventCode = eventCode,
+            ActorUserId = actorUserId,
+            TargetUserId = targetUserId,
+            Note = null,
+            CreatedAt = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc),
+        };
+    }
 }
