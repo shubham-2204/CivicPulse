@@ -14,7 +14,7 @@ namespace CivicPulse.Api.Controllers;
 [Route("api/v1")]
 public sealed class SessionController : ControllerBase
 {
-    public const string DemoPassword = "CivicPulse-Demo-2026";
+    public const string DemoPassword = DemoCredentials.Password;
 
     private readonly ICurrentUser _currentUser;
     private readonly AntiforgeryTokenIssuer _antiforgery;
