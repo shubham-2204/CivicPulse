@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Complaint timeline row (DATABASE_SCHEMA §8.8). Append-only; Fluent config is IMP-057.</summary>
+/// <summary>Complaint timeline row (DATABASE_SCHEMA §8.8). Append-only.</summary>
 public sealed class ComplaintEvent
 {
     private ComplaintEvent()
@@ -26,4 +26,32 @@ public sealed class ComplaintEvent
     public string? SubjectName { get; private set; }
 
     public DateTime CreatedAt { get; private set; }
+
+    internal static ComplaintEvent Create(
+        long complaintId,
+        ComplaintEventCode eventCode,
+        ComplaintStatus? fromStatus,
+        ComplaintStatus toStatus,
+        long actorUserId,
+        string? note,
+        NoteKind noteKind,
+        string? subjectName,
+        DateTime createdAtUtc)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(complaintId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(actorUserId);
+
+        return new ComplaintEvent
+        {
+            ComplaintId = complaintId,
+            EventCode = eventCode,
+            FromStatus = fromStatus,
+            ToStatus = toStatus,
+            ActorUserId = actorUserId,
+            Note = note,
+            NoteKind = noteKind,
+            SubjectName = subjectName,
+            CreatedAt = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc),
+        };
+    }
 }
