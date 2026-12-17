@@ -89,6 +89,15 @@ public sealed class LimitsTests
     }
 
     [Fact]
+    [Trait("Req", "BR-AUTH-02")]
+    public void Password_MatchesPrd()
+    {
+        Assert.Equal(10, Limits.PasswordMinLength);
+        Assert.Equal(72, Limits.PasswordMaxLength);
+        Assert.Equal(72, Limits.PasswordMaxUtf8Bytes);
+    }
+
+    [Fact]
     [Trait("Req", "BR-LOC-01")]
     public void LocationRadii_MatchTrd()
     {

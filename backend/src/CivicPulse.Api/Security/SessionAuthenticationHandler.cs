@@ -1,0 +1,103 @@
+using System.Globalization;
+using System.Security.Claims;
+using System.Text.Encodings.Web;
+using CivicPulse.Application.Persistence;
+using CivicPulse.Application.Security;
+using CivicPulse.Domain;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
+namespace CivicPulse.Api.Security;
+
+/// <summary>
+/// Cookie session authentication (TRD §10.2). Never redirects; failed cookies set SessionRejected.
+/// </summary>
+public sealed class SessionAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
+{
+    public const string SchemeName = "CivicPulseSession";
+    public const string SessionIdClaimType = "sid";
+
+    private readonly ISessionTokenService _tokens;
+    private readonly TimeProvider _timeProvider;
+
+    public SessionAuthenticationHandler(
+        IOptionsMonitor<AuthenticationSchemeOptions> options,
+        ILoggerFactory logger,
+        UrlEncoder encoder,
+        ISessionTokenService tokens,
+        TimeProvider timeProvider)
+        : base(options, logger, encoder)
+    {
+        _tokens = tokens;
+        _timeProvider = timeProvider;
+    }
+
+    protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
+    {
+        if (!Request.Cookies.TryGetValue(CookieNames.Session, out var cookie)
+            || string.IsNullOrWhiteSpace(cookie))
+        {
+            return AuthenticateResult.NoResult();
+        }
+
+        var token = _tokens.Validate(cookie);
+        if (!token.IsValid)
+        {
+            Context.Items[SessionItems.SessionRejected] = true;
+            return AuthenticateResult.NoResult();
+        }
+
+        // Resolve only when a cookie is present so anonymous probes (API-01) need no database.
+        var db = Context.RequestServices.GetRequiredService<IApplicationDbContext>();
+
+        var session = await db.LoginSessions
+            .AsNoTracking()
+            .SingleOrDefaultAsync(row => row.Id == token.SessionId, Context.RequestAborted);
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        if (session is null
+            || session.UserId != token.UserId
+            || session.RevokedAt is not null
+            || session.ExpiresAt <= now)
+        {
+            Context.Items[SessionItems.SessionRejected] = true;
+            return AuthenticateResult.NoResult();
+        }
+
+        var user = await db.Users
+            .AsNoTracking()
+            .SingleOrDefaultAsync(row => row.Id == session.UserId, Context.RequestAborted);
+
+        if (user is null || !user.Enabled)
+        {
+            Context.Items[SessionItems.SessionRejected] = true;
+            return AuthenticateResult.NoResult();
+        }
+
+        var identity = new ClaimsIdentity(
+            [
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString(CultureInfo.InvariantCulture)),
+                new Claim(ClaimTypes.Role, UserRoleLiteral.ToLiteral(user.Role)),
+                new Claim(ClaimTypes.Name, user.DisplayName),
+                new Claim(SessionIdClaimType, session.Id.ToString("D")),
+            ],
+            SchemeName);
+
+        var principal = new ClaimsPrincipal(identity);
+        var ticket = new AuthenticationTicket(principal, SchemeName);
+        return AuthenticateResult.Success(ticket);
+    }
+
+    protected override Task HandleChallengeAsync(AuthenticationProperties properties)
+    {
+        Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return Task.CompletedTask;
+    }
+
+    protected override Task HandleForbiddenAsync(AuthenticationProperties properties)
+    {
+        Response.StatusCode = StatusCodes.Status403Forbidden;
+        return Task.CompletedTask;
+    }
+}

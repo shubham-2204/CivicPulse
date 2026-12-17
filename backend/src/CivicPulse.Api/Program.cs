@@ -1,8 +1,11 @@
 using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Options;
+using CivicPulse.Api.Security;
 using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Persistence;
+using CivicPulse.Infrastructure.Security;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
@@ -53,15 +56,46 @@ builder.Services.AddOptions<LocationsOptions>()
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IRandomSource, CryptoRandomSource>();
 builder.Services.AddSingleton<MessageCatalogue>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<CivicPulse.Application.Security.ICurrentUser, CurrentUser>();
+builder.Services.AddSingleton<CookieWriter>();
+builder.Services.AddSingleton<ICsrfGuard, AntiforgeryCsrfGuard>();
+builder.Services.AddSingleton<AntiforgeryTokenIssuer>();
+builder.Services.AddTransient<CsrfValidationFilter>();
+builder.Services.AddTransient<JsonContentTypeFilter>();
 
-var defaultConnection = builder.Configuration.GetConnectionString("Default") ?? string.Empty;
-builder.Services.AddCivicPulsePersistence(defaultConnection);
+builder.Services.AddCivicPulsePersistence();
+builder.Services.AddCivicPulseSecurity();
+
+builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName)
+    .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(
+        SessionAuthenticationHandler.SchemeName,
+        _ => { });
+builder.Services.AddAuthorization();
+
+builder.Services.AddAntiforgery(options =>
+{
+    var cookieSecure = builder.Configuration.GetValue("Security:CookieSecure", true);
+    options.HeaderName = "X-XSRF-TOKEN";
+    options.Cookie.Name = CookieNames.Antiforgery;
+    options.Cookie.Path = "/";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SecurePolicy = cookieSecure
+        ? CookieSecurePolicy.Always
+        : CookieSecurePolicy.SameAsRequest;
+    options.SuppressXFrameOptionsHeader = true;
+});
 
 builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-builder.Services.AddControllers()
-    .AddJsonOptions(options => JsonConfiguration.Apply(options.JsonSerializerOptions));
+builder.Services.AddControllers(options =>
+    {
+        options.Filters.AddService<CsrfValidationFilter>();
+        options.Filters.AddService<JsonContentTypeFilter>();
+    })
+    .AddJsonOptions(json => JsonConfiguration.Apply(json.JsonSerializerOptions));
 
 builder.Services.Configure<JsonOptions>(options => JsonConfiguration.Apply(options.JsonSerializerOptions));
 builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =>
@@ -74,11 +108,27 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 
+var startupLogger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("CivicPulse.Startup");
+SecretsStartupValidator.Validate(app.Configuration, startupLogger);
+
 await StartupMigration.ApplyAsync(app.Services, app.Environment.EnvironmentName);
 
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseExceptionHandler();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
+
+// Testing-only probe for session-handler integration (IMP-070). Not mapped outside Testing.
+if (app.Environment.IsEnvironment("Testing"))
+{
+    app.MapGet(
+            "/api/v1/__session-probe",
+            (HttpContext context) => context.User.Identity?.IsAuthenticated == true
+                ? Results.Text("authenticated")
+                : Results.Unauthorized())
+        .RequireAuthorization();
+}
 
 await app.RunAsync();
 
