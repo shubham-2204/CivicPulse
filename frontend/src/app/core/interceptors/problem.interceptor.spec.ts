@@ -59,6 +59,20 @@ describe('problemInterceptor (IMP-088)', () => {
     });
   });
 
+  it('keeps INVALID_CREDENTIALS on the form without session clear', async () => {
+    const session = TestBed.inject(SessionService);
+    const pending = firstValueFrom(http.post('/api/v1/auth/login', {})).catch((e) => e);
+    httpMock.expectOne('/api/v1/auth/login').flush(
+      { status: 401, code: 'INVALID_CREDENTIALS' },
+      { status: 401, statusText: 'Unauthorized' },
+    );
+    const error = await pending;
+    await flushMicrotasks();
+    expect(error).toBeInstanceOf(ApiProblemError);
+    expect(session.clear).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
   it('routes unhandled 403 ROLE_NOT_ALLOWED to SCR-17 kind', async () => {
     const pending = firstValueFrom(http.get('/api/v1/x')).catch((e) => e);
     httpMock.expectOne('/api/v1/x').flush(

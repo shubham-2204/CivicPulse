@@ -252,5 +252,56 @@
   "tabs": {
     "active": "Active reports",
     "deleted": "Deleted reports"
+  },
+  "auth": {
+    "fields": {
+      "displayName": "Display name",
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirmation": "Confirm password"
+    },
+    "hints": {
+      "password": "At least 10 characters (maximum 72 UTF-8 bytes)."
+    },
+    "errors": {
+      "displayName": "Enter a display name of up to 80 characters.",
+      "email": "Enter a valid email address.",
+      "passwordRule": "Use at least 10 characters and no more than 72 UTF-8 bytes.",
+      "passwordMatch": "Passwords do not match.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "Email or password is incorrect.",
+      "generic": "We could not complete that request. Try again."
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Register to report issues and track your submissions.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?"
+    },
+    "signIn": {
+      "title": "Sign in",
+      "description": "Sign in to continue to your CivicPulse workspace.",
+      "submit": "Sign in",
+      "needAccount": "New here?",
+      "welcomeTitle": "Welcome",
+      "welcomeBody": "Your account is ready. Optionally share your location to localise the community feed for this browser session only.",
+      "useMyLocation": "Use my location",
+      "locationSaved": "Location saved for this browser session.",
+      "locationDenied": "Location was not shared. You can set an area later from the community feed.",
+      "demoLabel": "Demo accounts",
+      "demoTitle": "Demo accounts",
+      "demoPassword": "Shared demo password: {{password}}"
+    }
+  },
+  "map": {
+    "pickerAria": "Location map",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "applyCoordinates": "Apply coordinates",
+    "useDeviceLocation": "Use my location",
+    "pinRequired": "Choose a pin on the map, enter coordinates, or use your device location.",
+    "invalidCoordinates": "Enter a valid latitude (−90 to 90) and longitude (−180 to 180).",
+    "locationDenied": "Location permission was denied. Enter coordinates or pick a pin on the map.",
+    "locationUnavailable": "Device location is unavailable. Enter coordinates or pick a pin on the map."
   }
 }
