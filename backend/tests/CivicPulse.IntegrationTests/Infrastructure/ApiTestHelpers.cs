@@ -17,7 +17,7 @@ public static class ApiTestHelpers
         ArgumentNullException.ThrowIfNull(client);
         // API-04 arrives in Phase 3; keep the contract stable for callers.
         return client.PostAsJsonAsync(
-            "/api/v1/auth/sign-in",
+            "/api/v1/auth/login",
             new { email, password },
             cancellationToken);
     }

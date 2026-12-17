@@ -2,10 +2,12 @@ using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
+using CivicPulse.Application.Accounts;
 using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
@@ -66,12 +68,28 @@ builder.Services.AddTransient<JsonContentTypeFilter>();
 
 builder.Services.AddCivicPulsePersistence();
 builder.Services.AddCivicPulseSecurity();
+builder.Services.AddScoped<RegisterCitizen>();
+builder.Services.AddScoped<SignIn>();
+builder.Services.AddScoped<SignOutSession>();
+builder.Services.AddScoped<SetPreferences>();
+builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, ProblemDetailsAuthorizationMiddlewareResultHandler>();
 
 builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName)
     .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(
         SessionAuthenticationHandler.SchemeName,
         _ => { });
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+    options.AddPolicy(AuthPolicies.Citizen, policy => policy.RequireRole("CITIZEN"));
+    options.AddPolicy(AuthPolicies.Officer, policy => policy.RequireRole("OFFICER"));
+    options.AddPolicy(AuthPolicies.Administrator, policy => policy.RequireRole("ADMINISTRATOR"));
+    options.AddPolicy(
+        AuthPolicies.AnyUser,
+        policy => policy.RequireRole("CITIZEN", "OFFICER", "ADMINISTRATOR"));
+});
 
 builder.Services.AddAntiforgery(options =>
 {
