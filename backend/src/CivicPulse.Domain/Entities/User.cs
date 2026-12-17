@@ -132,4 +132,46 @@ public sealed class User
 
         UpdatedAt = DateTime.SpecifyKind(updatedAtUtc, DateTimeKind.Utc);
     }
+
+    /// <summary>API-12 profile update (email and role are immutable).</summary>
+    public void UpdateProfile(
+        string displayName,
+        DateOnly? dateOfBirth,
+        string? phone,
+        string? address,
+        string? city,
+        string? postalCode,
+        string? neighbourhood,
+        Language language,
+        ThemePreference theme,
+        double? homeLatitude,
+        double? homeLongitude,
+        DateTime updatedAtUtc)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(displayName);
+
+        DisplayName = displayName.Trim();
+        DateOfBirth = dateOfBirth;
+        Phone = NormalizeOptional(phone);
+        Address = NormalizeOptional(address);
+        City = NormalizeOptional(city);
+        PostalCode = NormalizeOptional(postalCode);
+        Neighbourhood = NormalizeOptional(neighbourhood);
+        Language = language;
+        Theme = theme;
+        HomeLatitude = homeLatitude;
+        HomeLongitude = homeLongitude;
+        UpdatedAt = DateTime.SpecifyKind(updatedAtUtc, DateTimeKind.Utc);
+    }
+
+    private static string? NormalizeOptional(string? value)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        var trimmed = value.Trim();
+        return trimmed.Length == 0 ? null : trimmed;
+    }
 }

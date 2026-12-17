@@ -1,18 +1,18 @@
 import { Routes } from '@angular/router';
 import { visitorOnlyGuard } from '../../core/guards/visitor-only.guard';
-import { ScreenPlaceholderComponent } from '../../shared/screen-placeholder.component';
 
 export const AUTH_ROUTES: Routes = [
   {
     path: 'register',
     canActivate: [visitorOnlyGuard],
-    component: ScreenPlaceholderComponent,
+    loadComponent: () =>
+      import('./register-page.component').then((m) => m.RegisterPageComponent),
     data: { title: 'Register' },
   },
   {
     path: 'sign-in',
     canActivate: [visitorOnlyGuard],
-    component: ScreenPlaceholderComponent,
+    loadComponent: () => import('./sign-in-page.component').then((m) => m.SignInPageComponent),
     data: { title: 'Sign in' },
   },
 ];

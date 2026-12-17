@@ -33,7 +33,14 @@ export const problemInterceptor: HttpInterceptorFn = (req, next) => {
       const problem = toProblem(error);
       const apiError = new ApiProblemError(problem);
 
-      if (problem.status === 401 || problem.code === 'AUTH_REQUIRED') {
+      // AUTH_REQUIRED = expired/missing session. INVALID_CREDENTIALS stays on the form (SCR-04).
+      if (problem.code === 'AUTH_REQUIRED') {
+        session.clear();
+        void router.navigate(['/sign-in'], { queryParams: { expired: '1' } });
+        return throwError(() => apiError);
+      }
+
+      if (problem.status === 401 && problem.code !== 'INVALID_CREDENTIALS') {
         session.clear();
         void router.navigate(['/sign-in'], { queryParams: { expired: '1' } });
         return throwError(() => apiError);
@@ -84,6 +91,7 @@ function kindFor(problem: ApiProblem): string | null {
     case 'REJECT_STATUS_CONFLICT':
       return 'status-conflict';
     case 'VALIDATION_FAILED':
+    case 'INVALID_CREDENTIALS':
       return null; // stay on form
     case 'PAYLOAD_TOO_LARGE':
     case 'PHOTO_TOO_LARGE':
