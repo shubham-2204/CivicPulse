@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "CivicPulse",
-    "tagline": "Report civic issues and track their resolution"
+    "tagline": "Report civic issues and track their resolution",
+    "taglineOfficial": "Citizen grievance redressal portal"
   },
   "errors": {
     "AUTH_REQUIRED": "Your session has expired. Please sign in again.",
@@ -57,7 +58,15 @@
     "INVALID_COORDINATE": "Choose a valid location on the map.",
     "HOME_LOCATION_PAIR": "Provide both home coordinates together.",
     "page": {
-      "wrongRoleDetail": "This page needs a different permission."
+      "wrongRoleTitle": "This page needs a different permission",
+      "wrongRoleDetail": "This page needs a different permission.",
+      "actionFailedTitle": "We could not complete that action",
+      "notFoundTitle": "Page not found",
+      "conflictTitle": "This report has changed",
+      "unavailableTitle": "Service temporarily unavailable",
+      "unexpectedTitle": "Something needs our attention",
+      "reload": "Reload",
+      "home": "Return to the home page"
     }
   },
   "timeline": {
@@ -136,7 +145,40 @@
     "skipToContent": "Skip to content",
     "cookiesDisabled": "Cookies are disabled. Sign-in and preferences will not work.",
     "sessionExpired": "Your session has expired. Please sign in again.",
-    "signedOut": "You have been signed out."
+    "signedOut": "You have been signed out.",
+    "utilityBar": "Service controls",
+    "emergency": "Emergency: 112",
+    "textSize": "Text size",
+    "language": "Language",
+    "langEn": "English",
+    "langHi": "हिन्दी",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "menu": "Menu",
+    "navigation": "Main navigation",
+    "trackLabel": "Track",
+    "trackPlaceholder": "Reference number",
+    "trackAction": "Track",
+    "signIn": "Sign in",
+    "register": "Register",
+    "signOut": "Sign out",
+    "signInRequired": "Sign-in required",
+    "nav": {
+      "home": "Home",
+      "services": "Services",
+      "track": "Track complaint",
+      "howItWorks": "How it works",
+      "report": "Report an issue",
+      "nearby": "Nearby feed",
+      "myReports": "My reports",
+      "map": "Community map",
+      "insights": "Insights",
+      "account": "Account",
+      "dashboard": "Dashboard",
+      "myWork": "My work",
+      "allReports": "All reports",
+      "officers": "Officers"
+    }
   },
   "common": {
     "sending": "Sending…",
