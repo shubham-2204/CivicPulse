@@ -1,12 +1,19 @@
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 
 namespace CivicPulse.IntegrationTests.Persistence;
 
+[Collection("civicpulse-db")]
 public sealed class MigrationTests
 {
+    private readonly DatabaseFixture _fixture;
+
+    public MigrationTests(DatabaseFixture fixture)
+    {
+        _fixture = fixture;
+    }
+
     [Fact]
     [Trait("Req", "IMP-059")]
     [Trait("Req", "IMP-060")]
@@ -14,11 +21,12 @@ public sealed class MigrationTests
     [Trait("Req", "VC-08")]
     public async Task Initial_migration_applies_seed_and_second_migrate_is_noop()
     {
-        await using var provider = BuildProvider();
+        await using var provider = _fixture.CreateProvider();
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
         var cancellation = TestContext.Current.CancellationToken;
 
+        // Destructive empty-schema proof: drop then migrate, then restore fixture baseline.
         await MigrationHarness.ResetSchemaAsync(db, cancellation);
         Assert.Empty(await db.Database.GetAppliedMigrationsAsync(cancellation));
 
@@ -57,21 +65,20 @@ public sealed class MigrationTests
     [Trait("Req", "IMP-060")]
     public async Task Startup_migration_skips_testing_environment()
     {
-        await using var provider = BuildProvider();
+        await using var provider = _fixture.CreateProvider();
         await StartupMigration.ApplyAsync(provider, "Testing", TestContext.Current.CancellationToken);
-        // No exception and no connection required for Testing.
     }
 
     [Fact]
     [Trait("Req", "IMP-060")]
     public async Task Startup_migration_applies_on_non_testing_environment()
     {
-        await using var provider = BuildProvider();
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        await using var provider = _fixture.CreateProvider();
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
         var cancellation = TestContext.Current.CancellationToken;
 
-        await MigrationHarness.ResetSchemaAsync(db, cancellation);
         await StartupMigration.ApplyAsync(provider, "Development", cancellation);
 
         Assert.Equal(9, await db.Departments.AsNoTracking().CountAsync(cancellation));
@@ -99,14 +106,5 @@ public sealed class MigrationTests
         Assert.Contains("ConnectionStrings:Default", exception.Message, StringComparison.Ordinal);
         Assert.DoesNotContain("Password", exception.Message, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("wrong", exception.Message, StringComparison.Ordinal);
-    }
-
-    private static ServiceProvider BuildProvider()
-    {
-        var connectionString = TestDatabase.RequireConnectionString();
-        return new ServiceCollection()
-            .AddLogging(builder => builder.AddDebug())
-            .AddCivicPulsePersistence(connectionString)
-            .BuildServiceProvider();
     }
 }

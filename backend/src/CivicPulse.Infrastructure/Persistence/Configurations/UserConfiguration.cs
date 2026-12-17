@@ -70,7 +70,10 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(user => user.DateOfBirth)
             .HasColumnName("date_of_birth")
-            .HasColumnType("date");
+            .HasColumnType("date")
+            .HasConversion(
+                value => value.HasValue ? value.Value.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
+                value => value.HasValue ? DateOnly.FromDateTime(DateTime.SpecifyKind(value.Value, DateTimeKind.Unspecified)) : null);
 
         builder.Property(user => user.Phone)
             .HasColumnName("phone")

@@ -4,19 +4,22 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CivicPulse.IntegrationTests.Persistence;
 
+[Collection("civicpulse-db")]
 public sealed class CivicPulseDbContextTests
 {
+    private readonly DatabaseFixture _fixture;
+
+    public CivicPulseDbContextTests(DatabaseFixture fixture)
+    {
+        _fixture = fixture;
+    }
+
     [Fact]
     [Trait("Req", "IMP-051")]
     [Trait("Req", "TD-17")]
     public async Task Opens_against_civicpulse_test_with_utc_session_and_utf8mb4()
     {
-        var connectionString = TestDatabase.RequireConnectionString();
-
-        await using var provider = new ServiceCollection()
-            .AddCivicPulsePersistence(connectionString)
-            .BuildServiceProvider();
-
+        await using var provider = _fixture.CreateProvider();
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
 
