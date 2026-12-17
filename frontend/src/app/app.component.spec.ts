@@ -3,13 +3,13 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideTransloco } from '@jsverse/transloco';
-import { of } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
 import { App } from './app.component';
-import { CivicPulseTranslocoLoader } from './core/transloco-loader';
+import { provideTestTransloco, seedTranslations } from './testing/transloco-testing';
 
 describe('App', () => {
   beforeEach(async () => {
+    const translations = { shell: { skipToContent: 'Skip to content' } };
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
@@ -17,22 +17,10 @@ describe('App', () => {
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideTransloco({
-          config: {
-            availableLangs: ['en', 'hi'],
-            defaultLang: 'en',
-            reRenderOnLangChange: true,
-          },
-          loader: CivicPulseTranslocoLoader,
-        }),
-        {
-          provide: CivicPulseTranslocoLoader,
-          useValue: {
-            getTranslation: () => of({ app: { name: 'CivicPulse' } }),
-          },
-        },
+        ...provideTestTransloco(translations),
       ],
     }).compileComponents();
+    seedTranslations(TestBed.inject(TranslocoService), translations);
   });
 
   it('should create the app', () => {
@@ -40,11 +28,11 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the brand title', async () => {
+  it('should render the skip link and main landmark', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent ?? '').toContain('CivicPulse');
+    expect(compiled.querySelector('a.cp-skip-link')?.getAttribute('href')).toBe('#main-content');
+    expect(compiled.querySelector('main#main-content')).toBeTruthy();
   });
 });
