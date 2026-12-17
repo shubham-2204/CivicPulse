@@ -1,0 +1,84 @@
+using CivicPulse.Application.Persistence;
+using CivicPulse.Domain;
+using CivicPulse.Domain.Entities;
+
+namespace CivicPulse.Application.Complaints;
+
+/// <summary>Shared list filter for API-19 to API-22 and CSV (TRD §17.1).</summary>
+public sealed class ComplaintFilter
+{
+    public int Page { get; init; }
+
+    public string? Status { get; init; }
+
+    public string? Q { get; init; }
+
+    public long? CategoryId { get; init; }
+}
+
+/// <summary>One query pipeline for the four lists (TRD §17.1–§17.3).</summary>
+public static class ListQuery
+{
+    public static void Validate(ComplaintFilter filter)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+
+        if (filter.Page < 0 || filter.Page > Limits.PageMax)
+        {
+            throw new ValidationException(ErrorCodes.PageInvalid);
+        }
+
+        if (!string.IsNullOrEmpty(filter.Status))
+        {
+            try
+            {
+                _ = ComplaintStatusLiteral.FromLiteral(filter.Status);
+            }
+            catch (ArgumentException)
+            {
+                throw new ValidationException(ErrorCodes.StatusFilterInvalid);
+            }
+        }
+    }
+
+    public static IQueryable<Complaint> Apply(
+        IQueryable<Complaint> scope,
+        ComplaintFilter filter,
+        IComplaintTextSearch? textSearch = null,
+        bool applyCategory = false)
+    {
+        ArgumentNullException.ThrowIfNull(scope);
+        ArgumentNullException.ThrowIfNull(filter);
+
+        var query = scope;
+
+        if (!string.IsNullOrEmpty(filter.Status))
+        {
+            var status = ComplaintStatusLiteral.FromLiteral(filter.Status);
+            query = query.Where(c => c.Status == status);
+        }
+
+        if (applyCategory && filter.CategoryId is long categoryId)
+        {
+            query = query.Where(c => c.CategoryId == categoryId);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Q))
+        {
+            ArgumentNullException.ThrowIfNull(textSearch);
+            query = textSearch.MatchTitleOrReference(query, filter.Q);
+        }
+
+        return query
+            .OrderByDescending(c => c.CreatedAt)
+            .ThenByDescending(c => c.Id);
+    }
+
+    public static PageResult<T> ToPage<T>(IReadOnlyList<T> items, int page, int totalItems)
+    {
+        var totalPages = totalItems == 0
+            ? 0
+            : (int)Math.Ceiling(totalItems / (double)Limits.PageSize);
+        return new PageResult<T>(items, page, Limits.PageSize, totalItems, totalPages);
+    }
+}
