@@ -6,7 +6,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslocoPipe],
   template: `
-    <div class="cp-form-field" [class.cp-form-field--error]="!!errorKey()">
+    <div class="cp-form-field" [class.cp-form-field--error]="!!errorKey() || !!errorText()">
       <label class="cp-form-field__label" [attr.for]="controlId()">
         {{ labelKey() | transloco }}
         @if (required()) {
@@ -26,10 +26,14 @@ import { TranslocoPipe } from '@jsverse/transloco';
           }
         </div>
       }
-      @if (errorKey()) {
+      @if (errorText() || errorKey()) {
         <p class="cp-form-field__error" [id]="errorId()" role="alert">
           <span aria-hidden="true">!</span>
-          {{ errorKey()! | transloco }}
+          @if (errorText()) {
+            {{ errorText() }}
+          } @else {
+            {{ errorKey()! | transloco }}
+          }
         </p>
       }
     </div>
@@ -72,6 +76,7 @@ export class CpFormFieldComponent {
   readonly required = input(false);
   readonly hintKey = input<string | null>(null);
   readonly errorKey = input<string | null>(null);
+  readonly errorText = input<string | null>(null);
   readonly counterText = input<string | null>(null);
 
   readonly hintId = computed(() => `${this.controlId()}-hint`);
@@ -82,7 +87,7 @@ export class CpFormFieldComponent {
     if (this.hintKey() || this.counterText()) {
       parts.push(this.hintId());
     }
-    if (this.errorKey()) {
+    if (this.errorText() || this.errorKey()) {
       parts.push(this.errorId());
     }
     return parts.length ? parts.join(' ') : null;
