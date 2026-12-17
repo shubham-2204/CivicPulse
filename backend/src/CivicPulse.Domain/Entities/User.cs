@@ -70,6 +70,31 @@ public sealed class User
         };
     }
 
+    public static User CreateAdministrator(
+        string email,
+        string passwordHash,
+        string displayName,
+        DateTime createdAtUtc)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(email);
+        ArgumentException.ThrowIfNullOrWhiteSpace(passwordHash);
+
+        var name = string.IsNullOrWhiteSpace(displayName) ? "Administrator" : displayName.Trim();
+        var now = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc);
+        return new User
+        {
+            Email = email.Trim().ToLowerInvariant(),
+            PasswordHash = passwordHash,
+            DisplayName = name,
+            Role = UserRole.Administrator,
+            Enabled = true,
+            Language = Language.English,
+            Theme = ThemePreference.System,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
+    }
+
     public void SetPreferences(Language? language, ThemePreference? theme, DateTime updatedAtUtc)
     {
         if (language is null && theme is null)

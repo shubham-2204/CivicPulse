@@ -54,4 +54,40 @@ public sealed class Complaint
     public DateTime? ClosedAt { get; private set; }
 
     public DateTime? DeletedAt { get; private set; }
+
+    /// <summary>
+    /// Seam for access-policy and mapping tests until Phase 5 lifecycle factories exist.
+    /// </summary>
+    internal static Complaint CreateForTests(
+        long id,
+        long reporterId,
+        string reporterFingerprint,
+        long? assignedOfficerId = null,
+        DateTime? deletedAt = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
+
+        return new Complaint
+        {
+            Id = id,
+            Reference = "CP-TEST-" + id.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            Title = "Test complaint",
+            Description = "Test complaint description",
+            Address = "Test address line",
+            Latitude = 26.9,
+            Longitude = 75.8,
+            CategoryId = 1,
+            DepartmentId = 1,
+            ReporterId = reporterId,
+            ReporterFingerprint = reporterFingerprint,
+            Anonymous = false,
+            Status = ComplaintStatus.Reported,
+            AssignedOfficerId = assignedOfficerId,
+            ZoneCode = "Z1",
+            DueAt = DateTime.UnixEpoch,
+            CreatedAt = DateTime.UnixEpoch,
+            UpdatedAt = DateTime.UnixEpoch,
+            DeletedAt = deletedAt,
+        };
+    }
 }
