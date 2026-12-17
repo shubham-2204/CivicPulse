@@ -1,10 +1,12 @@
 using CivicPulse.Application.Persistence;
+using CivicPulse.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// EF Core database context (TRD 6.5, 13.4). Entity configurations arrive in later Phase 2 tasks.
+/// EF Core database context (TRD 6.5, 13.4).
+/// Complaint events, administration events and supports are mapped in IMP-057.
 /// </summary>
 public sealed class CivicPulseDbContext : DbContext, IApplicationDbContext
 {
@@ -12,6 +14,20 @@ public sealed class CivicPulseDbContext : DbContext, IApplicationDbContext
         : base(options)
     {
     }
+
+    public DbSet<Department> Departments => Set<Department>();
+
+    public DbSet<Category> Categories => Set<Category>();
+
+    public DbSet<User> Users => Set<User>();
+
+    public DbSet<LoginSession> LoginSessions => Set<LoginSession>();
+
+    public DbSet<Complaint> Complaints => Set<Complaint>();
+
+    public DbSet<ComplaintEvidence> ComplaintEvidence => Set<ComplaintEvidence>();
+
+    public DbSet<EvidenceContent> EvidenceContents => Set<EvidenceContent>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {

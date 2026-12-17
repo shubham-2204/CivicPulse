@@ -1,0 +1,16 @@
+namespace CivicPulse.Domain.Entities;
+
+/// <summary>
+/// Image bytes held apart from metadata (DATABASE_SCHEMA §8.7, TD-12).
+/// Shared primary key with <see cref="ComplaintEvidence"/>.
+/// </summary>
+public sealed class EvidenceContent
+{
+    private EvidenceContent()
+    {
+    }
+
+    public long EvidenceId { get; private set; }
+
+    public byte[] Content { get; private set; } = null!;
+}

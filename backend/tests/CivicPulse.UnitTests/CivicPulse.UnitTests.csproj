@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\CivicPulse.Application\CivicPulse.Application.csproj" />
     <ProjectReference Include="..\..\src\CivicPulse.Domain\CivicPulse.Domain.csproj" />
+    <ProjectReference Include="..\..\src\CivicPulse.Infrastructure\CivicPulse.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\CivicPulse.Api\CivicPulse.Api.csproj" />
   </ItemGroup>
 
