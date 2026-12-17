@@ -4,16 +4,6 @@ CivicPulse – Smart Civic Grievance and Resolution Management System. A full-st
 platform for reporting, tracking, assigning, and resolving civic issues with
 transparent workflows.
 
-## Credit
-
-Business behaviour, seed data shapes (categories, departments, SLA hours) and
-Hindi string families are re-implemented from the reference repository
-[`ItzHimanshu007/java_pbl`](https://github.com/ItzHimanshu007/java_pbl) at commit
-`e0417a7` (PRD D-05, CON-07; TRD Appendix B). No reference source code and no
-demonstration photographs are copied. Licensing of that repository and of the
-Jaipur locality data remains an open owner item (OI-02, OI-05); locality files
-are not shipped until those are closed.
-
 ## Demo password
 
 When demo mode is on (`Demo:Enabled=true` in Development on loopback only), the
