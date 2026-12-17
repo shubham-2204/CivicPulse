@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -179,7 +179,11 @@ export class RegisterPageComponent {
   clientErrorKey(field: string): string | null {
     const control = this.form.get(field);
     if (!control || (!control.touched && !control.dirty) || !control.errors) {
-      if (field === 'passwordConfirmation' && this.form.hasError('passwordMatch') && control?.touched) {
+      if (
+        field === 'passwordConfirmation' &&
+        this.form.hasError('passwordMatch') &&
+        control?.touched
+      ) {
         return 'auth.errors.passwordMatch';
       }
       return null;
@@ -193,7 +197,10 @@ export class RegisterPageComponent {
     if (control.errors['passwordRule']) {
       return 'auth.errors.passwordRule';
     }
-    if (control.errors['passwordMatch'] || (field === 'passwordConfirmation' && control.errors['required'])) {
+    if (
+      control.errors['passwordMatch'] ||
+      (field === 'passwordConfirmation' && control.errors['required'])
+    ) {
       return 'auth.errors.passwordMatch';
     }
     if (control.errors['required']) {

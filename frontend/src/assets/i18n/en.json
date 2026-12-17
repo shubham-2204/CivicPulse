@@ -423,6 +423,62 @@
   },
   "complaints": {
     "detailTitle": "Complaint",
-    "detailPlaceholder": "Full complaint detail arrives in a later task. Your acknowledgement above is complete."
+    "loadFailed": "We could not load this report."
+  },
+  "reports": {
+    "title": "My reports",
+    "description": "Active and deleted reports you own, including anonymous filings.",
+    "counts": "Status counts",
+    "exportCsv": "Export CSV",
+    "exportLater": "CSV export arrives in a later phase.",
+    "emptyActive": "You have no active reports yet.",
+    "emptyDeleted": "No deleted reports.",
+    "reportLink": "Report an issue",
+    "updated": "Updated {{date}}",
+    "deletedAt": "Deleted {{date}}",
+    "loadFailed": "We could not load your reports.",
+    "restoreFailed": "We could not restore this report.",
+    "noticeDeleted": "Report deleted. You can restore it from Deleted reports.",
+    "noticeRestored": "Report restored."
+  },
+  "detail": {
+    "facts": "Details",
+    "evidence": "Photographs",
+    "evidenceOriginal": "Original photograph",
+    "evidenceRepair": "Repair photograph",
+    "beforeAfter": "Before and after",
+    "beforeAfterControl": "Compare before and after",
+    "before": "Before",
+    "after": "After",
+    "timeline": "Timeline",
+    "location": "Location",
+    "locationMap": "Complaint location map",
+    "category": "Category",
+    "department": "Department",
+    "address": "Address",
+    "zone": "Zone",
+    "officer": "Assigned officer",
+    "reportedBy": "Reported by",
+    "createdAt": "Created",
+    "dueAt": "Target date",
+    "resolvedAt": "Resolved",
+    "closedAt": "Closed"
+  },
+  "actions": {
+    "confirmTitle": "Confirm the repair",
+    "confirmExplain": "Confirm that the repair is complete and close this report.",
+    "confirmClose": "Confirm and close",
+    "confirmSuccess": "Report closed.",
+    "reopenTitle": "Reopen report",
+    "reopenExplain": "Ask the officer to continue work. A reason is required.",
+    "reopenReason": "Reason",
+    "reopenReasonInvalid": "Enter a reason between 5 and 1,000 characters.",
+    "reopenSubmit": "Reopen report",
+    "reopenSuccess": "Report reopened.",
+    "deleteTitle": "Delete report",
+    "deleteExplain": "Remove this report from active lists. You can restore it later from Deleted reports.",
+    "deleteSubmit": "Delete report",
+    "restoreSubmit": "Restore report",
+    "actionFailed": "We could not complete that action."
   }
 }

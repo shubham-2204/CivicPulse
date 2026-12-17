@@ -5,8 +5,7 @@ export const AUTH_ROUTES: Routes = [
   {
     path: 'register',
     canActivate: [visitorOnlyGuard],
-    loadComponent: () =>
-      import('./register-page.component').then((m) => m.RegisterPageComponent),
+    loadComponent: () => import('./register-page.component').then((m) => m.RegisterPageComponent),
     data: { title: 'Register' },
   },
   {

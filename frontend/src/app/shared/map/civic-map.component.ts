@@ -22,12 +22,7 @@ export type CivicMapMode = 'display' | 'picker';
   selector: 'cp-civic-map',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div
-      class="cp-civic-map"
-      role="region"
-      [attr.aria-label]="ariaLabel()"
-      #host
-    ></div>
+    <div class="cp-civic-map" role="region" [attr.aria-label]="ariaLabel()" #host></div>
   `,
   styles: `
     :host {

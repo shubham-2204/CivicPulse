@@ -12,10 +12,7 @@ describe('DeviceLocationService (IMP-120)', () => {
     Object.defineProperty(navigator, 'geolocation', {
       configurable: true,
       value: {
-        getCurrentPosition: (
-          _success: PositionCallback,
-          error: PositionErrorCallback,
-        ) => {
+        getCurrentPosition: (_success: PositionCallback, error: PositionErrorCallback) => {
           error({
             code: 1,
             PERMISSION_DENIED: 1,

@@ -20,7 +20,7 @@ export interface CpDetailListItem {
             @if (item.value) {
               {{ item.value }}
             } @else {
-              {{ (item.placeholderKey ?? 'common.notAvailable') | transloco }}
+              {{ item.placeholderKey ?? 'common.notAvailable' | transloco }}
             }
           </dd>
         </div>

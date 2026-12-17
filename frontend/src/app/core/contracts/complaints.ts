@@ -29,3 +29,117 @@ export interface SubmissionAcknowledgement {
   dueAt: string;
   complaintId: number;
 }
+
+export interface CategoryRef {
+  id: number;
+  code: string;
+  name: string;
+}
+
+export interface DepartmentRef {
+  id: number;
+  code: string;
+  name: string;
+}
+
+export interface ComplaintListItem {
+  id: number;
+  reference: string;
+  title: string;
+  address: string;
+  status: string;
+  overdue: boolean;
+  dueAt: string;
+  createdAt: string;
+  updatedAt: string;
+  category: CategoryRef;
+  department: DepartmentRef;
+  zoneCode: string;
+  anonymous: boolean;
+  assignedOfficerName: string | null;
+}
+
+export interface PageResult<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+}
+
+export interface StatusCounts {
+  REPORTED: number;
+  ASSIGNED: number;
+  IN_PROGRESS: number;
+  RESOLVED: number;
+  CLOSED: number;
+  REJECTED: number;
+}
+
+export interface MyComplaintsView {
+  page: PageResult<ComplaintListItem>;
+  counts: StatusCounts;
+}
+
+export interface DeletedComplaintListItem {
+  id: number;
+  reference: string;
+  title: string;
+  address: string;
+  deletedAt: string;
+}
+
+export interface EvidenceItem {
+  id: number;
+  purpose: string;
+  contentType: string;
+  width: number;
+  height: number;
+  createdAt: string;
+  url: string;
+}
+
+export interface TimelineEventItem {
+  id: number;
+  eventCode: string;
+  toStatus: string;
+  note: string | null;
+  noteKind: string;
+  subjectName: string | null;
+  actorName: string;
+  actorIsAnonymous: boolean;
+  createdAt: string;
+}
+
+export interface ComplaintDetailView {
+  id: number;
+  reference: string;
+  title: string;
+  address: string;
+  status: string;
+  overdue: boolean;
+  dueAt: string;
+  createdAt: string;
+  updatedAt: string;
+  category: CategoryRef;
+  department: DepartmentRef;
+  zoneCode: string;
+  anonymous: boolean;
+  assignedOfficerName: string | null;
+  description: string;
+  latitude: number;
+  longitude: number;
+  reportedBy: string;
+  resolvedAt: string | null;
+  closedAt: string | null;
+  evidence: EvidenceItem[];
+  timeline: TimelineEventItem[];
+  actions: string[];
+}
+
+export interface ComplaintActionResult {
+  id: number;
+  status: string;
+  updatedAt: string;
+  deleted?: boolean | null;
+}

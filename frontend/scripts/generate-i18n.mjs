@@ -63,9 +63,7 @@ const errorsEn = {
 };
 
 /** Provisional Hindi (DO-05): functional parity, not approved wording. */
-const errorsHi = Object.fromEntries(
-  Object.entries(errorsEn).map(([k, v]) => [k, `[hi] ${v}`]),
-);
+const errorsHi = Object.fromEntries(Object.entries(errorsEn).map(([k, v]) => [k, `[hi] ${v}`]));
 
 const departments = {
   ROADS: 'Roads',

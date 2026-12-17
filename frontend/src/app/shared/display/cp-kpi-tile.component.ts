@@ -72,7 +72,12 @@ import type { ComplaintStatus } from '../labels/cp-status-chip.component';
         </button>
       }
       @default {
-        <div class="cp-kpi" role="group" [attr.data-status]="statusBorder()" [attr.aria-labelledby]="labelId">
+        <div
+          class="cp-kpi"
+          role="group"
+          [attr.data-status]="statusBorder()"
+          [attr.aria-labelledby]="labelId"
+        >
           <span class="cp-kpi__stripe" aria-hidden="true"></span>
           @if (icon(); as iconName) {
             <cp-icon [name]="iconName" size="lg" />

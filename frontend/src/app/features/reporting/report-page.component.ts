@@ -13,7 +13,10 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import type { CatalogueCategory, CatalogueDepartment } from '../../core/contracts/catalogue';
-import type { SimilarComplaintItem, SubmissionAcknowledgement } from '../../core/contracts/complaints';
+import type {
+  SimilarComplaintItem,
+  SubmissionAcknowledgement,
+} from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session.service';
@@ -67,7 +70,7 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
           [categories]="categories()"
           [departments]="departments()"
           [selectedId]="categoryId()"
-          (select)="selectCategory($event)"
+          (categorySelect)="selectCategory($event)"
         />
         @if (stepAttempted() && !categoryId()) {
           <p class="cp-report__error" role="alert">{{ 'report.errors.category' | transloco }}</p>
@@ -84,7 +87,11 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
             [errorKey]="detailsClientError('title')"
             [errorText]="serverError('title')"
           >
-            <cp-text-input controlId="report-title" formControlName="title" [invalid]="!!detailsClientError('title')" />
+            <cp-text-input
+              controlId="report-title"
+              formControlName="title"
+              [invalid]="!!detailsClientError('title')"
+            />
           </cp-form-field>
           <cp-form-field
             labelKey="report.fields.description"
@@ -151,8 +158,14 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
             <ul>
               <li>{{ 'report.review.category' | transloco }}: {{ selectedCategoryLabel() }}</li>
               <li>{{ 'report.review.department' | transloco }}: {{ selectedDepartmentName() }}</li>
-              <li>{{ 'report.review.photo' | transloco }}: {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}</li>
-              <li>{{ 'report.review.location' | transloco }}: {{ locationForm.controls.address.value || ('common.notAvailable' | transloco) }}</li>
+              <li>
+                {{ 'report.review.photo' | transloco }}:
+                {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}
+              </li>
+              <li>
+                {{ 'report.review.location' | transloco }}:
+                {{ locationForm.controls.address.value || ('common.notAvailable' | transloco) }}
+              </li>
               <li>
                 {{
                   privacyForm.controls.anonymous.value
@@ -176,7 +189,13 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
             {{ 'report.next' | transloco }}
           </cp-button>
         } @else {
-          <cp-button variant="primary" type="button" [busy]="busy()" [disabled]="busy()" (click)="submit()">
+          <cp-button
+            variant="primary"
+            type="button"
+            [busy]="busy()"
+            [disabled]="busy()"
+            (click)="submit()"
+          >
             {{ 'report.submit' | transloco }}
           </cp-button>
         }
