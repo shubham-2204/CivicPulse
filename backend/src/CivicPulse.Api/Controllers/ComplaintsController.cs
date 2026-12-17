@@ -5,10 +5,11 @@ using CivicPulse.Application.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Net.Http.Headers;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-16 similar, API-17 submit, API-18 edit refusal (TRD §9.6).</summary>
+/// <summary>Complaint submit, similar, detail, evidence, and citizen actions (TRD §9.6–§9.9).</summary>
 [ApiController]
 [Route("api/v1/complaints")]
 public sealed class ComplaintsController : ControllerBase
@@ -18,6 +19,12 @@ public sealed class ComplaintsController : ControllerBase
     private readonly FindSimilarComplaints _findSimilar;
     private readonly SubmitComplaint _submit;
     private readonly RefuseComplaintEdit _refuseEdit;
+    private readonly GetComplaintDetail _getDetail;
+    private readonly GetEvidenceContent _getEvidence;
+    private readonly ConfirmComplaint _confirm;
+    private readonly ReopenComplaint _reopen;
+    private readonly SoftDeleteComplaint _softDelete;
+    private readonly RestoreComplaint _restore;
     private readonly ICurrentUser _currentUser;
     private readonly IApplicationDbContext _db;
 
@@ -25,12 +32,24 @@ public sealed class ComplaintsController : ControllerBase
         FindSimilarComplaints findSimilar,
         SubmitComplaint submit,
         RefuseComplaintEdit refuseEdit,
+        GetComplaintDetail getDetail,
+        GetEvidenceContent getEvidence,
+        ConfirmComplaint confirm,
+        ReopenComplaint reopen,
+        SoftDeleteComplaint softDelete,
+        RestoreComplaint restore,
         ICurrentUser currentUser,
         IApplicationDbContext db)
     {
         _findSimilar = findSimilar;
         _submit = submit;
         _refuseEdit = refuseEdit;
+        _getDetail = getDetail;
+        _getEvidence = getEvidence;
+        _confirm = confirm;
+        _reopen = reopen;
+        _softDelete = softDelete;
+        _restore = restore;
         _currentUser = currentUser;
         _db = db;
     }
@@ -45,6 +64,38 @@ public sealed class ComplaintsController : ControllerBase
     {
         var result = await _findSimilar.ExecuteAsync(categoryId, lat, lon, cancellationToken);
         return Ok(new SimilarResponse(result.Items));
+    }
+
+    [HttpGet("{id:long}")]
+    [Authorize(Policy = AuthPolicies.AnyUser)]
+    public async Task<IActionResult> Detail(long id, CancellationToken cancellationToken)
+    {
+        var result = await _getDetail.ExecuteAsync(
+            id,
+            _currentUser.Id,
+            _currentUser.Role,
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpGet("{id:long}/evidence/{evidenceId:long}")]
+    [Authorize(Policy = AuthPolicies.AnyUser)]
+    public async Task<IActionResult> Evidence(
+        long id,
+        long evidenceId,
+        CancellationToken cancellationToken)
+    {
+        var result = await _getEvidence.ExecuteAsync(
+            id,
+            evidenceId,
+            _currentUser.Id,
+            _currentUser.Role,
+            cancellationToken);
+
+        Response.Headers.CacheControl = "no-store, private";
+        Response.Headers.XContentTypeOptions = "nosniff";
+        Response.Headers[HeaderNames.ContentDisposition] = "inline";
+        return File(result.Bytes, result.ContentType);
     }
 
     [HttpPost]
@@ -102,6 +153,46 @@ public sealed class ComplaintsController : ControllerBase
         return new EmptyResult();
     }
 
+    [HttpPost("{id:long}/confirm")]
+    [Authorize(Policy = AuthPolicies.Citizen)]
+    public async Task<IActionResult> Confirm(long id, CancellationToken cancellationToken)
+    {
+        var result = await _confirm.ExecuteAsync(id, _currentUser.Id, _currentUser.Role, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{id:long}/reopen")]
+    [Authorize(Policy = AuthPolicies.Citizen)]
+    public async Task<IActionResult> Reopen(
+        long id,
+        [FromBody] NoteBody? body,
+        CancellationToken cancellationToken)
+    {
+        var result = await _reopen.ExecuteAsync(
+            id,
+            _currentUser.Id,
+            _currentUser.Role,
+            body?.Note,
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{id:long}/delete")]
+    [Authorize(Policy = AuthPolicies.Citizen)]
+    public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
+    {
+        var result = await _softDelete.ExecuteAsync(id, _currentUser.Id, _currentUser.Role, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{id:long}/restore")]
+    [Authorize(Policy = AuthPolicies.Citizen)]
+    public async Task<IActionResult> Restore(long id, CancellationToken cancellationToken)
+    {
+        var result = await _restore.ExecuteAsync(id, _currentUser.Id, _currentUser.Role, cancellationToken);
+        return Ok(result);
+    }
+
     public sealed class SubmitComplaintForm
     {
         public long? CategoryId { get; set; }
@@ -121,6 +212,11 @@ public sealed class ComplaintsController : ControllerBase
         public long? LinkedComplaintId { get; set; }
 
         public IFormFile? Photo { get; set; }
+    }
+
+    public sealed class NoteBody
+    {
+        public string? Note { get; set; }
     }
 
     public sealed record SimilarResponse(IReadOnlyList<SimilarComplaintItem> Items);

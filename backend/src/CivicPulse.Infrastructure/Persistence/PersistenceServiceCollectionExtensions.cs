@@ -41,6 +41,7 @@ public static class PersistenceServiceCollectionExtensions
             provider.GetRequiredService<CivicPulseDbContext>());
         services.AddScoped<ITransactionRunner, EfTransactionRunner>();
         services.AddScoped<IComplaintRowLock, MySqlRowLock>();
+        services.AddSingleton<IComplaintTextSearch, EfComplaintTextSearch>();
 
         return services;
     }

@@ -105,6 +105,61 @@ internal static class SqlTestData
         return complaintId;
     }
 
+    internal static async Task ForceResolvedAsync(
+        DbConnection connection,
+        long complaintId,
+        long officerId,
+        CancellationToken cancellationToken = default)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText =
+            """
+            UPDATE complaints
+            SET status = 'RESOLVED',
+                assigned_officer_id = @officer,
+                resolved_at = UTC_TIMESTAMP(6),
+                closed_at = NULL,
+                updated_at = UTC_TIMESTAMP(6)
+            WHERE id = @id
+            """;
+        Add(command, "@id", complaintId);
+        Add(command, "@officer", officerId);
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    internal static async Task<long> InsertEvidenceAsync(
+        DbConnection connection,
+        long complaintId,
+        string purpose,
+        byte[] bytes,
+        CancellationToken cancellationToken = default)
+    {
+        await using var meta = connection.CreateCommand();
+        meta.CommandText =
+            """
+            INSERT INTO complaint_evidence
+              (complaint_id, purpose, content_type, width, height, byte_size, created_at)
+            VALUES
+              (@cid, @purpose, 'image/jpeg', 8, 8, @size, UTC_TIMESTAMP(6));
+            SELECT LAST_INSERT_ID();
+            """;
+        Add(meta, "@cid", complaintId);
+        Add(meta, "@purpose", purpose);
+        Add(meta, "@size", bytes.Length);
+        var id = Convert.ToInt64(await meta.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture);
+
+        await using var content = connection.CreateCommand();
+        content.CommandText =
+            """
+            INSERT INTO evidence_content (evidence_id, content)
+            VALUES (@id, @bytes)
+            """;
+        Add(content, "@id", id);
+        Add(content, "@bytes", bytes);
+        await content.ExecuteNonQueryAsync(cancellationToken);
+        return id;
+    }
+
     internal static void Add(DbCommand command, string name, object value)
     {
         var parameter = command.CreateParameter();
@@ -113,3 +168,4 @@ internal static class SqlTestData
         command.Parameters.Add(parameter);
     }
 }
+
