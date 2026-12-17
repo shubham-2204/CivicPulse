@@ -139,7 +139,16 @@
     "signedOut": "You have been signed out."
   },
   "common": {
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "loading": "Loading…",
+    "previous": "Previous",
+    "next": "Next",
+    "pageStatus": "Page {{page}} of {{total}}",
+    "firstPage": "Already on the first page",
+    "lastPage": "Already on the last page",
+    "pagination": "Pagination",
+    "notAvailable": "Not available",
+    "noData": "No data"
   },
   "forms": {
     "required": "(required)",
@@ -159,6 +168,47 @@
   "a11y": {
     "clear": "Clear",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "progress": "Progress: {{percent}}%"
+  },
+  "dialogs": {
+    "deleteTitle": "Delete this report?",
+    "deleteBody": "You can restore it later from Deleted reports.",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "stepper": {
+    "label": "Progress stages",
+    "stage": {
+      "submitted": "Submitted",
+      "assigned": "Assigned",
+      "inProgress": "Work in progress",
+      "repairDone": "Repair done",
+      "verifiedClosed": "Verified closed",
+      "rejected": "Rejected"
+    },
+    "state": {
+      "completed": "completed",
+      "current": "current",
+      "notReached": "not reached",
+      "rejected": "rejected"
+    }
+  },
+  "progress": {
+    "explanation": "Shows the stage reached, not time remaining."
+  },
+  "filters": {
+    "label": "Filters",
+    "status": "Status",
+    "category": "Category",
+    "search": "Search",
+    "searchAction": "Search",
+    "clear": "Clear",
+    "anyStatus": "Any status",
+    "anyCategory": "Any category"
+  },
+  "tabs": {
+    "active": "Active reports",
+    "deleted": "Deleted reports"
   }
 }
