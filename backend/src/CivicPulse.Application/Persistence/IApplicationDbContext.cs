@@ -22,5 +22,11 @@ public interface IApplicationDbContext
 
     DbSet<EvidenceContent> EvidenceContents { get; }
 
+    DbSet<ComplaintEvent> ComplaintEvents { get; }
+
+    DbSet<AdministrationEvent> AdministrationEvents { get; }
+
+    DbSet<ComplaintSupport> ComplaintSupports { get; }
+
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

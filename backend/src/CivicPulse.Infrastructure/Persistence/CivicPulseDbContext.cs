@@ -4,10 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
-/// <summary>
-/// EF Core database context (TRD 6.5, 13.4).
-/// Complaint events, administration events and supports are mapped in IMP-057.
-/// </summary>
+/// <summary>EF Core database context (TRD 6.5, 13.4).</summary>
 public sealed class CivicPulseDbContext : DbContext, IApplicationDbContext
 {
     public CivicPulseDbContext(DbContextOptions<CivicPulseDbContext> options)
@@ -28,6 +25,12 @@ public sealed class CivicPulseDbContext : DbContext, IApplicationDbContext
     public DbSet<ComplaintEvidence> ComplaintEvidence => Set<ComplaintEvidence>();
 
     public DbSet<EvidenceContent> EvidenceContents => Set<EvidenceContent>();
+
+    public DbSet<ComplaintEvent> ComplaintEvents => Set<ComplaintEvent>();
+
+    public DbSet<AdministrationEvent> AdministrationEvents => Set<AdministrationEvent>();
+
+    public DbSet<ComplaintSupport> ComplaintSupports => Set<ComplaintSupport>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {

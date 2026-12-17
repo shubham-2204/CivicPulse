@@ -106,6 +106,70 @@ public sealed class EntityConfigurationModelTests
         Assert.Equal(typeof(string), status.GetValueConverter()!.ProviderClrType);
     }
 
+    [Fact]
+    [Trait("Req", "IMP-057")]
+    public void Event_and_support_tables_have_checks_indexes_and_restrict_fks()
+    {
+        var model = BuildModel();
+
+        AssertTable(model, "complaint_events", typeof(ComplaintEvent));
+        AssertTable(model, "administration_events", typeof(AdministrationEvent));
+        var supports = AssertTable(model, "complaint_supports", typeof(ComplaintSupport));
+
+        AssertCheck(model, typeof(ComplaintEvent), "CK_complaint_events_event_code");
+        AssertCheck(model, typeof(ComplaintEvent), "CK_complaint_events_note_kind");
+        AssertCheck(model, typeof(ComplaintEvent), "CK_complaint_events_from_status");
+        AssertCheck(model, typeof(ComplaintEvent), "CK_complaint_events_to_status");
+        AssertCheck(model, typeof(ComplaintEvent), "CK_complaint_events_first_event");
+        AssertCheck(model, typeof(ComplaintEvent), "CK_complaint_events_subject_name");
+        AssertCheck(model, typeof(ComplaintEvent), "CK_complaint_events_note_kind_by_code");
+        AssertCheck(model, typeof(AdministrationEvent), "CK_administration_events_event_code");
+
+        AssertIndex(model, typeof(ComplaintEvent), "IX_complaint_events_timeline", unique: false);
+        AssertIndex(model, typeof(ComplaintEvent), "IX_complaint_events_actor", unique: false);
+        AssertIndex(model, typeof(AdministrationEvent), "IX_administration_events_actor", unique: false);
+        AssertIndex(model, typeof(AdministrationEvent), "IX_administration_events_target", unique: false);
+        AssertIndex(model, typeof(ComplaintSupport), "IX_complaint_supports_citizen", unique: false);
+
+        var supportKey = supports.FindPrimaryKey();
+        Assert.NotNull(supportKey);
+        Assert.Equal(
+            [nameof(ComplaintSupport.ComplaintId), nameof(ComplaintSupport.CitizenId)],
+            supportKey!.Properties.Select(property => property.Name).ToArray());
+
+        AssertAllForeignKeysRestrict(model, typeof(ComplaintEvent));
+        AssertAllForeignKeysRestrict(model, typeof(AdministrationEvent));
+        AssertAllForeignKeysRestrict(model, typeof(ComplaintSupport));
+    }
+
+    [Fact]
+    [Trait("Req", "IMP-058")]
+    public void Catalogue_seed_has_nine_departments_and_sixteen_categories()
+    {
+        var model = BuildModel();
+        var departments = model.FindEntityType(typeof(Department))!.GetSeedData().ToArray();
+        var categories = model.FindEntityType(typeof(Category))!.GetSeedData().ToArray();
+
+        Assert.Equal(9, departments.Length);
+        Assert.Equal(16, categories.Length);
+        Assert.Contains(
+            departments,
+            row => Equals(row[nameof(Department.Id)], 1L)
+                && Equals(row[nameof(Department.Code)], "ROADS")
+                && Equals(row[nameof(Department.Name)], "Roads and Infrastructure"));
+        Assert.Contains(
+            categories,
+            row => Equals(row[nameof(Category.Id)], 1L)
+                && Equals(row[nameof(Category.Code)], "ROADS")
+                && Equals(row[nameof(Category.DepartmentId)], 1L)
+                && Equals(row[nameof(Category.TargetHours)], 168));
+        Assert.Contains(
+            categories,
+            row => Equals(row[nameof(Category.Id)], 9L)
+                && Equals(row[nameof(Category.Code)], "DEAD_ANIMAL_REMOVAL")
+                && Equals(row[nameof(Category.TargetHours)], 12));
+    }
+
     private static IModel BuildModel()
     {
         var options = new DbContextOptionsBuilder<CivicPulseDbContext>()
