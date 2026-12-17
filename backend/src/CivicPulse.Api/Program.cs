@@ -74,10 +74,12 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 
+await StartupMigration.ApplyAsync(app.Services, app.Environment.EnvironmentName);
+
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseExceptionHandler();
 app.MapControllers();
 
-app.Run();
+await app.RunAsync();
 
 public partial class Program;
