@@ -6,7 +6,10 @@ using CivicPulse.Api.Spa;
 using CivicPulse.Api.Startup;
 using CivicPulse.Application.Access;
 using CivicPulse.Application.Accounts;
+using CivicPulse.Application.Catalogue;
+using CivicPulse.Application.Complaints;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Locations;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication;
@@ -71,11 +74,14 @@ builder.Services.AddTransient<JsonContentTypeFilter>();
 
 builder.Services.AddCivicPulsePersistence();
 builder.Services.AddCivicPulseSecurity();
+builder.Services.AddCivicPulseLocations();
 builder.Services.AddScoped<RegisterCitizen>();
 builder.Services.AddScoped<SignIn>();
 builder.Services.AddScoped<SignOutSession>();
 builder.Services.AddScoped<SetPreferences>();
+builder.Services.AddScoped<GetCatalogue>();
 builder.Services.AddScoped<ComplaintAccessPolicy>();
+builder.Services.AddScoped<ComplaintLockService>();
 builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, ProblemDetailsAuthorizationMiddlewareResultHandler>();
 
 builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName)

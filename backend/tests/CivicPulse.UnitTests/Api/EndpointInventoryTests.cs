@@ -16,6 +16,7 @@ public sealed class EndpointInventoryTests
     [
         ("GET", "api/v1/health", "Anonymous"),
         ("GET", "api/v1/session", "Anonymous"),
+        ("GET", "api/v1/catalogue", "Anonymous"),
         ("POST", "api/v1/auth/register", "Anonymous"),
         ("POST", "api/v1/auth/login", "Anonymous"),
         ("POST", "api/v1/auth/logout", "Anonymous"),
