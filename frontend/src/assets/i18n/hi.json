@@ -190,7 +190,9 @@
     "lastPage": "[hi] Already on the last page",
     "pagination": "[hi] Pagination",
     "notAvailable": "[hi] Not available",
-    "noData": "[hi] No data"
+    "noData": "[hi] No data",
+    "yes": "[hi] Yes",
+    "no": "[hi] No"
   },
   "forms": {
     "required": "[hi] (required)",
@@ -303,5 +305,124 @@
     "invalidCoordinates": "[hi] Enter a valid latitude (−90 to 90) and longitude (−180 to 180).",
     "locationDenied": "[hi] Location permission was denied. Enter coordinates or pick a pin on the map.",
     "locationUnavailable": "[hi] Device location is unavailable. Enter coordinates or pick a pin on the map."
+  },
+  "account": {
+    "title": "[hi] Account",
+    "description": "[hi] Update your profile and preferences.",
+    "identity": "[hi] Identity",
+    "preferences": "[hi] Preferences",
+    "personal": "[hi] Personal details",
+    "homeLocation": "[hi] Home location",
+    "save": "[hi] Save",
+    "saved": "[hi] Your account was saved.",
+    "memberSince": "[hi] Member since {{date}}",
+    "textSizeNote": "[hi] Text size is controlled in your browser only and is not saved to your account.",
+    "geocodeNotice": "[hi] Address search may use a third-party geocoder. Coordinates are stored only when you save.",
+    "fields": {
+      "displayName": "[hi] Display name",
+      "email": "[hi] Email",
+      "language": "[hi] Language",
+      "theme": "[hi] Theme",
+      "dateOfBirth": "[hi] Date of birth",
+      "phone": "[hi] Phone",
+      "address": "[hi] Address",
+      "city": "[hi] City",
+      "postalCode": "[hi] Postal code",
+      "neighbourhood": "[hi] Neighbourhood"
+    },
+    "theme": {
+      "system": "[hi] System",
+      "light": "[hi] Light",
+      "dark": "[hi] Dark"
+    },
+    "errors": {
+      "generic": "[hi] We could not save your profile. Check the highlighted fields.",
+      "load": "[hi] We could not load your profile."
+    }
+  },
+  "media": {
+    "uploaderHint": "[hi] PNG or JPEG, up to 5 MB.",
+    "chooseFile": "[hi] Choose a file",
+    "useCamera": "[hi] Use camera",
+    "capture": "[hi] Capture",
+    "usePhoto": "[hi] Use this photo",
+    "retake": "[hi] Retake",
+    "replace": "[hi] Replace",
+    "remove": "[hi] Remove",
+    "backToFile": "[hi] Choose a file instead",
+    "original": "[hi] Original",
+    "viewerTitle": "[hi] Photograph",
+    "fileTooLarge": "[hi] Choose a photograph of 5 MB or less.",
+    "fileType": "[hi] Choose a PNG or JPEG photograph.",
+    "cameraDenied": "[hi] Camera permission was denied. You can still choose a file.",
+    "cameraUnavailable": "[hi] Camera is unavailable. You can still choose a file."
+  },
+  "report": {
+    "title": "[hi] Report an issue",
+    "description": "[hi] Describe the civic issue and pin its location.",
+    "stepperLabel": "[hi] Report steps",
+    "stepStatus": "[hi] Step {{step}} of {{total}}: {{name}}",
+    "needsAttention": "[hi] Needs attention",
+    "serviceGroup": "[hi] Service categories",
+    "targetHours": "[hi] {{hours}} hours",
+    "back": "[hi] Back",
+    "next": "[hi] Next",
+    "submit": "[hi] Submit",
+    "geocodeNotice": "[hi] Search and reverse geocoding may use a third-party service.",
+    "anonymousHelp": "[hi] Anonymous reports hide your identity from other citizens. Staff still receive a hashed ownership key so you can track and act on the report.",
+    "reviewTitle": "[hi] Review",
+    "duplicatesLabel": "[hi] Similar nearby reports",
+    "duplicatesTitle": "[hi] Similar nearby reports",
+    "distanceMeters": "[hi] {{meters}} m away",
+    "supporters": "[hi] {{count}} supporters",
+    "sameIssue": "[hi] Same issue",
+    "linked": "[hi] Linked",
+    "removeLink": "[hi] Remove link",
+    "steps": {
+      "service": "[hi] Service",
+      "details": "[hi] Details",
+      "location": "[hi] Location",
+      "privacy": "[hi] Privacy and review"
+    },
+    "fields": {
+      "title": "[hi] Title",
+      "description": "[hi] Description",
+      "photo": "[hi] Photograph",
+      "address": "[hi] Address",
+      "anonymous": "[hi] Report anonymously"
+    },
+    "review": {
+      "category": "[hi] Category",
+      "department": "[hi] Department",
+      "photo": "[hi] Photograph",
+      "location": "[hi] Location",
+      "anonymous": "[hi] Anonymous — identity hashed",
+      "named": "[hi] Your name is visible to staff"
+    },
+    "errors": {
+      "category": "[hi] Choose a service category.",
+      "title": "[hi] Enter a title between 5 and 120 characters.",
+      "description": "[hi] Enter a description between 15 and 2,000 characters.",
+      "photo": "[hi] Add a photograph before continuing.",
+      "address": "[hi] Enter an address between 5 and 250 characters.",
+      "pin": "[hi] Choose a location pin.",
+      "catalogue": "[hi] We could not load the service catalogue.",
+      "submit": "[hi] We could not submit the report. Add the photograph again and try once more."
+    }
+  },
+  "ack": {
+    "title": "[hi] Report submitted",
+    "body": "[hi] Keep your reference number to track this report.",
+    "reference": "[hi] Reference",
+    "department": "[hi] Department",
+    "dueAt": "[hi] Target date",
+    "copy": "[hi] Copy reference",
+    "copied": "[hi] Copied",
+    "print": "[hi] Print acknowledgement",
+    "trackPublic": "[hi] Public tracking"
+  },
+  "complaints": {
+    "detailTitle": "[hi] Complaint",
+    "detailPlaceholder": "[hi] Full complaint detail arrives in a later task. Your acknowledgement above is complete."
   }
 }
