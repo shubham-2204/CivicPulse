@@ -123,3 +123,10 @@ dotnet_naming_rule.locals_and_parameters_are_camel_case.severity = error
 # Test methods are named Subject_Condition_Result (TRD 27.1), so CA1707 (no underscores) is off for tests only.
 [backend/tests/**/*.cs]
 dotnet_diagnostic.CA1707.severity = none
+
+# EF Core generated migrations (do not hand-edit analyzer noise into Up/Down).
+[backend/src/CivicPulse.Infrastructure/Persistence/Migrations/**.cs]
+dotnet_diagnostic.IDE0005.severity = none
+dotnet_diagnostic.IDE0161.severity = none
+dotnet_diagnostic.CA1825.severity = none
+dotnet_diagnostic.CA1861.severity = none

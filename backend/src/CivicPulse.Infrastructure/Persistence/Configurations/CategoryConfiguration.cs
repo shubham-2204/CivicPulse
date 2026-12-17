@@ -1,4 +1,5 @@
 using CivicPulse.Domain.Entities;
+using CivicPulse.Infrastructure.Persistence.Seed;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -56,5 +57,7 @@ public sealed class CategoryConfiguration : IEntityTypeConfiguration<Category>
             .HasForeignKey(category => category.DepartmentId)
             .HasConstraintName("FK_categories_departments")
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasData(CatalogueSeed.Categories);
     }
 }

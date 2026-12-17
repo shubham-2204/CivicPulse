@@ -8,6 +8,7 @@
 
   <ItemGroup Label="Runtime packages (TRD 4.1)">
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
     <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
     <PackageVersion Include="SkiaSharp" Version="4.159.0" />
     <PackageVersion Include="BCrypt.Net-Next" Version="4.2.1" />
