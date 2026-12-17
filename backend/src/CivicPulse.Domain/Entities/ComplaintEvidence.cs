@@ -22,4 +22,30 @@ public sealed class ComplaintEvidence
     public int ByteSize { get; private set; }
 
     public DateTime CreatedAt { get; private set; }
+
+    public static ComplaintEvidence Create(
+        long complaintId,
+        EvidencePurpose purpose,
+        ImageContentType contentType,
+        int width,
+        int height,
+        int byteSize,
+        DateTime createdAtUtc)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(complaintId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(byteSize);
+
+        return new ComplaintEvidence
+        {
+            ComplaintId = complaintId,
+            Purpose = purpose,
+            ContentType = contentType,
+            Width = width,
+            Height = height,
+            ByteSize = byteSize,
+            CreatedAt = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc),
+        };
+    }
 }

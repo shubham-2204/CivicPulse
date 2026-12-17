@@ -95,6 +95,24 @@ public sealed class User
         };
     }
 
+    /// <summary>Disabled system citizen for anonymous reports (TRD §12.5, TD-39).</summary>
+    public static User CreateAnonymous(DateTime createdAtUtc)
+    {
+        var now = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc);
+        return new User
+        {
+            Email = AnonymousAccount.Email,
+            PasswordHash = AnonymousAccount.UnusablePasswordHash,
+            DisplayName = AnonymousAccount.DisplayName,
+            Role = UserRole.Citizen,
+            Enabled = false,
+            Language = Language.English,
+            Theme = ThemePreference.System,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
+    }
+
     public void SetPreferences(Language? language, ThemePreference? theme, DateTime updatedAtUtc)
     {
         if (language is null && theme is null)
