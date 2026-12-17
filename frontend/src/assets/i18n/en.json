@@ -55,7 +55,10 @@
     "INVALID_LANGUAGE": "Choose a valid language.",
     "INVALID_THEME": "Choose a valid theme.",
     "INVALID_COORDINATE": "Choose a valid location on the map.",
-    "HOME_LOCATION_PAIR": "Provide both home coordinates together."
+    "HOME_LOCATION_PAIR": "Provide both home coordinates together.",
+    "page": {
+      "wrongRoleDetail": "This page needs a different permission."
+    }
   },
   "timeline": {
     "REPORTED": "Reported",
@@ -108,7 +111,15 @@
     "RESOLVED": "Resolved",
     "CLOSED": "Closed",
     "REJECTED": "Rejected",
-    "OVERDUE": "Overdue"
+    "OVERDUE": "Overdue",
+    "chip": {
+      "REPORTED": "Awaiting review",
+      "ASSIGNED": "Assigned",
+      "IN_PROGRESS": "In progress",
+      "RESOLVED": "Ready to verify",
+      "CLOSED": "Verified closed",
+      "REJECTED": "Rejected"
+    }
   },
   "priority": {
     "HIGH": "High",
@@ -126,5 +137,28 @@
     "cookiesDisabled": "Cookies are disabled. Sign-in and preferences will not work.",
     "sessionExpired": "Your session has expired. Please sign in again.",
     "signedOut": "You have been signed out."
+  },
+  "common": {
+    "sending": "Sending…"
+  },
+  "forms": {
+    "required": "(required)",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "clearSearch": "Clear search",
+    "switchOn": "On",
+    "switchOff": "Off",
+    "choose": "Choose…"
+  },
+  "tags": {
+    "anonymous": "Anonymous",
+    "yours": "Yours",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  },
+  "a11y": {
+    "clear": "Clear",
+    "menu": "Menu",
+    "close": "Close"
   }
 }
