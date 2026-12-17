@@ -37,6 +37,10 @@ public static class Limits
 
     public const int SessionMinutes = 30;
 
+    public const int PasswordMinLength = 10;
+    public const int PasswordMaxLength = 72;
+    public const int PasswordMaxUtf8Bytes = 72;
+
     public const int ZoneRadiusMeters = 4500;
     public const int ReverseFallbackRadiusMeters = 2000;
     public const int EarthRadiusMeters = 6_371_000;
