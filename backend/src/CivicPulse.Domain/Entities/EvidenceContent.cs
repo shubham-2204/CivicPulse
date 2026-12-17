@@ -13,4 +13,20 @@ public sealed class EvidenceContent
     public long EvidenceId { get; private set; }
 
     public byte[] Content { get; private set; } = null!;
+
+    public static EvidenceContent Create(long evidenceId, byte[] content)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(evidenceId);
+        ArgumentNullException.ThrowIfNull(content);
+        if (content.Length == 0)
+        {
+            throw new ArgumentException("Evidence content must not be empty.", nameof(content));
+        }
+
+        return new EvidenceContent
+        {
+            EvidenceId = evidenceId,
+            Content = content,
+        };
+    }
 }
