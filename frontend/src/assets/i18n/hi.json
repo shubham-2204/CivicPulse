@@ -55,7 +55,10 @@
     "INVALID_LANGUAGE": "[hi] Choose a valid language.",
     "INVALID_THEME": "[hi] Choose a valid theme.",
     "INVALID_COORDINATE": "[hi] Choose a valid location on the map.",
-    "HOME_LOCATION_PAIR": "[hi] Provide both home coordinates together."
+    "HOME_LOCATION_PAIR": "[hi] Provide both home coordinates together.",
+    "page": {
+      "wrongRoleDetail": "[hi] This page needs a different permission."
+    }
   },
   "timeline": {
     "REPORTED": "[hi] Reported",
@@ -108,7 +111,15 @@
     "RESOLVED": "[hi] Resolved",
     "CLOSED": "[hi] Closed",
     "REJECTED": "[hi] Rejected",
-    "OVERDUE": "[hi] Overdue"
+    "OVERDUE": "[hi] Overdue",
+    "chip": {
+      "REPORTED": "[hi] Awaiting review",
+      "ASSIGNED": "[hi] Assigned",
+      "IN_PROGRESS": "[hi] In progress",
+      "RESOLVED": "[hi] Ready to verify",
+      "CLOSED": "[hi] Verified closed",
+      "REJECTED": "[hi] Rejected"
+    }
   },
   "priority": {
     "HIGH": "[hi] High",
@@ -126,5 +137,28 @@
     "cookiesDisabled": "[hi] Cookies are disabled. Sign-in and preferences will not work.",
     "sessionExpired": "[hi] Your session has expired. Please sign in again.",
     "signedOut": "[hi] You have been signed out."
+  },
+  "common": {
+    "sending": "[hi] Sending…"
+  },
+  "forms": {
+    "required": "[hi] (required)",
+    "showPassword": "[hi] Show password",
+    "hidePassword": "[hi] Hide password",
+    "clearSearch": "[hi] Clear search",
+    "switchOn": "[hi] On",
+    "switchOff": "[hi] Off",
+    "choose": "[hi] Choose…"
+  },
+  "tags": {
+    "anonymous": "[hi] Anonymous",
+    "yours": "[hi] Yours",
+    "enabled": "[hi] Enabled",
+    "disabled": "[hi] Disabled"
+  },
+  "a11y": {
+    "clear": "[hi] Clear",
+    "menu": "[hi] Menu",
+    "close": "[hi] Close"
   }
 }
