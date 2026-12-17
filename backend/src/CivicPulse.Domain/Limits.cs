@@ -44,4 +44,18 @@ public static class Limits
     public const int ZoneRadiusMeters = 4500;
     public const int ReverseFallbackRadiusMeters = 2000;
     public const int EarthRadiusMeters = 6_371_000;
+
+    /// <summary>API-13 / API-14 query upper bound (TA-06).</summary>
+    public const int LocationQueryMaxLength = 150;
+
+    /// <summary>API-13: fewer folded characters → empty list (TA-06).</summary>
+    public const int LocalitySearchMinFoldedLength = 2;
+
+    /// <summary>API-14: fewer characters → empty list, no external call.</summary>
+    public const int AddressSearchMinLength = 3;
+
+    public const int LocalitySearchMaxResults = 5;
+    public const int AddressSearchLocalMax = 5;
+    public const int AddressSearchTotalMax = 8;
+    public const int AddressSearchDedupeMetres = 50;
 }
