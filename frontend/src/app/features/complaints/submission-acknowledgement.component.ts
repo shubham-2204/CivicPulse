@@ -19,11 +19,7 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
   ],
   template: `
     <div class="cp-ack" data-print-ack>
-      <cp-message-banner
-        tone="success"
-        titleKey="ack.title"
-        bodyKey="ack.body"
-      />
+      <cp-message-banner tone="success" titleKey="ack.title" bodyKey="ack.body" />
       <dl class="cp-ack__facts">
         <div>
           <dt>{{ 'ack.reference' | transloco }}</dt>

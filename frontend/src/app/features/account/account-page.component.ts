@@ -5,11 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import {
-  PreferenceService,
-  type AppLanguage,
-  type AppTheme,
-} from '../../core/preference.service';
+import { PreferenceService, type AppLanguage, type AppTheme } from '../../core/preference.service';
 import { SessionService } from '../../core/session.service';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -63,7 +59,11 @@ import { firstFieldMessage } from '../auth/auth-validators';
               [required]="true"
               [errorText]="serverError('displayName')"
             >
-              <cp-text-input controlId="account-display-name" formControlName="displayName" autocomplete="name" />
+              <cp-text-input
+                controlId="account-display-name"
+                formControlName="displayName"
+                autocomplete="name"
+              />
             </cp-form-field>
             <cp-form-field labelKey="account.fields.email" controlId="account-email">
               <cp-text-input controlId="account-email" formControlName="email" [readonly]="true" />
@@ -76,7 +76,11 @@ import { firstFieldMessage } from '../auth/auth-validators';
 
           <section class="cp-account__card">
             <h2>{{ 'account.preferences' | transloco }}</h2>
-            <cp-form-field labelKey="account.fields.language" controlId="account-language" [required]="true">
+            <cp-form-field
+              labelKey="account.fields.language"
+              controlId="account-language"
+              [required]="true"
+            >
               <cp-select
                 controlId="account-language"
                 formControlName="language"
@@ -115,22 +119,63 @@ import { firstFieldMessage } from '../auth/auth-validators';
 
           <section class="cp-account__card">
             <h2>{{ 'account.personal' | transloco }}</h2>
-            <cp-form-field labelKey="account.fields.dateOfBirth" controlId="account-dob" [errorText]="serverError('dateOfBirth')">
+            <cp-form-field
+              labelKey="account.fields.dateOfBirth"
+              controlId="account-dob"
+              [errorText]="serverError('dateOfBirth')"
+            >
               <cp-text-input controlId="account-dob" type="date" formControlName="dateOfBirth" />
             </cp-form-field>
-            <cp-form-field labelKey="account.fields.phone" controlId="account-phone" [errorText]="serverError('phone')">
-              <cp-text-input controlId="account-phone" type="tel" formControlName="phone" autocomplete="tel" />
+            <cp-form-field
+              labelKey="account.fields.phone"
+              controlId="account-phone"
+              [errorText]="serverError('phone')"
+            >
+              <cp-text-input
+                controlId="account-phone"
+                type="tel"
+                formControlName="phone"
+                autocomplete="tel"
+              />
             </cp-form-field>
-            <cp-form-field labelKey="account.fields.address" controlId="account-address" [errorText]="serverError('address')">
-              <cp-text-input controlId="account-address" formControlName="address" autocomplete="street-address" />
+            <cp-form-field
+              labelKey="account.fields.address"
+              controlId="account-address"
+              [errorText]="serverError('address')"
+            >
+              <cp-text-input
+                controlId="account-address"
+                formControlName="address"
+                autocomplete="street-address"
+              />
             </cp-form-field>
-            <cp-form-field labelKey="account.fields.city" controlId="account-city" [errorText]="serverError('city')">
-              <cp-text-input controlId="account-city" formControlName="city" autocomplete="address-level2" />
+            <cp-form-field
+              labelKey="account.fields.city"
+              controlId="account-city"
+              [errorText]="serverError('city')"
+            >
+              <cp-text-input
+                controlId="account-city"
+                formControlName="city"
+                autocomplete="address-level2"
+              />
             </cp-form-field>
-            <cp-form-field labelKey="account.fields.postalCode" controlId="account-postal" [errorText]="serverError('postalCode')">
-              <cp-text-input controlId="account-postal" formControlName="postalCode" autocomplete="postal-code" />
+            <cp-form-field
+              labelKey="account.fields.postalCode"
+              controlId="account-postal"
+              [errorText]="serverError('postalCode')"
+            >
+              <cp-text-input
+                controlId="account-postal"
+                formControlName="postalCode"
+                autocomplete="postal-code"
+              />
             </cp-form-field>
-            <cp-form-field labelKey="account.fields.neighbourhood" controlId="account-neighbourhood" [errorText]="serverError('neighbourhood')">
+            <cp-form-field
+              labelKey="account.fields.neighbourhood"
+              controlId="account-neighbourhood"
+              [errorText]="serverError('neighbourhood')"
+            >
               <cp-text-input controlId="account-neighbourhood" formControlName="neighbourhood" />
             </cp-form-field>
           </section>

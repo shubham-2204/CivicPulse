@@ -111,7 +111,11 @@ describe('AccountPageComponent (IMP-121)', () => {
 
     expect(preferences.setLanguage).not.toHaveBeenCalled();
 
-    fixture.componentInstance.form.patchValue({ language: 'hi', theme: 'dark', displayName: 'Ada' });
+    fixture.componentInstance.form.patchValue({
+      language: 'hi',
+      theme: 'dark',
+      displayName: 'Ada',
+    });
     const pending = fixture.componentInstance.save();
     const put = http.expectOne('/api/v1/profile');
     expect(put.request.body.language).toBe('hi');

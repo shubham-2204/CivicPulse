@@ -67,12 +67,8 @@ describe('status and labelling (IMP-092)', () => {
   it('shows a text label for every status in English and Hindi', () => {
     const transloco = TestBed.inject(TranslocoService);
     for (const status of statuses) {
-      expect(transloco.translate(`status.chip.${status}`, {}, 'en')).toBe(
-        en.status.chip[status],
-      );
-      expect(transloco.translate(`status.chip.${status}`, {}, 'hi')).toBe(
-        hi.status.chip[status],
-      );
+      expect(transloco.translate(`status.chip.${status}`, {}, 'en')).toBe(en.status.chip[status]);
+      expect(transloco.translate(`status.chip.${status}`, {}, 'hi')).toBe(hi.status.chip[status]);
 
       const fixture = TestBed.createComponent(CpStatusChipComponent);
       fixture.componentRef.setInput('status', status);

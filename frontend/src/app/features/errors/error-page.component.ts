@@ -21,7 +21,9 @@ import { errorPageSpec } from './error-page.kinds';
       <h1 tabindex="-1">{{ spec().titleKey | transloco }}</h1>
       <p>{{ spec().detailKey | transloco }}</p>
       @if (spec().action === 'reload') {
-        <cp-button variant="primary" (click)="reload()">{{ 'errors.page.reload' | transloco }}</cp-button>
+        <cp-button variant="primary" (click)="reload()">{{
+          'errors.page.reload' | transloco
+        }}</cp-button>
       } @else if (spec().action === 'home') {
         <cp-text-link [routerLink]="'/'" [standalone]="true">{{
           'errors.page.home' | transloco

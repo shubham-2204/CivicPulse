@@ -104,4 +104,3 @@ describe('feedback components (IMP-094)', () => {
     expect(files.some((path) => path.includes('skeleton'))).toBe(false);
   });
 });
-

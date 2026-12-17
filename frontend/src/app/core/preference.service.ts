@@ -101,10 +101,7 @@ export class PreferenceService {
     this.mediaListener = null;
   }
 
-  private readAllowListedCookie<T extends string>(
-    name: string,
-    allow: readonly T[],
-  ): T | null {
+  private readAllowListedCookie<T extends string>(name: string, allow: readonly T[]): T | null {
     const raw = this.readCookie(name);
     if (raw === null) {
       return null;

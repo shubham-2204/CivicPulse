@@ -7,11 +7,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     @if (routerLink(); as link) {
-      <a
-        class="cp-text-link"
-        [class.cp-text-link--standalone]="standalone()"
-        [routerLink]="link"
-      >
+      <a class="cp-text-link" [class.cp-text-link--standalone]="standalone()" [routerLink]="link">
         <ng-content />
       </a>
     } @else {

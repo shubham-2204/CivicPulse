@@ -423,6 +423,62 @@
   },
   "complaints": {
     "detailTitle": "[hi] Complaint",
-    "detailPlaceholder": "[hi] Full complaint detail arrives in a later task. Your acknowledgement above is complete."
+    "loadFailed": "[hi] We could not load this report."
+  },
+  "reports": {
+    "title": "[hi] My reports",
+    "description": "[hi] Active and deleted reports you own, including anonymous filings.",
+    "counts": "[hi] Status counts",
+    "exportCsv": "[hi] Export CSV",
+    "exportLater": "[hi] CSV export arrives in a later phase.",
+    "emptyActive": "[hi] You have no active reports yet.",
+    "emptyDeleted": "[hi] No deleted reports.",
+    "reportLink": "[hi] Report an issue",
+    "updated": "[hi] Updated {{date}}",
+    "deletedAt": "[hi] Deleted {{date}}",
+    "loadFailed": "[hi] We could not load your reports.",
+    "restoreFailed": "[hi] We could not restore this report.",
+    "noticeDeleted": "[hi] Report deleted. You can restore it from Deleted reports.",
+    "noticeRestored": "[hi] Report restored."
+  },
+  "detail": {
+    "facts": "[hi] Details",
+    "evidence": "[hi] Photographs",
+    "evidenceOriginal": "[hi] Original photograph",
+    "evidenceRepair": "[hi] Repair photograph",
+    "beforeAfter": "[hi] Before and after",
+    "beforeAfterControl": "[hi] Compare before and after",
+    "before": "[hi] Before",
+    "after": "[hi] After",
+    "timeline": "[hi] Timeline",
+    "location": "[hi] Location",
+    "locationMap": "[hi] Complaint location map",
+    "category": "[hi] Category",
+    "department": "[hi] Department",
+    "address": "[hi] Address",
+    "zone": "[hi] Zone",
+    "officer": "[hi] Assigned officer",
+    "reportedBy": "[hi] Reported by",
+    "createdAt": "[hi] Created",
+    "dueAt": "[hi] Target date",
+    "resolvedAt": "[hi] Resolved",
+    "closedAt": "[hi] Closed"
+  },
+  "actions": {
+    "confirmTitle": "[hi] Confirm the repair",
+    "confirmExplain": "[hi] Confirm that the repair is complete and close this report.",
+    "confirmClose": "[hi] Confirm and close",
+    "confirmSuccess": "[hi] Report closed.",
+    "reopenTitle": "[hi] Reopen report",
+    "reopenExplain": "[hi] Ask the officer to continue work. A reason is required.",
+    "reopenReason": "[hi] Reason",
+    "reopenReasonInvalid": "[hi] Enter a reason between 5 and 1,000 characters.",
+    "reopenSubmit": "[hi] Reopen report",
+    "reopenSuccess": "[hi] Report reopened.",
+    "deleteTitle": "[hi] Delete report",
+    "deleteExplain": "[hi] Remove this report from active lists. You can restore it later from Deleted reports.",
+    "deleteSubmit": "[hi] Delete report",
+    "restoreSubmit": "[hi] Restore report",
+    "actionFailed": "[hi] We could not complete that action."
   }
 }

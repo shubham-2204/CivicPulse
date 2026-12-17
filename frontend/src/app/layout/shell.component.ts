@@ -111,10 +111,7 @@ export class ShellComponent {
           this.notices.showSessionExpired();
         }
         const path = nav.urlAfterRedirects.split('?')[0] ?? '';
-        if (
-          !this.cookies.cookiesEnabled() &&
-          (path === '/sign-in' || path === '/register')
-        ) {
+        if (!this.cookies.cookiesEnabled() && (path === '/sign-in' || path === '/register')) {
           this.notices.showCookiesDisabled();
         }
       });

@@ -10,16 +10,20 @@ import { SessionService } from '../session.service';
 interface SessionStub {
   authenticated: ReturnType<typeof signal<boolean>>;
   sessionExpired: ReturnType<typeof signal<boolean>>;
-  user: ReturnType<typeof signal<{ displayName: string; role: string; landingPath: string } | null>>;
+  user: ReturnType<
+    typeof signal<{ displayName: string; role: string; landingPath: string } | null>
+  >;
   landingPath: ReturnType<typeof signal<string>>;
 }
 
-function makeSession(overrides: Partial<{
-  authenticated: boolean;
-  sessionExpired: boolean;
-  role: string | null;
-  landingPath: string;
-}> = {}): SessionStub {
+function makeSession(
+  overrides: Partial<{
+    authenticated: boolean;
+    sessionExpired: boolean;
+    role: string | null;
+    landingPath: string;
+  }> = {},
+): SessionStub {
   const authenticated = signal(overrides.authenticated ?? false);
   const sessionExpired = signal(overrides.sessionExpired ?? false);
   const landingPath = signal(overrides.landingPath ?? '/');
@@ -69,9 +73,7 @@ describe('route guards (IMP-089)', () => {
     it('sends expired sessions to /sign-in?expired=1', async () => {
       session.sessionExpired.set(true);
       const result = await run(authGuard);
-      expect(result).toEqual(
-        router.createUrlTree(['/sign-in'], { queryParams: { expired: '1' } }),
-      );
+      expect(result).toEqual(router.createUrlTree(['/sign-in'], { queryParams: { expired: '1' } }));
     });
   });
 
@@ -92,9 +94,7 @@ describe('route guards (IMP-089)', () => {
     it('treats unauthenticated callers like authGuard', async () => {
       session.sessionExpired.set(true);
       const result = await run(roleGuard('ADMINISTRATOR'));
-      expect(result).toEqual(
-        router.createUrlTree(['/sign-in'], { queryParams: { expired: '1' } }),
-      );
+      expect(result).toEqual(router.createUrlTree(['/sign-in'], { queryParams: { expired: '1' } }));
     });
   });
 

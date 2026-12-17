@@ -57,7 +57,11 @@ export class CpFieldErrorComponent {
       <ul class="cp-error-summary__list">
         @for (item of items(); track item.id) {
           <li>
-            <a class="cp-error-summary__link" [href]="'#' + item.id" (click)="focusField($event, item.id)">
+            <a
+              class="cp-error-summary__link"
+              [href]="'#' + item.id"
+              (click)="focusField($event, item.id)"
+            >
               {{ item.messageKey | transloco }}
             </a>
           </li>

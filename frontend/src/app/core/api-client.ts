@@ -3,6 +3,11 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import type { CatalogueView } from './contracts/catalogue';
 import type {
+  ComplaintActionResult,
+  ComplaintDetailView,
+  DeletedComplaintListItem,
+  MyComplaintsView,
+  PageResult,
   SimilarComplaintsView,
   SubmitComplaintResult,
 } from './contracts/complaints';
@@ -70,6 +75,53 @@ export class ApiClient {
 
   submitComplaint(form: FormData): Observable<SubmitComplaintResult> {
     return this.http.post<SubmitComplaintResult>(`${API_V1}/complaints`, form);
+  }
+
+  listMyComplaints(query: {
+    status?: string | null;
+    q?: string | null;
+    page?: number;
+  }): Observable<MyComplaintsView> {
+    let params = new HttpParams();
+    if (query.status) {
+      params = params.set('status', query.status);
+    }
+    if (query.q) {
+      params = params.set('q', query.q);
+    }
+    if (query.page !== undefined && query.page !== null) {
+      params = params.set('page', String(query.page));
+    }
+    return this.http.get<MyComplaintsView>(`${API_V1}/me/complaints`, { params });
+  }
+
+  listMyDeletedComplaints(page = 0): Observable<PageResult<DeletedComplaintListItem>> {
+    const params = new HttpParams().set('page', String(page));
+    return this.http.get<PageResult<DeletedComplaintListItem>>(`${API_V1}/me/complaints/deleted`, {
+      params,
+    });
+  }
+
+  getComplaintDetail(id: number): Observable<ComplaintDetailView> {
+    return this.http.get<ComplaintDetailView>(`${API_V1}/complaints/${id}`);
+  }
+
+  confirmComplaint(id: number): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/confirm`, {});
+  }
+
+  reopenComplaint(id: number, note: string): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/reopen`, {
+      note,
+    });
+  }
+
+  deleteComplaint(id: number): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/delete`, {});
+  }
+
+  restoreComplaint(id: number): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/restore`, {});
   }
 
   searchAddresses(q: string): Observable<{
