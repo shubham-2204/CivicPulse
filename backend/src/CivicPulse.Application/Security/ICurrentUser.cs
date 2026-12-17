@@ -14,4 +14,8 @@ public interface ICurrentUser
     string DisplayName { get; }
 
     Guid SessionId { get; }
+
+    Language Language { get; }
+
+    ThemePreference Theme { get; }
 }

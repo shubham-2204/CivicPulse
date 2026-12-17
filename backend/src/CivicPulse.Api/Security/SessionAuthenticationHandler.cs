@@ -81,6 +81,8 @@ public sealed class SessionAuthenticationHandler : AuthenticationHandler<Authent
                 new Claim(ClaimTypes.Role, UserRoleLiteral.ToLiteral(user.Role)),
                 new Claim(ClaimTypes.Name, user.DisplayName),
                 new Claim(SessionIdClaimType, session.Id.ToString("D")),
+                new Claim("language", LanguageLiteral.ToLiteral(user.Language)),
+                new Claim("theme", ThemePreferenceLiteral.ToLiteral(user.Theme)),
             ],
             SchemeName);
 

@@ -44,4 +44,49 @@ public sealed class User
     public DateTime CreatedAt { get; private set; }
 
     public DateTime UpdatedAt { get; private set; }
+
+    public static User CreateCitizen(
+        string email,
+        string passwordHash,
+        string displayName,
+        DateTime createdAtUtc)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(email);
+        ArgumentException.ThrowIfNullOrWhiteSpace(passwordHash);
+        ArgumentException.ThrowIfNullOrWhiteSpace(displayName);
+
+        var now = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc);
+        return new User
+        {
+            Email = email.Trim().ToLowerInvariant(),
+            PasswordHash = passwordHash,
+            DisplayName = displayName.Trim(),
+            Role = UserRole.Citizen,
+            Enabled = true,
+            Language = Language.English,
+            Theme = ThemePreference.System,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
+    }
+
+    public void SetPreferences(Language? language, ThemePreference? theme, DateTime updatedAtUtc)
+    {
+        if (language is null && theme is null)
+        {
+            return;
+        }
+
+        if (language is not null)
+        {
+            Language = language.Value;
+        }
+
+        if (theme is not null)
+        {
+            Theme = theme.Value;
+        }
+
+        UpdatedAt = DateTime.SpecifyKind(updatedAtUtc, DateTimeKind.Utc);
+    }
 }

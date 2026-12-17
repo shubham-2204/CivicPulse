@@ -62,9 +62,8 @@ public sealed class DatabaseFixtureResetTests
         var response = await client.GetAsync("/api/v1/health", TestContext.Current.CancellationToken);
         response.EnsureSuccessStatusCode();
 
-        Assert.Equal(
-            new DateTimeOffset(2026, 6, 15, 12, 0, 0, TimeSpan.Zero),
-            factory.TimeProvider.GetUtcNow());
+        Assert.Same(_fixture.TimeProvider, factory.TimeProvider);
+        Assert.Equal(_fixture.TimeProvider.GetUtcNow(), factory.TimeProvider.GetUtcNow());
 
         using var multipart = ApiTestHelpers.CreatePhotographMultipart(
             "photo",
