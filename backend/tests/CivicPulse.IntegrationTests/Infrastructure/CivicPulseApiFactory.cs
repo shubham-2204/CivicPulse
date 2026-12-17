@@ -5,6 +5,7 @@ using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -78,6 +79,7 @@ public sealed class CivicPulseApiFactory : WebApplicationFactory<Program>
             }
 
             services.RemoveAll<CivicPulseDbContext>();
+            services.RemoveAll<DbContextOptions<CivicPulseDbContext>>();
             services.RemoveAll<IApplicationDbContext>();
             services.RemoveAll<ITransactionRunner>();
             services.RemoveAll<IComplaintRowLock>();
