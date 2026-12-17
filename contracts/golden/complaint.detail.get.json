@@ -1,0 +1,47 @@
+{
+  "id": 1,
+  "reference": "CP-FIXED-REF",
+  "title": "Detail title here",
+  "address": "Near the main gate entrance",
+  "status": "REPORTED",
+  "overdue": false,
+  "dueAt": "2026-01-01T00:00:00Z",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "category": { "id": 1, "code": "ROADS", "name": "Roads" },
+  "department": { "id": 1, "code": "ROADS", "name": "Roads and Infrastructure" },
+  "zoneCode": "OTHER",
+  "anonymous": false,
+  "assignedOfficerName": null,
+  "description": "Large pothole causing traffic delay here",
+  "latitude": 26.9124,
+  "longitude": 75.7873,
+  "reportedBy": "YOU",
+  "resolvedAt": null,
+  "closedAt": null,
+  "evidence": [
+    {
+      "id": 1,
+      "purpose": "ORIGINAL",
+      "contentType": "image/jpeg",
+      "width": 64,
+      "height": 64,
+      "createdAt": "2026-01-01T00:00:00Z",
+      "url": "/api/v1/complaints/1/evidence/1"
+    }
+  ],
+  "timeline": [
+    {
+      "id": 1,
+      "eventCode": "REPORTED",
+      "toStatus": "REPORTED",
+      "note": "Report submitted for review.",
+      "noteKind": "SYSTEM",
+      "subjectName": null,
+      "actorName": "Citizen",
+      "actorIsAnonymous": false,
+      "createdAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "actions": ["delete"]
+}
