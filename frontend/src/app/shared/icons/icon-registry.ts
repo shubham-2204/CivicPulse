@@ -27,6 +27,23 @@ export const CP_ICON_NAMES = [
   'spinner',
   'menu',
   'close',
+  'nav-home',
+  'nav-grid',
+  'nav-plus',
+  'nav-list',
+  'nav-docs',
+  'nav-docs-search',
+  'nav-map',
+  'nav-chart',
+  'nav-person',
+  'nav-people',
+  'nav-dashboard',
+  'nav-clipboard',
+  'nav-sign-out',
+  'phone',
+  'lock',
+  'reload',
+  'theme',
 ] as const;
 
 export type CpIconName = (typeof CP_ICON_NAMES)[number];
@@ -215,6 +232,74 @@ export const CP_ICON_NODES: Record<CpIconName, readonly CpIconNode[]> = {
     {
       tag: 'path',
       attrs: { d: 'M6 6l12 12M18 6L6 18', ...stroke, 'stroke-linecap': 'round' },
+    },
+  ],
+  'nav-home': [
+    { tag: 'path', attrs: { d: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1v-8z', ...stroke } },
+  ],
+  'nav-grid': [
+    { tag: 'path', attrs: { d: 'M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z', ...stroke } },
+  ],
+  'nav-plus': [
+    { tag: 'circle', attrs: { cx: 12, cy: 12, r: 8, ...stroke } },
+    { tag: 'path', attrs: { d: 'M12 8v8M8 12h8', ...stroke, 'stroke-linecap': 'round' } },
+  ],
+  'nav-list': [
+    { tag: 'path', attrs: { d: 'M8 7h12M8 12h12M8 17h12M5 7h.01M5 12h.01M5 17h.01', ...stroke, 'stroke-linecap': 'round' } },
+  ],
+  'nav-docs': [
+    { tag: 'path', attrs: { d: 'M7 4h8l4 4v12H7z', ...stroke } },
+    { tag: 'path', attrs: { d: 'M11 4v4h4', ...stroke } },
+  ],
+  'nav-docs-search': [
+    { tag: 'path', attrs: { d: 'M7 4h7l3 3v5', ...stroke } },
+    { tag: 'circle', attrs: { cx: 14, cy: 15, r: 3.5, ...stroke } },
+    { tag: 'path', attrs: { d: 'M16.5 17.5L20 21', ...stroke, 'stroke-linecap': 'round' } },
+  ],
+  'nav-map': [
+    { tag: 'path', attrs: { d: 'M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z', ...stroke } },
+  ],
+  'nav-chart': [
+    { tag: 'path', attrs: { d: 'M5 19V10M12 19V5M19 19v-7', ...stroke, 'stroke-linecap': 'round' } },
+  ],
+  'nav-person': [
+    { tag: 'circle', attrs: { cx: 12, cy: 8, r: 3.5, ...stroke } },
+    { tag: 'path', attrs: { d: 'M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5', ...stroke } },
+  ],
+  'nav-people': [
+    { tag: 'circle', attrs: { cx: 9, cy: 9, r: 3, ...stroke } },
+    { tag: 'circle', attrs: { cx: 16, cy: 10, r: 2.5, ...stroke } },
+    { tag: 'path', attrs: { d: 'M3 19c1-3 3-4.5 6-4.5S14 16 15 19M14 19c.5-2 2-3 4-3s2.5.8 3 2', ...stroke } },
+  ],
+  'nav-dashboard': [
+    { tag: 'path', attrs: { d: 'M5 5h6v6H5zM13 5h6v4h-6zM5 13h4v6H5zM11 13h8v6h-8z', ...stroke } },
+  ],
+  'nav-clipboard': [
+    { tag: 'path', attrs: { d: 'M9 4h6v2H9zM8 6h8v14H8z', ...stroke } },
+    { tag: 'path', attrs: { d: 'M11 12l1.5 1.5L16 10', ...stroke } },
+  ],
+  'nav-sign-out': [
+    { tag: 'path', attrs: { d: 'M10 5H6v14h4M14 12H8M14 12l3-3M14 12l3 3', ...stroke, 'stroke-linecap': 'round' } },
+  ],
+  phone: [
+    { tag: 'path', attrs: { d: 'M7 4h4l2 4-2 1a10 10 0 0 0 4 4l1-2 4 2v4a2 2 0 0 1-2 2A14 14 0 0 1 5 6a2 2 0 0 1 2-2z', ...stroke } },
+  ],
+  lock: [
+    { tag: 'rect', attrs: { x: 6, y: 10, width: 12, height: 10, rx: 2, ...stroke } },
+    { tag: 'path', attrs: { d: 'M9 10V7a3 3 0 0 1 6 0v3', ...stroke } },
+  ],
+  reload: [
+    { tag: 'path', attrs: { d: 'M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5', ...stroke, 'stroke-linecap': 'round' } },
+  ],
+  theme: [
+    { tag: 'circle', attrs: { cx: 12, cy: 12, r: 4, ...stroke } },
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+        ...stroke,
+        'stroke-linecap': 'round',
+      },
     },
   ],
 };

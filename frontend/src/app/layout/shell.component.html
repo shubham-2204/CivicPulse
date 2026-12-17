@@ -1,0 +1,264 @@
+<div class="cp-shell">
+  <div class="cp-utility-bar" role="region" [attr.aria-label]="'shell.utilityBar' | transloco">
+    <div class="cp-utility-bar__identity">
+      <span class="cp-utility-bar__service">{{ 'app.name' | transloco }}</span>
+      <span class="cp-utility-bar__emergency">
+        <cp-icon name="phone" size="sm" />
+        <span>{{ 'shell.emergency' | transloco }}</span>
+      </span>
+    </div>
+    <div class="cp-utility-bar__controls">
+      <div class="cp-seg" role="group" [attr.aria-label]="'shell.textSize' | transloco">
+        <button
+          type="button"
+          class="cp-seg__btn"
+          [attr.aria-pressed]="textSize() === 'small'"
+          (click)="setTextSize('small')"
+        >
+          A−
+        </button>
+        <button
+          type="button"
+          class="cp-seg__btn"
+          [attr.aria-pressed]="textSize() === 'normal'"
+          (click)="setTextSize('normal')"
+        >
+          A
+        </button>
+        <button
+          type="button"
+          class="cp-seg__btn"
+          [attr.aria-pressed]="textSize() === 'large'"
+          (click)="setTextSize('large')"
+        >
+          A+
+        </button>
+      </div>
+      <cp-icon-button
+        icon="theme"
+        [labelKey]="
+          effectiveTheme() === 'dark' ? 'shell.themeToLight' : 'shell.themeToDark'
+        "
+        (click)="toggleTheme()"
+      />
+      <div class="cp-seg" role="group" [attr.aria-label]="'shell.language' | transloco">
+        <button
+          type="button"
+          class="cp-seg__btn"
+          [attr.aria-pressed]="language() === 'en'"
+          (click)="setLanguage('en')"
+        >
+          {{ 'shell.langEn' | transloco }}
+        </button>
+        <button
+          type="button"
+          class="cp-seg__btn"
+          lang="hi"
+          [attr.aria-pressed]="language() === 'hi'"
+          (click)="setLanguage('hi')"
+        >
+          {{ 'shell.langHi' | transloco }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="cp-header">
+    <div class="cp-header__brand-row">
+      <button
+        #menuButton
+        type="button"
+        class="cp-header__menu"
+        [attr.aria-expanded]="drawerOpen()"
+        aria-controls="cp-nav-drawer"
+        (click)="openDrawer()"
+      >
+        <cp-icon name="menu" />
+        <span class="cp-header__menu-label">{{ 'shell.menu' | transloco }}</span>
+      </button>
+
+      <a class="cp-brand" [routerLink]="brandLink()">
+        <svg class="cp-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            d="M16 4c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z"
+          />
+          <path fill="none" stroke="currentColor" stroke-width="2" d="M10 13h5l2-3 2 6 2-3h3" />
+        </svg>
+        <span class="cp-brand__text">
+          <span class="cp-brand__name">{{ 'app.name' | transloco }}</span>
+          <span class="cp-brand__tagline">{{ 'app.taglineOfficial' | transloco }}</span>
+        </span>
+      </a>
+
+      <form class="cp-track cp-track--inline" (ngSubmit)="track()">
+        <label class="cp-track__label" for="cp-quick-track">{{ 'shell.trackLabel' | transloco }}</label>
+        <input
+          id="cp-quick-track"
+          class="cp-track__input"
+          name="reference"
+          [ngModel]="trackReference()"
+          (ngModelChange)="trackReference.set($event)"
+          [attr.placeholder]="'shell.trackPlaceholder' | transloco"
+          autocomplete="off"
+        />
+        <cp-button type="submit" variant="secondary" size="sm">{{
+          'shell.trackAction' | transloco
+        }}</cp-button>
+      </form>
+
+      <div class="cp-header__account">
+        @if (authenticated()) {
+          <a class="cp-account" routerLink="/account" [attr.title]="user()?.displayName ?? ''">
+            <span class="cp-account__name">{{ user()?.displayName }}</span>
+            <span class="cp-account__role">{{ roleLabelKey() | transloco }}</span>
+          </a>
+        } @else {
+          <cp-button class="cp-header__sign-in" variant="secondary" size="sm" (click)="goSignIn()">{{
+            'shell.signIn' | transloco
+          }}</cp-button>
+          <cp-button
+            class="cp-header__register"
+            variant="primary"
+            size="sm"
+            (click)="goRegister()"
+            >{{ 'shell.register' | transloco }}</cp-button
+          >
+        }
+      </div>
+    </div>
+
+    <form class="cp-track cp-track--phone" (ngSubmit)="track()">
+      <label class="cp-track__label" for="cp-quick-track-phone">{{
+        'shell.trackLabel' | transloco
+      }}</label>
+      <input
+        id="cp-quick-track-phone"
+        class="cp-track__input"
+        name="referencePhone"
+        [ngModel]="trackReference()"
+        (ngModelChange)="trackReference.set($event)"
+        [attr.placeholder]="'shell.trackPlaceholder' | transloco"
+        autocomplete="off"
+      />
+      <cp-button type="submit" variant="secondary" size="sm">{{
+        'shell.trackAction' | transloco
+      }}</cp-button>
+    </form>
+  </header>
+
+  <div class="cp-shell__body">
+    <nav
+      class="cp-nav cp-nav--sidebar"
+      [attr.aria-label]="'shell.navigation' | transloco"
+    >
+      <ul class="cp-nav__list">
+        @for (item of navItems(); track item.id) {
+          @if (item.dividerBefore) {
+            <li class="cp-nav__divider" aria-hidden="true"></li>
+          }
+          <li>
+            @if (item.action === 'sign-out') {
+              <button type="button" class="cp-nav__item" (click)="onNavAction(item.action)">
+                <cp-icon [name]="item.icon" size="md" />
+                <span>{{ item.labelKey | transloco }}</span>
+              </button>
+            } @else {
+              <a
+                class="cp-nav__item"
+                [routerLink]="item.path"
+                [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
+              >
+                <cp-icon [name]="item.icon" size="md" />
+                <span>{{ item.labelKey | transloco }}</span>
+                @if (item.requiresSignIn) {
+                  <cp-icon name="lock" size="sm" />
+                  <span class="cp-visually-hidden">{{ 'shell.signInRequired' | transloco }}</span>
+                }
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <main id="main-content" class="cp-main" tabindex="-1">
+      @if (notice(); as activeNotice) {
+        <div class="cp-shell__notices">
+          <cp-message-banner [tone]="activeNotice.tone" [bodyKey]="activeNotice.bodyKey" />
+        </div>
+      }
+      <div class="cp-page-frame">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+
+  @if (drawerOpen()) {
+    <div class="cp-drawer-scrim" (click)="closeDrawer()" aria-hidden="true"></div>
+    <aside
+      id="cp-nav-drawer"
+      class="cp-drawer"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="'shell.navigation' | transloco"
+      cdkTrapFocus
+      [cdkTrapFocusAutoCapture]="true"
+      (keydown.escape)="closeDrawer()"
+    >
+      <div class="cp-drawer__header">
+        <cp-icon-button icon="close" labelKey="a11y.close" (click)="closeDrawer()" />
+        <div class="cp-drawer__brand">
+          <span class="cp-brand__name">{{ 'app.name' | transloco }}</span>
+          <span class="cp-brand__tagline">{{ 'app.taglineOfficial' | transloco }}</span>
+        </div>
+      </div>
+      @if (authenticated()) {
+        <a class="cp-account cp-account--drawer" routerLink="/account" (click)="closeDrawer()">
+          <span class="cp-account__name">{{ user()?.displayName }}</span>
+          <span class="cp-account__role">{{ roleLabelKey() | transloco }}</span>
+        </a>
+      } @else {
+        <cp-button
+          class="cp-drawer__register"
+          variant="primary"
+          (click)="goRegister(); closeDrawer()"
+          >{{ 'shell.register' | transloco }}</cp-button
+        >
+      }
+      <nav [attr.aria-label]="'shell.navigation' | transloco">
+        <ul class="cp-nav__list">
+          @for (item of navItems(); track item.id) {
+            @if (item.dividerBefore) {
+              <li class="cp-nav__divider" aria-hidden="true"></li>
+            }
+            <li>
+              @if (item.action === 'sign-out') {
+                <button type="button" class="cp-nav__item" (click)="onNavAction(item.action)">
+                  <cp-icon [name]="item.icon" size="md" />
+                  <span>{{ item.labelKey | transloco }}</span>
+                </button>
+              } @else {
+                <a
+                  class="cp-nav__item"
+                  [routerLink]="item.path"
+                  [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
+                  (click)="closeDrawer()"
+                >
+                  <cp-icon [name]="item.icon" size="md" />
+                  <span>{{ item.labelKey | transloco }}</span>
+                  @if (item.requiresSignIn) {
+                    <cp-icon name="lock" size="sm" />
+                    <span class="cp-visually-hidden">{{ 'shell.signInRequired' | transloco }}</span>
+                  }
+                </a>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+    </aside>
+  }
+</div>

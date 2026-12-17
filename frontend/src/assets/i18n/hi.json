@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "CivicPulse",
-    "tagline": "[hi] Report civic issues and track their resolution"
+    "tagline": "[hi] Report civic issues and track their resolution",
+    "taglineOfficial": "[hi] Citizen grievance redressal portal"
   },
   "errors": {
     "AUTH_REQUIRED": "[hi] Your session has expired. Please sign in again.",
@@ -57,7 +58,15 @@
     "INVALID_COORDINATE": "[hi] Choose a valid location on the map.",
     "HOME_LOCATION_PAIR": "[hi] Provide both home coordinates together.",
     "page": {
-      "wrongRoleDetail": "[hi] This page needs a different permission."
+      "wrongRoleTitle": "[hi] This page needs a different permission",
+      "wrongRoleDetail": "[hi] This page needs a different permission.",
+      "actionFailedTitle": "[hi] We could not complete that action",
+      "notFoundTitle": "[hi] Page not found",
+      "conflictTitle": "[hi] This report has changed",
+      "unavailableTitle": "[hi] Service temporarily unavailable",
+      "unexpectedTitle": "[hi] Something needs our attention",
+      "reload": "[hi] Reload",
+      "home": "[hi] Return to the home page"
     }
   },
   "timeline": {
@@ -136,7 +145,40 @@
     "skipToContent": "[hi] Skip to content",
     "cookiesDisabled": "[hi] Cookies are disabled. Sign-in and preferences will not work.",
     "sessionExpired": "[hi] Your session has expired. Please sign in again.",
-    "signedOut": "[hi] You have been signed out."
+    "signedOut": "[hi] You have been signed out.",
+    "utilityBar": "[hi] Service controls",
+    "emergency": "[hi] Emergency: 112",
+    "textSize": "[hi] Text size",
+    "language": "[hi] Language",
+    "langEn": "English",
+    "langHi": "हिन्दी",
+    "themeToLight": "[hi] Switch to light theme",
+    "themeToDark": "[hi] Switch to dark theme",
+    "menu": "[hi] Menu",
+    "navigation": "[hi] Main navigation",
+    "trackLabel": "[hi] Track",
+    "trackPlaceholder": "[hi] Reference number",
+    "trackAction": "[hi] Track",
+    "signIn": "[hi] Sign in",
+    "register": "[hi] Register",
+    "signOut": "[hi] Sign out",
+    "signInRequired": "[hi] Sign-in required",
+    "nav": {
+      "home": "[hi] Home",
+      "services": "[hi] Services",
+      "track": "[hi] Track complaint",
+      "howItWorks": "[hi] How it works",
+      "report": "[hi] Report an issue",
+      "nearby": "[hi] Nearby feed",
+      "myReports": "[hi] My reports",
+      "map": "[hi] Community map",
+      "insights": "[hi] Insights",
+      "account": "[hi] Account",
+      "dashboard": "[hi] Dashboard",
+      "myWork": "[hi] My work",
+      "allReports": "[hi] All reports",
+      "officers": "[hi] Officers"
+    }
   },
   "common": {
     "sending": "[hi] Sending…",
