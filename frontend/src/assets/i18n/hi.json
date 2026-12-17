@@ -139,7 +139,16 @@
     "signedOut": "[hi] You have been signed out."
   },
   "common": {
-    "sending": "[hi] Sending…"
+    "sending": "[hi] Sending…",
+    "loading": "[hi] Loading…",
+    "previous": "[hi] Previous",
+    "next": "[hi] Next",
+    "pageStatus": "[hi] Page {{page}} of {{total}}",
+    "firstPage": "[hi] Already on the first page",
+    "lastPage": "[hi] Already on the last page",
+    "pagination": "[hi] Pagination",
+    "notAvailable": "[hi] Not available",
+    "noData": "[hi] No data"
   },
   "forms": {
     "required": "[hi] (required)",
@@ -159,6 +168,47 @@
   "a11y": {
     "clear": "[hi] Clear",
     "menu": "[hi] Menu",
-    "close": "[hi] Close"
+    "close": "[hi] Close",
+    "progress": "[hi] Progress: {{percent}}%"
+  },
+  "dialogs": {
+    "deleteTitle": "[hi] Delete this report?",
+    "deleteBody": "[hi] You can restore it later from Deleted reports.",
+    "confirm": "[hi] Confirm",
+    "cancel": "[hi] Cancel"
+  },
+  "stepper": {
+    "label": "[hi] Progress stages",
+    "stage": {
+      "submitted": "[hi] Submitted",
+      "assigned": "[hi] Assigned",
+      "inProgress": "[hi] Work in progress",
+      "repairDone": "[hi] Repair done",
+      "verifiedClosed": "[hi] Verified closed",
+      "rejected": "[hi] Rejected"
+    },
+    "state": {
+      "completed": "[hi] completed",
+      "current": "[hi] current",
+      "notReached": "[hi] not reached",
+      "rejected": "[hi] rejected"
+    }
+  },
+  "progress": {
+    "explanation": "[hi] Shows the stage reached, not time remaining."
+  },
+  "filters": {
+    "label": "[hi] Filters",
+    "status": "[hi] Status",
+    "category": "[hi] Category",
+    "search": "[hi] Search",
+    "searchAction": "[hi] Search",
+    "clear": "[hi] Clear",
+    "anyStatus": "[hi] Any status",
+    "anyCategory": "[hi] Any category"
+  },
+  "tabs": {
+    "active": "[hi] Active reports",
+    "deleted": "[hi] Deleted reports"
   }
 }
