@@ -39,9 +39,8 @@ as ready. Others are marked **Pending**.
    (`dotnet dev-certs https --trust`). **Verified** on this machine.
 2. **MySQL 8.4 LTS** — install server + client tools; bind to `127.0.0.1`;
    `max_allowed_packet=64M`. Schemas `civicpulse`, `civicpulse_test`,
-   `civicpulse_e2e` and user `civicpulse_app@localhost`. **Verified** by the
-   owner (see `docs/setup/STEP_5_ENVIRONMENT_AUDIT.md`); assistant-side
-   `SHOW CREATE DATABASE` / `SELECT VERSION()` still pending IMP-002/003.
+   `civicpulse_e2e` and user `civicpulse_app@localhost`. **Verified** on the
+   developer machine (MySQL 8.4.13, schemas and least-privilege account present).
 3. **Generate two keys** (run twice) and store them with the connection string:
 
    ```powershell

@@ -66,6 +66,29 @@ public sealed class EnumLiteralTests
     }
 
     [Fact]
+    [Trait("Req", "DB-14.4")]
+    public void NoteKind_LiteralsMatchDatabase()
+    {
+        Assert.Equal(["USER", "SYSTEM"], NoteKindLiteral.All);
+    }
+
+    [Fact]
+    [Trait("Req", "DB-14.4")]
+    public void AdministrationEventCode_LiteralsMatchDatabase()
+    {
+        Assert.Equal(
+            ["OFFICER_CREATED", "OFFICER_ENABLED", "OFFICER_DISABLED"],
+            AdministrationEventCodeLiteral.All);
+    }
+
+    [Fact]
+    [Trait("Req", "DB-14.4")]
+    public void ImageContentType_LiteralsMatchDatabase()
+    {
+        Assert.Equal(["image/png", "image/jpeg"], ImageContentTypeLiteral.All);
+    }
+
+    [Fact]
     [Trait("Req", "BR-PRI-04")]
     public void Priority_HasTheThreeDerivedValues()
     {

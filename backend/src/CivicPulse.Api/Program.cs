@@ -2,6 +2,7 @@ using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Options;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
@@ -52,6 +53,9 @@ builder.Services.AddOptions<LocationsOptions>()
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IRandomSource, CryptoRandomSource>();
 builder.Services.AddSingleton<MessageCatalogue>();
+
+var defaultConnection = builder.Configuration.GetConnectionString("Default") ?? string.Empty;
+builder.Services.AddCivicPulsePersistence(defaultConnection);
 
 builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
 builder.Services.AddProblemDetails();
