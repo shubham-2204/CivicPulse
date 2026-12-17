@@ -16,6 +16,7 @@ public sealed class AppExceptionTests
             new ForbiddenException(_sampleCode),
             new NotFoundException(_sampleCode),
             new ConflictException(_sampleCode),
+            new MethodNotAllowedException(_sampleCode),
             new UnauthenticatedException(_sampleCode),
         ];
 
