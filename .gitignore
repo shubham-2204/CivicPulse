@@ -424,3 +424,33 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# ---------------------------------------------------------------------------
+# CivicPulse additions (TRD 29 "What is committed"; IMP-036 review)
+# ---------------------------------------------------------------------------
+
+# Secrets and local environment files
+secrets.json
+.env
+.env.*
+
+# Front-end build output and caches
+dist/
+.angular/
+
+# SPA build copied into the API by scripts/build.ps1
+backend/src/CivicPulse.Api/wwwroot/
+
+# Test result folders (Playwright)
+test-results/
+playwright-report/
+
+# Database dumps (TRD 30.7 names civicpulse-<date>.sql)
+civicpulse-*.sql
+
+# Certificates and private keys
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
