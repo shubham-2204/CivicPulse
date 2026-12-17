@@ -56,6 +56,67 @@ public sealed class Complaint
 
     public bool IsDeleted => DeletedAt is not null;
 
+    /// <summary>T-01 create path (TRD §14.6).</summary>
+    public static Complaint CreateReported(
+        string reference,
+        string title,
+        string description,
+        string address,
+        double latitude,
+        double longitude,
+        long categoryId,
+        long departmentId,
+        long reporterId,
+        string reporterFingerprint,
+        bool anonymous,
+        string zoneCode,
+        DateTime dueAtUtc,
+        DateTime createdAtUtc)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(reference);
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        ArgumentException.ThrowIfNullOrWhiteSpace(description);
+        ArgumentException.ThrowIfNullOrWhiteSpace(address);
+        ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
+        ArgumentException.ThrowIfNullOrWhiteSpace(zoneCode);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(categoryId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(departmentId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(reporterId);
+
+        var now = Utc(createdAtUtc);
+        return new Complaint
+        {
+            Reference = reference.Trim(),
+            Title = title.Trim(),
+            Description = description.Trim(),
+            Address = address.Trim(),
+            Latitude = latitude,
+            Longitude = longitude,
+            CategoryId = categoryId,
+            DepartmentId = departmentId,
+            ReporterId = reporterId,
+            ReporterFingerprint = reporterFingerprint,
+            Anonymous = anonymous,
+            Status = ComplaintStatus.Reported,
+            AssignedOfficerId = null,
+            ZoneCode = zoneCode.Trim(),
+            DueAt = Utc(dueAtUtc),
+            IssueRootId = null,
+            CreatedAt = now,
+            UpdatedAt = now,
+            ResolvedAt = null,
+            ClosedAt = null,
+            DeletedAt = null,
+        };
+    }
+
+    /// <summary>TD-42: set after insert (self id or linked issue root).</summary>
+    public void SetIssueRootId(long issueRootId)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(issueRootId);
+        IssueRootId = issueRootId;
+    }
+
     /// <summary>T-02 / T-03 — assign or reassign (event code follows current status).</summary>
     public ComplaintTransition Assign(long departmentId, long officerId, DateTime utcNow)
     {
