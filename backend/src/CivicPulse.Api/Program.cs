@@ -1,3 +1,4 @@
+using System.Net;
 using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Options;
@@ -8,7 +9,9 @@ using CivicPulse.Application.Access;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Catalogue;
 using CivicPulse.Application.Complaints;
+using CivicPulse.Application.Evidence;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Geocoding;
 using CivicPulse.Infrastructure.Locations;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
@@ -75,6 +78,21 @@ builder.Services.AddTransient<JsonContentTypeFilter>();
 builder.Services.AddCivicPulsePersistence();
 builder.Services.AddCivicPulseSecurity();
 builder.Services.AddCivicPulseLocations();
+builder.Services.AddHttpClient(nameof(PhotonGeocoder), (sp, client) =>
+    {
+        var userAgent = sp.GetRequiredService<IConfiguration>()["Geocoder:UserAgent"];
+        client.Timeout = TimeSpan.FromSeconds(7);
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(
+            string.IsNullOrWhiteSpace(userAgent)
+                ? "CivicPulse/1.0 (learning project, localhost)"
+                : userAgent);
+    })
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+    {
+        AllowAutoRedirect = false,
+        ConnectTimeout = TimeSpan.FromSeconds(5),
+        AutomaticDecompression = DecompressionMethods.All,
+    });
 builder.Services.AddScoped<RegisterCitizen>();
 builder.Services.AddScoped<SignIn>();
 builder.Services.AddScoped<SignOutSession>();
@@ -82,6 +100,9 @@ builder.Services.AddScoped<SetPreferences>();
 builder.Services.AddScoped<GetCatalogue>();
 builder.Services.AddScoped<ComplaintAccessPolicy>();
 builder.Services.AddScoped<ComplaintLockService>();
+builder.Services.AddScoped<EnsureAnonymousAccount>();
+builder.Services.AddScoped<ReporterIdentity>();
+builder.Services.AddScoped<EvidenceService>();
 builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, ProblemDetailsAuthorizationMiddlewareResultHandler>();
 
 builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName)
