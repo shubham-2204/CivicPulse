@@ -25,6 +25,8 @@ public sealed class ComplaintsController : ControllerBase
     private readonly ReopenComplaint _reopen;
     private readonly SoftDeleteComplaint _softDelete;
     private readonly RestoreComplaint _restore;
+    private readonly AssignComplaint _assign;
+    private readonly RejectComplaint _reject;
     private readonly ICurrentUser _currentUser;
     private readonly IApplicationDbContext _db;
 
@@ -38,6 +40,8 @@ public sealed class ComplaintsController : ControllerBase
         ReopenComplaint reopen,
         SoftDeleteComplaint softDelete,
         RestoreComplaint restore,
+        AssignComplaint assign,
+        RejectComplaint reject,
         ICurrentUser currentUser,
         IApplicationDbContext db)
     {
@@ -50,6 +54,8 @@ public sealed class ComplaintsController : ControllerBase
         _reopen = reopen;
         _softDelete = softDelete;
         _restore = restore;
+        _assign = assign;
+        _reject = reject;
         _currentUser = currentUser;
         _db = db;
     }
@@ -191,6 +197,49 @@ public sealed class ComplaintsController : ControllerBase
     {
         var result = await _restore.ExecuteAsync(id, _currentUser.Id, _currentUser.Role, cancellationToken);
         return Ok(result);
+    }
+
+    [HttpPost("{id:long}/assign")]
+    [Authorize(Policy = AuthPolicies.Administrator)]
+    public async Task<IActionResult> Assign(
+        long id,
+        [FromBody] AssignBody? body,
+        CancellationToken cancellationToken)
+    {
+        var result = await _assign.ExecuteAsync(
+            id,
+            _currentUser.Id,
+            _currentUser.Role,
+            body?.DepartmentId,
+            body?.OfficerId,
+            body?.Note,
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{id:long}/reject")]
+    [Authorize(Policy = AuthPolicies.Administrator)]
+    public async Task<IActionResult> Reject(
+        long id,
+        [FromBody] NoteBody? body,
+        CancellationToken cancellationToken)
+    {
+        var result = await _reject.ExecuteAsync(
+            id,
+            _currentUser.Id,
+            _currentUser.Role,
+            body?.Note,
+            cancellationToken);
+        return Ok(result);
+    }
+
+    public sealed class AssignBody
+    {
+        public long? DepartmentId { get; set; }
+
+        public long? OfficerId { get; set; }
+
+        public string? Note { get; set; }
     }
 
     public sealed class SubmitComplaintForm
