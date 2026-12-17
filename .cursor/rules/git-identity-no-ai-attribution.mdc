@@ -1,0 +1,29 @@
+---
+description: Strict Git identity — shubham-2204 only; never AI/cursoragent attribution
+alwaysApply: true
+---
+
+# Git identity — owner only (strict)
+
+## Hard ban (no exceptions)
+
+- **Never** add `Co-authored-by`, `Signed-off-by`, `Assisted-by`, `Generated-by`, or any AI / tool / agent trailer to a commit message.
+- **Never** attribute work to `cursoragent`, `Cursor`, `Grok Build`, or any assistant identity in commit messages, PR titles, PR bodies, or tags.
+- GitHub must show **only** `shubham-2204` as author/committer for CivicPulse. No dual attribution.
+
+## Commit author (this repo)
+
+- Author and committer: **`shubham-2204`** (local `user.name` / `user.email` for this repo only).
+- Do **not** change global Git config (company identity stays untouched).
+- Do **not** set `GIT_AUTHOR_NAME`, `GIT_COMMITTER_NAME`, or emails to any Cursor/agent value.
+
+## Before every commit
+
+1. Draft the message with Conventional type, body, and `Refs:` only (GIT-17–GIT-26).
+2. Confirm the message has **no** `Co-authored-by` / AI trailer.
+3. Confirm `git config --local user.name` is `shubham-2204`.
+
+## If a trailer was added by mistake
+
+- Fix **before** push when possible (`git commit --amend` only under the repo amend rules).
+- Never leave `cursoragent` visible on GitHub for this project.
