@@ -33,10 +33,10 @@ public sealed class CivicPulseOptionsValidator :
                 "Security:SessionMinutes may differ from 30 only in Development or Testing.");
         }
 
-        if (!options.CookieSecure && !_environment.IsDevelopment())
+        if (!options.CookieSecure && !isDevOrTest)
         {
             return ValidateOptionsResult.Fail(
-                "Security:CookieSecure may be false only in Development.");
+                "Security:CookieSecure may be false only in Development or Testing.");
         }
 
         return ValidateOptionsResult.Success;

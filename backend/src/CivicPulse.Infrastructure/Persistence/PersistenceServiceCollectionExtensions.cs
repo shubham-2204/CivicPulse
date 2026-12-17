@@ -7,7 +7,7 @@ namespace CivicPulse.Infrastructure.Persistence;
 public static class PersistenceServiceCollectionExtensions
 {
     /// <summary>
-    /// Registers <see cref="CivicPulseDbContext"/> and <see cref="IApplicationDbContext"/> for MySQL.
+    /// Registers <see cref="CivicPulseDbContext"/> and persistence ports for MySQL.
     /// </summary>
     public static IServiceCollection AddCivicPulsePersistence(
         this IServiceCollection services,
@@ -29,6 +29,8 @@ public static class PersistenceServiceCollectionExtensions
 
         services.AddScoped<IApplicationDbContext>(static provider =>
             provider.GetRequiredService<CivicPulseDbContext>());
+        services.AddScoped<ITransactionRunner, EfTransactionRunner>();
+        services.AddScoped<IComplaintRowLock, MySqlRowLock>();
 
         return services;
     }

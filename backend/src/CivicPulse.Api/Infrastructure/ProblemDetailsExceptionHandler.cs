@@ -1,8 +1,10 @@
 using System.Text.Json;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Api.Infrastructure;
 
@@ -107,6 +109,21 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
                     StatusCodes.Status400BadRequest,
                     ErrorCodes.MalformedRequest.Code.Value,
                     ErrorCodes.MalformedRequest.EnglishDetail,
+                    null);
+
+            case Exception unavailable when MySqlErrorNumbers.MapsToServiceUnavailable(unavailable):
+                return (
+                    StatusCodes.Status503ServiceUnavailable,
+                    ErrorCodes.ServiceUnavailable.Code.Value,
+                    ErrorCodes.ServiceUnavailable.EnglishDetail,
+                    null);
+
+            case DbUpdateException database when MySqlErrorNumbers.MapsToInternalDatabaseError(database)
+                || MySqlErrorNumbers.IsDuplicateKey(database):
+                return (
+                    StatusCodes.Status500InternalServerError,
+                    ErrorCodes.InternalError.Code.Value,
+                    ErrorCodes.InternalError.EnglishDetail,
                     null);
 
             default:
