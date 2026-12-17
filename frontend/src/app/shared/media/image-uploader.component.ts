@@ -54,7 +54,14 @@ import { ImageThumbnailsComponent } from './image-thumbnails.component';
               </cp-button>
             </div>
           } @else {
-            <video #video autoplay playsinline muted aria-hidden="true" class="cp-uploader__video"></video>
+            <video
+              #video
+              autoplay
+              playsinline
+              muted
+              aria-hidden="true"
+              class="cp-uploader__video"
+            ></video>
             <div class="cp-uploader__actions">
               <cp-button variant="primary" type="button" [busy]="capturing()" (click)="capture()">
                 {{ 'media.capture' | transloco }}

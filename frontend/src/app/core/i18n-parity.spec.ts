@@ -1,10 +1,6 @@
 import en from '../../assets/i18n/en.json';
 import hi from '../../assets/i18n/hi.json';
-import {
-  CATALOGUE_ERROR_CODES,
-  CATEGORY_CODES,
-  DEPARTMENT_CODES,
-} from './i18n-catalogue-codes';
+import { CATALOGUE_ERROR_CODES, CATEGORY_CODES, DEPARTMENT_CODES } from './i18n-catalogue-codes';
 
 function flatten(obj: unknown, prefix = ''): Record<string, string> {
   if (obj === null || typeof obj !== 'object') {

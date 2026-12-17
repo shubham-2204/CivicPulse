@@ -37,8 +37,18 @@ import { emailValidator, firstFieldMessage } from './auth-validators';
       <cp-page-header titleKey="auth.signIn.title" descriptionKey="auth.signIn.description" />
 
       @if (showWelcome()) {
-        <cp-message-banner tone="success" bodyKey="auth.signIn.welcomeBody" titleKey="auth.signIn.welcomeTitle">
-          <cp-button bannerAction variant="secondary" size="sm" [busy]="locating()" (click)="useMyLocation()">
+        <cp-message-banner
+          tone="success"
+          bodyKey="auth.signIn.welcomeBody"
+          titleKey="auth.signIn.welcomeTitle"
+        >
+          <cp-button
+            bannerAction
+            variant="secondary"
+            size="sm"
+            [busy]="locating()"
+            (click)="useMyLocation()"
+          >
             {{ 'auth.signIn.useMyLocation' | transloco }}
           </cp-button>
         </cp-message-banner>
@@ -55,7 +65,11 @@ import { emailValidator, firstFieldMessage } from './auth-validators';
           <ul>
             @for (account of demoBlock.accounts; track account.email) {
               <li>
-                <button type="button" class="cp-auth-page__demo-fill" (click)="fillDemo(account.email)">
+                <button
+                  type="button"
+                  class="cp-auth-page__demo-fill"
+                  (click)="fillDemo(account.email)"
+                >
                   {{ account.role }} — {{ account.email }}
                 </button>
               </li>

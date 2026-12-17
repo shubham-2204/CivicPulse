@@ -16,7 +16,13 @@ import { CpSearchFieldComponent } from '../forms/cp-search-field.component';
 @Component({
   selector: 'cp-filter-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, TranslocoPipe, CpButtonComponent, CpSelectComponent, CpSearchFieldComponent],
+  imports: [
+    FormsModule,
+    TranslocoPipe,
+    CpButtonComponent,
+    CpSelectComponent,
+    CpSearchFieldComponent,
+  ],
   template: `
     <form
       class="cp-filter-bar"

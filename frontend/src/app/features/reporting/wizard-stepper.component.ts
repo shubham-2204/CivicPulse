@@ -46,7 +46,9 @@ const STEPS: { id: WizardStepId; labelKey: string }[] = [
             </span>
             <span class="cp-wizard-stepper__label">{{ step.labelKey | transloco }}</span>
             @if (errorSteps().includes(step.id)) {
-              <span class="cp-wizard-stepper__error">{{ 'report.needsAttention' | transloco }}</span>
+              <span class="cp-wizard-stepper__error">{{
+                'report.needsAttention' | transloco
+              }}</span>
             }
           </li>
         }

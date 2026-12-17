@@ -7,11 +7,7 @@ export interface DevicePosition {
 }
 
 export type DeviceLocationErrorCode =
-  | 'unsupported'
-  | 'insecure'
-  | 'permission-denied'
-  | 'unavailable'
-  | 'timeout';
+  'unsupported' | 'insecure' | 'permission-denied' | 'unavailable' | 'timeout';
 
 export class DeviceLocationError extends Error {
   constructor(readonly code: DeviceLocationErrorCode) {

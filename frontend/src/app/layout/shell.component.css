@@ -46,7 +46,8 @@
 
 .cp-seg {
   display: inline-flex;
-  border: var(--cp-border-width-1) solid color-mix(in srgb, var(--cp-color-text-utility) 35%, transparent);
+  border: var(--cp-border-width-1) solid
+    color-mix(in srgb, var(--cp-color-text-utility) 35%, transparent);
   border-radius: var(--cp-radius-md);
   overflow: hidden;
 }

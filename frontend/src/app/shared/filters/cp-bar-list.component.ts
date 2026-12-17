@@ -116,9 +116,7 @@ export class CpBarListComponent {
 
   readonly titleId = `cp-bar-list-${Math.random().toString(36).slice(2, 9)}`;
 
-  readonly sortedItems = computed(() =>
-    [...this.items()].sort((a, b) => b.value - a.value),
-  );
+  readonly sortedItems = computed(() => [...this.items()].sort((a, b) => b.value - a.value));
 
   readonly sortedWorkload = computed(() =>
     [...this.workloadItems()].sort((a, b) => b.open - a.open),
@@ -131,9 +129,7 @@ export class CpBarListComponent {
     return Math.max(1, ...this.items().map((item) => item.value));
   });
 
-  readonly isEmpty = computed(
-    () => this.items().length === 0 && this.workloadItems().length === 0,
-  );
+  readonly isEmpty = computed(() => this.items().length === 0 && this.workloadItems().length === 0);
 
   barWidth(value: number): number {
     return Math.round((value / this.maxValue()) * 100);

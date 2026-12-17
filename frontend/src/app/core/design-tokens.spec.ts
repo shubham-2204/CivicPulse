@@ -7,9 +7,12 @@ describe('design tokens (IMP-085)', () => {
   const css = readFileSync(cssPath, 'utf8');
 
   function themeBlock(theme: 'light' | 'dark'): string {
-    const marker = `[data-theme="${theme}"]`;
-    const start = css.indexOf(marker);
-    expect(start, `missing ${marker}`).toBeGreaterThanOrEqual(0);
+    const double = `[data-theme="${theme}"]`;
+    const single = `[data-theme='${theme}']`;
+    const startDouble = css.indexOf(double);
+    const startSingle = css.indexOf(single);
+    const start = startDouble >= 0 ? startDouble : startSingle;
+    expect(start, `missing ${double} or ${single}`).toBeGreaterThanOrEqual(0);
     const open = css.indexOf('{', start);
     const close = css.indexOf('\n}', open);
     return css.slice(open, close);

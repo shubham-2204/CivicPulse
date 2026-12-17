@@ -62,10 +62,12 @@ describe('problemInterceptor (IMP-088)', () => {
   it('keeps INVALID_CREDENTIALS on the form without session clear', async () => {
     const session = TestBed.inject(SessionService);
     const pending = firstValueFrom(http.post('/api/v1/auth/login', {})).catch((e) => e);
-    httpMock.expectOne('/api/v1/auth/login').flush(
-      { status: 401, code: 'INVALID_CREDENTIALS' },
-      { status: 401, statusText: 'Unauthorized' },
-    );
+    httpMock
+      .expectOne('/api/v1/auth/login')
+      .flush(
+        { status: 401, code: 'INVALID_CREDENTIALS' },
+        { status: 401, statusText: 'Unauthorized' },
+      );
     const error = await pending;
     await flushMicrotasks();
     expect(error).toBeInstanceOf(ApiProblemError);
@@ -75,10 +77,9 @@ describe('problemInterceptor (IMP-088)', () => {
 
   it('routes unhandled 403 ROLE_NOT_ALLOWED to SCR-17 kind', async () => {
     const pending = firstValueFrom(http.get('/api/v1/x')).catch((e) => e);
-    httpMock.expectOne('/api/v1/x').flush(
-      { status: 403, code: 'ROLE_NOT_ALLOWED' },
-      { status: 403, statusText: 'Forbidden' },
-    );
+    httpMock
+      .expectOne('/api/v1/x')
+      .flush({ status: 403, code: 'ROLE_NOT_ALLOWED' }, { status: 403, statusText: 'Forbidden' });
     await pending;
     await flushMicrotasks();
     expect(router.navigate).toHaveBeenCalledWith(['/error', 'wrong-role']);
@@ -89,10 +90,9 @@ describe('problemInterceptor (IMP-088)', () => {
       markProblemHandled(error);
       return error;
     });
-    httpMock.expectOne('/api/v1/x').flush(
-      { status: 403, code: 'ROLE_NOT_ALLOWED' },
-      { status: 403, statusText: 'Forbidden' },
-    );
+    httpMock
+      .expectOne('/api/v1/x')
+      .flush({ status: 403, code: 'ROLE_NOT_ALLOWED' }, { status: 403, statusText: 'Forbidden' });
     await pending;
     await flushMicrotasks();
     expect(router.navigate).not.toHaveBeenCalledWith(['/error', 'wrong-role']);

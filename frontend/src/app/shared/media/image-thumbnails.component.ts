@@ -31,8 +31,21 @@ export interface ImageThumbItem {
     </ul>
 
     @if (viewerIndex() !== null) {
-      <div class="cp-thumbs-viewer" role="dialog" aria-modal="true" [attr.aria-label]="'media.viewerTitle' | transloco">
-        <div class="cp-thumbs-viewer__scrim" (click)="close()"></div>
+      <div
+        class="cp-thumbs-viewer"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="'media.viewerTitle' | transloco"
+      >
+        <div
+          class="cp-thumbs-viewer__scrim"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'a11y.close' | transloco"
+          (click)="close()"
+          (keydown.enter)="close()"
+          (keydown.escape)="close()"
+        ></div>
         <div class="cp-thumbs-viewer__panel">
           <cp-icon-button
             class="cp-thumbs-viewer__close"
