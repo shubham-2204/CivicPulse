@@ -1,4 +1,5 @@
 using CivicPulse.Domain.Entities;
+using CivicPulse.Infrastructure.Persistence.Seed;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -34,5 +35,7 @@ public sealed class DepartmentConfiguration : IEntityTypeConfiguration<Departmen
         builder.HasIndex(department => department.Name)
             .IsUnique()
             .HasDatabaseName("UX_departments_name");
+
+        builder.HasData(CatalogueSeed.Departments);
     }
 }
