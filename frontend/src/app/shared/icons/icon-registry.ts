@@ -20,6 +20,8 @@ export const CP_ICON_NAMES = [
   'search',
   'clear',
   'chevron-down',
+  'chevron-left',
+  'chevron-right',
   'eye',
   'eye-off',
   'spinner',
@@ -143,6 +145,28 @@ export const CP_ICON_NODES: Record<CpIconName, readonly CpIconNode[]> = {
       tag: 'path',
       attrs: {
         d: 'M6 9l6 6 6-6',
+        ...stroke,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      },
+    },
+  ],
+  'chevron-left': [
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M15 6l-6 6 6 6',
+        ...stroke,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      },
+    },
+  ],
+  'chevron-right': [
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M9 6l6 6-6 6',
         ...stroke,
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',
