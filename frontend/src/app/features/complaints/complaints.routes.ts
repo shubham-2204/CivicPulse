@@ -13,7 +13,8 @@ export const COMPLAINTS_ROUTES: Routes = [
   {
     path: 'complaints/:id',
     canActivate: [authGuard],
-    component: ScreenPlaceholderComponent,
+    loadComponent: () =>
+      import('./complaint-detail-page.component').then((m) => m.ComplaintDetailPageComponent),
     data: { title: 'Complaint detail' },
   },
 ];

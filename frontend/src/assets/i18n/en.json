@@ -190,7 +190,9 @@
     "lastPage": "Already on the last page",
     "pagination": "Pagination",
     "notAvailable": "Not available",
-    "noData": "No data"
+    "noData": "No data",
+    "yes": "Yes",
+    "no": "No"
   },
   "forms": {
     "required": "(required)",
@@ -303,5 +305,124 @@
     "invalidCoordinates": "Enter a valid latitude (−90 to 90) and longitude (−180 to 180).",
     "locationDenied": "Location permission was denied. Enter coordinates or pick a pin on the map.",
     "locationUnavailable": "Device location is unavailable. Enter coordinates or pick a pin on the map."
+  },
+  "account": {
+    "title": "Account",
+    "description": "Update your profile and preferences.",
+    "identity": "Identity",
+    "preferences": "Preferences",
+    "personal": "Personal details",
+    "homeLocation": "Home location",
+    "save": "Save",
+    "saved": "Your account was saved.",
+    "memberSince": "Member since {{date}}",
+    "textSizeNote": "Text size is controlled in your browser only and is not saved to your account.",
+    "geocodeNotice": "Address search may use a third-party geocoder. Coordinates are stored only when you save.",
+    "fields": {
+      "displayName": "Display name",
+      "email": "Email",
+      "language": "Language",
+      "theme": "Theme",
+      "dateOfBirth": "Date of birth",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "postalCode": "Postal code",
+      "neighbourhood": "Neighbourhood"
+    },
+    "theme": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "errors": {
+      "generic": "We could not save your profile. Check the highlighted fields.",
+      "load": "We could not load your profile."
+    }
+  },
+  "media": {
+    "uploaderHint": "PNG or JPEG, up to 5 MB.",
+    "chooseFile": "Choose a file",
+    "useCamera": "Use camera",
+    "capture": "Capture",
+    "usePhoto": "Use this photo",
+    "retake": "Retake",
+    "replace": "Replace",
+    "remove": "Remove",
+    "backToFile": "Choose a file instead",
+    "original": "Original",
+    "viewerTitle": "Photograph",
+    "fileTooLarge": "Choose a photograph of 5 MB or less.",
+    "fileType": "Choose a PNG or JPEG photograph.",
+    "cameraDenied": "Camera permission was denied. You can still choose a file.",
+    "cameraUnavailable": "Camera is unavailable. You can still choose a file."
+  },
+  "report": {
+    "title": "Report an issue",
+    "description": "Describe the civic issue and pin its location.",
+    "stepperLabel": "Report steps",
+    "stepStatus": "Step {{step}} of {{total}}: {{name}}",
+    "needsAttention": "Needs attention",
+    "serviceGroup": "Service categories",
+    "targetHours": "{{hours}} hours",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "geocodeNotice": "Search and reverse geocoding may use a third-party service.",
+    "anonymousHelp": "Anonymous reports hide your identity from other citizens. Staff still receive a hashed ownership key so you can track and act on the report.",
+    "reviewTitle": "Review",
+    "duplicatesLabel": "Similar nearby reports",
+    "duplicatesTitle": "Similar nearby reports",
+    "distanceMeters": "{{meters}} m away",
+    "supporters": "{{count}} supporters",
+    "sameIssue": "Same issue",
+    "linked": "Linked",
+    "removeLink": "Remove link",
+    "steps": {
+      "service": "Service",
+      "details": "Details",
+      "location": "Location",
+      "privacy": "Privacy and review"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "photo": "Photograph",
+      "address": "Address",
+      "anonymous": "Report anonymously"
+    },
+    "review": {
+      "category": "Category",
+      "department": "Department",
+      "photo": "Photograph",
+      "location": "Location",
+      "anonymous": "Anonymous — identity hashed",
+      "named": "Your name is visible to staff"
+    },
+    "errors": {
+      "category": "Choose a service category.",
+      "title": "Enter a title between 5 and 120 characters.",
+      "description": "Enter a description between 15 and 2,000 characters.",
+      "photo": "Add a photograph before continuing.",
+      "address": "Enter an address between 5 and 250 characters.",
+      "pin": "Choose a location pin.",
+      "catalogue": "We could not load the service catalogue.",
+      "submit": "We could not submit the report. Add the photograph again and try once more."
+    }
+  },
+  "ack": {
+    "title": "Report submitted",
+    "body": "Keep your reference number to track this report.",
+    "reference": "Reference",
+    "department": "Department",
+    "dueAt": "Target date",
+    "copy": "Copy reference",
+    "copied": "Copied",
+    "print": "Print acknowledgement",
+    "trackPublic": "Public tracking"
+  },
+  "complaints": {
+    "detailTitle": "Complaint",
+    "detailPlaceholder": "Full complaint detail arrives in a later task. Your acknowledgement above is complete."
   }
 }
