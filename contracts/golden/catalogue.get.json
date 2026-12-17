@@ -1,0 +1,31 @@
+{
+  "departments": [
+    { "id": 1, "code": "ROADS", "name": "Roads and Infrastructure", "enabled": true },
+    { "id": 2, "code": "STREET_LIGHTING", "name": "Street Lighting", "enabled": true },
+    { "id": 3, "code": "SANITATION", "name": "Sanitation", "enabled": true },
+    { "id": 4, "code": "WATER_SERVICES", "name": "Water Services", "enabled": true },
+    { "id": 5, "code": "SEWERAGE_DRAINAGE", "name": "Sewerage and Drainage", "enabled": true },
+    { "id": 6, "code": "ANIMAL_CONTROL", "name": "Animal Control", "enabled": true },
+    { "id": 7, "code": "ENFORCEMENT_VIGILANCE", "name": "Enforcement and Vigilance", "enabled": true },
+    { "id": 8, "code": "HORTICULTURE", "name": "Horticulture", "enabled": true },
+    { "id": 9, "code": "PUBLIC_HEALTH", "name": "Public Health", "enabled": true }
+  ],
+  "categories": [
+    { "id": 1, "code": "ROADS", "name": "Roads", "departmentId": 1, "targetHours": 168, "iconCode": "road" },
+    { "id": 2, "code": "STREETLIGHTS", "name": "Streetlights", "departmentId": 2, "targetHours": 48, "iconCode": "streetlight" },
+    { "id": 3, "code": "GARBAGE", "name": "Garbage", "departmentId": 3, "targetHours": 24, "iconCode": "garbage" },
+    { "id": 4, "code": "WATER_SUPPLY", "name": "Water supply", "departmentId": 4, "targetHours": 48, "iconCode": "water" },
+    { "id": 5, "code": "DRAINAGE", "name": "Drainage", "departmentId": 5, "targetHours": 72, "iconCode": "drain" },
+    { "id": 6, "code": "SEWER_OVERFLOW", "name": "Sewer overflow", "departmentId": 5, "targetHours": 24, "iconCode": "sewer" },
+    { "id": 7, "code": "WATERLOGGING", "name": "Waterlogging", "departmentId": 5, "targetHours": 24, "iconCode": "waterlogging" },
+    { "id": 8, "code": "STRAY_ANIMALS", "name": "Stray animals", "departmentId": 6, "targetHours": 48, "iconCode": "animal" },
+    { "id": 9, "code": "DEAD_ANIMAL_REMOVAL", "name": "Dead animal removal", "departmentId": 6, "targetHours": 12, "iconCode": "carcass" },
+    { "id": 10, "code": "ENCROACHMENT", "name": "Encroachment", "departmentId": 7, "targetHours": 168, "iconCode": "encroachment" },
+    { "id": 11, "code": "ILLEGAL_HOARDINGS", "name": "Illegal hoardings", "departmentId": 7, "targetHours": 120, "iconCode": "hoarding" },
+    { "id": 12, "code": "PARKS_AND_GARDENS", "name": "Parks and gardens", "departmentId": 8, "targetHours": 168, "iconCode": "park" },
+    { "id": 13, "code": "FALLEN_TREES", "name": "Fallen trees", "departmentId": 8, "targetHours": 24, "iconCode": "tree" },
+    { "id": 14, "code": "PUBLIC_TOILETS", "name": "Public toilets", "departmentId": 3, "targetHours": 48, "iconCode": "toilet" },
+    { "id": 15, "code": "MOSQUITO_CONTROL", "name": "Mosquito control", "departmentId": 9, "targetHours": 72, "iconCode": "mosquito" },
+    { "id": 16, "code": "DAMAGED_FOOTPATHS", "name": "Damaged footpaths", "departmentId": 1, "targetHours": 168, "iconCode": "footpath" }
+  ]
+}

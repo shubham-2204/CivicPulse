@@ -47,6 +47,12 @@ public sealed class EntityColumnCountTests
             return false;
         }
 
+        // Computed helpers (e.g. Complaint.IsDeleted) are not schema columns.
+        if (property.SetMethod is null)
+        {
+            return false;
+        }
+
         var type = property.PropertyType;
         if (type == typeof(string) || type == typeof(byte[]))
         {

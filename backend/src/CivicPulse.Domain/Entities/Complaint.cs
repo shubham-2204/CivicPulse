@@ -1,8 +1,7 @@
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>
-/// Complaint aggregate root columns (DATABASE_SCHEMA §8.5).
-/// Guarded lifecycle methods arrive in Phase 5; private setters only here (IMP-053).
+/// Complaint aggregate root (DATABASE_SCHEMA §8.5) with guarded lifecycle methods (TRD §14.4; PRD §8.6).
 /// </summary>
 public sealed class Complaint
 {
@@ -55,6 +54,106 @@ public sealed class Complaint
 
     public DateTime? DeletedAt { get; private set; }
 
+    public bool IsDeleted => DeletedAt is not null;
+
+    /// <summary>T-02 / T-03 — assign or reassign (event code follows current status).</summary>
+    public ComplaintTransition Assign(long departmentId, long officerId, DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var action = Status == ComplaintStatus.Assigned
+            ? ComplaintAction.Reassign
+            : ComplaintAction.Assign;
+        var transition = ComplaintStateMachine.Require(action, Status);
+
+        DepartmentId = departmentId;
+        AssignedOfficerId = officerId;
+        Status = transition.ToStatus;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Reject(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Reject, Status);
+        Status = transition.ToStatus;
+        AssignedOfficerId = null;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition StartWork(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.StartWork, Status);
+        Status = transition.ToStatus;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition PostProgress(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.PostProgress, Status);
+        // Progress does not change status or updated_at (TRD §14.4 T-06).
+        _ = utcNow;
+        return transition;
+    }
+
+    public ComplaintTransition Resolve(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Resolve, Status);
+        var now = Utc(utcNow);
+        Status = transition.ToStatus;
+        ResolvedAt = now;
+        Touch(now, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Confirm(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Confirm, Status);
+        var now = Utc(utcNow);
+        Status = transition.ToStatus;
+        ClosedAt = now;
+        Touch(now, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Reopen(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Reopen, Status);
+        Status = transition.ToStatus;
+        ResolvedAt = null;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition SoftDelete(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.SoftDelete, Status);
+        DeletedAt = Utc(utcNow);
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Restore(DateTime utcNow)
+    {
+        if (!IsDeleted)
+        {
+            throw new NotFoundException(ErrorCodes.ReportNotFound);
+        }
+
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Restore, Status);
+        DeletedAt = null;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
     /// <summary>
     /// Seam for access-policy and mapping tests until Phase 5 lifecycle factories exist.
     /// </summary>
@@ -65,7 +164,54 @@ public sealed class Complaint
         long? assignedOfficerId = null,
         DateTime? deletedAt = null)
     {
+        return CreateForLifecycleTests(
+            ComplaintStatus.Reported,
+            id,
+            reporterId,
+            reporterFingerprint,
+            assignedOfficerId,
+            deletedAt);
+    }
+
+    internal static Complaint CreateForLifecycleTests(
+        ComplaintStatus status,
+        long id = 1,
+        long reporterId = 10,
+        string reporterFingerprint = "fingerprint",
+        long? assignedOfficerId = null,
+        DateTime? deletedAt = null,
+        DateTime? resolvedAt = null,
+        DateTime? closedAt = null,
+        long departmentId = 1)
+    {
         ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
+
+        if (status is ComplaintStatus.Assigned
+            or ComplaintStatus.InProgress
+            or ComplaintStatus.Resolved
+            or ComplaintStatus.Closed)
+        {
+            assignedOfficerId ??= 20;
+        }
+        // Reported/Rejected normally have no officer; keep an explicit id for access-policy seams.
+
+        if (status is ComplaintStatus.Resolved or ComplaintStatus.Closed)
+        {
+            resolvedAt ??= DateTime.UnixEpoch;
+        }
+        else
+        {
+            resolvedAt = null;
+        }
+
+        if (status == ComplaintStatus.Closed)
+        {
+            closedAt ??= DateTime.UnixEpoch;
+        }
+        else
+        {
+            closedAt = null;
+        }
 
         return new Complaint
         {
@@ -77,17 +223,37 @@ public sealed class Complaint
             Latitude = 26.9,
             Longitude = 75.8,
             CategoryId = 1,
-            DepartmentId = 1,
+            DepartmentId = departmentId,
             ReporterId = reporterId,
             ReporterFingerprint = reporterFingerprint,
             Anonymous = false,
-            Status = ComplaintStatus.Reported,
+            Status = status,
             AssignedOfficerId = assignedOfficerId,
             ZoneCode = "Z1",
             DueAt = DateTime.UnixEpoch,
             CreatedAt = DateTime.UnixEpoch,
             UpdatedAt = DateTime.UnixEpoch,
+            ResolvedAt = resolvedAt,
+            ClosedAt = closedAt,
             DeletedAt = deletedAt,
         };
     }
+
+    private void EnsureNotDeleted()
+    {
+        if (IsDeleted)
+        {
+            throw new NotFoundException(ErrorCodes.ReportNotFound);
+        }
+    }
+
+    private void Touch(DateTime utcNow, bool touchUpdatedAt)
+    {
+        if (touchUpdatedAt)
+        {
+            UpdatedAt = Utc(utcNow);
+        }
+    }
+
+    private static DateTime Utc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
 }
