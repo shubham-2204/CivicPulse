@@ -2,6 +2,9 @@ using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
+using CivicPulse.Api.Spa;
+using CivicPulse.Api.Startup;
+using CivicPulse.Application.Access;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Persistence;
@@ -72,6 +75,7 @@ builder.Services.AddScoped<RegisterCitizen>();
 builder.Services.AddScoped<SignIn>();
 builder.Services.AddScoped<SignOutSession>();
 builder.Services.AddScoped<SetPreferences>();
+builder.Services.AddScoped<ComplaintAccessPolicy>();
 builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, ProblemDetailsAuthorizationMiddlewareResultHandler>();
 
 builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName)
@@ -126,16 +130,30 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 
-var startupLogger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("CivicPulse.Startup");
-SecretsStartupValidator.Validate(app.Configuration, startupLogger);
-
-await StartupMigration.ApplyAsync(app.Services, app.Environment.EnvironmentName);
+var (spaTemplate, wwwrootProvider) = await StartupSequence.RunAsync(app);
 
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseExceptionHandler();
+app.UseMiddleware<SecurityHeadersMiddleware>();
+
+if (wwwrootProvider is not null)
+{
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = wwwrootProvider,
+        RequestPath = string.Empty,
+        OnPrepareResponse = static ctx =>
+        {
+            // Hashed SPA assets are immutable; entry HTML is never served here.
+            ctx.Context.Response.Headers.CacheControl = "public,max-age=31536000,immutable";
+        },
+    });
+}
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+SpaEntryPageEndpoint.Map(app, spaTemplate);
 
 // Testing-only probe for session-handler integration (IMP-070). Not mapped outside Testing.
 if (app.Environment.IsEnvironment("Testing"))
