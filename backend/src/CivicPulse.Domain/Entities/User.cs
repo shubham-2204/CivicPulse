@@ -113,6 +113,42 @@ public sealed class User
         };
     }
 
+    /// <summary>API-43 officer create (always enabled; department required).</summary>
+    public static User CreateOfficer(
+        string email,
+        string passwordHash,
+        string displayName,
+        long departmentId,
+        DateTime createdAtUtc)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(email);
+        ArgumentException.ThrowIfNullOrWhiteSpace(passwordHash);
+        ArgumentException.ThrowIfNullOrWhiteSpace(displayName);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(departmentId);
+
+        var now = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc);
+        return new User
+        {
+            Email = email.Trim().ToLowerInvariant(),
+            PasswordHash = passwordHash,
+            DisplayName = displayName.Trim(),
+            Role = UserRole.Officer,
+            Enabled = true,
+            DepartmentId = departmentId,
+            Language = Language.English,
+            Theme = ThemePreference.System,
+            CreatedAt = now,
+            UpdatedAt = now,
+        };
+    }
+
+    /// <summary>API-44 / API-45 enable or disable (TA-11: caller still writes an admin event).</summary>
+    public void SetEnabled(bool enabled, DateTime updatedAtUtc)
+    {
+        Enabled = enabled;
+        UpdatedAt = DateTime.SpecifyKind(updatedAtUtc, DateTimeKind.Utc);
+    }
+
     public void SetPreferences(Language? language, ThemePreference? theme, DateTime updatedAtUtc)
     {
         if (language is null && theme is null)
