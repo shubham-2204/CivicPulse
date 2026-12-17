@@ -26,6 +26,7 @@ public sealed class CivicPulseApiFactory : WebApplicationFactory<Program>
     {
         _connectionString = TestDatabase.TryGetConnectionString()
             ?? "Server=127.0.0.1;Port=3306;Database=civicpulse_test;User ID=civicpulse_app;Password=unused;CharSet=utf8mb4";
+        // Wall-clock based so Set-Cookie Expires is accepted by CookieContainer.
         _timeProvider = new FakeTimeProvider(DateTimeOffset.UtcNow);
         _replacePersistence = false;
     }

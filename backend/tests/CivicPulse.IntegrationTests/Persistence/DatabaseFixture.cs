@@ -19,7 +19,8 @@ public sealed class DatabaseFixture : IAsyncLifetime
 
     public string ConnectionString { get; private set; } = null!;
 
-    public FakeTimeProvider TimeProvider { get; } = new(new DateTimeOffset(2026, 6, 15, 12, 0, 0, TimeSpan.Zero));
+    // Must stay near wall-clock so HttpClient CookieContainer accepts Expires on cp_session.
+    public FakeTimeProvider TimeProvider { get; } = new(DateTimeOffset.UtcNow);
 
     public async ValueTask InitializeAsync()
     {
