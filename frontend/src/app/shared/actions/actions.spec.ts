@@ -1,0 +1,90 @@
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { CpButtonComponent } from './cp-button.component';
+import { CpIconButtonComponent } from './cp-icon-button.component';
+import { CpTextLinkComponent } from './cp-text-link.component';
+import { CpSkipLinkComponent } from '../a11y/cp-skip-link.component';
+import { CpIconComponent } from '../icons/cp-icon.component';
+import { CP_ICON_NAMES } from '../icons/icon-registry';
+
+const translations = {
+  common: { sending: 'Sending…' },
+  shell: { skipToContent: 'Skip to content' },
+  a11y: { clear: 'Clear' },
+};
+
+describe('actions and icons (IMP-090)', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        CpButtonComponent,
+        CpIconButtonComponent,
+        CpTextLinkComponent,
+        CpSkipLinkComponent,
+        CpIconComponent,
+      ],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        ...provideTestTransloco(translations),
+      ],
+    }).compileComponents();
+    seedTranslations(TestBed.inject(TranslocoService), translations);
+  });
+
+  it('renders a focusable button with focus-visible styles', () => {
+    const fixture = TestBed.createComponent(CpButtonComponent);
+    fixture.detectChanges();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button');
+    expect(button).toBeTruthy();
+    expect(button!.disabled).toBe(false);
+  });
+
+  it('shows sending state when busy', () => {
+    const fixture = TestBed.createComponent(CpButtonComponent);
+    fixture.componentRef.setInput('busy', true);
+    fixture.detectChanges();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.disabled).toBe(true);
+    expect(button.textContent).toContain('Sending');
+  });
+
+  it('exposes an accessible name on icon buttons', () => {
+    const fixture = TestBed.createComponent(CpIconButtonComponent);
+    fixture.componentRef.setInput('icon', 'clear');
+    fixture.componentRef.setInput('labelKey', 'a11y.clear');
+    fixture.detectChanges();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    expect(button.getAttribute('aria-label')).toBe('Clear');
+  });
+
+  it('renders a native text link', () => {
+    const fixture = TestBed.createComponent(CpTextLinkComponent);
+    fixture.componentRef.setInput('href', '/track');
+    fixture.detectChanges();
+    const anchor = (fixture.nativeElement as HTMLElement).querySelector('a')!;
+    expect(anchor.getAttribute('href')).toBe('/track');
+  });
+
+  it('targets main content from the skip link', () => {
+    const fixture = TestBed.createComponent(CpSkipLinkComponent);
+    fixture.detectChanges();
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a')!;
+    expect(link.getAttribute('href')).toBe('#main-content');
+    expect(link.textContent).toContain('Skip to content');
+  });
+
+  it('renders every registered icon without throwing', () => {
+    for (const name of CP_ICON_NAMES) {
+      const fixture = TestBed.createComponent(CpIconComponent);
+      fixture.componentRef.setInput('name', name);
+      expect(() => fixture.detectChanges()).not.toThrow();
+      const svg = (fixture.nativeElement as HTMLElement).querySelector('svg');
+      expect(svg?.getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+});

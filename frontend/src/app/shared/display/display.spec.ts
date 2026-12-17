@@ -1,0 +1,132 @@
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { CpCardComponent } from './cp-card.component';
+import { CpDataTableComponent } from './cp-data-table.component';
+import { CpDetailListComponent } from './cp-detail-list.component';
+import { CpKpiTileComponent } from './cp-kpi-tile.component';
+import { CpPaginationComponent } from './cp-pagination.component';
+import { CpTabsComponent } from './cp-tabs.component';
+
+const translations = {
+  common: {
+    previous: 'Previous',
+    next: 'Next',
+    pageStatus: 'Page {{page}} of {{total}}',
+    firstPage: 'Already on the first page',
+    lastPage: 'Already on the last page',
+    pagination: 'Pagination',
+    notAvailable: 'Not available',
+  },
+  kpi: { awaiting: 'Awaiting review' },
+  table: { caption: 'Reports', reference: 'Reference', title: 'Title' },
+  tabs: { active: 'Active reports', deleted: 'Deleted reports' },
+  detail: { zone: 'Zone' },
+};
+
+describe('display components (IMP-093)', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        CpCardComponent,
+        CpKpiTileComponent,
+        CpDataTableComponent,
+        CpPaginationComponent,
+        CpTabsComponent,
+        CpDetailListComponent,
+      ],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        ...provideTestTransloco(translations),
+      ],
+    }).compileComponents();
+    seedTranslations(TestBed.inject(TranslocoService), translations);
+  });
+
+  it('renders an interactive card as a single link', () => {
+    const fixture = TestBed.createComponent(CpCardComponent);
+    fixture.componentRef.setInput('variant', 'interactive');
+    fixture.componentRef.setInput('href', '/community/issues/1');
+    fixture.componentRef.setInput('selected', true);
+    fixture.detectChanges();
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a.cp-card');
+    expect(link).toBeTruthy();
+    expect(link?.classList.contains('cp-card--selected')).toBe(true);
+  });
+
+  it('exposes KPI filter pressed state and static group role', () => {
+    const filter = TestBed.createComponent(CpKpiTileComponent);
+    filter.componentRef.setInput('variant', 'filter');
+    filter.componentRef.setInput('value', 4);
+    filter.componentRef.setInput('labelKey', 'kpi.awaiting');
+    filter.componentRef.setInput('pressed', true);
+    filter.detectChanges();
+    const button = (filter.nativeElement as HTMLElement).querySelector('button')!;
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(button.getAttribute('aria-label')).toContain('4');
+
+    const staticTile = TestBed.createComponent(CpKpiTileComponent);
+    staticTile.componentRef.setInput('variant', 'static');
+    staticTile.componentRef.setInput('value', 2);
+    staticTile.componentRef.setInput('labelKey', 'kpi.awaiting');
+    staticTile.detectChanges();
+    expect((staticTile.nativeElement as HTMLElement).querySelector('[role="group"]')).toBeTruthy();
+    expect((staticTile.nativeElement as HTMLElement).querySelector('a,button')).toBeNull();
+  });
+
+  it('renders table headers and stacked presentation', () => {
+    const fixture = TestBed.createComponent(CpDataTableComponent);
+    fixture.componentRef.setInput('captionKey', 'table.caption');
+    fixture.componentRef.setInput('columns', [
+      { id: 'reference', headerKey: 'table.reference' },
+      { id: 'title', headerKey: 'table.title' },
+    ]);
+    fixture.componentRef.setInput('rows', [{ reference: 'CP-1', title: 'Pothole' }]);
+    fixture.componentRef.setInput('presentation', 'full');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('th[scope="col"]')).toBeTruthy();
+
+    fixture.componentRef.setInput('presentation', 'stacked');
+    fixture.detectChanges();
+    const list = (fixture.nativeElement as HTMLElement).querySelector('ul.cp-table__stack');
+    expect(list?.getAttribute('aria-label')).toBe('Reports');
+  });
+
+  it('disables previous on the first page and emits page changes', () => {
+    const fixture = TestBed.createComponent(CpPaginationComponent);
+    fixture.componentRef.setInput('page', 1);
+    fixture.componentRef.setInput('totalPages', 3);
+    let emitted = 0;
+    fixture.componentInstance.pageChange.subscribe((page) => (emitted = page));
+    fixture.detectChanges();
+    const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll('button');
+    expect(buttons[0]?.disabled).toBe(true);
+    buttons[1]?.click();
+    expect(emitted).toBe(2);
+  });
+
+  it('moves tab selection with ArrowRight', () => {
+    const fixture = TestBed.createComponent(CpTabsComponent);
+    fixture.componentRef.setInput('tabs', [
+      { id: 'active', labelKey: 'tabs.active' },
+      { id: 'deleted', labelKey: 'tabs.deleted' },
+    ]);
+    fixture.componentRef.setInput('activeId', 'active');
+    let next = '';
+    fixture.componentInstance.activeIdChange.subscribe((id) => (next = id));
+    fixture.detectChanges();
+    const list = (fixture.nativeElement as HTMLElement).querySelector('[role="tablist"]')!;
+    list.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(next).toBe('deleted');
+  });
+
+  it('shows detail list placeholders', () => {
+    const fixture = TestBed.createComponent(CpDetailListComponent);
+    fixture.componentRef.setInput('items', [{ labelKey: 'detail.zone', value: null }]);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Not available');
+  });
+});

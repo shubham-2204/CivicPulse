@@ -1,19 +1,18 @@
-import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
-import { TranslocoService } from '@jsverse/transloco';
+import { Component, inject, OnInit } from '@angular/core';
+import { FocusOnNavigate } from './core/a11y/focus-on-navigate';
+import { ShellComponent } from './layout/shell.component';
+import { CpSkipLinkComponent } from './shared/a11y/cp-skip-link.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [CpSkipLinkComponent, ShellComponent],
   selector: 'app-root',
   styleUrl: './app.component.css',
   templateUrl: './app.component.html',
 })
-export class App {
-  private readonly transloco = inject(TranslocoService);
+export class App implements OnInit {
+  private readonly focusOnNavigate = inject(FocusOnNavigate);
 
-  /** Brand from i18n (DO-09 stand-in). */
-  protected readonly title = toSignal(this.transloco.selectTranslate('app.name'), {
-    initialValue: 'CivicPulse',
-  });
+  ngOnInit(): void {
+    this.focusOnNavigate.start();
+  }
 }
