@@ -18,6 +18,7 @@ public sealed class ProblemDetailsExceptionHandlerTests
     [InlineData(typeof(ForbiddenException), StatusCodes.Status403Forbidden, "ROLE_NOT_ALLOWED")]
     [InlineData(typeof(NotFoundException), StatusCodes.Status404NotFound, "REPORT_NOT_FOUND")]
     [InlineData(typeof(ConflictException), StatusCodes.Status409Conflict, "STATUS_CONFLICT")]
+    [InlineData(typeof(MethodNotAllowedException), StatusCodes.Status405MethodNotAllowed, "EDIT_NOT_ALLOWED")]
     [InlineData(typeof(UnauthenticatedException), StatusCodes.Status401Unauthorized, "AUTH_REQUIRED")]
     [Trait("Req", "TRD-22.3")]
     public async Task TryHandle_MapsAppExceptionClasses(Type exceptionType, int status, string code)
@@ -91,6 +92,11 @@ public sealed class ProblemDetailsExceptionHandlerTests
         if (type == typeof(UnauthenticatedException))
         {
             return new UnauthenticatedException(errorCode);
+        }
+
+        if (type == typeof(MethodNotAllowedException))
+        {
+            return new MethodNotAllowedException(errorCode);
         }
 
         throw new InvalidOperationException(type.FullName);

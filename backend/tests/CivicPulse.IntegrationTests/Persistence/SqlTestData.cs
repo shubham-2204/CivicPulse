@@ -59,6 +59,11 @@ internal static class SqlTestData
         string reference,
         string status = "REPORTED",
         long? officerId = null,
+        double latitude = 26.9,
+        double longitude = 75.8,
+        long categoryId = 1,
+        long departmentId = 1,
+        bool deleted = false,
         CancellationToken cancellationToken = default)
     {
         await using var command = connection.CreateCommand();
@@ -70,11 +75,14 @@ internal static class SqlTestData
                status, assigned_officer_id, zone_code, due_at, issue_root_id,
                created_at, updated_at, resolved_at, closed_at, deleted_at)
             VALUES
-              (@ref, 'Title', 'Description text for test', 'Address', 26.9, 75.8,
-               1, 1, @reporter, @fp, 0,
+              (@ref, 'Title', 'Description text for test', 'Address', @lat, @lon,
+               @cat, @dept, @reporter, @fp, 0,
                @status, @officer, 'ZONE_A',
                DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 1 DAY), NULL,
-               UTC_TIMESTAMP(6), UTC_TIMESTAMP(6), NULL, NULL, NULL);
+               UTC_TIMESTAMP(6), UTC_TIMESTAMP(6),
+               IF(@status IN ('RESOLVED','CLOSED'), UTC_TIMESTAMP(6), NULL),
+               IF(@status = 'CLOSED', UTC_TIMESTAMP(6), NULL),
+               IF(@deleted = 1, UTC_TIMESTAMP(6), NULL));
             SELECT LAST_INSERT_ID();
             """;
         Add(command, "@ref", reference);
@@ -82,6 +90,11 @@ internal static class SqlTestData
         Add(command, "@fp", Fingerprint);
         Add(command, "@status", status);
         Add(command, "@officer", officerId is null ? DBNull.Value : officerId.Value);
+        Add(command, "@lat", latitude);
+        Add(command, "@lon", longitude);
+        Add(command, "@cat", categoryId);
+        Add(command, "@dept", departmentId);
+        Add(command, "@deleted", deleted ? 1 : 0);
         var id = await command.ExecuteScalarAsync(cancellationToken);
         var complaintId = Convert.ToInt64(id, CultureInfo.InvariantCulture);
 
