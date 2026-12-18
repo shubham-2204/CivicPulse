@@ -64,6 +64,7 @@ internal static class SqlTestData
         long categoryId = 1,
         long departmentId = 1,
         bool deleted = false,
+        string? fingerprint = null,
         CancellationToken cancellationToken = default)
     {
         await using var command = connection.CreateCommand();
@@ -87,7 +88,7 @@ internal static class SqlTestData
             """;
         Add(command, "@ref", reference);
         Add(command, "@reporter", reporterId);
-        Add(command, "@fp", Fingerprint);
+        Add(command, "@fp", fingerprint ?? Fingerprint);
         Add(command, "@status", status);
         Add(command, "@officer", officerId is null ? DBNull.Value : officerId.Value);
         Add(command, "@lat", latitude);

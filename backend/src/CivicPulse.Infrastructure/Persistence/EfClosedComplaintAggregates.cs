@@ -1,6 +1,7 @@
 using System.Data;
 using System.Globalization;
 using CivicPulse.Application.Administration;
+using CivicPulse.Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Infrastructure.Persistence;
@@ -25,6 +26,29 @@ public sealed class EfClosedComplaintAggregates : IClosedComplaintAggregates
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(officerId);
         return AverageCoreAsync(officerId, cancellationToken);
+    }
+
+    public async Task<double?> AverageClosureSecondsForReporterAsync(
+        long reporterId,
+        string reporterFingerprint,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(reporterId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
+
+        var rows = await _db.Complaints.AsNoTracking()
+            .Where(c => c.DeletedAt == null
+                && c.Status == ComplaintStatus.Closed
+                && c.ClosedAt != null
+                && (c.ReporterId == reporterId || c.ReporterFingerprint == reporterFingerprint))
+            .Select(c => new { c.CreatedAt, ClosedAt = c.ClosedAt!.Value })
+            .ToListAsync(cancellationToken);
+        if (rows.Count == 0)
+        {
+            return null;
+        }
+
+        return rows.Average(r => (r.ClosedAt - r.CreatedAt).TotalSeconds);
     }
 
     private async Task<double?> AverageCoreAsync(
