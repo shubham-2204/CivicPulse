@@ -15,8 +15,21 @@ public sealed class EfClosedComplaintAggregates : IClosedComplaintAggregates
         _db = db;
     }
 
-    public async Task<double?> AverageClosureSecondsAsync(
+    public Task<double?> AverageClosureSecondsAsync(
+        CancellationToken cancellationToken = default) =>
+        AverageCoreAsync(officerId: null, cancellationToken);
+
+    public Task<double?> AverageClosureSecondsForOfficerAsync(
+        long officerId,
         CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(officerId);
+        return AverageCoreAsync(officerId, cancellationToken);
+    }
+
+    private async Task<double?> AverageCoreAsync(
+        long? officerId,
+        CancellationToken cancellationToken)
     {
         var connection = _db.Database.GetDbConnection();
         var shouldClose = connection.State != ConnectionState.Open;
@@ -35,7 +48,13 @@ public sealed class EfClosedComplaintAggregates : IClosedComplaintAggregates
                 WHERE deleted_at IS NULL
                   AND status = 'CLOSED'
                   AND closed_at IS NOT NULL
+                  AND (@officerId IS NULL OR assigned_officer_id = @officerId)
                 """;
+            var officer = command.CreateParameter();
+            officer.ParameterName = "@officerId";
+            officer.Value = officerId is long id ? id : DBNull.Value;
+            command.Parameters.Add(officer);
+
             var scalar = await command.ExecuteScalarAsync(cancellationToken);
             if (scalar is null or DBNull)
             {
