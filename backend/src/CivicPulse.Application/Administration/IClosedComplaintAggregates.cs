@@ -14,4 +14,12 @@ public interface IClosedComplaintAggregates
     Task<double?> AverageClosureSecondsForOfficerAsync(
         long officerId,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Same average scoped to complaints owned by the citizen account or fingerprint.
+    /// </summary>
+    Task<double?> AverageClosureSecondsForReporterAsync(
+        long reporterId,
+        string reporterFingerprint,
+        CancellationToken cancellationToken = default);
 }

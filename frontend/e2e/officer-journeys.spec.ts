@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Phase 7 officer screens (IMP-145 to IMP-148).
+ * Phase 7 officer screens and journeys (IMP-145 to IMP-150).
  * Route stubs keep the SPA independent of demo seed.
  */
 
@@ -180,7 +180,7 @@ const jpeg = Buffer.from(
   'base64',
 );
 
-test.describe('Officer journeys OJ-01 to OJ-06', () => {
+test.describe('Officer journeys OJ-01 to OJ-07', () => {
   for (const language of ['en', 'hi'] as const) {
     const prefix = language === 'hi' ? '[hi] ' : '';
     const prefixRe = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -495,6 +495,64 @@ test.describe('Officer journeys OJ-01 to OJ-06', () => {
         'src',
         '/api/v1/complaints/31/evidence/3',
       );
+    });
+
+    test(`OJ-07 shared tools account community insights and sign-out (${language})`, async ({
+      page,
+    }) => {
+      await stubOfficer(page, language);
+      let signedIn = true;
+      await page.unroute('**/api/v1/session');
+      await page.route('**/api/v1/session', async (route) => {
+        const body = signedIn
+          ? sessionBody(language)
+          : {
+              ...(sessionBody(language) as Record<string, unknown>),
+              authenticated: false,
+              user: null,
+            };
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(body),
+        });
+      });
+      await page.route('**/api/v1/profile', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            displayName: 'Desk Officer',
+            email: 'desk.officer@example.com',
+            role: 'OFFICER',
+            memberSince: '2026-01-01T00:00:00Z',
+            dateOfBirth: null,
+            phone: null,
+            address: null,
+            city: null,
+            postalCode: null,
+            neighbourhood: null,
+            homeLatitude: null,
+            homeLongitude: null,
+            language,
+            theme: 'system',
+          }),
+        });
+      });
+      await page.route('**/api/v1/auth/logout', async (route) => {
+        signedIn = false;
+        await route.fulfill({ status: 204 });
+      });
+      await page.goto('/community');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Community');
+      await page.goto('/community/map');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Community map');
+      await page.goto('/insights');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Insights');
+      await page.goto('/account');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Account`);
+      await page.getByRole('button', { name: `${prefix}Sign out` }).click();
+      await expect(page).toHaveURL(/\/sign-in/);
     });
   }
 });
