@@ -91,24 +91,9 @@ public sealed class CommunityQuery
             area,
             cancellationToken);
 
-
-
         var card = cards[0];
 
-        var events = await _db.ComplaintEvents.AsNoTracking()
-            .Where(e => e.ComplaintId == complaint.Id)
-            .Where(e => e.EventCode != ComplaintEventCode.Deleted
-                && e.EventCode != ComplaintEventCode.Restored)
-            .OrderBy(e => e.CreatedAt)
-            .ThenBy(e => e.Id)
-            .ToListAsync(cancellationToken);
-
-        var timeline = events
-            .Select(e => new PublicTimelineItem(
-                ComplaintEventCodeLiteral.ToLiteral(e.EventCode),
-                ComplaintStatusLiteral.ToLiteral(e.ToStatus),
-                e.CreatedAt))
-            .ToArray();
+        var timeline = await PublicTimeline.LoadAsync(_db, complaint.Id, cancellationToken);
 
         var mine = card.Mine;
         var canOpenFullReport = role == UserRole.Administrator || mine;
