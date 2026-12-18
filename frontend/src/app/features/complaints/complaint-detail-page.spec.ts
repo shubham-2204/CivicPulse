@@ -77,6 +77,9 @@ const i18n = {
     zone: 'Zone',
     officer: 'Officer',
     reportedBy: 'Reported by',
+    reportedYou: 'You',
+    reportedAnonymous: 'Anonymous citizen',
+    reportedRegistered: 'Registered citizen',
     createdAt: 'Created',
     dueAt: 'Due',
     resolvedAt: 'Resolved',
@@ -225,6 +228,25 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     expect(text).toContain('Detail title here');
     expect(text).toContain('Large pothole');
     expect(text).toContain('Delete report');
+    expect(text).toContain('You');
+    http.verify();
+  });
+
+  it('shows Anonymous citizen to a non-owner viewer (IMP-149)', async () => {
+    const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/v1/complaints/1').flush({
+      ...detail,
+      anonymous: true,
+      reportedBy: 'ANONYMOUS',
+      actions: [],
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('Anonymous citizen');
+    expect(text).not.toContain('secret-reporter');
     http.verify();
   });
 
