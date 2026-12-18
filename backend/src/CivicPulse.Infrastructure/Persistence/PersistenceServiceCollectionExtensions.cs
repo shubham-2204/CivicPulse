@@ -1,3 +1,4 @@
+using CivicPulse.Application.Administration;
 using CivicPulse.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -42,6 +43,7 @@ public static class PersistenceServiceCollectionExtensions
         services.AddScoped<ITransactionRunner, EfTransactionRunner>();
         services.AddScoped<IComplaintRowLock, MySqlRowLock>();
         services.AddSingleton<IComplaintTextSearch, EfComplaintTextSearch>();
+        services.AddScoped<IClosedComplaintAggregates, EfClosedComplaintAggregates>();
 
         return services;
     }

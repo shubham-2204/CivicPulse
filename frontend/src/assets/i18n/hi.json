@@ -480,5 +480,43 @@
     "deleteSubmit": "[hi] Delete report",
     "restoreSubmit": "[hi] Restore report",
     "actionFailed": "[hi] We could not complete that action."
+  },
+  "adminReports": {
+    "title": "[hi] All reports",
+    "description": "[hi] Review any non-deleted complaint and open it for action.",
+    "empty": "[hi] No reports match these filters.",
+    "caption": "[hi] Administrator complaint queue",
+    "colReference": "[hi] Reference",
+    "colTitle": "[hi] Title",
+    "colCategory": "[hi] Category",
+    "colDepartment": "[hi] Department",
+    "colStatus": "[hi] Status",
+    "colOfficer": "[hi] Assigned officer",
+    "colDue": "[hi] Target date",
+    "loadFailed": "[hi] We could not load the complaint queue."
+  },
+  "officers": {
+    "title": "[hi] Officers",
+    "description": "[hi] Create officer accounts and enable or disable them.",
+    "empty": "[hi] No officers yet.",
+    "createTitle": "[hi] Create officer",
+    "create": "[hi] Create officer",
+    "enable": "[hi] Enable",
+    "disable": "[hi] Disable",
+    "enableNamed": "[hi] Enable {{name}}",
+    "disableNamed": "[hi] Disable {{name}}",
+    "enableTitle": "[hi] Enable this officer?",
+    "disableTitle": "[hi] Disable this officer?",
+    "enableBody": "[hi] The officer can sign in again after the account is enabled.",
+    "disableBody": "[hi] The officer will be signed out on the next request.",
+    "created": "[hi] Officer created",
+    "updated": "[hi] Officer updated",
+    "department": "[hi] Department",
+    "loadFailed": "[hi] We could not load officers.",
+    "actionFailed": "[hi] We could not complete that action.",
+    "errors": {
+      "displayName": "[hi] Enter a display name between 2 and 80 characters.",
+      "department": "[hi] Choose an enabled department."
+    }
   }
 }
