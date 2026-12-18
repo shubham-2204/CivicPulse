@@ -98,6 +98,18 @@ const i18n = {
     deleteExplain: 'd',
     deleteSubmit: 'Delete report',
     actionFailed: 'fail',
+    startTitle: 'Begin the repair',
+    startExplain: 's',
+    startPlan: 'Plan',
+    startSubmit: 'Start work',
+    progressTitle: 'Keep the citizen updated',
+    progressExplain: 'p',
+    progressNote: 'Update',
+    progressSubmit: 'Post update',
+    resolveTitle: 'Submit the repair',
+    resolveExplain: 'v',
+    resolveNote: 'Repair',
+    resolveSubmit: 'Send for verification',
   },
   dialogs: {
     deleteTitle: 'Delete?',
@@ -133,11 +145,19 @@ const i18n = {
       rejected: 'rejected',
     },
   },
-  timeline: { REPORTED: 'Reported' },
+  timeline: { REPORTED: 'Reported', CITIZEN_CONFIRMED: 'Citizen confirmed', REOPENED: 'Reopened' },
+  media: {
+    uploaderHint: 'PNG or JPEG',
+    chooseFile: 'Choose a file',
+    useCamera: 'Use camera',
+    replace: 'Replace',
+    remove: 'Remove',
+    original: 'Original',
+    viewerTitle: 'Photo',
+  },
   tags: { anonymous: 'Anonymous' },
   common: { loading: 'Loading', sending: 'Sending', notAvailable: 'n/a' },
   forms: { required: '(required)' },
-  media: { viewerTitle: 'Photo', original: 'Original' },
   ack: {
     title: 'Ack',
     body: 'Body',
@@ -205,6 +225,109 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     expect(text).toContain('Detail title here');
     expect(text).toContain('Large pothole');
     expect(text).toContain('Delete report');
+    http.verify();
+  });
+
+  it('shows Closed officer state with latest repair before and after (IMP-148)', async () => {
+    const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/v1/complaints/1').flush({
+      ...detail,
+      status: 'CLOSED',
+      closedAt: '2026-01-03T00:00:00Z',
+      actions: [],
+      evidence: [
+        ...detail.evidence,
+        {
+          id: 2,
+          purpose: 'REPAIR',
+          contentType: 'image/jpeg',
+          width: 64,
+          height: 64,
+          createdAt: '2026-01-02T00:00:00Z',
+          url: '/api/v1/complaints/1/evidence/2',
+        },
+        {
+          id: 3,
+          purpose: 'REPAIR',
+          contentType: 'image/jpeg',
+          width: 64,
+          height: 64,
+          createdAt: '2026-01-03T00:00:00Z',
+          url: '/api/v1/complaints/1/evidence/3',
+        },
+      ],
+      timeline: [
+        ...detail.timeline,
+        {
+          id: 2,
+          eventCode: 'CITIZEN_CONFIRMED',
+          toStatus: 'CLOSED',
+          note: 'Citizen confirmed the repair.',
+          noteKind: 'USER',
+          subjectName: null,
+          actorName: 'Citizen',
+          actorIsAnonymous: false,
+          createdAt: '2026-01-03T00:00:00Z',
+        },
+      ],
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Citizen confirmed the repair.');
+    expect(root.textContent).not.toContain('Begin the repair');
+    expect(root.textContent).not.toContain('Submit the repair');
+    const after = root.querySelector('.cp-ba__img') as HTMLImageElement;
+    expect(after.getAttribute('src')).toBe('/api/v1/complaints/1/evidence/3');
+    http.verify();
+  });
+
+  it('shows reopened in-progress officer panels with latest repair (IMP-148)', async () => {
+    const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/v1/complaints/1').flush({
+      ...detail,
+      status: 'IN_PROGRESS',
+      assignedOfficerName: 'Desk Officer',
+      actions: ['progress', 'resolve'],
+      evidence: [
+        ...detail.evidence,
+        {
+          id: 2,
+          purpose: 'REPAIR',
+          contentType: 'image/jpeg',
+          width: 64,
+          height: 64,
+          createdAt: '2026-01-02T00:00:00Z',
+          url: '/api/v1/complaints/1/evidence/2',
+        },
+      ],
+      timeline: [
+        ...detail.timeline,
+        {
+          id: 2,
+          eventCode: 'REOPENED',
+          toStatus: 'IN_PROGRESS',
+          note: 'Repair is incomplete near the gate.',
+          noteKind: 'USER',
+          subjectName: null,
+          actorName: 'Citizen',
+          actorIsAnonymous: false,
+          createdAt: '2026-01-03T00:00:00Z',
+        },
+      ],
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Keep the citizen updated');
+    expect(root.textContent).toContain('Submit the repair');
+    expect(root.textContent).toContain('Repair is incomplete near the gate.');
+    const after = root.querySelector('.cp-ba__img') as HTMLImageElement;
+    expect(after.getAttribute('src')).toBe('/api/v1/complaints/1/evidence/2');
     http.verify();
   });
 });
