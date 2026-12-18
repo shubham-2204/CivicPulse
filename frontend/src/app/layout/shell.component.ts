@@ -121,6 +121,26 @@ export class ShellComponent {
     return isNavItemCurrent(path, this.url());
   }
 
+  /** Split AF-06 in-page hashes so Angular can scroll to the Home sections. */
+  navLink(path: string | null): string {
+    if (!path) {
+      return '/';
+    }
+    const hash = path.indexOf('#');
+    if (hash < 0) {
+      return path;
+    }
+    return path.slice(0, hash) || '/';
+  }
+
+  navFragment(path: string | null): string | undefined {
+    if (!path) {
+      return undefined;
+    }
+    const hash = path.indexOf('#');
+    return hash < 0 ? undefined : path.slice(hash + 1);
+  }
+
   setLanguage(lang: AppLanguage): void {
     this.preferences.setLanguage(lang, { persistCookie: true });
     if (this.authenticated()) {

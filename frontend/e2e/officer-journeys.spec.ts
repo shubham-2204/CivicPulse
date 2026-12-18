@@ -577,8 +577,40 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Nearby feed`);
       await page.goto('/community/map');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Community map`);
+      await page.route('**/api/v1/insights', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            scope: 'ASSIGNED',
+            statusCounts: {
+              REPORTED: 0,
+              ASSIGNED: 1,
+              IN_PROGRESS: 0,
+              RESOLVED: 0,
+              CLOSED: 0,
+              REJECTED: 0,
+            },
+            overdueCount: 0,
+            zonesWithComplaints: 1,
+            averageHoursToClosure: null,
+            byCategory: [],
+            byZone: [],
+          }),
+        });
+      });
+      await page.route('**/api/v1/zones', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            zones: [],
+            other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+          }),
+        });
+      });
       await page.goto('/insights');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Insights');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Insights`);
       await page.goto('/account');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Account`);
       await page.getByRole('button', { name: `${prefix}Sign out` }).click();

@@ -169,7 +169,8 @@
             } @else {
               <a
                 class="cp-nav__item"
-                [routerLink]="item.path"
+                [routerLink]="navLink(item.path)"
+                [fragment]="navFragment(item.path)"
                 [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
               >
                 <cp-icon [name]="item.icon" size="md" />
@@ -244,7 +245,8 @@
               } @else {
                 <a
                   class="cp-nav__item"
-                  [routerLink]="item.path"
+                  [routerLink]="navLink(item.path)"
+                  [fragment]="navFragment(item.path)"
                   [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
                   (click)="closeDrawer()"
                 >

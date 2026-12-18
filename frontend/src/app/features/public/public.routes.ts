@@ -1,12 +1,13 @@
 import { Routes } from '@angular/router';
-import { ScreenPlaceholderComponent } from '../../shared/screen-placeholder.component';
+import { HomePageComponent } from './home-page.component';
+import { TrackPageComponent } from './track-page.component';
 
 export const PUBLIC_ROUTES: Routes = [
-  { path: '', component: ScreenPlaceholderComponent, data: { title: 'Home' } },
-  { path: 'track', component: ScreenPlaceholderComponent, data: { title: 'Track a report' } },
+  { path: '', component: HomePageComponent, data: { title: 'Home' } },
+  { path: 'track', component: TrackPageComponent, data: { title: 'Track a report' } },
   {
     path: 'track/:reference',
-    component: ScreenPlaceholderComponent,
+    component: TrackPageComponent,
     data: { title: 'Track a report' },
   },
 ];
