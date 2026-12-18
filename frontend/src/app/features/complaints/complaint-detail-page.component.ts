@@ -6,8 +6,9 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import type {
@@ -193,6 +194,10 @@ export class ComplaintDetailPageComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly format = inject(TimeFormat);
+  private readonly transloco = inject(TranslocoService);
+  private readonly activeLang = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
+  });
 
   readonly ack = signal<SubmissionAcknowledgement | null>(null);
   readonly detail = signal<ComplaintDetailView | null>(null);
@@ -201,6 +206,7 @@ export class ComplaintDetailPageComponent implements OnInit {
   readonly updated = signal(false);
 
   readonly factItems = computed((): CpDetailListItem[] => {
+    this.activeLang();
     const d = this.detail();
     if (!d) {
       return [];
@@ -215,7 +221,7 @@ export class ComplaintDetailPageComponent implements OnInit {
         value: d.assignedOfficerName,
         placeholderKey: 'common.notAvailable',
       },
-      { labelKey: 'detail.reportedBy', value: d.reportedBy },
+      { labelKey: 'detail.reportedBy', value: this.reportedByLabel(d.reportedBy) },
       { labelKey: 'detail.createdAt', value: this.format.formatDateTime(d.createdAt) },
       { labelKey: 'detail.dueAt', value: this.format.formatDateTime(d.dueAt) },
       {
@@ -290,6 +296,19 @@ export class ComplaintDetailPageComponent implements OnInit {
 
   asStatus(status: string): ComplaintStatus {
     return status as ComplaintStatus;
+  }
+
+  reportedByLabel(code: string): string {
+    if (code === 'YOU') {
+      return this.transloco.translate('detail.reportedYou');
+    }
+    if (code === 'ANONYMOUS') {
+      return this.transloco.translate('detail.reportedAnonymous');
+    }
+    if (code === 'REGISTERED') {
+      return this.transloco.translate('detail.reportedRegistered');
+    }
+    return code;
   }
 
   reload(): void {
