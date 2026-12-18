@@ -37,6 +37,7 @@ const i18n = {
     categories: { ROADS: 'Roads' },
   },
   common: { loading: 'Loading', noData: 'No data' },
+  status: { OVERDUE: 'Overdue' },
 };
 
 const dashboard = {
@@ -70,7 +71,24 @@ const dashboard = {
   departmentWorkload: [
     { department: { id: 1, code: 'ROADS', name: 'Roads' }, open: 4, overdue: 1, closed: 2 },
   ],
-  overdue: [],
+  overdue: [
+    {
+      id: 11,
+      reference: 'CP-DASH-2',
+      title: 'Past due pothole',
+      address: 'Street',
+      status: 'REPORTED',
+      overdue: true,
+      dueAt: '2026-01-01T00:00:00Z',
+      createdAt: '2025-12-01T00:00:00Z',
+      updatedAt: '2025-12-01T00:00:00Z',
+      category: { id: 1, code: 'ROADS', name: 'Roads' },
+      department: { id: 1, code: 'ROADS', name: 'Roads' },
+      zoneCode: 'ZONE_A',
+      anonymous: false,
+      assignedOfficerName: null,
+    },
+  ],
   overdueTotal: 2,
   byZone: [{ zoneCode: 'ZONE_A', count: 12 }],
   topServices: [{ category: { id: 1, code: 'ROADS', name: 'Roads' }, count: 12 }],
@@ -105,7 +123,9 @@ describe('AdminDashboardPageComponent (IMP-137)', () => {
     expect(root.textContent).toContain('12');
     expect(root.textContent).toContain('10.5');
     expect(root.textContent).toContain('Needs review');
-    expect(root.textContent).toContain('0 of 2');
+    expect(root.textContent).toContain('1 of 2');
+    expect(root.textContent).toContain('Past due pothole');
+    expect(root.textContent).toContain('Overdue');
     const linked = [...root.querySelectorAll('a.cp-kpi')];
     expect(linked).toHaveLength(3);
     expect(linked.some((el) => el.textContent?.includes('All complaints'))).toBe(true);

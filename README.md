@@ -55,8 +55,7 @@ as ready. Others are marked **Pending**.
    dotnet user-secrets set "Security:FingerprintKey" "<second key>" --project backend/src/CivicPulse.Api
    ```
 
-   **Pending** as a documented end-to-end walk-through until migrations and
-   demo seed exist (Phase 2+). User-secrets id is already on the Api project.
+   User-secrets id is already on the Api project.
 4. **Restore tools and frontend packages:**
 
    ```powershell
@@ -90,8 +89,10 @@ as ready. Others are marked **Pending**.
    | Development | Terminal 1: `dotnet watch run --project backend/src/CivicPulse.Api`. Terminal 2: `cd frontend; npm start` (port **4203**, SSL, proxy to 7080) | `https://localhost:4203` |
    | Integrated | `.\scripts\build.ps1` then `dotnet run --project backend/src/CivicPulse.Api` | `https://localhost:7080` |
 
-   Full demo sign-in after `Demo:Enabled=true` is **Pending** until demo seed
-   (later phase). Health check without the SPA: `GET /api/v1/health` →
+   Demo seed runs at start-up when `Demo:Enabled=true` in Development on
+   loopback. The seeder is covered by integration tests. A full browser
+   sign-in with a demo account remains **Pending** as a documented walk-through.
+   Health check without the SPA: `GET /api/v1/health` →
    `{"status":"UP"}` (**Verified** via integration tests).
 
 Ports **4200** and **4201** are reserved on this machine and must never be used

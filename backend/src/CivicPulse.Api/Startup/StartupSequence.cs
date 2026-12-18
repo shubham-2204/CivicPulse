@@ -8,12 +8,6 @@ namespace CivicPulse.Api.Startup;
 /// <summary>TRD §30.4 ordered start-up: secrets → options → migrate → bootstrap → demo → summary.</summary>
 public static class StartupSequence
 {
-    private static readonly Action<ILogger, Exception?> _logDemoDeferred =
-        LoggerMessage.Define(
-            LogLevel.Information,
-            new EventId(1, nameof(StartupSequence)),
-            "Demo mode is enabled; demo seed runs in a later phase.");
-
     private static readonly Action<ILogger, string, bool, bool, string, Exception?> _logSummary =
         LoggerMessage.Define<string, bool, bool, string>(
             LogLevel.Information,
@@ -56,7 +50,7 @@ public static class StartupSequence
             StringComparison.OrdinalIgnoreCase);
         if (demoEnabled)
         {
-            _logDemoDeferred(logger, null);
+            await SeedDemoData.RunAsync(app.Services, cancellationToken);
         }
 
         _logSummary(

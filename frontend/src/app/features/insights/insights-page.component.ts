@@ -12,6 +12,7 @@ import { ApiClient } from '../../core/api-client';
 import type { InsightsView } from '../../core/contracts/insights';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { downloadComplaintsCsv } from '../../core/csv-download';
 import { PreferenceService } from '../../core/preference.service';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -218,12 +219,7 @@ export class InsightsPageComponent implements OnInit {
     this.exportError.set(null);
     try {
       const blob = await firstValueFrom(this.api.exportComplaintsCsv());
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'civicpulse-reports.csv';
-      link.click();
-      URL.revokeObjectURL(url);
+      downloadComplaintsCsv(blob);
     } catch (error) {
       if (error instanceof ApiProblemError) {
         markProblemHandled(error);

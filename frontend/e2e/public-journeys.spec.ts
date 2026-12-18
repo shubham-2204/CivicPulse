@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Phase 8 public screens (IMP-159 to IMP-161): VJ-01, VJ-02, VJ-03 and Insights per role.
+ * Phase 8 public screens (IMP-159 to IMP-161, IMP-165): VJ-01, VJ-02, VJ-03 and Insights per role.
  * Route stubs keep the SPA independent of demo seed.
  */
 

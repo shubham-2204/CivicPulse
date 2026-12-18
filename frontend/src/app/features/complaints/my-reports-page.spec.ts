@@ -15,7 +15,8 @@ const i18n = {
     description: 'desc',
     counts: 'Counts',
     exportCsv: 'Export CSV',
-    exportLater: 'later',
+    exportFailed: 'export fail',
+    due: 'Target {{date}}',
     emptyActive: 'No active',
     emptyDeleted: 'No deleted',
     reportLink: 'Report',
@@ -144,6 +145,43 @@ describe('MyReportsPageComponent (IMP-126)', () => {
     expect(root.querySelector('.cp-reports__list')).toBeTruthy();
     expect(root.querySelector('.cp-reports__title')?.textContent).toContain('Pothole on main road');
     expect(root.textContent).toContain('CP-1');
+    expect(root.textContent).toContain('Target');
+    expect(root.textContent).toContain('Export CSV');
+    http.verify();
+  });
+
+  it('exports CSV with the current status and search filters', async () => {
+    const fixture = TestBed.createComponent(MyReportsPageComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http
+      .expectOne((r) => r.url.includes('/api/v1/me/complaints'))
+      .flush({
+        page: {
+          items: [],
+          page: 0,
+          pageSize: 10,
+          totalItems: 0,
+          totalPages: 0,
+        },
+        counts: {
+          REPORTED: 0,
+          ASSIGNED: 0,
+          IN_PROGRESS: 0,
+          RESOLVED: 0,
+          CLOSED: 0,
+          REJECTED: 0,
+        },
+      });
+    await fixture.whenStable();
+    fixture.componentInstance.status.set('REPORTED');
+    fixture.componentInstance.query.set('pothole');
+    const pending = fixture.componentInstance.exportCsv();
+    const csv = http.expectOne((r) => r.url.includes('/api/v1/exports/complaints.csv'));
+    expect(csv.request.params.get('status')).toBe('REPORTED');
+    expect(csv.request.params.get('q')).toBe('pothole');
+    csv.flush(new Blob(['reference'], { type: 'text/csv' }));
+    await pending;
     http.verify();
   });
 });
