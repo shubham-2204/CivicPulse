@@ -42,6 +42,7 @@ import { navigateAfterSuccessfulDelete } from './af01-post-delete-destination';
 import { BeforeAfterSliderComponent } from './before-after-slider.component';
 import { AdminActionPanelsComponent } from './admin-action-panels.component';
 import { CitizenActionPanelsComponent } from './citizen-action-panels.component';
+import { OfficerActionPanelsComponent } from './officer-action-panels.component';
 import { SubmissionAcknowledgementComponent } from './submission-acknowledgement.component';
 
 /** SCR-06 Complaint detail (IMP-127) with citizen panels (IMP-128). */
@@ -62,6 +63,7 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
     ImageThumbnailsComponent,
     BeforeAfterSliderComponent,
     AdminActionPanelsComponent,
+    OfficerActionPanelsComponent,
     CitizenActionPanelsComponent,
     CpLoadingIndicatorComponent,
     CpMessageBannerComponent,
@@ -137,6 +139,11 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
         <cp-admin-action-panels
           [complaintId]="d.id"
           [departmentId]="d.department.id"
+          [actions]="d.actions"
+          (refreshed)="onActionUpdated()"
+        />
+        <cp-officer-action-panels
+          [complaintId]="d.id"
           [actions]="d.actions"
           (refreshed)="onActionUpdated()"
         />

@@ -7,6 +7,7 @@ import type {
   OfficerListItem,
   OfficerListResult,
 } from './contracts/admin';
+import type { OfficerComplaintsPage, OfficerDashboardView } from './contracts/officer';
 import type { CatalogueView } from './contracts/catalogue';
 import type {
   ComplaintActionResult,
@@ -143,6 +144,40 @@ export class ApiClient {
 
   rejectComplaint(id: number, note: string): Observable<ComplaintActionResult> {
     return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/reject`, { note });
+  }
+
+  startComplaint(id: number, note: string): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/start`, { note });
+  }
+
+  progressComplaint(id: number, note: string): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/progress`, { note });
+  }
+
+  resolveComplaint(id: number, form: FormData): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/resolve`, form);
+  }
+
+  listOfficerComplaints(query: {
+    status?: string | null;
+    q?: string | null;
+    page?: number;
+  }): Observable<OfficerComplaintsPage> {
+    let params = new HttpParams();
+    if (query.status) {
+      params = params.set('status', query.status);
+    }
+    if (query.q) {
+      params = params.set('q', query.q);
+    }
+    if (query.page !== undefined && query.page !== null) {
+      params = params.set('page', String(query.page));
+    }
+    return this.http.get<OfficerComplaintsPage>(`${API_V1}/officer/complaints`, { params });
+  }
+
+  getOfficerDashboard(): Observable<OfficerDashboardView> {
+    return this.http.get<OfficerDashboardView>(`${API_V1}/officer/dashboard`);
   }
 
   listAdminComplaints(query: {
