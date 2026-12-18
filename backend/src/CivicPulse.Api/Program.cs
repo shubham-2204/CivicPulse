@@ -122,6 +122,7 @@ builder.Services.AddScoped<ListAllComplaints>();
 builder.Services.AddScoped<ListOfficers>();
 builder.Services.AddScoped<CreateOfficer>();
 builder.Services.AddScoped<SetOfficerEnabled>();
+builder.Services.AddScoped<GetAdminDashboard>();
 builder.Services.AddScoped<EnsureAnonymousAccount>();
 builder.Services.AddScoped<ReporterIdentity>();
 builder.Services.AddScoped<EvidenceService>();

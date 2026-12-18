@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import type { AdminComplaintsPage, OfficerListItem, OfficerListResult } from './contracts/admin';
 import type { CatalogueView } from './contracts/catalogue';
 import type {
   ComplaintActionResult,
@@ -122,6 +123,59 @@ export class ApiClient {
 
   restoreComplaint(id: number): Observable<ComplaintActionResult> {
     return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/restore`, {});
+  }
+
+  listAdminComplaints(query: {
+    status?: string | null;
+    q?: string | null;
+    categoryId?: number | null;
+    page?: number;
+  }): Observable<AdminComplaintsPage> {
+    let params = new HttpParams();
+    if (query.status) {
+      params = params.set('status', query.status);
+    }
+    if (query.q) {
+      params = params.set('q', query.q);
+    }
+    if (query.categoryId) {
+      params = params.set('categoryId', String(query.categoryId));
+    }
+    if (query.page !== undefined && query.page !== null) {
+      params = params.set('page', String(query.page));
+    }
+    return this.http.get<AdminComplaintsPage>(`${API_V1}/admin/complaints`, { params });
+  }
+
+  listOfficers(query?: {
+    departmentId?: number | null;
+    enabled?: boolean | null;
+  }): Observable<OfficerListResult> {
+    let params = new HttpParams();
+    if (query?.departmentId) {
+      params = params.set('departmentId', String(query.departmentId));
+    }
+    if (query?.enabled !== undefined && query?.enabled !== null) {
+      params = params.set('enabled', String(query.enabled));
+    }
+    return this.http.get<OfficerListResult>(`${API_V1}/admin/officers`, { params });
+  }
+
+  createOfficer(body: {
+    displayName: string;
+    email: string;
+    password: string;
+    departmentId: number;
+  }): Observable<OfficerListItem> {
+    return this.http.post<OfficerListItem>(`${API_V1}/admin/officers`, body);
+  }
+
+  enableOfficer(id: number): Observable<OfficerListItem> {
+    return this.http.post<OfficerListItem>(`${API_V1}/admin/officers/${id}/enable`, {});
+  }
+
+  disableOfficer(id: number): Observable<OfficerListItem> {
+    return this.http.post<OfficerListItem>(`${API_V1}/admin/officers/${id}/disable`, {});
   }
 
   searchAddresses(q: string): Observable<{

@@ -33,6 +33,7 @@ public sealed class EndpointInventoryTests
         ("POST", "api/v1/complaints/{id:long}/assign", "Administrator"),
         ("POST", "api/v1/complaints/{id:long}/reject", "Administrator"),
         ("GET", "api/v1/admin/complaints", "Administrator"),
+        ("GET", "api/v1/admin/dashboard", "Administrator"),
         ("GET", "api/v1/admin/officers", "Administrator"),
         ("POST", "api/v1/admin/officers", "Administrator"),
         ("POST", "api/v1/admin/officers/{id:long}/enable", "Administrator"),

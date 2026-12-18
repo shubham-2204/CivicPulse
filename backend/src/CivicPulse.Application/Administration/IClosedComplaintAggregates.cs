@@ -1,0 +1,10 @@
+namespace CivicPulse.Application.Administration;
+
+/// <summary>SQL aggregates over Closed, non-deleted complaints (TRD §17.4).</summary>
+public interface IClosedComplaintAggregates
+{
+    /// <summary>
+    /// <c>AVG(TIMESTAMPDIFF(SECOND, created_at, closed_at))</c>, or <c>null</c> when none.
+    /// </summary>
+    Task<double?> AverageClosureSecondsAsync(CancellationToken cancellationToken = default);
+}
