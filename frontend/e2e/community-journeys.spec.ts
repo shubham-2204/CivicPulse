@@ -162,8 +162,8 @@ async function stubCommunity(page: Page, role: 'CITIZEN' | 'OFFICER' = 'CITIZEN'
   });
 }
 
-test.describe('community journeys (IMP-156 to IMP-158)', () => {
-  test('area change updates the nearby feed request', async ({ page }) => {
+test.describe('community journeys (IMP-156 to IMP-158 / CJ-07)', () => {
+  test('CJ-07 area change updates the nearby feed request', async ({ page }) => {
     const violations = attachCspViolationListener(page);
     await stubCommunity(page);
     await page.goto('/community');
@@ -175,7 +175,9 @@ test.describe('community journeys (IMP-156 to IMP-158)', () => {
     expect(violations()).toEqual([]);
   });
 
-  test('card link opens the issue summary and support can be pressed once', async ({ page }) => {
+  test('CJ-07 card link opens the issue summary and support can be pressed once', async ({
+    page,
+  }) => {
     await stubCommunity(page);
     let supports = 0;
     await page.route('**/api/v1/community/issues/11', async (route) => {
