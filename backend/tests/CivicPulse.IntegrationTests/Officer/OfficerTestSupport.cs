@@ -89,9 +89,9 @@ internal static class OfficerTestSupport
         return body.RootElement.GetProperty("id").GetInt64();
     }
 
-    internal static async Task<long> SubmitAsync(HttpClient citizen, string title)
+    internal static async Task<long> SubmitAsync(HttpClient citizen, string title, bool anonymous = false)
     {
-        using var form = BuildSubmitForm(title);
+        using var form = BuildSubmitForm(title, anonymous);
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/complaints") { Content = form };
         using var response = await citizen.SendAsync(request, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
@@ -135,7 +135,7 @@ internal static class OfficerTestSupport
         Assert.Equal(code, doc.RootElement.GetProperty("code").GetString());
     }
 
-    internal static MultipartFormDataContent BuildSubmitForm(string title)
+    internal static MultipartFormDataContent BuildSubmitForm(string title, bool anonymous = false)
     {
         var form = new MultipartFormDataContent
         {
@@ -145,7 +145,7 @@ internal static class OfficerTestSupport
             { new StringContent("Near the main gate entrance"), "address" },
             { new StringContent("26.9124"), "latitude" },
             { new StringContent("75.7873"), "longitude" },
-            { new StringContent("false"), "anonymous" },
+            { new StringContent(anonymous ? "true" : "false"), "anonymous" },
         };
         var file = new ByteArrayContent(DrawJpeg());
         file.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
