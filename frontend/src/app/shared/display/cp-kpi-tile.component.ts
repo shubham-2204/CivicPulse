@@ -17,6 +17,7 @@ import type { ComplaintStatus } from '../labels/cp-status-chip.component';
             class="cp-kpi"
             [attr.data-status]="statusBorder()"
             [routerLink]="link"
+            [queryParams]="queryParams()"
             [attr.aria-label]="accessibleName()"
           >
             <span class="cp-kpi__stripe" aria-hidden="true"></span>
@@ -186,6 +187,7 @@ export class CpKpiTileComponent {
   readonly statusBorder = input<ComplaintStatus | null>(null);
   readonly href = input<string | null>(null);
   readonly routerLink = input<string | unknown[] | null>(null);
+  readonly queryParams = input<Record<string, string> | null>(null);
   readonly pressed = input(false);
   readonly pressedChange = output<boolean>();
 

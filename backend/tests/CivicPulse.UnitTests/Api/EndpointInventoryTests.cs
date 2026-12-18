@@ -67,6 +67,23 @@ public sealed class EndpointInventoryTests
     }
 
     [Fact]
+    [Trait("Req", "IMP-139")]
+    public void Inventory_HasNoAdministrationEventsReadPath()
+    {
+        foreach (var endpoint in DiscoverEndpoints())
+        {
+            Assert.DoesNotContain(
+                "administration",
+                endpoint.Template,
+                StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain(
+                "admin-event",
+                endpoint.Template,
+                StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    [Fact]
     [Trait("Req", "IMP-078")]
     public void EveryMappedEndpoint_HasExplicitAuthAttribute()
     {

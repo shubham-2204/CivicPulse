@@ -40,6 +40,7 @@ import {
 } from '../../shared/media/image-thumbnails.component';
 import { navigateAfterSuccessfulDelete } from './af01-post-delete-destination';
 import { BeforeAfterSliderComponent } from './before-after-slider.component';
+import { AdminActionPanelsComponent } from './admin-action-panels.component';
 import { CitizenActionPanelsComponent } from './citizen-action-panels.component';
 import { SubmissionAcknowledgementComponent } from './submission-acknowledgement.component';
 
@@ -60,6 +61,7 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
     CivicMapComponent,
     ImageThumbnailsComponent,
     BeforeAfterSliderComponent,
+    AdminActionPanelsComponent,
     CitizenActionPanelsComponent,
     CpLoadingIndicatorComponent,
     CpMessageBannerComponent,
@@ -70,6 +72,10 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
 
       @if (ack(); as acknowledgement) {
         <cp-submission-acknowledgement [data]="acknowledgement" />
+      }
+
+      @if (updated()) {
+        <cp-message-banner tone="success" bodyKey="detail.updated" />
       }
 
       @if (loading()) {
@@ -128,10 +134,16 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
           />
         </section>
 
+        <cp-admin-action-panels
+          [complaintId]="d.id"
+          [departmentId]="d.department.id"
+          [actions]="d.actions"
+          (refreshed)="onActionUpdated()"
+        />
         <cp-citizen-action-panels
           [complaintId]="d.id"
           [actions]="d.actions"
-          (refreshed)="reload()"
+          (refreshed)="onActionUpdated()"
           (deleted)="onDeleted()"
         />
       }
@@ -179,6 +191,7 @@ export class ComplaintDetailPageComponent implements OnInit {
   readonly detail = signal<ComplaintDetailView | null>(null);
   readonly loading = signal(true);
   readonly loadErrorKey = signal<string | null>(null);
+  readonly updated = signal(false);
 
   readonly factItems = computed((): CpDetailListItem[] => {
     const d = this.detail();
@@ -277,6 +290,11 @@ export class ComplaintDetailPageComponent implements OnInit {
     if (id) {
       void this.load(id);
     }
+  }
+
+  onActionUpdated(): void {
+    this.updated.set(true);
+    this.reload();
   }
 
   onDeleted(): void {
