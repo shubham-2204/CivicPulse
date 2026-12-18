@@ -130,6 +130,7 @@ const STATUS_KEYS = [
                 @if (item.overdue) {
                   <cp-overdue-badge />
                 }
+                <p>{{ format.formatDateTime(item.dueAt) }}</p>
               </a>
             </li>
           }

@@ -24,7 +24,7 @@ const i18n = {
     colDue: 'Due',
     loadFailed: 'fail',
   },
-  reports: { exportCsv: 'Export CSV', exportLater: 'later' },
+  reports: { exportCsv: 'Export CSV', exportFailed: 'export fail' },
   status: {
     REPORTED: 'Reported',
     ASSIGNED: 'Assigned',
@@ -66,6 +66,7 @@ const i18n = {
     firstPage: 'first',
     lastPage: 'last',
     notAvailable: 'n/a',
+    sending: 'Sending',
   },
   forms: { choose: 'Choose', clearSearch: 'Clear' },
   errors: {
@@ -149,6 +150,35 @@ describe('AdminReportsPageComponent (IMP-135)', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Queue item');
     expect(root.textContent).toContain('CP-ADM-1');
+    expect(root.textContent).toContain('Export CSV');
+    http.verify();
+  });
+
+  it('exports CSV with the current status, category and search filters', async () => {
+    const fixture = TestBed.createComponent(AdminReportsPageComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/catalogue').flush({ departments: [], categories: [] });
+    http
+      .expectOne((r) => r.url.includes('/api/v1/admin/complaints'))
+      .flush({
+        items: [],
+        page: 0,
+        pageSize: 10,
+        totalItems: 0,
+        totalPages: 0,
+      });
+    await fixture.whenStable();
+    fixture.componentInstance.status.set('REPORTED');
+    fixture.componentInstance.categoryId.set('1');
+    fixture.componentInstance.query.set('queue');
+    const pending = fixture.componentInstance.exportCsv();
+    const csv = http.expectOne((r) => r.url.includes('/api/v1/exports/complaints.csv'));
+    expect(csv.request.params.get('status')).toBe('REPORTED');
+    expect(csv.request.params.get('categoryId')).toBe('1');
+    expect(csv.request.params.get('q')).toBe('queue');
+    csv.flush(new Blob(['reference'], { type: 'text/csv' }));
+    await pending;
     http.verify();
   });
 });

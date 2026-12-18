@@ -133,4 +133,49 @@ describe('auth pages (IMP-119)', () => {
     expect(navigateByUrl).toHaveBeenCalledWith('/my-reports');
     http.verify();
   });
+
+  it('hides the demo sign-in box when session demo is absent', () => {
+    const fixture = TestBed.createComponent(SignInPageComponent);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.cp-auth-page__demo')).toBeNull();
+  });
+});
+
+describe('sign-in demo box (IMP-164)', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideTestTransloco(authI18n),
+        {
+          provide: SessionService,
+          useValue: {
+            limits: signal({
+              passwordMinLength: 10,
+              passwordMaxLength: 72,
+              passwordMaxUtf8Bytes: 72,
+            }),
+            demo: signal({
+              password: 'CivicPulse-Demo-2026',
+              accounts: [{ role: 'CITIZEN', email: 'citizen@demo.civicpulse.invalid' }],
+            }),
+            refresh: async () => ({ user: { landingPath: '/community' } }),
+          },
+        },
+      ],
+    });
+  });
+
+  it('shows the demo sign-in box only when demo mode is on', () => {
+    const fixture = TestBed.createComponent(SignInPageComponent);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.cp-auth-page__demo')).toBeTruthy();
+    expect(root.textContent).toContain('CivicPulse-Demo-2026');
+    expect(root.textContent).toContain('citizen@demo.civicpulse.invalid');
+  });
 });
