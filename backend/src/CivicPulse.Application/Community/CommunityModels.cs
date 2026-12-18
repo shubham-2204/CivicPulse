@@ -24,8 +24,6 @@ public sealed record CommunityListResult(
     CommunityArea Area,
     IReadOnlyList<CommunityCard> Items);
 
-public sealed record PublicTimelineItem(string EventCode, string Status, DateTime At);
-
 public sealed record CommunityIssueSummary(
     long ComplaintId,
     string Reference,
