@@ -24,7 +24,9 @@ import type {
   SimilarComplaintsView,
   SubmitComplaintResult,
 } from './contracts/complaints';
+import type { InsightsView } from './contracts/insights';
 import type { ProfileView, UpdateProfileBody } from './contracts/profile';
+import type { PublicStatisticsView, PublicTrackingView } from './contracts/public';
 import type { SessionView } from './contracts/session';
 
 const API_V1 = '/api/v1';
@@ -86,6 +88,24 @@ export class ApiClient {
 
   getCatalogue(): Observable<CatalogueView> {
     return this.http.get<CatalogueView>(`${API_V1}/catalogue`);
+  }
+
+  getPublicStatistics(): Observable<PublicStatisticsView> {
+    return this.http.get<PublicStatisticsView>(`${API_V1}/public/statistics`);
+  }
+
+  getPublicTracking(reference: string): Observable<PublicTrackingView> {
+    return this.http.get<PublicTrackingView>(
+      `${API_V1}/public/tracking/${encodeURIComponent(reference)}`,
+    );
+  }
+
+  getInsights(): Observable<InsightsView> {
+    return this.http.get<InsightsView>(`${API_V1}/insights`);
+  }
+
+  exportComplaintsCsv(): Observable<Blob> {
+    return this.http.get(`${API_V1}/exports/complaints.csv`, { responseType: 'blob' });
   }
 
   getProfile(): Observable<ProfileView> {
