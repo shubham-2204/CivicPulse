@@ -10,6 +10,12 @@ import type {
 import type { OfficerComplaintsPage, OfficerDashboardView } from './contracts/officer';
 import type { CatalogueView } from './contracts/catalogue';
 import type {
+  CommunityIssueSummaryView,
+  CommunityListView,
+  CommunitySupportResult,
+} from './contracts/community';
+import type { AddressSearchView, ZonesView } from './contracts/locations';
+import type {
   ComplaintActionResult,
   ComplaintDetailView,
   DeletedComplaintListItem,
@@ -22,6 +28,24 @@ import type { ProfileView, UpdateProfileBody } from './contracts/profile';
 import type { SessionView } from './contracts/session';
 
 const API_V1 = '/api/v1';
+
+function communityParams(query: {
+  lat?: string | null;
+  lon?: string | null;
+  radiusKm?: string | null;
+}): HttpParams {
+  let params = new HttpParams();
+  if (query.lat) {
+    params = params.set('lat', query.lat);
+  }
+  if (query.lon) {
+    params = params.set('lon', query.lon);
+  }
+  if (query.radiusKm) {
+    params = params.set('radiusKm', query.radiusKm);
+  }
+  return params;
+}
 
 /** Sole owner of API URL prefixes (TRD §7.3). */
 @Injectable({ providedIn: 'root' })
@@ -233,15 +257,41 @@ export class ApiClient {
     return this.http.post<OfficerListItem>(`${API_V1}/admin/officers/${id}/disable`, {});
   }
 
-  searchAddresses(q: string): Observable<{
-    items: { label: string; lat: number; lon: number; source: string }[];
-    externalAvailable: boolean;
-  }> {
+  searchAddresses(q: string): Observable<AddressSearchView> {
     const params = new HttpParams().set('q', q);
-    return this.http.get<{
-      items: { label: string; lat: number; lon: number; source: string }[];
-      externalAvailable: boolean;
-    }>(`${API_V1}/locations/search`, { params });
+    return this.http.get<AddressSearchView>(`${API_V1}/locations/search`, { params });
+  }
+
+  getZones(): Observable<ZonesView> {
+    return this.http.get<ZonesView>(`${API_V1}/zones`);
+  }
+
+  getCommunityMap(query: {
+    lat?: string | null;
+    lon?: string | null;
+    radiusKm?: string | null;
+  }): Observable<CommunityListView> {
+    return this.http.get<CommunityListView>(`${API_V1}/community/map`, {
+      params: communityParams(query),
+    });
+  }
+
+  getNearbyFeed(query: {
+    lat?: string | null;
+    lon?: string | null;
+    radiusKm?: string | null;
+  }): Observable<CommunityListView> {
+    return this.http.get<CommunityListView>(`${API_V1}/community/feed`, {
+      params: communityParams(query),
+    });
+  }
+
+  getCommunityIssue(id: number): Observable<CommunityIssueSummaryView> {
+    return this.http.get<CommunityIssueSummaryView>(`${API_V1}/community/issues/${id}`);
+  }
+
+  supportCommunityIssue(id: number): Observable<CommunitySupportResult> {
+    return this.http.post<CommunitySupportResult>(`${API_V1}/community/issues/${id}/support`, {});
   }
 
   url(path: string): string {
