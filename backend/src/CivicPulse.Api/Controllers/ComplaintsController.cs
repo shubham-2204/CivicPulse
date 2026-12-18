@@ -27,6 +27,9 @@ public sealed class ComplaintsController : ControllerBase
     private readonly RestoreComplaint _restore;
     private readonly AssignComplaint _assign;
     private readonly RejectComplaint _reject;
+    private readonly StartWorkComplaint _startWork;
+    private readonly PostProgressComplaint _postProgress;
+    private readonly ResolveComplaint _resolve;
     private readonly ICurrentUser _currentUser;
     private readonly IApplicationDbContext _db;
 
@@ -42,6 +45,9 @@ public sealed class ComplaintsController : ControllerBase
         RestoreComplaint restore,
         AssignComplaint assign,
         RejectComplaint reject,
+        StartWorkComplaint startWork,
+        PostProgressComplaint postProgress,
+        ResolveComplaint resolve,
         ICurrentUser currentUser,
         IApplicationDbContext db)
     {
@@ -56,6 +62,9 @@ public sealed class ComplaintsController : ControllerBase
         _restore = restore;
         _assign = assign;
         _reject = reject;
+        _startWork = startWork;
+        _postProgress = postProgress;
+        _resolve = resolve;
         _currentUser = currentUser;
         _db = db;
     }
@@ -233,6 +242,68 @@ public sealed class ComplaintsController : ControllerBase
         return Ok(result);
     }
 
+    [HttpPost("{id:long}/start")]
+    [Authorize(Policy = AuthPolicies.Officer)]
+    public async Task<IActionResult> Start(
+        long id,
+        [FromBody] NoteBody? body,
+        CancellationToken cancellationToken)
+    {
+        var result = await _startWork.ExecuteAsync(
+            id,
+            _currentUser.Id,
+            _currentUser.Role,
+            body?.Note,
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{id:long}/progress")]
+    [Authorize(Policy = AuthPolicies.Officer)]
+    public async Task<IActionResult> Progress(
+        long id,
+        [FromBody] NoteBody? body,
+        CancellationToken cancellationToken)
+    {
+        var result = await _postProgress.ExecuteAsync(
+            id,
+            _currentUser.Id,
+            _currentUser.Role,
+            body?.Note,
+            cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("{id:long}/resolve")]
+    [Authorize(Policy = AuthPolicies.Officer)]
+    [RequestSizeLimit(PhotoEndpointBodyLimitBytes)]
+    [RequestFormLimits(MultipartBodyLengthLimit = PhotoEndpointBodyLimitBytes)]
+    public async Task<IActionResult> Resolve(
+        long id,
+        [FromForm] ResolveComplaintForm form,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(form);
+
+        byte[] photoBytes = [];
+        if (form.Photo is { Length: > 0 })
+        {
+            await using var stream = form.Photo.OpenReadStream();
+            using var memory = new MemoryStream();
+            await stream.CopyToAsync(memory, cancellationToken);
+            photoBytes = memory.ToArray();
+        }
+
+        var result = await _resolve.ExecuteAsync(
+            id,
+            _currentUser.Id,
+            _currentUser.Role,
+            form.Note,
+            photoBytes,
+            cancellationToken);
+        return Ok(result);
+    }
+
     public sealed class AssignBody
     {
         public long? DepartmentId { get; set; }
@@ -266,6 +337,13 @@ public sealed class ComplaintsController : ControllerBase
     public sealed class NoteBody
     {
         public string? Note { get; set; }
+    }
+
+    public sealed class ResolveComplaintForm
+    {
+        public string? Note { get; set; }
+
+        public IFormFile? Photo { get; set; }
     }
 
     public sealed record SimilarResponse(IReadOnlyList<SimilarComplaintItem> Items);
