@@ -13,9 +13,11 @@ import { ApiClient } from '../../core/api-client';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import type { ComplaintListItem } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
+import { downloadComplaintsCsv } from '../../core/csv-download';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { TimeFormat } from '../../core/time-format';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpPaginationComponent } from '../../shared/display/cp-pagination.component';
 import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
@@ -47,6 +49,7 @@ const STATUS_KEYS = [
     RouterLink,
     TranslocoPipe,
     CpPageHeaderComponent,
+    CpButtonComponent,
     CpFilterBarComponent,
     CpPaginationComponent,
     CpStatusChipComponent,
@@ -60,13 +63,15 @@ const STATUS_KEYS = [
     <section class="cp-admin-reports">
       <cp-page-header titleKey="adminReports.title" descriptionKey="adminReports.description">
         <div pageActions>
-          <span class="cp-admin-reports__export-disabled" aria-disabled="true">
-            {{ 'reports.exportCsv' | transloco }}
-          </span>
-          <span class="cp-admin-reports__export-note">{{ 'reports.exportLater' | transloco }}</span>
+          <cp-button variant="secondary" [busy]="exporting()" (click)="exportCsv()">{{
+            'reports.exportCsv' | transloco
+          }}</cp-button>
         </div>
       </cp-page-header>
 
+      @if (exportError(); as err) {
+        <cp-message-banner tone="error" [bodyKey]="err" />
+      }
       @if (errorKey(); as err) {
         <cp-message-banner tone="error" [bodyKey]="err" />
       }
@@ -145,6 +150,7 @@ const STATUS_KEYS = [
                 @if (item.overdue) {
                   <cp-overdue-badge />
                 }
+                <p>{{ format.formatDateTime(item.dueAt) }}</p>
               </a>
             </li>
           }
@@ -167,16 +173,6 @@ const STATUS_KEYS = [
       display: flex;
       flex-direction: column;
       gap: var(--cp-space-4);
-    }
-    .cp-admin-reports__export-disabled {
-      color: var(--cp-color-text-muted);
-      text-decoration: underline;
-      cursor: not-allowed;
-    }
-    .cp-admin-reports__export-note {
-      margin-inline-start: var(--cp-space-2);
-      font-size: var(--cp-font-size-caption);
-      color: var(--cp-color-text-muted);
     }
     .cp-admin-reports__caption {
       position: absolute;
@@ -249,6 +245,8 @@ export class AdminReportsPageComponent implements OnInit {
   readonly totalPages = signal(1);
   readonly errorKey = signal<string | null>(null);
   readonly catalogue = signal<CatalogueView | null>(null);
+  readonly exporting = signal(false);
+  readonly exportError = signal<string | null>(null);
 
   readonly displayPage = computed(() => this.page() + 1);
 
@@ -304,6 +302,32 @@ export class AdminReportsPageComponent implements OnInit {
 
   onClear(): void {
     void this.writeQuery({ status: '', categoryId: '', q: '', page: 0 });
+  }
+
+  async exportCsv(): Promise<void> {
+    if (this.exporting()) {
+      return;
+    }
+    this.exporting.set(true);
+    this.exportError.set(null);
+    try {
+      const category = Number(this.categoryId());
+      const blob = await firstValueFrom(
+        this.api.exportComplaintsCsv({
+          status: this.status() || null,
+          q: this.query() || null,
+          categoryId: Number.isFinite(category) && category > 0 ? category : null,
+        }),
+      );
+      downloadComplaintsCsv(blob);
+    } catch (error) {
+      if (error instanceof ApiProblemError) {
+        markProblemHandled(error);
+      }
+      this.exportError.set('reports.exportFailed');
+    } finally {
+      this.exporting.set(false);
+    }
   }
 
   onPage(displayPage: number): void {

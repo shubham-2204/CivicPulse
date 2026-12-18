@@ -22,6 +22,7 @@ import {
   type CpBarListItem,
   type CpWorkloadItem,
 } from '../../shared/filters/cp-bar-list.component';
+import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 
 /** SCR-11 Administrator dashboard (IMP-137). AF-02: only matching status tiles are links. */
 @Component({
@@ -36,6 +37,7 @@ import {
     CpEmptyStateComponent,
     CpLoadingIndicatorComponent,
     CpMessageBannerComponent,
+    CpOverdueBadgeComponent,
   ],
   template: `
     <section class="cp-admin-dashboard">
@@ -130,6 +132,7 @@ import {
                       <span>{{ item.title }}</span>
                       <span>{{ categoryLabel(item.category.code) }}</span>
                       <span>{{ format.formatDateTime(item.dueAt) }}</span>
+                      <cp-overdue-badge />
                     </a>
                   </li>
                 }

@@ -16,6 +16,8 @@ import type {
   StatusCounts,
 } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
+import { downloadComplaintsCsv } from '../../core/csv-download';
+import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { TimeFormat } from '../../core/time-format';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -107,11 +109,13 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
         />
 
         <p class="cp-reports__export">
-          <span class="cp-reports__export-disabled" aria-disabled="true">
-            {{ 'reports.exportCsv' | transloco }}
-          </span>
-          <span class="cp-reports__export-note">{{ 'reports.exportLater' | transloco }}</span>
+          <cp-button variant="secondary" [busy]="exporting()" (click)="exportCsv()">{{
+            'reports.exportCsv' | transloco
+          }}</cp-button>
         </p>
+        @if (exportError(); as err) {
+          <cp-message-banner tone="error" [bodyKey]="err" />
+        }
       }
 
       @if (loading()) {
@@ -144,6 +148,9 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
                         }
                       </div>
                     </div>
+                    <p class="cp-reports__due">
+                      {{ 'reports.due' | transloco: { date: format.formatDateTime(item.dueAt) } }}
+                    </p>
                     <p class="cp-reports__updated">
                       {{
                         'reports.updated'
@@ -221,17 +228,9 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
     }
     .cp-reports__export {
       margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--cp-space-2);
-      align-items: baseline;
     }
-    .cp-reports__export-disabled {
-      color: var(--cp-color-text-muted);
-      text-decoration: underline;
-      cursor: not-allowed;
-    }
-    .cp-reports__export-note {
+    .cp-reports__due {
+      margin: 0;
       font-size: var(--cp-font-size-caption);
       color: var(--cp-color-text-muted);
     }
@@ -310,6 +309,8 @@ export class MyReportsPageComponent implements OnInit {
   readonly errorKey = signal<string | null>(null);
   readonly noticeKey = signal<string | null>(null);
   readonly restoringId = signal<number | null>(null);
+  readonly exporting = signal(false);
+  readonly exportError = signal<string | null>(null);
 
   readonly displayPage = computed(() => this.page() + 1);
 
@@ -338,6 +339,30 @@ export class MyReportsPageComponent implements OnInit {
 
   asStatus(status: string): ComplaintStatus {
     return status as ComplaintStatus;
+  }
+
+  async exportCsv(): Promise<void> {
+    if (this.exporting()) {
+      return;
+    }
+    this.exporting.set(true);
+    this.exportError.set(null);
+    try {
+      const blob = await firstValueFrom(
+        this.api.exportComplaintsCsv({
+          status: this.status() || null,
+          q: this.query() || null,
+        }),
+      );
+      downloadComplaintsCsv(blob);
+    } catch (error) {
+      if (error instanceof ApiProblemError) {
+        markProblemHandled(error);
+      }
+      this.exportError.set('reports.exportFailed');
+    } finally {
+      this.exporting.set(false);
+    }
   }
 
   onTab(id: string): void {

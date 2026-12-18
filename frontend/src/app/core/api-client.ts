@@ -104,8 +104,22 @@ export class ApiClient {
     return this.http.get<InsightsView>(`${API_V1}/insights`);
   }
 
-  exportComplaintsCsv(): Observable<Blob> {
-    return this.http.get(`${API_V1}/exports/complaints.csv`, { responseType: 'blob' });
+  exportComplaintsCsv(query?: {
+    status?: string | null;
+    q?: string | null;
+    categoryId?: string | number | null;
+  }): Observable<Blob> {
+    let params = new HttpParams();
+    if (query?.status) {
+      params = params.set('status', query.status);
+    }
+    if (query?.q) {
+      params = params.set('q', query.q);
+    }
+    if (query?.categoryId !== undefined && query.categoryId !== null && query.categoryId !== '') {
+      params = params.set('categoryId', String(query.categoryId));
+    }
+    return this.http.get(`${API_V1}/exports/complaints.csv`, { params, responseType: 'blob' });
   }
 
   getProfile(): Observable<ProfileView> {
