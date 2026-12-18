@@ -22,6 +22,7 @@ export type CpButtonSize = 'md' | 'sm';
       [disabled]="disabled() || busy()"
       [attr.aria-busy]="busy() ? true : null"
       [attr.aria-describedby]="disabledReasonId()"
+      [attr.aria-label]="ariaLabel()"
     >
       @if (busy()) {
         <cp-icon name="spinner" size="sm" />
@@ -122,4 +123,5 @@ export class CpButtonComponent {
   readonly icon = input<CpIconName | null>(null);
   readonly disabledReasonKey = input<string | null>(null);
   readonly disabledReasonId = input('cp-button-reason');
+  readonly ariaLabel = input<string | null>(null);
 }

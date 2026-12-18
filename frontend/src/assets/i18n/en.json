@@ -480,5 +480,43 @@
     "deleteSubmit": "Delete report",
     "restoreSubmit": "Restore report",
     "actionFailed": "We could not complete that action."
+  },
+  "adminReports": {
+    "title": "All reports",
+    "description": "Review any non-deleted complaint and open it for action.",
+    "empty": "No reports match these filters.",
+    "caption": "Administrator complaint queue",
+    "colReference": "Reference",
+    "colTitle": "Title",
+    "colCategory": "Category",
+    "colDepartment": "Department",
+    "colStatus": "Status",
+    "colOfficer": "Assigned officer",
+    "colDue": "Target date",
+    "loadFailed": "We could not load the complaint queue."
+  },
+  "officers": {
+    "title": "Officers",
+    "description": "Create officer accounts and enable or disable them.",
+    "empty": "No officers yet.",
+    "createTitle": "Create officer",
+    "create": "Create officer",
+    "enable": "Enable",
+    "disable": "Disable",
+    "enableNamed": "Enable {{name}}",
+    "disableNamed": "Disable {{name}}",
+    "enableTitle": "Enable this officer?",
+    "disableTitle": "Disable this officer?",
+    "enableBody": "The officer can sign in again after the account is enabled.",
+    "disableBody": "The officer will be signed out on the next request.",
+    "created": "Officer created",
+    "updated": "Officer updated",
+    "department": "Department",
+    "loadFailed": "We could not load officers.",
+    "actionFailed": "We could not complete that action.",
+    "errors": {
+      "displayName": "Enter a display name between 2 and 80 characters.",
+      "department": "Choose an enabled department."
+    }
   }
 }
