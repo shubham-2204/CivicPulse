@@ -304,7 +304,75 @@
     "pinRequired": "[hi] Choose a pin on the map, enter coordinates, or use your device location.",
     "invalidCoordinates": "[hi] Enter a valid latitude (−90 to 90) and longitude (−180 to 180).",
     "locationDenied": "[hi] Location permission was denied. Enter coordinates or pick a pin on the map.",
-    "locationUnavailable": "[hi] Device location is unavailable. Enter coordinates or pick a pin on the map."
+    "locationUnavailable": "[hi] Device location is unavailable. Enter coordinates or pick a pin on the map.",
+    "street": "[hi] Street",
+    "satellite": "[hi] Satellite",
+    "layer": "[hi] Map layer",
+    "tilesFailed": "[hi] Map tiles could not be loaded"
+  },
+  "community": {
+    "feedTitle": "[hi] Nearby feed",
+    "mapTitle": "[hi] Community map",
+    "description": "[hi] See what is being reported near an area.",
+    "mapAria": "[hi] Community map",
+    "empty": "[hi] Nothing has been reported in this area. Widen the area or report a new issue.",
+    "widen": "[hi] Widen the area",
+    "report": "[hi] Report an issue",
+    "capped": "[hi] Showing the first 200 issues.",
+    "loadFailed": "[hi] We could not load community issues.",
+    "supportFailed": "[hi] We could not record support for this issue.",
+    "selected": "[hi] {{n}} of {{m}} selected",
+    "markerName": "[hi] {{title}}, {{priority}} priority, {{status}}",
+    "area": {
+      "label": "[hi] Area",
+      "current": "[hi] Current area",
+      "home": "[hi] Home area",
+      "homeLabel": "[hi] Home area · {{km}} km",
+      "requestLabel": "[hi] Selected area · {{km}} km",
+      "city": "[hi] Whole city",
+      "change": "[hi] Change area",
+      "zone": "[hi] Zone",
+      "chooseZone": "[hi] Choose a zone",
+      "locality": "[hi] Locality search",
+      "radius": "[hi] Radius",
+      "radiusValue": "[hi] {{km}} km",
+      "clear": "[hi] Clear area",
+      "privacy": "[hi] Search text and the chosen location are sent to a mapping service. Map tiles come from external providers.",
+      "searchUnavailable": "[hi] Address search is temporarily unavailable."
+    },
+    "legend": {
+      "label": "[hi] Map legend",
+      "high": "[hi] High · 5+ citizens",
+      "medium": "[hi] Medium · 2–4 citizens",
+      "low": "[hi] Low · 1 citizen",
+      "closed": "[hi] Verified closed"
+    },
+    "card": {
+      "reporters": "[hi] Reporters",
+      "supporters": "[hi] Supporters",
+      "distance": "[hi] Distance",
+      "metres": "[hi] {{metres}} m"
+    },
+    "support": {
+      "action": "[hi] Support",
+      "supported": "[hi] Supported",
+      "named": "[hi] Support {{title}}",
+      "supportedNamed": "[hi] Supported {{title}}"
+    },
+    "issue": {
+      "back": "[hi] Back to community",
+      "timeline": "[hi] Public timeline",
+      "priorityHelp": "[hi] How priority works",
+      "priorityBody": "[hi] High: 5 or more citizens. Medium: 2 to 4. Low: 1. A Closed complaint is Low. Priority does not change status, order of work or deadlines.",
+      "category": "[hi] Category",
+      "zone": "[hi] Zone",
+      "location": "[hi] Location",
+      "citizens": "[hi] Citizens reporting",
+      "supporters": "[hi] Supporters",
+      "reported": "[hi] Reported",
+      "openFull": "[hi] Open full report",
+      "mapAria": "[hi] Issue location map"
+    }
   },
   "account": {
     "title": "[hi] Account",
