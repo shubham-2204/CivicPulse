@@ -543,10 +543,40 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
         signedIn = false;
         await route.fulfill({ status: 204 });
       });
+      await page.route('**/api/v1/zones', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            zones: [],
+            other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+          }),
+        });
+      });
+      await page.route('**/api/v1/community/feed**', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            area: { latitude: null, longitude: null, radiusKm: 5, source: 'CITY' },
+            items: [],
+          }),
+        });
+      });
+      await page.route('**/api/v1/community/map**', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            area: { latitude: null, longitude: null, radiusKm: 5, source: 'CITY' },
+            items: [],
+          }),
+        });
+      });
       await page.goto('/community');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Community');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Nearby feed`);
       await page.goto('/community/map');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Community map');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Community map`);
       await page.goto('/insights');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Insights');
       await page.goto('/account');
