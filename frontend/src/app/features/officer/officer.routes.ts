@@ -1,18 +1,17 @@
 import { Routes } from '@angular/router';
 import { roleGuard } from '../../core/guards/role.guard';
-import { ScreenPlaceholderComponent } from '../../shared/screen-placeholder.component';
+import { OfficerDashboardPageComponent } from './officer-dashboard-page.component';
+import { OfficerWorkPageComponent } from './officer-work-page.component';
 
 export const OFFICER_ROUTES: Routes = [
   {
     path: 'officer/dashboard',
     canActivate: [roleGuard('OFFICER')],
-    component: ScreenPlaceholderComponent,
-    data: { title: 'Officer dashboard' },
+    component: OfficerDashboardPageComponent,
   },
   {
     path: 'officer/work',
     canActivate: [roleGuard('OFFICER')],
-    component: ScreenPlaceholderComponent,
-    data: { title: 'My work' },
+    component: OfficerWorkPageComponent,
   },
 ];

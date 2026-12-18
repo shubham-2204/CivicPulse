@@ -492,7 +492,19 @@
     "rejectReason": "[hi] Reason",
     "rejectSubmit": "[hi] Reject with reason",
     "noEnabledOfficer": "[hi] No enabled officer is available for this department.",
-    "officersLink": "[hi] Officers"
+    "officersLink": "[hi] Officers",
+    "startTitle": "[hi] Begin the repair",
+    "startExplain": "[hi] Describe the work you will do.",
+    "startPlan": "[hi] Work plan",
+    "startSubmit": "[hi] Start work",
+    "progressTitle": "[hi] Keep the citizen updated",
+    "progressExplain": "[hi] Share a short update without changing the status.",
+    "progressNote": "[hi] Update",
+    "progressSubmit": "[hi] Post update",
+    "resolveTitle": "[hi] Submit the repair",
+    "resolveExplain": "[hi] Describe what was repaired and attach an after photograph.",
+    "resolveNote": "[hi] What was repaired",
+    "resolveSubmit": "[hi] Send for verification"
   },
   "adminDashboard": {
     "title": "[hi] Administrator dashboard",
@@ -555,5 +567,33 @@
       "displayName": "[hi] Enter a display name between 2 and 80 characters.",
       "department": "[hi] Choose an enabled department."
     }
+  },
+  "officerDashboard": {
+    "title": "[hi] Officer dashboard",
+    "description": "[hi] See your assigned work and what is late.",
+    "tileNew": "[hi] New assignments",
+    "tileInProgress": "[hi] In progress",
+    "tileAwaiting": "[hi] Awaiting citizen check",
+    "tileOverdue": "[hi] Past target",
+    "tileClosed": "[hi] Verified closed",
+    "tileAverage": "[hi] Average time to closure",
+    "hoursUnit": "[hi] hours",
+    "needsAttention": "[hi] Needs attention first",
+    "latest": "[hi] Latest assignments",
+    "emptyAttention": "[hi] No assigned reports are past the target time.",
+    "emptyLatest": "[hi] No assigned reports yet.",
+    "loadFailed": "[hi] We could not load the dashboard."
+  },
+  "officerWork": {
+    "title": "[hi] My work",
+    "description": "[hi] Open a report assigned to you to start or continue the repair.",
+    "empty": "[hi] Nothing is assigned to you.",
+    "caption": "[hi] Assigned complaint list",
+    "colReference": "[hi] Reference",
+    "colTitle": "[hi] Title",
+    "colCategory": "[hi] Category",
+    "colStatus": "[hi] Status",
+    "colDue": "[hi] Target date",
+    "loadFailed": "[hi] We could not load your assigned work."
   }
 }

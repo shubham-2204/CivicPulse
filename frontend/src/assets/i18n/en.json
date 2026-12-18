@@ -492,7 +492,19 @@
     "rejectReason": "Reason",
     "rejectSubmit": "Reject with reason",
     "noEnabledOfficer": "No enabled officer is available for this department.",
-    "officersLink": "Officers"
+    "officersLink": "Officers",
+    "startTitle": "Begin the repair",
+    "startExplain": "Describe the work you will do.",
+    "startPlan": "Work plan",
+    "startSubmit": "Start work",
+    "progressTitle": "Keep the citizen updated",
+    "progressExplain": "Share a short update without changing the status.",
+    "progressNote": "Update",
+    "progressSubmit": "Post update",
+    "resolveTitle": "Submit the repair",
+    "resolveExplain": "Describe what was repaired and attach an after photograph.",
+    "resolveNote": "What was repaired",
+    "resolveSubmit": "Send for verification"
   },
   "adminDashboard": {
     "title": "Administrator dashboard",
@@ -555,5 +567,33 @@
       "displayName": "Enter a display name between 2 and 80 characters.",
       "department": "Choose an enabled department."
     }
+  },
+  "officerDashboard": {
+    "title": "Officer dashboard",
+    "description": "See your assigned work and what is late.",
+    "tileNew": "New assignments",
+    "tileInProgress": "In progress",
+    "tileAwaiting": "Awaiting citizen check",
+    "tileOverdue": "Past target",
+    "tileClosed": "Verified closed",
+    "tileAverage": "Average time to closure",
+    "hoursUnit": "hours",
+    "needsAttention": "Needs attention first",
+    "latest": "Latest assignments",
+    "emptyAttention": "No assigned reports are past the target time.",
+    "emptyLatest": "No assigned reports yet.",
+    "loadFailed": "We could not load the dashboard."
+  },
+  "officerWork": {
+    "title": "My work",
+    "description": "Open a report assigned to you to start or continue the repair.",
+    "empty": "Nothing is assigned to you.",
+    "caption": "Assigned complaint list",
+    "colReference": "Reference",
+    "colTitle": "Title",
+    "colCategory": "Category",
+    "colStatus": "Status",
+    "colDue": "Target date",
+    "loadFailed": "We could not load your assigned work."
   }
 }
