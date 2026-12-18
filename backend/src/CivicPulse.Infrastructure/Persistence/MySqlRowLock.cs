@@ -61,8 +61,12 @@ public sealed class MySqlRowLock : IComplaintRowLock
         var value = await command.ExecuteScalarAsync(cancellationToken);
         if (value is null or DBNull)
         {
-            throw new NotFoundException(
-                asComplaint ? ErrorCodes.ReportNotFound : ErrorCodes.OfficerUnknown);
+            if (asComplaint)
+            {
+                throw new NotFoundException(ErrorCodes.ReportNotFound);
+            }
+
+            throw new ValidationException(ErrorCodes.OfficerUnknown);
         }
     }
 }

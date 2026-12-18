@@ -107,6 +107,54 @@ async function stubAdmin(page: Page, language: 'en' | 'hi' = 'en'): Promise<void
   });
 }
 
+const dashboardBody = {
+  tiles: {
+    all: 12,
+    awaitingReview: 3,
+    assignedOrInProgress: 4,
+    overdue: 2,
+    verifiedClosed: 3,
+    averageHoursToClosure: 10.5,
+    activeOfficers: 6,
+  },
+  awaitingReview: [queueItem],
+  departmentWorkload: [
+    { department: { id: 1, code: 'ROADS', name: 'Roads' }, open: 4, overdue: 1, closed: 2 },
+  ],
+  overdue: [{ ...queueItem, id: 23, title: 'Overdue item', overdue: true }],
+  overdueTotal: 2,
+  byZone: [{ zoneCode: 'ZONE_A', count: 12 }],
+  topServices: [{ category: { id: 1, code: 'ROADS', name: 'Roads' }, count: 12 }],
+};
+
+function adminDetail(status: string, actions: string[]): object {
+  return {
+    id: 21,
+    reference: 'CP-ADM-E2E',
+    title: 'Admin queue item',
+    address: 'Test address',
+    status,
+    overdue: false,
+    dueAt: '2026-01-02T00:00:00Z',
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+    category: { id: 1, code: 'ROADS', name: 'Roads' },
+    department: { id: 1, code: 'ROADS', name: 'Roads and Infrastructure' },
+    zoneCode: 'ZONE_A',
+    anonymous: true,
+    assignedOfficerName: status === 'ASSIGNED' ? 'Desk Officer' : null,
+    description: 'Administrator detail for assignment.',
+    latitude: 26.9124,
+    longitude: 75.7873,
+    reportedBy: 'ANONYMOUS',
+    resolvedAt: null,
+    closedAt: null,
+    evidence: [],
+    timeline: [],
+    actions,
+  };
+}
+
 test.describe('administrator journeys (IMP-135, IMP-136)', () => {
   test('SCR-12 filters and paging (en)', async ({ page }) => {
     await stubAdmin(page, 'en');
@@ -294,5 +342,223 @@ test.describe('administrator journeys (IMP-135, IMP-136)', () => {
         'This officer has active reports. Complete or reassign their work before disabling the account.',
       ),
     ).toBeVisible();
+  });
+});
+
+test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () => {
+  for (const language of ['en', 'hi'] as const) {
+    test(`AJ-01 dashboard figures equal API-39 (${language})`, async ({ page }) => {
+      await stubAdmin(page, language);
+      await page.route('**/api/v1/admin/dashboard', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(dashboardBody),
+        });
+      });
+      await page.goto('/admin/dashboard');
+      const prefix = language === 'hi' ? '[hi] ' : '';
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+        `${prefix}Administrator dashboard`,
+      );
+      await expect(page.getByText('12', { exact: true }).first()).toBeVisible();
+      await expect(page.getByText('10.5')).toBeVisible();
+      await expect(page.getByText('Admin queue item')).toBeVisible();
+      await expect(page.getByText(`${prefix}1 of 2`)).toBeVisible();
+      await page.getByRole('link', { name: `${prefix}All complaints, 12` }).click();
+      await expect(page).toHaveURL(/\/admin\/reports/);
+    });
+
+    test(`AJ-02 open a queue row on SCR-06 (${language})`, async ({ page }) => {
+      await stubAdmin(page, language);
+      await page.route('**/api/v1/admin/complaints**', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            items: [queueItem],
+            page: 0,
+            pageSize: 10,
+            totalItems: 1,
+            totalPages: 1,
+          }),
+        });
+      });
+      await page.route('**/api/v1/complaints/21', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(adminDetail('REPORTED', ['assign', 'reject'])),
+        });
+      });
+      await page.route('**/api/v1/admin/officers**', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            items: [
+              {
+                id: 5,
+                displayName: 'Desk Officer',
+                email: 'desk@example.com',
+                department: { id: 1, name: 'Roads' },
+                enabled: true,
+                createdAt: '2026-01-01T00:00:00Z',
+              },
+            ],
+          }),
+        });
+      });
+      await page.goto('/admin/reports');
+      await page
+        .locator('.cp-admin-reports__table')
+        .getByRole('link', { name: 'Admin queue item' })
+        .click();
+      await expect(page.getByText('Administrator detail for assignment.')).toBeVisible();
+      await expect(page.getByText('ANONYMOUS', { exact: true })).toBeVisible();
+    });
+
+    test(`AJ-03 assign a reported complaint (${language})`, async ({ page }) => {
+      await stubAdmin(page, language);
+      let assigned = false;
+      await page.route('**/api/v1/complaints/21', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(
+            assigned
+              ? adminDetail('ASSIGNED', ['reassign'])
+              : adminDetail('REPORTED', ['assign', 'reject']),
+          ),
+        });
+      });
+      await page.route('**/api/v1/admin/officers**', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            items: [
+              {
+                id: 5,
+                displayName: 'Desk Officer',
+                email: 'desk@example.com',
+                department: { id: 1, name: 'Roads' },
+                enabled: true,
+                createdAt: '2026-01-01T00:00:00Z',
+              },
+            ],
+          }),
+        });
+      });
+      await page.route('**/api/v1/complaints/21/assign', async (route) => {
+        assigned = true;
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ id: 21, status: 'ASSIGNED', updatedAt: '2026-01-02T00:00:00Z' }),
+        });
+      });
+      await page.goto('/complaints/21');
+      const prefix = language === 'hi' ? '[hi] ' : '';
+      await expect(
+        page.getByRole('heading', { name: `${prefix}Assign the right team` }),
+      ).toBeVisible();
+      await page.locator('#admin-assign-officer').selectOption('5');
+      await page.locator('#admin-assign-reason').fill('Please handle this report');
+      await page.getByRole('button', { name: `${prefix}Assign report` }).click();
+      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
+    });
+
+    test(`AJ-04 reject a reported complaint (${language})`, async ({ page }) => {
+      await stubAdmin(page, language);
+      let rejected = false;
+      await page.route('**/api/v1/complaints/21', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(
+            rejected ? adminDetail('REJECTED', []) : adminDetail('REPORTED', ['assign', 'reject']),
+          ),
+        });
+      });
+      await page.route('**/api/v1/admin/officers**', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            items: [
+              {
+                id: 5,
+                displayName: 'Desk Officer',
+                email: 'desk@example.com',
+                department: { id: 1, name: 'Roads' },
+                enabled: true,
+                createdAt: '2026-01-01T00:00:00Z',
+              },
+            ],
+          }),
+        });
+      });
+      await page.route('**/api/v1/complaints/21/reject', async (route) => {
+        rejected = true;
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ id: 21, status: 'REJECTED', updatedAt: '2026-01-02T00:00:00Z' }),
+        });
+      });
+      await page.goto('/complaints/21');
+      const prefix = language === 'hi' ? '[hi] ' : '';
+      await page.locator('#admin-reject-reason').fill('Outside municipal remit area');
+      await page.getByRole('button', { name: `${prefix}Reject with reason` }).click();
+      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
+    });
+
+    test(`AJ-04 reject and stale conflict (${language})`, async ({ page }) => {
+      await stubAdmin(page, language);
+      await page.route('**/api/v1/complaints/21', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(adminDetail('REPORTED', ['assign', 'reject'])),
+        });
+      });
+      await page.route('**/api/v1/admin/officers**', async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ items: [] }),
+        });
+      });
+      await page.route('**/api/v1/complaints/21/reject', async (route) => {
+        await route.fulfill({
+          status: 409,
+          contentType: 'application/problem+json',
+          body: JSON.stringify({
+            status: 409,
+            code: 'REJECT_STATUS_CONFLICT',
+            title: 'Conflict',
+          }),
+        });
+      });
+      await page.goto('/complaints/21');
+      const prefix = language === 'hi' ? '[hi] ' : '';
+      await page.locator('#admin-reject-reason').fill('Outside municipal remit area');
+      await page.getByRole('button', { name: `${prefix}Reject with reason` }).click();
+      await expect(page).toHaveURL(/\/error\/status-conflict/);
+    });
+  }
+
+  test('AJ-05 officers screen in Hindi', async ({ page }) => {
+    await stubAdmin(page, 'hi');
+    await page.route('**/api/v1/admin/officers**', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ items: [] }),
+      });
+    });
+    await page.goto('/admin/officers');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('[hi] Officers');
   });
 });

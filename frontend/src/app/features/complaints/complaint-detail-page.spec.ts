@@ -81,6 +81,7 @@ const i18n = {
     dueAt: 'Due',
     resolvedAt: 'Resolved',
     closedAt: 'Closed',
+    updated: 'Updated',
   },
   actions: {
     confirmTitle: 'Confirm',
