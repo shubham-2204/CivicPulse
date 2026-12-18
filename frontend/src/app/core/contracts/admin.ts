@@ -19,3 +19,40 @@ export interface OfficerListResult {
 }
 
 export type AdminComplaintsPage = PageResult<ComplaintListItem>;
+
+export interface AdminDashboardTiles {
+  all: number;
+  awaitingReview: number;
+  assignedOrInProgress: number;
+  overdue: number;
+  verifiedClosed: number;
+  averageHoursToClosure: number | null;
+  activeOfficers: number;
+}
+
+export interface DepartmentWorkloadItem {
+  department: { id: number; code: string; name: string };
+  open: number;
+  overdue: number;
+  closed: number;
+}
+
+export interface ZoneCountItem {
+  zoneCode: string;
+  count: number;
+}
+
+export interface TopServiceItem {
+  category: { id: number; code: string; name: string };
+  count: number;
+}
+
+export interface AdminDashboardView {
+  tiles: AdminDashboardTiles;
+  awaitingReview: ComplaintListItem[];
+  departmentWorkload: DepartmentWorkloadItem[];
+  overdue: ComplaintListItem[];
+  overdueTotal: number;
+  byZone: ZoneCountItem[];
+  topServices: TopServiceItem[];
+}

@@ -1,7 +1,12 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import type { AdminComplaintsPage, OfficerListItem, OfficerListResult } from './contracts/admin';
+import type {
+  AdminComplaintsPage,
+  AdminDashboardView,
+  OfficerListItem,
+  OfficerListResult,
+} from './contracts/admin';
 import type { CatalogueView } from './contracts/catalogue';
 import type {
   ComplaintActionResult,
@@ -123,6 +128,21 @@ export class ApiClient {
 
   restoreComplaint(id: number): Observable<ComplaintActionResult> {
     return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/restore`, {});
+  }
+
+  getAdminDashboard(): Observable<AdminDashboardView> {
+    return this.http.get<AdminDashboardView>(`${API_V1}/admin/dashboard`);
+  }
+
+  assignComplaint(
+    id: number,
+    body: { departmentId: number; officerId: number; note: string },
+  ): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/assign`, body);
+  }
+
+  rejectComplaint(id: number, note: string): Observable<ComplaintActionResult> {
+    return this.http.post<ComplaintActionResult>(`${API_V1}/complaints/${id}/reject`, { note });
   }
 
   listAdminComplaints(query: {
