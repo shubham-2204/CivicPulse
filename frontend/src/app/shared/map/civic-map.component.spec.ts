@@ -1,6 +1,7 @@
-import { signal } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SessionService } from '../../core/session.service';
+import { provideTestTransloco } from '../../testing/transloco-testing';
 import { CivicMapComponent } from './civic-map.component';
 import { setLeafletLoaderForTests, type LeafletModule } from './leaflet-loader';
 
@@ -30,6 +31,7 @@ describe('CivicMapComponent (IMP-120)', () => {
     const stub = {
       map: vi.fn(() => map),
       tileLayer: vi.fn(() => ({
+        on: vi.fn(),
         addTo: (target: unknown) => {
           added.push(target);
           return {};
@@ -43,6 +45,15 @@ describe('CivicMapComponent (IMP-120)', () => {
     TestBed.configureTestingModule({
       imports: [CivicMapComponent],
       providers: [
+        provideZonelessChangeDetection(),
+        provideTestTransloco({
+          map: {
+            street: 'Street',
+            satellite: 'Satellite',
+            layer: 'Map layer',
+            tilesFailed: 'fail',
+          },
+        }),
         {
           provide: SessionService,
           useValue: {

@@ -304,7 +304,75 @@
     "pinRequired": "Choose a pin on the map, enter coordinates, or use your device location.",
     "invalidCoordinates": "Enter a valid latitude (−90 to 90) and longitude (−180 to 180).",
     "locationDenied": "Location permission was denied. Enter coordinates or pick a pin on the map.",
-    "locationUnavailable": "Device location is unavailable. Enter coordinates or pick a pin on the map."
+    "locationUnavailable": "Device location is unavailable. Enter coordinates or pick a pin on the map.",
+    "street": "Street",
+    "satellite": "Satellite",
+    "layer": "Map layer",
+    "tilesFailed": "Map tiles could not be loaded"
+  },
+  "community": {
+    "feedTitle": "Nearby feed",
+    "mapTitle": "Community map",
+    "description": "See what is being reported near an area.",
+    "mapAria": "Community map",
+    "empty": "Nothing has been reported in this area. Widen the area or report a new issue.",
+    "widen": "Widen the area",
+    "report": "Report an issue",
+    "capped": "Showing the first 200 issues.",
+    "loadFailed": "We could not load community issues.",
+    "supportFailed": "We could not record support for this issue.",
+    "selected": "{{n}} of {{m}} selected",
+    "markerName": "{{title}}, {{priority}} priority, {{status}}",
+    "area": {
+      "label": "Area",
+      "current": "Current area",
+      "home": "Home area",
+      "homeLabel": "Home area · {{km}} km",
+      "requestLabel": "Selected area · {{km}} km",
+      "city": "Whole city",
+      "change": "Change area",
+      "zone": "Zone",
+      "chooseZone": "Choose a zone",
+      "locality": "Locality search",
+      "radius": "Radius",
+      "radiusValue": "{{km}} km",
+      "clear": "Clear area",
+      "privacy": "Search text and the chosen location are sent to a mapping service. Map tiles come from external providers.",
+      "searchUnavailable": "Address search is temporarily unavailable."
+    },
+    "legend": {
+      "label": "Map legend",
+      "high": "High · 5+ citizens",
+      "medium": "Medium · 2–4 citizens",
+      "low": "Low · 1 citizen",
+      "closed": "Verified closed"
+    },
+    "card": {
+      "reporters": "Reporters",
+      "supporters": "Supporters",
+      "distance": "Distance",
+      "metres": "{{metres}} m"
+    },
+    "support": {
+      "action": "Support",
+      "supported": "Supported",
+      "named": "Support {{title}}",
+      "supportedNamed": "Supported {{title}}"
+    },
+    "issue": {
+      "back": "Back to community",
+      "timeline": "Public timeline",
+      "priorityHelp": "How priority works",
+      "priorityBody": "High: 5 or more citizens. Medium: 2 to 4. Low: 1. A Closed complaint is Low. Priority does not change status, order of work or deadlines.",
+      "category": "Category",
+      "zone": "Zone",
+      "location": "Location",
+      "citizens": "Citizens reporting",
+      "supporters": "Supporters",
+      "reported": "Reported",
+      "openFull": "Open full report",
+      "mapAria": "Issue location map"
+    }
   },
   "account": {
     "title": "Account",
