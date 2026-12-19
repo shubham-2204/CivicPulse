@@ -38,7 +38,7 @@ const STATUS_KEYS = [
   'REJECTED',
 ] as const;
 
-/** SCR-15 My work (IMP-145). PD-01 query syntax is provisional (AF-07). */
+/** SCR-15 My work (IMP-145). PD-01 query syntax decided by OD-5 (AF-07). */
 @Component({
   selector: 'cp-officer-work-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

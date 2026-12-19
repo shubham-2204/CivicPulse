@@ -1,8 +1,8 @@
 using System.Net.Mail;
 using System.Text;
-using System.Text.Json;
 using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Locations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -207,111 +207,23 @@ public static class RemainingOptionsStartupValidator
         var filePath = configuration["Locations:FilePath"];
         if (string.IsNullOrWhiteSpace(filePath))
         {
-            // OI-05: gazetteer may be absent during API-only development.
+            // Development without a gazetteer: every pin resolves to OTHER.
             return;
         }
 
-        if (!File.Exists(filePath))
+        var document = JsonGazetteer.Read(GazetteerFilePath.Resolve(filePath));
+        if (document is null)
         {
             problems.Add("Configuration setting 'Locations:FilePath' is missing or invalid.");
             return;
         }
 
-        try
+        if (!GazetteerValidator.TryValidate(document, out var reason))
         {
-            using var stream = File.OpenRead(filePath);
-            using var document = JsonDocument.Parse(stream);
-            if (!TryValidateGazetteer(document.RootElement))
-            {
-                problems.Add("Configuration setting 'Locations:FilePath' is missing or invalid.");
-            }
+            problems.Add(
+                "Configuration setting 'Locations:FilePath' is missing or invalid."
+                + (reason is null ? string.Empty : " " + reason));
         }
-        catch (Exception)
-        {
-            problems.Add("Configuration setting 'Locations:FilePath' is missing or invalid.");
-        }
-    }
-
-    private static bool TryValidateGazetteer(JsonElement root)
-    {
-        if (root.ValueKind != JsonValueKind.Object
-            || !root.TryGetProperty("zones", out var zones)
-            || !root.TryGetProperty("localities", out var localities)
-            || zones.ValueKind != JsonValueKind.Array
-            || localities.ValueKind != JsonValueKind.Array)
-        {
-            return false;
-        }
-
-        var zoneCodes = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var zone in zones.EnumerateArray())
-        {
-            if (!TryReadUniqueCode(zone, zoneCodes))
-            {
-                return false;
-            }
-        }
-
-        var localityCodes = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var locality in localities.EnumerateArray())
-        {
-            if (!TryValidateLocality(locality, zoneCodes, localityCodes))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static bool TryReadUniqueCode(JsonElement element, HashSet<string> codes)
-    {
-        if (!element.TryGetProperty("code", out var codeElement)
-            || codeElement.ValueKind != JsonValueKind.String
-            || string.IsNullOrWhiteSpace(codeElement.GetString()))
-        {
-            return false;
-        }
-
-        return codes.Add(codeElement.GetString()!);
-    }
-
-    private static bool TryValidateLocality(
-        JsonElement locality,
-        HashSet<string> zoneCodes,
-        HashSet<string> localityCodes)
-    {
-        if (!TryReadUniqueCode(locality, localityCodes))
-        {
-            return false;
-        }
-
-        if (!locality.TryGetProperty("zoneCode", out var zoneCodeElement)
-            || zoneCodeElement.ValueKind != JsonValueKind.String
-            || !zoneCodes.Contains(zoneCodeElement.GetString() ?? string.Empty))
-        {
-            return false;
-        }
-
-        if (!locality.TryGetProperty("nameEn", out var nameEn)
-            || nameEn.ValueKind != JsonValueKind.String
-            || string.IsNullOrWhiteSpace(nameEn.GetString()))
-        {
-            return false;
-        }
-
-        return TryReadFiniteCoordinate(locality, "latitude")
-            && TryReadFiniteCoordinate(locality, "longitude");
-    }
-
-    private static bool TryReadFiniteCoordinate(JsonElement element, string name)
-    {
-        if (!element.TryGetProperty(name, out var value) || !value.TryGetDouble(out var number))
-        {
-            return false;
-        }
-
-        return double.IsFinite(number);
     }
 
     private static void CollectDemoProblems(

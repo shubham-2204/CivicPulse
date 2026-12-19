@@ -3,6 +3,7 @@ using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.Timeouts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
@@ -15,6 +16,7 @@ namespace CivicPulse.Api.Controllers;
 public sealed class ComplaintsController : ControllerBase
 {
     private const long PhotoEndpointBodyLimitBytes = 6L * 1024 * 1024;
+    private const int PhotoEndpointTimeoutMilliseconds = 30_000;
 
     private readonly FindSimilarComplaints _findSimilar;
     private readonly SubmitComplaint _submit;
@@ -116,7 +118,8 @@ public sealed class ComplaintsController : ControllerBase
     [HttpPost]
     [Authorize(Policy = AuthPolicies.Citizen)]
     [RequestSizeLimit(PhotoEndpointBodyLimitBytes)]
-    [RequestFormLimits(MultipartBodyLengthLimit = PhotoEndpointBodyLimitBytes)]
+    [RequestFormLimits(MultipartBodyLengthLimit = PhotoEndpointBodyLimitBytes, ValueCountLimit = 12)]
+    [RequestTimeout(PhotoEndpointTimeoutMilliseconds)]
     public async Task<IActionResult> Submit(
         [FromForm] SubmitComplaintForm form,
         CancellationToken cancellationToken)
@@ -277,7 +280,8 @@ public sealed class ComplaintsController : ControllerBase
     [HttpPost("{id:long}/resolve")]
     [Authorize(Policy = AuthPolicies.Officer)]
     [RequestSizeLimit(PhotoEndpointBodyLimitBytes)]
-    [RequestFormLimits(MultipartBodyLengthLimit = PhotoEndpointBodyLimitBytes)]
+    [RequestFormLimits(MultipartBodyLengthLimit = PhotoEndpointBodyLimitBytes, ValueCountLimit = 12)]
+    [RequestTimeout(PhotoEndpointTimeoutMilliseconds)]
     public async Task<IActionResult> Resolve(
         long id,
         [FromForm] ResolveComplaintForm form,

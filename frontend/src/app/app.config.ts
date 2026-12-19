@@ -54,6 +54,8 @@ export const appConfig: ApplicationConfig = {
         prodMode: !isDevMode(),
         missingHandler: {
           logMissingKey: isDevMode(),
+          useFallbackTranslation: true,
+          allowEmpty: false,
         },
       },
       loader: CivicPulseTranslocoLoader,

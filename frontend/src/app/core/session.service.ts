@@ -12,7 +12,10 @@ export class SessionService {
   private readonly cookieProbe = inject(CookieProbe);
 
   private readonly session = signal<SessionView | null>(null);
+  private readonly settled = signal(false);
 
+  /** True once the first session lookup has finished, whether it succeeded or failed. */
+  readonly resolved = this.settled.asReadonly();
   readonly authenticated = computed(() => this.session()?.authenticated === true);
   readonly sessionExpired = computed(() => this.session()?.sessionExpired === true);
   readonly user = computed<SessionUserView | null>(() => this.session()?.user ?? null);
@@ -23,11 +26,15 @@ export class SessionService {
   readonly landingPath = computed(() => this.session()?.user?.landingPath ?? '/');
 
   async refresh(): Promise<SessionView> {
-    const view = await firstValueFrom(this.api.getSession());
-    this.session.set(view);
-    this.cookieProbe.probe();
-    this.applyPreferences(view);
-    return view;
+    try {
+      const view = await firstValueFrom(this.api.getSession());
+      this.session.set(view);
+      this.cookieProbe.probe();
+      this.applyPreferences(view);
+      return view;
+    } finally {
+      this.settled.set(true);
+    }
   }
 
   clear(): void {

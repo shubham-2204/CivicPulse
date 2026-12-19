@@ -25,18 +25,18 @@ const en = {
 
 const hi = {
   status: {
-    OVERDUE: '[hi] Overdue',
+    OVERDUE: 'समयावधि पार',
     chip: {
-      REPORTED: '[hi] Awaiting review',
-      ASSIGNED: '[hi] Assigned',
-      IN_PROGRESS: '[hi] In progress',
-      RESOLVED: '[hi] Ready to verify',
-      CLOSED: '[hi] Verified closed',
-      REJECTED: '[hi] Rejected',
+      REPORTED: 'समीक्षा की प्रतीक्षा',
+      ASSIGNED: 'सौंपा गया',
+      IN_PROGRESS: 'कार्य प्रगति पर',
+      RESOLVED: 'पुष्टि के लिए तैयार',
+      CLOSED: 'सत्यापित व बंद',
+      REJECTED: 'अस्वीकृत',
     },
   },
-  priority: { HIGH: '[hi] High', MEDIUM: '[hi] Medium', LOW: '[hi] Low' },
-  tags: { anonymous: '[hi] Anonymous' },
+  priority: { HIGH: 'उच्च', MEDIUM: 'मध्यम', LOW: 'कम' },
+  tags: { anonymous: 'गुमनाम' },
 };
 
 const statuses: ComplaintStatus[] = [

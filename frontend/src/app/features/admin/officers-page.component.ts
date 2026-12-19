@@ -13,6 +13,7 @@ import { ApiClient } from '../../core/api-client';
 import type { OfficerListItem } from '../../core/contracts/admin';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import { ApiProblemError } from '../../core/contracts/problem';
+import { ErrorMapper } from '../../core/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -271,6 +272,7 @@ function officerNameValidator() {
 export class OfficersPageComponent implements OnInit {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
+  private readonly errors = inject(ErrorMapper);
 
   readonly loading = signal(true);
   readonly creating = signal(false);
@@ -334,7 +336,7 @@ export class OfficersPageComponent implements OnInit {
     if (raw === 'PASSWORD_RULE') {
       return null;
     }
-    return raw;
+    return this.errors.fieldMessage(raw);
   }
 
   serverErrorKey(field: string): string | null {

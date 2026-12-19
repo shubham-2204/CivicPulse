@@ -10,7 +10,7 @@ const STEPS: { id: WizardStepId; labelKey: string }[] = [
   { id: 'privacy', labelKey: 'report.steps.privacy' },
 ];
 
-/** C-29 four-step report indicator — markers are not links (AF-03 provisional). */
+/** C-29 four-step report indicator — markers are not links (AF-03, OD-4). */
 @Component({
   selector: 'cp-wizard-stepper',
   changeDetection: ChangeDetectionStrategy.OnPush,

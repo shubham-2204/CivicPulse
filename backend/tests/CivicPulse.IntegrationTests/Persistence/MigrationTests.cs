@@ -1,5 +1,6 @@
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CivicPulse.IntegrationTests.Persistence;
@@ -21,7 +22,7 @@ public sealed class MigrationTests
     [Trait("Req", "VC-08")]
     public async Task Initial_migration_applies_seed_and_second_migrate_is_noop()
     {
-        await using var provider = _fixture.CreateProvider();
+        await using var provider = _fixture.CreateMigrationProvider();
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
         var cancellation = TestContext.Current.CancellationToken;
@@ -71,10 +72,23 @@ public sealed class MigrationTests
 
     [Fact]
     [Trait("Req", "IMP-060")]
-    public async Task Startup_migration_applies_on_non_testing_environment()
+    [Trait("Req", "DBO-06")]
+    public async Task Startup_migration_applies_using_migration_connection_on_non_testing_environment()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
-        await using var provider = _fixture.CreateProvider();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:Default"] = _fixture.ConnectionString,
+                ["ConnectionStrings:Migration"] = _fixture.MigrationConnectionString,
+            })
+            .Build();
+
+        await using var provider = new ServiceCollection()
+            .AddSingleton<IConfiguration>(configuration)
+            .AddLogging()
+            .AddCivicPulsePersistence()
+            .BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
         var cancellation = TestContext.Current.CancellationToken;
@@ -84,14 +98,14 @@ public sealed class MigrationTests
         Assert.Equal(9, await db.Departments.AsNoTracking().CountAsync(cancellation));
         Assert.Equal(16, await db.Categories.AsNoTracking().CountAsync(cancellation));
 
-        await StartupMigration.ApplyAsync(provider, "Development", cancellation);
-        Assert.Empty(await db.Database.GetPendingMigrationsAsync(cancellation));
-        Assert.Equal(9, await db.Departments.AsNoTracking().CountAsync(cancellation));
-        Assert.Equal(16, await db.Categories.AsNoTracking().CountAsync(cancellation));
+        // When ConnectionStrings:Migration is absent and schema is already up to date, runtime succeeds without DDL.
+        await using var runtimeOnlyProvider = _fixture.CreateProvider();
+        await StartupMigration.ApplyAsync(runtimeOnlyProvider, "Development", cancellation);
     }
 
     [Fact]
     [Trait("Req", "IMP-060")]
+    [Trait("Req", "DBO-06")]
     public async Task Startup_migration_failure_names_connection_setting_only()
     {
         await using var provider = new ServiceCollection()

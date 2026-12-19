@@ -7,5 +7,7 @@ public sealed class ConnectionStringsOptions
 
     public string Default { get; set; } = string.Empty;
 
+    public string Migration { get; set; } = string.Empty;
+
     public override string ToString() => nameof(ConnectionStringsOptions);
 }

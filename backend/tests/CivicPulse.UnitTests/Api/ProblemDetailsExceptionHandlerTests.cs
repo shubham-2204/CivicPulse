@@ -36,6 +36,7 @@ public sealed class ProblemDetailsExceptionHandlerTests
         using var document = await JsonDocument.ParseAsync(context.Response.Body, cancellationToken: TestContext.Current.CancellationToken);
         var root = document.RootElement;
         Assert.Equal(code, root.GetProperty("code").GetString());
+        Assert.Equal($"urn:civicpulse:error:{code}", root.GetProperty("type").GetString());
         Assert.Equal("corr-test-001", root.GetProperty("traceId").GetString());
         Assert.False(root.TryGetProperty("stackTrace", out _));
         var json = root.ToString();
@@ -56,6 +57,25 @@ public sealed class ProblemDetailsExceptionHandlerTests
         context.Response.Body.Position = 0;
         using var document = await JsonDocument.ParseAsync(context.Response.Body, cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal("PAYLOAD_TOO_LARGE", document.RootElement.GetProperty("code").GetString());
+        Assert.Equal("urn:civicpulse:error:PAYLOAD_TOO_LARGE", document.RootElement.GetProperty("type").GetString());
+        Assert.Equal("We could not complete that action", document.RootElement.GetProperty("title").GetString());
+    }
+
+    [Fact]
+    [Trait("Req", "TRD-8.4")]
+    public async Task TryHandle_ReportNotFound_UsesActionTitleNotPageNotFound()
+    {
+        var context = CreateContext();
+        await _handler.TryHandleAsync(
+            context,
+            new NotFoundException(ErrorCodes.ReportNotFound),
+            CancellationToken.None);
+
+        context.Response.Body.Position = 0;
+        using var document = await JsonDocument.ParseAsync(
+            context.Response.Body, cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal("urn:civicpulse:error:REPORT_NOT_FOUND", document.RootElement.GetProperty("type").GetString());
+        Assert.Equal("We could not complete that action", document.RootElement.GetProperty("title").GetString());
     }
 
     private static DefaultHttpContext CreateContext()

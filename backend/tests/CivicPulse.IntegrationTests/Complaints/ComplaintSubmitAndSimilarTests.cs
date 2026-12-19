@@ -124,6 +124,61 @@ public sealed class ComplaintSubmitAndSimilarTests
         Assert.Equal(1, items.GetArrayLength());
         Assert.Equal(nearId, items[0].GetProperty("id").GetInt64());
         Assert.True(items[0].GetProperty("canLink").GetBoolean());
+        Assert.Equal("LOW", items[0].GetProperty("priority").GetString());
+    }
+
+    [Fact]
+    [Trait("Req", "IMP-110")]
+    [Trait("Req", "API-16")]
+    [Trait("Req", "BR-PRI-01")]
+    public async Task Similar_priority_uses_issue_distinct_reporter_fingerprints()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        long firstId;
+        await using (var setup = _fixture.CreateProvider())
+        await using (var scope = setup.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
+            await db.Database.OpenConnectionAsync(TestContext.Current.CancellationToken);
+            var connection = db.Database.GetDbConnection();
+            var first = await SqlTestData.InsertCitizenAsync(
+                connection, "similar-pri-a@example.com", TestContext.Current.CancellationToken);
+            var second = await SqlTestData.InsertCitizenAsync(
+                connection, "similar-pri-b@example.com", TestContext.Current.CancellationToken);
+            firstId = await SqlTestData.InsertComplaintAsync(
+                connection,
+                first,
+                "CP-2026-SIMPRI000001",
+                latitude: 26.9124,
+                longitude: 75.7873,
+                fingerprint: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                cancellationToken: TestContext.Current.CancellationToken);
+            var linkedId = await SqlTestData.InsertComplaintAsync(
+                connection,
+                second,
+                "CP-2026-SIMPRI000002",
+                latitude: 26.9124,
+                longitude: 75.7873,
+                fingerprint: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                cancellationToken: TestContext.Current.CancellationToken);
+            await SqlTestData.SetIssueRootAsync(
+                connection, linkedId, firstId, TestContext.Current.CancellationToken);
+        }
+
+        await using var factory = _fixture.CreateApiFactory();
+        using var client = factory.CreateClient(new() { AllowAutoRedirect = false, HandleCookies = true });
+        await RegisterAndSignInAsync(client, "similar-pri-caller@example.com");
+
+        using var response = await client.GetAsync(
+            "/api/v1/complaints/similar?categoryId=1&lat=26.9124&lon=75.7873",
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        using var document = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        var items = document.RootElement.GetProperty("items");
+        Assert.Equal(2, items.GetArrayLength());
+        Assert.Equal("MEDIUM", items[0].GetProperty("priority").GetString());
+        Assert.Equal("MEDIUM", items[1].GetProperty("priority").GetString());
     }
 
     [Fact]

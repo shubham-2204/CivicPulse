@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { PreferenceService } from '../../core/preference.service';
 import { provideTestTransloco } from '../../testing/transloco-testing';
 import { AdminDashboardPageComponent } from './admin-dashboard-page.component';
@@ -112,12 +112,100 @@ describe('AdminDashboardPageComponent (IMP-137)', () => {
     });
   });
 
+  async function renderWith(view: typeof dashboard) {
+    const fixture = TestBed.createComponent(AdminDashboardPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/v1/admin/dashboard').flush(view);
+    http.expectOne('/api/v1/zones').flush(null);
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.componentInstance.loading()).toBe(false);
+    });
+    fixture.detectChanges();
+    http.verify();
+    return { fixture, root: fixture.nativeElement as HTMLElement };
+  }
+
+  function tile(root: HTMLElement, label: string): HTMLElement {
+    const found = [...root.querySelectorAll<HTMLElement>('.cp-kpi')].find((el) =>
+      el.textContent?.includes(label),
+    );
+    expect(found, label).toBeTruthy();
+    return found!;
+  }
+
+  it('links every SCR-11 tile to its OD-3 destination (G-01)', async () => {
+    const { root } = await renderWith(dashboard);
+    const expected: [string, string][] = [
+      ['All complaints', '/admin/reports'],
+      ['Awaiting review', '/admin/reports?status=REPORTED'],
+      ['Assigned or in progress', '/admin/reports'],
+      ['Past target time', '/admin/dashboard#overdue-heading'],
+      ['Verified closed', '/admin/reports?status=CLOSED'],
+      ['Average time to verified fix', '/insights'],
+      ['Active officers', '/admin/officers'],
+    ];
+    expect(root.querySelectorAll('a.cp-kpi')).toHaveLength(expected.length);
+    expect(root.querySelectorAll('div.cp-kpi')).toHaveLength(0);
+    for (const [label, href] of expected) {
+      const el = tile(root, label);
+      expect(el.tagName, label).toBe('A');
+      expect(el.getAttribute('href'), label).toBe(href);
+      expect(el.getAttribute('aria-label'), label).toContain(label);
+    }
+    expect(tile(root, 'Assigned or in progress').getAttribute('href')).not.toContain('status=');
+  });
+
+  it('gives the Past target tile a focusable in-page target and moves focus there', async () => {
+    const { root } = await renderWith(dashboard);
+    const heading = root.querySelector<HTMLElement>('#overdue-heading');
+    expect(heading?.getAttribute('tabindex')).toBe('-1');
+    document.body.appendChild(root);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    tile(root, 'Past target time').click();
+    expect(String(navigate.mock.calls[0]?.[0])).toBe('/admin/dashboard#overdue-heading');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.activeElement).toBe(heading);
+    root.remove();
+  });
+
+  it('renders the empty average as an em dash and a genuine zero as 0.0', async () => {
+    const empty = await renderWith({
+      ...dashboard,
+      tiles: { ...dashboard.tiles, averageHoursToClosure: null as unknown as number },
+    });
+    expect(tile(empty.root, 'Average time to verified fix').textContent).toContain('—');
+    const zero = await renderWith({
+      ...dashboard,
+      tiles: { ...dashboard.tiles, averageHoursToClosure: 0 },
+    });
+    const zeroTile = tile(zero.root, 'Average time to verified fix');
+    expect(zeroTile.textContent).toContain('0.0');
+    expect(zeroTile.textContent).not.toContain('—');
+  });
+
   it('renders API-39 figures and AF-02 tile links', async () => {
     const fixture = TestBed.createComponent(AdminDashboardPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
     http.expectOne('/api/v1/admin/dashboard').flush(dashboard);
-    await fixture.whenStable();
+    http.expectOne('/api/v1/zones').flush({
+      zones: [
+        {
+          code: 'ZONE_A',
+          nameEn: 'Fixture Zone',
+          nameHi: 'Fixture Zone',
+          centre: { lat: 26.9, lon: 75.8 },
+          localityCount: 1,
+        },
+      ],
+      other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+    });
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.componentInstance.loading()).toBe(false);
+    });
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('12');
@@ -126,15 +214,7 @@ describe('AdminDashboardPageComponent (IMP-137)', () => {
     expect(root.textContent).toContain('1 of 2');
     expect(root.textContent).toContain('Past due pothole');
     expect(root.textContent).toContain('Overdue');
-    const linked = [...root.querySelectorAll('a.cp-kpi')];
-    expect(linked).toHaveLength(3);
-    expect(linked.some((el) => el.textContent?.includes('All complaints'))).toBe(true);
-    expect(linked.some((el) => el.textContent?.includes('Awaiting review'))).toBe(true);
-    expect(linked.some((el) => el.textContent?.includes('Verified closed'))).toBe(true);
-    const staticAssigned = [...root.querySelectorAll('div.cp-kpi')].find((el) =>
-      el.textContent?.includes('Assigned or in progress'),
-    );
-    expect(staticAssigned).toBeTruthy();
+    expect(root.querySelectorAll('a.cp-kpi')).toHaveLength(7);
     http.verify();
   });
 });

@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 /**
  * TRD §7.2 route table (18 rows; last row is /error/:kind and **).
- * Query syntax (PD-01) and error-kind names (PD-02) remain provisional (AF-07).
+ * Query syntax (PD-01) and error-kind slugs are decided by OD-5 (AF-07).
  */
 export const routes: Routes = [
   {

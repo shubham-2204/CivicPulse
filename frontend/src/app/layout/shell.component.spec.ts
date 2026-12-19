@@ -19,6 +19,9 @@ const translations = {
     utilityBar: 'Service controls',
     emergency: 'Emergency: 112',
     textSize: 'Text size',
+    textSizeSmall: 'Smaller text',
+    textSizeNormal: 'Normal text',
+    textSizeLarge: 'Larger text',
     language: 'Language',
     langEn: 'English',
     langHi: 'हिन्दी',
@@ -105,5 +108,10 @@ describe('ShellComponent (IMP-097)', () => {
     expect(root.textContent).toContain('Services');
     expect(root.textContent).toContain('Track complaint');
     expect(root.querySelector('main#main-content')).toBeTruthy();
+    const sizeBtns = root.querySelectorAll('.cp-seg[aria-label="Text size"] button');
+    expect(sizeBtns.length).toBe(3);
+    expect(sizeBtns[0]?.getAttribute('aria-label')).toBe('Smaller text');
+    expect(sizeBtns[1]?.getAttribute('aria-label')).toBe('Normal text');
+    expect(sizeBtns[2]?.getAttribute('aria-label')).toBe('Larger text');
   });
 });

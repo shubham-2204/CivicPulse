@@ -1,8 +1,7 @@
 /**
- * PD-01 provisional URL query syntax for SCR-08 (AF-07 / IMP-032 still open).
+ * PD-01 URL query syntax for SCR-08, decided by OD-5 (AF-07).
  * Uses lat, lon and radiusKm, matching API-34/35. A zone or locality pick is
  * expressed as the resulting coordinates so no extra parameter is added.
- * Never treat as approved product behaviour until the owner confirms PD-01.
  */
 export interface CommunityQuery {
   lat: string | null;

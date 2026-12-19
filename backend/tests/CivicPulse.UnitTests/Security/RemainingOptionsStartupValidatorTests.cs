@@ -93,6 +93,61 @@ public sealed class RemainingOptionsStartupValidatorTests
         Assert.Empty(problems);
     }
 
+    [Fact]
+    [Trait("Req", "IMP-082")]
+    [Trait("Req", "IMP-105")]
+    public void Gazetteer_file_with_lat_lon_fields_is_accepted()
+    {
+        var path = WriteTempGazetteer(
+            """{"zones":[{"code":"Z1","nameEn":"Zone","nameHi":"क्षेत्र"}],"localities":[{"code":"L1","nameEn":"Place","nameHi":"स्थान","zoneCode":"Z1","lat":26.9,"lon":75.8}]}""");
+        try
+        {
+            var problems = RemainingOptionsStartupValidator.CollectProblems(
+                BuildConfig(("Locations:FilePath", path)), "Development");
+            Assert.Empty(problems);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Theory]
+    [Trait("Req", "IMP-082")]
+    [Trait("Req", "IMP-105")]
+    [InlineData("not json")]
+    [InlineData("""{"zones":[{"code":"Z1","nameEn":"Zone","nameHi":"क्षेत्र"}],"localities":[{"code":"L1","nameEn":"Place","nameHi":"स्थान","zoneCode":"Z9","lat":26.9,"lon":75.8}]}""")]
+    public void Invalid_gazetteer_file_is_reported_by_setting_name(string content)
+    {
+        var path = WriteTempGazetteer(content);
+        try
+        {
+            var problems = RemainingOptionsStartupValidator.CollectProblems(
+                BuildConfig(("Locations:FilePath", path)), "Development");
+            Assert.Contains(problems, p => p.StartsWith("Configuration setting 'Locations:FilePath'", StringComparison.Ordinal));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    [Trait("Req", "IMP-082")]
+    public void Missing_gazetteer_file_is_reported()
+    {
+        var problems = RemainingOptionsStartupValidator.CollectProblems(
+            BuildConfig(("Locations:FilePath", "Config/does-not-exist.json")), "Development");
+        Assert.Contains(problems, p => p.Contains("Locations:FilePath", StringComparison.Ordinal));
+    }
+
+    private static string WriteTempGazetteer(string content)
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"civicpulse-gazetteer-{Guid.NewGuid():N}.json");
+        File.WriteAllText(path, content);
+        return path;
+    }
+
     private static IConfiguration BuildConfig(params (string Key, string Value)[] overrides)
     {
         var values = new Dictionary<string, string?>

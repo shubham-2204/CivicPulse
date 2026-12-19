@@ -10,15 +10,17 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
+import type { CatalogueView } from '../../core/contracts/catalogue';
 import type { PublicTrackingView } from '../../core/contracts/public';
 import type { ZonesView } from '../../core/contracts/locations';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { PreferenceService } from '../../core/preference.service';
+import { zoneDisplayName } from '../../core/zone-label';
 import { TimeFormat } from '../../core/time-format';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import {
@@ -92,7 +94,7 @@ import {
           <p class="cp-track-page__ref">{{ item.reference }}</p>
           <h2 #resultHeading tabindex="-1" class="cp-track-page__title">{{ item.title }}</h2>
           <p class="cp-track-page__service">
-            {{ item.category.name }} · {{ item.department.name }}
+            {{ categoryLabel(item) }} · {{ departmentLabel(item) }}
           </p>
           <div class="cp-track-page__chips">
             <cp-status-chip [status]="asStatus(item.status)" size="lg" />
@@ -108,7 +110,7 @@ import {
           </section>
           <cp-message-banner tone="info" bodyKey="track.privacyNote" />
         </article>
-      } @else {
+      } @else if (!notFound() && !loadError()) {
         <div class="cp-track-page__help">
           <article>
             <h2>{{ 'track.helpFindTitle' | transloco }}</h2>
@@ -234,6 +236,7 @@ export class TrackPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly preferences = inject(PreferenceService);
+  private readonly transloco = inject(TranslocoService);
   readonly format = inject(TimeFormat);
 
   private readonly resultHeading = viewChild<ElementRef<HTMLHeadingElement>>('resultHeading');
@@ -247,6 +250,7 @@ export class TrackPageComponent {
   readonly loadError = signal<string | null>(null);
   readonly result = signal<PublicTrackingView | null>(null);
   readonly zones = signal<ZonesView | null>(null);
+  readonly catalogue = signal<CatalogueView | null>(null);
 
   readonly factItems = computed((): CpDetailListItem[] => {
     const item = this.result();
@@ -284,6 +288,24 @@ export class TrackPageComponent {
 
   asStatus(status: string): ComplaintStatus {
     return status as ComplaintStatus;
+  }
+
+  categoryLabel(item: PublicTrackingView): string {
+    const match = this.catalogue()?.categories.find(
+      (category) => category.name === item.category.name,
+    );
+    return match
+      ? this.transloco.translate(`catalogue.categories.${match.code}`)
+      : item.category.name;
+  }
+
+  departmentLabel(item: PublicTrackingView): string {
+    const match = this.catalogue()?.departments.find(
+      (department) => department.name === item.department.name,
+    );
+    return match
+      ? this.transloco.translate(`catalogue.departments.${match.code}`)
+      : item.department.name;
   }
 
   submit(): void {
@@ -325,6 +347,11 @@ export class TrackPageComponent {
         void firstValueFrom(this.api.getZones())
           .then((zones) => this.zones.set(zones))
           .catch(() => this.zones.set(null));
+      }
+      if (!this.catalogue()) {
+        void firstValueFrom(this.api.getCatalogue())
+          .then((catalogue) => this.catalogue.set(catalogue))
+          .catch(() => this.catalogue.set(null));
       }
       const item = await firstValueFrom(this.api.getPublicTracking(reference));
       if (seq !== this.lookupSeq) {
@@ -369,17 +396,6 @@ export class TrackPageComponent {
   }
 
   private zoneLabel(code: string): string {
-    const view = this.zones();
-    if (!view) {
-      return code;
-    }
-    if (view.other.code === code) {
-      return this.preferences.language() === 'hi' ? view.other.nameHi : view.other.nameEn;
-    }
-    const zone = view.zones.find((item) => item.code === code);
-    if (!zone) {
-      return code;
-    }
-    return this.preferences.language() === 'hi' ? zone.nameHi : zone.nameEn;
+    return zoneDisplayName(code, this.zones(), this.preferences.language());
   }
 }

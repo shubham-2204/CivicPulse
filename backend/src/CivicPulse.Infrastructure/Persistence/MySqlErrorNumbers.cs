@@ -32,6 +32,23 @@ public static class MySqlErrorNumbers
     public static bool IsDuplicateKey(Exception? exception)
         => TryGetNumber(exception, out var number) && number == DuplicateKey;
 
+    public static bool IsDuplicateKeyOnConstraint(Exception? exception, string constraintName)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(constraintName);
+
+        for (var current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is MySqlException mysql
+                && mysql.Number == DuplicateKey
+                && mysql.Message.Contains(constraintName, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static bool IsDeadlock(Exception? exception)
         => TryGetNumber(exception, out var number) && number == Deadlock;
 

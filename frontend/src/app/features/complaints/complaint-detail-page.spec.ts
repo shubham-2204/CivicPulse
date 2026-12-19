@@ -1,12 +1,19 @@
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+  type TestRequest,
+} from '@angular/common/http/testing';
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { By } from '@angular/platform-browser';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { of } from 'rxjs';
 import { PreferenceService } from '../../core/preference.service';
 import { SessionService } from '../../core/session.service';
 import { provideTestTransloco } from '../../testing/transloco-testing';
+import { CitizenActionPanelsComponent } from './citizen-action-panels.component';
 import { ComplaintDetailPageComponent } from './complaint-detail-page.component';
 
 const detail = {
@@ -66,6 +73,7 @@ const i18n = {
     evidenceRepair: 'Repair',
     beforeAfter: 'Before and after',
     beforeAfterControl: 'Compare',
+    beforeAfterValueText: 'Showing {{percent}}% before',
     before: 'Before',
     after: 'After',
     timeline: 'Timeline',
@@ -82,9 +90,20 @@ const i18n = {
     reportedRegistered: 'Registered citizen',
     createdAt: 'Created',
     dueAt: 'Due',
+    lastUpdate: 'Last update',
+    awaitingAssignment: 'Awaiting assignment',
     resolvedAt: 'Resolved',
     closedAt: 'Closed',
     updated: 'Updated',
+    copy: 'Copy reference',
+    copied: 'Copied',
+    print: 'Print acknowledgement',
+    identityProtected: 'Reporter identity protected',
+    identityProtectedBody: 'Identity protected body',
+  },
+  catalogue: {
+    categories: { ROADS: 'Roads' },
+    departments: { ROADS: 'Roads and Infrastructure' },
   },
   actions: {
     confirmTitle: 'Confirm',
@@ -101,6 +120,7 @@ const i18n = {
     deleteExplain: 'd',
     deleteSubmit: 'Delete report',
     actionFailed: 'fail',
+    deleteFailed: 'Delete failed, still active',
     startTitle: 'Begin the repair',
     startExplain: 's',
     startPlan: 'Plan',
@@ -148,7 +168,18 @@ const i18n = {
       rejected: 'rejected',
     },
   },
-  timeline: { REPORTED: 'Reported', CITIZEN_CONFIRMED: 'Citizen confirmed', REOPENED: 'Reopened' },
+  timeline: {
+    REPORTED: 'Reported',
+    CITIZEN_CONFIRMED: 'Citizen confirmed',
+    REOPENED: 'Reopened',
+    systemNote: {
+      REPORTED: 'Report submitted for review.',
+      REPORTED_ANONYMOUS: 'Anonymous report submitted for review.',
+      CITIZEN_CONFIRMED: 'Citizen verified the repair and closed the report.',
+      DELETED: 'Report moved to deleted reports by its citizen.',
+      RESTORED: 'Report restored by its citizen.',
+    },
+  },
   media: {
     uploaderHint: 'PNG or JPEG',
     chooseFile: 'Choose a file',
@@ -174,6 +205,22 @@ const i18n = {
   },
 };
 
+const hiI18n = {
+  ...i18n,
+  timeline: {
+    REPORTED: 'दर्ज की गई',
+    CITIZEN_CONFIRMED: 'नागरिक द्वारा पुष्टि',
+    REOPENED: 'पुनः खोली गई',
+    systemNote: {
+      REPORTED: 'शिकायत समीक्षा के लिए प्रस्तुत की गई।',
+      REPORTED_ANONYMOUS: 'गुमनाम शिकायत समीक्षा के लिए प्रस्तुत की गई।',
+      CITIZEN_CONFIRMED: 'नागरिक ने मरम्मत की पुष्टि कर शिकायत बंद की।',
+      DELETED: 'नागरिक द्वारा शिकायत हटाई गई शिकायतों में भेजी गई।',
+      RESTORED: 'नागरिक द्वारा शिकायत पुनः बहाल की गई।',
+    },
+  },
+};
+
 describe('ComplaintDetailPageComponent (IMP-127)', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -183,7 +230,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTestTransloco(i18n),
+        provideTestTransloco({ en: i18n, hi: hiI18n }),
         {
           provide: ActivatedRoute,
           useValue: { paramMap: of(convertToParamMap({ id: '1' })) },
@@ -220,32 +267,78 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/v1/complaints/1').flush(detail);
-    await fixture.whenStable();
-    fixture.detectChanges();
+    flushDetail(http, detail);
+    await waitForDetail(fixture);
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('CP-FIXED-REF');
     expect(text).toContain('Detail title here');
     expect(text).toContain('Large pothole');
     expect(text).toContain('Delete report');
     expect(text).toContain('You');
+    expect(text).toContain('Awaiting assignment');
+    expect(text).toContain('Copy reference');
+    expect(text).toContain('Print acknowledgement');
+    expect(text).toContain('Last update');
     http.verify();
+  });
+
+  async function confirmDeleteFromDetail(respond: (req: TestRequest) => void) {
+    const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    flushDetail(http, detail);
+    await waitForDetail(fixture);
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const panels = fixture.debugElement.query(By.directive(CitizenActionPanelsComponent))
+      .componentInstance as CitizenActionPanelsComponent;
+    panels.openDeleteDialog();
+    const pending = panels.deleteConfirmed();
+    const req = http.expectOne('/api/v1/complaints/1/delete');
+    expect(req.request.method).toBe('POST');
+    respond(req);
+    await pending;
+    fixture.detectChanges();
+    return { fixture, navigate, panels, http };
+  }
+
+  it('goes to /reports?tab=active&notice=deleted after a successful delete (G-03, AF-01)', async () => {
+    const { navigate, panels } = await confirmDeleteFromDetail((req) =>
+      req.flush({ id: 1, status: 'REPORTED', updatedAt: '2026-01-02T00:00:00Z' }),
+    );
+    expect(panels.deleteOpen()).toBe(false);
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate).toHaveBeenCalledWith(['/reports'], {
+      queryParams: { tab: 'active', notice: 'deleted' },
+    });
+  });
+
+  it('stays on the complaint with a localized error when delete fails (G-03)', async () => {
+    const { fixture, navigate, panels } = await confirmDeleteFromDetail((req) =>
+      req.flush(
+        { status: 400, title: 'Bad request', code: 'DELETE_NOT_ALLOWED' },
+        { status: 400, statusText: 'Bad Request' },
+      ),
+    );
+    expect(navigate).not.toHaveBeenCalled();
+    expect(panels.deleteOpen()).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('Delete failed, still active');
   });
 
   it('shows Anonymous citizen to a non-owner viewer (IMP-149)', async () => {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/v1/complaints/1').flush({
+    flushDetail(http, {
       ...detail,
       anonymous: true,
       reportedBy: 'ANONYMOUS',
       actions: [],
     });
-    await fixture.whenStable();
-    fixture.detectChanges();
+    await waitForDetail(fixture);
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Anonymous citizen');
+    expect(text).toContain('Reporter identity protected');
     expect(text).not.toContain('secret-reporter');
     http.verify();
   });
@@ -254,7 +347,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/v1/complaints/1').flush({
+    flushDetail(http, {
       ...detail,
       status: 'CLOSED',
       closedAt: '2026-01-03T00:00:00Z',
@@ -295,8 +388,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
         },
       ],
     });
-    await fixture.whenStable();
-    fixture.detectChanges();
+    await waitForDetail(fixture);
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Citizen confirmed the repair.');
     expect(root.textContent).not.toContain('Begin the repair');
@@ -310,7 +402,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/v1/complaints/1').flush({
+    flushDetail(http, {
       ...detail,
       status: 'IN_PROGRESS',
       assignedOfficerName: 'Desk Officer',
@@ -342,8 +434,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
         },
       ],
     });
-    await fixture.whenStable();
-    fixture.detectChanges();
+    await waitForDetail(fixture);
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Keep the citizen updated');
     expect(root.textContent).toContain('Submit the repair');
@@ -352,4 +443,110 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     expect(after.getAttribute('src')).toBe('/api/v1/complaints/1/evidence/2');
     http.verify();
   });
+
+  it('renders distinct Hindi REPORTED note variants by anonymous flag without revealing identity (DBO-07)', async () => {
+    const transloco = TestBed.inject(TranslocoService);
+    transloco.setActiveLang('hi');
+
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
+    fixture.detectChanges();
+
+    flushDetail(http, {
+      ...detail,
+      anonymous: false,
+      reportedBy: 'Ananya Sharma',
+      timeline: [
+        {
+          id: 1,
+          eventCode: 'REPORTED',
+          toStatus: 'REPORTED',
+          note: 'Report submitted for review.',
+          noteKind: 'SYSTEM',
+          subjectName: null,
+          actorName: 'Ananya Sharma',
+          actorIsAnonymous: false,
+          createdAt: '2026-01-01T00:00:00Z',
+        },
+      ],
+    });
+    await waitForDetail(fixture);
+    const namedRoot = fixture.nativeElement as HTMLElement;
+    expect(namedRoot.textContent).toContain('शिकायत समीक्षा के लिए प्रस्तुत की गई।');
+    expect(namedRoot.textContent).not.toContain('गुमनाम शिकायत समीक्षा के लिए प्रस्तुत की गई।');
+
+    fixture.componentInstance.detail.set({
+      ...detail,
+      anonymous: true,
+      reportedBy: 'ANONYMOUS',
+      timeline: [
+        {
+          id: 1,
+          eventCode: 'REPORTED',
+          toStatus: 'REPORTED',
+          note: 'Anonymous report submitted for review.',
+          noteKind: 'SYSTEM',
+          subjectName: null,
+          actorName: 'Anonymous citizen',
+          actorIsAnonymous: true,
+          createdAt: '2026-01-01T00:00:00Z',
+        },
+      ],
+    } as never);
+    fixture.detectChanges();
+    expect(namedRoot.textContent).toContain('गुमनाम शिकायत समीक्षा के लिए प्रस्तुत की गई।');
+    expect(namedRoot.textContent).not.toContain('Ananya Sharma');
+    expect(namedRoot.textContent).toContain('Anonymous citizen');
+
+    fixture.componentInstance.detail.set({
+      ...detail,
+      status: 'CLOSED',
+      timeline: [
+        {
+          id: 2,
+          eventCode: 'CITIZEN_CONFIRMED',
+          toStatus: 'CLOSED',
+          note: 'Citizen verified the repair and closed the report.',
+          noteKind: 'SYSTEM',
+          subjectName: null,
+          actorName: 'Citizen',
+          actorIsAnonymous: false,
+          createdAt: '2026-01-02T00:00:00Z',
+        },
+        {
+          id: 3,
+          eventCode: 'REOPENED',
+          toStatus: 'IN_PROGRESS',
+          note: 'Citizen user note stays untouched.',
+          noteKind: 'USER',
+          subjectName: null,
+          actorName: 'Citizen',
+          actorIsAnonymous: false,
+          createdAt: '2026-01-03T00:00:00Z',
+        },
+      ],
+    } as never);
+    fixture.detectChanges();
+    expect(namedRoot.textContent).toContain('नागरिक ने मरम्मत की पुष्टि कर शिकायत बंद की।');
+    expect(namedRoot.textContent).toContain('Citizen user note stays untouched.');
+    http.verify();
+  });
 });
+
+function flushDetail(http: HttpTestingController, body: object): void {
+  http.expectOne('/api/v1/complaints/1').flush(body);
+  http.expectOne('/api/v1/zones').flush({
+    zones: [],
+    other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'अन्य क्षेत्र' },
+  });
+}
+
+async function waitForDetail(fixture: {
+  detectChanges: () => void;
+  componentInstance: ComplaintDetailPageComponent;
+}): Promise<void> {
+  await vi.waitFor(() => {
+    fixture.detectChanges();
+    expect(fixture.componentInstance.loading()).toBe(false);
+  });
+}

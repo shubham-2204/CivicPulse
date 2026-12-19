@@ -1,0 +1,803 @@
+{
+ "source": "Wikidata Query Service (query.wikidata.org)",
+ "queries": [
+  "items located in Jaipur (P131 Q66485) with P625",
+  "settlement-type items (neighbourhood, suburb, human settlement, village) inside box 75.65,26.75 to 75.95,27.03"
+ ],
+ "retrievedOn": "2026-12-19",
+ "licence": "CC0 1.0",
+ "items": [
+  {
+   "id": "Q55641549",
+   "label": "Rawat Public School, Sanganer",
+   "labelHi": null,
+   "type": "school",
+   "lat": 26.8081136,
+   "lon": 75.8296054
+  },
+  {
+   "id": "Q6124156",
+   "label": "Jaipuria Vidyalaya",
+   "labelHi": null,
+   "type": "school",
+   "lat": 26.858295213,
+   "lon": 75.804936108
+  },
+  {
+   "id": "Q6733299",
+   "label": "Maharani Gayatri Devi Girls' Public School",
+   "labelHi": null,
+   "type": "school",
+   "lat": 26.914571898,
+   "lon": 75.816560202
+  },
+  {
+   "id": "Q4614072",
+   "label": "2009 Jaipur fire",
+   "labelHi": "जयपुर का इंडियन ऑयल डिपो अग्निकांड",
+   "type": "fire",
+   "lat": 26.926,
+   "lon": 75.8235
+  },
+  {
+   "id": "Q7896201",
+   "label": "University of Rajasthan",
+   "labelHi": "राजस्थान विश्वविद्यालय",
+   "type": "university",
+   "lat": 26.885247222,
+   "lon": 75.819983333
+  },
+  {
+   "id": "Q19891888",
+   "label": "Indian Institute of Crafts and Design",
+   "labelHi": "भारतीय शिल्प एवं डिज़ाइन संस्थान",
+   "type": "university",
+   "lat": 26.8731552,
+   "lon": 75.8144564
+  },
+  {
+   "id": "Q19882379",
+   "label": "Biyani Institute of Science and Management for Girls",
+   "labelHi": null,
+   "type": "university",
+   "lat": 26.9567,
+   "lon": 75.779
+  },
+  {
+   "id": "Q6973609",
+   "label": "National Institute of Ayurveda",
+   "labelHi": "राष्ट्रीय आयुर्विज्ञान संस्थान",
+   "type": "university",
+   "lat": 26.9343638,
+   "lon": 75.8325646
+  },
+  {
+   "id": "Q19882378",
+   "label": "Biyani Group of Colleges",
+   "labelHi": "बियानी महाविद्यालय समूह",
+   "type": "university",
+   "lat": 26.9566266,
+   "lon": 75.7768861
+  },
+  {
+   "id": "Q7285851",
+   "label": "Rajasthan University of Health Sciences",
+   "labelHi": "राजस्थान स्वास्थ्य विज्ञान विश्वविद्यालय",
+   "type": "university",
+   "lat": 26.7975,
+   "lon": 75.8266
+  },
+  {
+   "id": "Q7285853",
+   "label": "Rajasthan pharmacy college",
+   "labelHi": "राजस्थान फ़ार्मेसी महाविद्यालय",
+   "type": "university",
+   "lat": 26.87055833,
+   "lon": 75.69424444
+  },
+  {
+   "id": "Q19892067",
+   "label": "Jaipur Institute of Engineering & Technology",
+   "labelHi": null,
+   "type": "university",
+   "lat": 27.0289001,
+   "lon": 75.89466771
+  },
+  {
+   "id": "Q6122077",
+   "label": "Jagadguru Ramanandacharya Rajasthan Sanskrit University",
+   "labelHi": "जगद्गुरु रामानन्दाचार्य राजस्थान संस्कृत विश्वविद्यालय",
+   "type": "university",
+   "lat": 26.8099114,
+   "lon": 75.7080649
+  },
+  {
+   "id": "Q4653604",
+   "label": "ARCH Academy of Design",
+   "labelHi": "ARCH डिज़ाइन अकादमी",
+   "type": "university",
+   "lat": 26.85547,
+   "lon": 75.8145253
+  },
+  {
+   "id": "Q6124135",
+   "label": "Jaipur Metro",
+   "labelHi": "जयपुर मेट्रो रेल",
+   "type": "rapid transit",
+   "lat": 26.9156,
+   "lon": 75.8183
+  },
+  {
+   "id": "Q24907234",
+   "label": "World Trade Park, Jaipur",
+   "labelHi": "वर्ल्ड ट्रेड पार्क जयपुर",
+   "type": "shopping center",
+   "lat": 26.8534,
+   "lon": 75.8051
+  },
+  {
+   "id": "Q2757538",
+   "label": "Jal Mahal",
+   "labelHi": "जल महल",
+   "type": "artificial island",
+   "lat": 26.953333333,
+   "lon": 75.846111111
+  },
+  {
+   "id": "Q7530898",
+   "label": "Sisodiya Rani Bagh",
+   "labelHi": "सिसोदिया रानी बाग",
+   "type": "palace",
+   "lat": 26.8992687,
+   "lon": 75.858629
+  },
+  {
+   "id": "Q30263354",
+   "label": "Mahatma Gandhi Dental College & Hospital",
+   "labelHi": null,
+   "type": "hospital",
+   "lat": 26.815525,
+   "lon": 75.799537
+  },
+  {
+   "id": "Q30280756",
+   "label": "Monilek Hospital and Research Center",
+   "labelHi": null,
+   "type": "hospital",
+   "lat": 26.886818,
+   "lon": 75.83414
+  },
+  {
+   "id": "Q7420567",
+   "label": "Santokba Durlabhji Memorial hospital",
+   "labelHi": null,
+   "type": "hospital",
+   "lat": 26.893678,
+   "lon": 75.812472
+  },
+  {
+   "id": "Q7428547",
+   "label": "Sawai Man Singh Hospital",
+   "labelHi": "सवाई मानसिंह चिकित्सालय",
+   "type": "hospital",
+   "lat": 26.905641,
+   "lon": 75.815549
+  },
+  {
+   "id": "Q30280288",
+   "label": "Fortis Escorts Hospital",
+   "labelHi": null,
+   "type": "hospital",
+   "lat": 26.84615,
+   "lon": 75.803309
+  },
+  {
+   "id": "Q6165899",
+   "label": "Jawahar Circle",
+   "labelHi": "जवाहर सर्कल",
+   "type": "park",
+   "lat": 26.8404,
+   "lon": 75.8003
+  },
+  {
+   "id": "Q19893629",
+   "label": "Man Sagar Lake",
+   "labelHi": "मानसागर झील",
+   "type": "lake",
+   "lat": 26.95611111,
+   "lon": 75.84611111
+  },
+  {
+   "id": "Q127787701",
+   "label": "City Park, Jaipur",
+   "labelHi": "सिटी पार्क, जयपुर",
+   "type": "urban park",
+   "lat": 26.8575,
+   "lon": 75.7625
+  },
+  {
+   "id": "Q111401925",
+   "label": "Samode Haveli",
+   "labelHi": null,
+   "type": "hotel",
+   "lat": 26.93322,
+   "lon": 75.83733
+  },
+  {
+   "id": "Q7289168",
+   "label": "Rambagh Palace",
+   "labelHi": "रामबाग महल",
+   "type": "hotel",
+   "lat": 26.89816,
+   "lon": 75.80809
+  },
+  {
+   "id": "Q111861117",
+   "label": "Doubletree By Hilton Jaipur Amer",
+   "labelHi": null,
+   "type": "hotel",
+   "lat": 27.046415,
+   "lon": 75.904938
+  },
+  {
+   "id": "Q72278577",
+   "label": "Hilton Jaipur",
+   "labelHi": null,
+   "type": "hotel",
+   "lat": 26.901014,
+   "lon": 75.783789
+  },
+  {
+   "id": "Q6165903",
+   "label": "Jawahar Kala Kendra",
+   "labelHi": "जवाहर कला केन्द्र",
+   "type": "museum",
+   "lat": 26.876299,
+   "lon": 75.809166
+  },
+  {
+   "id": "Q97119538",
+   "label": "Sawai Man Singh Town Hall",
+   "labelHi": null,
+   "type": "museum",
+   "lat": 26.9255,
+   "lon": 75.8272
+  },
+  {
+   "id": "Q4710411",
+   "label": "Albert Hall Museum",
+   "labelHi": "अल्बर्ट हॉल संग्रहालय",
+   "type": "museum",
+   "lat": 26.9118,
+   "lon": 75.8195
+  },
+  {
+   "id": "Q117473179",
+   "label": "Amrapali Museum",
+   "labelHi": null,
+   "type": "museum",
+   "lat": 26.915242605,
+   "lon": 75.801424724
+  },
+  {
+   "id": "Q2723395",
+   "label": "City Palace",
+   "labelHi": "सिटी पैलेस",
+   "type": "museum",
+   "lat": 26.9255,
+   "lon": 75.8236
+  },
+  {
+   "id": "Q7285323",
+   "label": "Raj Mandir Cinema, Jaipur",
+   "labelHi": null,
+   "type": "movie theater",
+   "lat": 26.9154985,
+   "lon": 75.8101639
+  },
+  {
+   "id": "Q30262921",
+   "label": "Institute of Development Studies",
+   "labelHi": "विकास अध्ययन संस्थान",
+   "type": "organization",
+   "lat": 26.873491,
+   "lon": 75.817752
+  },
+  {
+   "id": "Q140770869",
+   "label": "Chandpol Darwaza",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.9265,
+   "lon": 75.8095
+  },
+  {
+   "id": "Q140772357",
+   "label": "Gangapol Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.934722222,
+   "lon": 75.839444444
+  },
+  {
+   "id": "Q140770899",
+   "label": "Zorawar Singh Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.935,
+   "lon": 75.833333333
+  },
+  {
+   "id": "Q140772477",
+   "label": "Char Darwaza Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.928333333,
+   "lon": 75.836388888
+  },
+  {
+   "id": "Q102453479",
+   "label": "Chandpol Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.9265194,
+   "lon": 75.8095736
+  },
+  {
+   "id": "Q140771975",
+   "label": "New Gate Jaipur",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.916666666,
+   "lon": 75.820833333
+  },
+  {
+   "id": "Q140771308",
+   "label": "Ajmeri Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.917777777,
+   "lon": 75.816666666
+  },
+  {
+   "id": "Q140770830",
+   "label": "Suraj Pol Gate Jaipur",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.919166666,
+   "lon": 75.845
+  },
+  {
+   "id": "Q140772082",
+   "label": "Sanganeri Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.915833333,
+   "lon": 75.825
+  },
+  {
+   "id": "Q140772127",
+   "label": "Ghat Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.914166666,
+   "lon": 75.833055555
+  },
+  {
+   "id": "Q140772427",
+   "label": "Samrat Gate",
+   "labelHi": null,
+   "type": "gate",
+   "lat": 26.937777777,
+   "lon": 75.828333333
+  },
+  {
+   "id": "Q6124154",
+   "label": "Jaipur Junction railway station",
+   "labelHi": "जयपुर जंक्शन रेलवे स्टेशन",
+   "type": "railway station",
+   "lat": 26.920203,
+   "lon": 75.786923
+  },
+  {
+   "id": "Q17052166",
+   "label": "Durgapura railway station",
+   "labelHi": "दुर्गापुरा रेलवे स्टेशन",
+   "type": "railway station",
+   "lat": 26.855947,
+   "lon": 75.786436
+  },
+  {
+   "id": "Q24949507",
+   "label": "Dehar Ka Balaji Railway Station",
+   "labelHi": "देहड़ का बालाजी रेलवे स्टेशन",
+   "type": "railway station",
+   "lat": 26.944321,
+   "lon": 75.765669
+  },
+  {
+   "id": "Q508634",
+   "label": "Jantar Mantar",
+   "labelHi": "जन्तर मन्तर",
+   "type": "observatory",
+   "lat": 26.924722222,
+   "lon": 75.825
+  },
+  {
+   "id": "Q125600680",
+   "label": "Marudhara Academy",
+   "labelHi": null,
+   "type": "academy",
+   "lat": 26.886871,
+   "lon": 75.805964
+  },
+  {
+   "id": "Q112107774",
+   "label": "Department of Information Technology & Communication",
+   "labelHi": null,
+   "type": "government agency",
+   "lat": 26.903220143,
+   "lon": 75.798960867
+  },
+  {
+   "id": "Q17199157",
+   "label": "Poornima College Of Engineering, Jaipur",
+   "labelHi": "पूर्णिमा कॉलेज ऑफ इंजीनियरिंग, जयपुर",
+   "type": "college",
+   "lat": 26.765574,
+   "lon": 75.8510681
+  },
+  {
+   "id": "Q21519711",
+   "label": "Sawai Mansingh Indoor Stadium",
+   "labelHi": null,
+   "type": "stadium",
+   "lat": 26.894027777,
+   "lon": 75.803222222
+  },
+  {
+   "id": "Q16258177",
+   "label": "Pratap Nagar Jaipur",
+   "labelHi": null,
+   "type": "human settlement",
+   "lat": 26.8072,
+   "lon": 75.8219
+  },
+  {
+   "id": "Q5523215",
+   "label": "Garh Ganesh Temple",
+   "labelHi": "गढ़ गणेश मंदिर जयपुर",
+   "type": "Hindu temple",
+   "lat": 26.9453466,
+   "lon": 75.8269604
+  },
+  {
+   "id": "Q20638819",
+   "label": "Bissau Palace Hotel, Jaipur",
+   "labelHi": "बिसाऊ पैलेस होटल",
+   "type": "built structure",
+   "lat": 26.9297,
+   "lon": 75.8078
+  },
+  {
+   "id": "Q97119504",
+   "label": "Sun Temple",
+   "labelHi": null,
+   "type": "Hindu temple",
+   "lat": 26.917111111,
+   "lon": 75.852305555
+  },
+  {
+   "id": "Q2770471",
+   "label": "Ram Niwas Garden",
+   "labelHi": "राम निवास बाग",
+   "type": "garden",
+   "lat": 26.9153,
+   "lon": 75.8187
+  },
+  {
+   "id": "Q572387",
+   "label": "Jaipur International Airport",
+   "labelHi": "जयपुर अन्तर्राष्ट्रीय विमानक्षेत्र",
+   "type": "airport",
+   "lat": 26.824166666,
+   "lon": 75.812222222
+  },
+  {
+   "id": "Q65086047",
+   "label": "Maharshi Dayanand Law College",
+   "labelHi": "महर्षि दयानंद विधि महाविद्यालय",
+   "type": "law school",
+   "lat": 26.8985,
+   "lon": 75.8265
+  },
+  {
+   "id": "Q6124125",
+   "label": "Jaipur Engineering College",
+   "labelHi": null,
+   "type": "engineering school",
+   "lat": 27.0285308,
+   "lon": 75.8928973
+  },
+  {
+   "id": "Q2723401",
+   "label": "Nahargarh Fort",
+   "labelHi": "नाहरगढ़ दुर्ग",
+   "type": "fort",
+   "lat": 26.9375,
+   "lon": 75.815833333
+  },
+  {
+   "id": "Q30263005",
+   "label": "Rajasthan Dental College and Hospital",
+   "labelHi": null,
+   "type": "educational institution",
+   "lat": 26.839785,
+   "lon": 75.611399
+  },
+  {
+   "id": "Q2722759",
+   "label": "Jaigarh Fort",
+   "labelHi": "जयगढ़ दुर्ग",
+   "type": "fort",
+   "lat": 26.982777777,
+   "lon": 75.844722222
+  },
+  {
+   "id": "Q141970839",
+   "label": "Jai Singh II monument, Jaipur",
+   "labelHi": null,
+   "type": "monument",
+   "lat": 26.90693,
+   "lon": 75.80624
+  },
+  {
+   "id": "Q5124044",
+   "label": "City wall of Jaipur",
+   "labelHi": "जयपुर का परकोटा",
+   "type": "parkota",
+   "lat": 26.926661944,
+   "lon": 75.808278888
+  },
+  {
+   "id": "Q30262814",
+   "label": "Inspiration Innovation Synergy University",
+   "labelHi": null,
+   "type": "deemed university",
+   "lat": 26.837738,
+   "lon": 75.770327
+  },
+  {
+   "id": "Q6459368",
+   "label": "LNM Institute of Information Technology",
+   "labelHi": null,
+   "type": "deemed university",
+   "lat": 26.936347222,
+   "lon": 75.923522222
+  },
+  {
+   "id": "Q39047119",
+   "label": "Haridev Joshi University of Journalism and Mass Communication",
+   "labelHi": null,
+   "type": "state public university",
+   "lat": 26.8708717,
+   "lon": 75.804616
+  },
+  {
+   "id": "Q30264786",
+   "label": "Birla Institute of Scientific Research",
+   "labelHi": null,
+   "type": "facility",
+   "lat": 26.905769,
+   "lon": 75.805197
+  },
+  {
+   "id": "Q16909762",
+   "label": "Sindhi Camp",
+   "labelHi": null,
+   "type": "Inter State Bus Terminal",
+   "lat": 26.92359,
+   "lon": 75.80059
+  },
+  {
+   "id": "Q7428546",
+   "label": "Sawai ManSingh Medical College",
+   "labelHi": "सवाई मान सिंह चिकित्सा विश्वविद्यालय",
+   "type": "medical college in India",
+   "lat": 26.90578611,
+   "lon": 75.81914444
+  },
+  {
+   "id": "Q4916529",
+   "label": "Birla Mandir",
+   "labelHi": "बिड़ला मन्दिर, जयपुर",
+   "type": "Birla Mandir",
+   "lat": 26.8921609,
+   "lon": 75.8155296
+  },
+  {
+   "id": "Q30622395",
+   "label": "IPS Business School",
+   "labelHi": null,
+   "type": "academic institution",
+   "lat": 26.88081,
+   "lon": 75.7531503
+  },
+  {
+   "id": "Q30625906",
+   "label": "Rawat PG Girls College",
+   "labelHi": null,
+   "type": "academic institution",
+   "lat": 26.889042,
+   "lon": 75.730431
+  },
+  {
+   "id": "Q16895680",
+   "label": "National Institute of Agricultural Marketing",
+   "labelHi": "राष्ट्रीय कृषि विपणन संस्थान",
+   "type": "academic institution",
+   "lat": 26.92,
+   "lon": 75.82
+  },
+  {
+   "id": "Q24590285",
+   "label": "Bit Jaipur",
+   "labelHi": "बिरला इंस्टीट्यूट ऑफ टेक्नोलॉजी, जयपुर",
+   "type": "academic institution",
+   "lat": 26.854536,
+   "lon": 75.8261661
+  },
+  {
+   "id": "Q117428610",
+   "label": "Cathedral of Our Lady of the Annunciation in Jaipur",
+   "labelHi": null,
+   "type": "Catholic cathedral",
+   "lat": 26.8586,
+   "lon": 75.8146
+  },
+  {
+   "id": "Q18126307",
+   "label": "JK Lakshmipat University",
+   "labelHi": null,
+   "type": "state private university",
+   "lat": 26.836113888,
+   "lon": 75.650227777
+  },
+  {
+   "id": "Q5624011",
+   "label": "Gyanvihar University",
+   "labelHi": null,
+   "type": "state private university",
+   "lat": 26.8099,
+   "lon": 75.8625
+  },
+  {
+   "id": "Q18343610",
+   "label": "Poornima University",
+   "labelHi": "पूर्णिमा विश्वविद्यालय",
+   "type": "state private university",
+   "lat": 26.779647222,
+   "lon": 75.877052777
+  },
+  {
+   "id": "Q6108045",
+   "label": "JECRC University",
+   "labelHi": "जे. ई. सी. आर. सी.(यूनिवर्सिटी, जयपुर)",
+   "type": "state private university",
+   "lat": 26.7759236,
+   "lon": 75.8745013
+  },
+  {
+   "id": "Q6020608",
+   "label": "IIHMR University",
+   "labelHi": null,
+   "type": "state private university",
+   "lat": 26.820819444,
+   "lon": 75.816261111
+  },
+  {
+   "id": "Q14957004",
+   "label": "Jaipur National University",
+   "labelHi": null,
+   "type": "state private university",
+   "lat": 26.8482911,
+   "lon": 75.8572343
+  },
+  {
+   "id": "Q19899106",
+   "label": "Vivekananda Global University",
+   "labelHi": null,
+   "type": "state private university",
+   "lat": 26.811677777,
+   "lon": 75.889888888
+  },
+  {
+   "id": "Q140657806",
+   "label": "Luniyawas",
+   "labelHi": null,
+   "type": "village",
+   "lat": 26.8833,
+   "lon": 75.9167
+  },
+  {
+   "id": "Q139039640",
+   "label": "Panchyawala",
+   "labelHi": null,
+   "type": "administrative territorial entity",
+   "lat": 26.91546,
+   "lon": 75.71706
+  },
+  {
+   "id": "Q142346259",
+   "label": "Khoh Nagoriyan",
+   "labelHi": "खोह नागोरियान",
+   "type": "administrative territorial entity",
+   "lat": 26.865555555,
+   "lon": 75.856388888
+  },
+  {
+   "id": "Q141336105",
+   "label": "Badi Chaupar",
+   "labelHi": null,
+   "type": "neighborhood",
+   "lat": 26.922959,
+   "lon": 75.826822
+  },
+  {
+   "id": "Q131081437",
+   "label": "Johari Bazar",
+   "labelHi": "जोहरी बाजार",
+   "type": "neighborhood",
+   "lat": 26.920977,
+   "lon": 75.826269
+  },
+  {
+   "id": "Q6745135",
+   "label": "Malviya Nagar",
+   "labelHi": "मालवीय नगर",
+   "type": "neighborhood",
+   "lat": 26.855008055,
+   "lon": 75.824095
+  },
+  {
+   "id": "Q106675989",
+   "label": "Bagrana",
+   "labelHi": null,
+   "type": "human settlement",
+   "lat": 26.878043241,
+   "lon": 75.927388379
+  },
+  {
+   "id": "Q25210878",
+   "label": "Mansarovar",
+   "labelHi": null,
+   "type": "human settlement",
+   "lat": 26.86333333,
+   "lon": 75.76638889
+  },
+  {
+   "id": "Q7908861",
+   "label": "Vaishali Nagar",
+   "labelHi": null,
+   "type": "human settlement",
+   "lat": 26.908293888,
+   "lon": 75.735798055
+  },
+  {
+   "id": "Q24944019",
+   "label": "Jhotwara",
+   "labelHi": "झोटवाड़ा",
+   "type": "human settlement",
+   "lat": 26.95,
+   "lon": 75.76666667
+  },
+  {
+   "id": "Q7417836",
+   "label": "Sanganer",
+   "labelHi": "सांगानेर",
+   "type": "human settlement",
+   "lat": 26.8221137,
+   "lon": 75.7418554
+  }
+ ]
+}
