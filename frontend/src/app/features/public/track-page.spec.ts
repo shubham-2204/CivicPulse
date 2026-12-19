@@ -127,6 +127,7 @@ describe('TrackPageComponent (IMP-160)', () => {
       zones: [],
       other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
     });
+    http.expectOne('/api/v1/catalogue').flush({ departments: [], categories: [] });
     http.expectOne('/api/v1/public/tracking/CP-2026-ABCDEF123456').flush(tracking);
     await vi.waitFor(() => {
       fixture.detectChanges();
@@ -151,6 +152,7 @@ describe('TrackPageComponent (IMP-160)', () => {
       zones: [],
       other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
     });
+    http.expectOne('/api/v1/catalogue').flush({ departments: [], categories: [] });
     http
       .expectOne('/api/v1/public/tracking/NO-SUCH')
       .flush({ status: 404, code: 'TRACKING_NOT_FOUND' }, { status: 404, statusText: 'Not Found' });
@@ -161,6 +163,7 @@ describe('TrackPageComponent (IMP-160)', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('No complaint found with this reference number.');
     expect(root.textContent).toContain('Check the number and try again.');
+    expect(root.textContent).not.toContain('Where to find a reference');
     http.verify();
   });
 });

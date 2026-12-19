@@ -89,6 +89,9 @@ as ready. Others are marked **Pending**.
    | Development | Terminal 1: `dotnet watch run --project backend/src/CivicPulse.Api`. Terminal 2: `cd frontend; npm start` (port **4203**, SSL, proxy to 7080) | `https://localhost:4203` |
    | Integrated | `.\scripts\build.ps1` then `dotnet run --project backend/src/CivicPulse.Api` | `https://localhost:7080` |
 
+   The Api launch profile sets `ASPNETCORE_ENVIRONMENT=Development` and binds
+   HTTPS `7080` / HTTP `5080`. A non-Development host does not read user-secrets.
+
    Demo seed runs at start-up when `Demo:Enabled=true` in Development on
    loopback. The seeder is covered by integration tests. A full browser
    sign-in with a demo account remains **Pending** as a documented walk-through.

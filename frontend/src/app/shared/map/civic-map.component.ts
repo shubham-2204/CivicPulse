@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import type { LatLngExpression, Map as LeafletMap, Marker, TileLayer } from 'leaflet';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { SessionService } from '../../core/session.service';
 import { loadLeaflet, loadMarkerCluster, type LeafletModule } from './leaflet-loader';
 import type { CivicMapMarker } from './community-map-types';
@@ -114,6 +114,7 @@ interface ClusterLayer {
 })
 export class CivicMapComponent implements OnDestroy {
   private readonly session = inject(SessionService);
+  private readonly transloco = inject(TranslocoService);
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('host');
 
   readonly mode = input<CivicMapMode>('display');
@@ -274,10 +275,11 @@ export class CivicMapComponent implements OnDestroy {
       }
       return;
     }
+    const pinTitle = this.transloco.translate('map.selectedLocation');
     this.marker = this.L.marker([coords.lat, coords.lon], {
       draggable: options.draggable,
       keyboard: true,
-      title: 'Selected location',
+      title: pinTitle && pinTitle !== 'map.selectedLocation' ? pinTitle : 'Selected location',
     }).addTo(this.map);
 
     if (options.draggable) {

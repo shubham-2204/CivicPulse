@@ -14,7 +14,12 @@ import type {
   CommunityListView,
   CommunitySupportResult,
 } from './contracts/community';
-import type { AddressSearchView, ZonesView } from './contracts/locations';
+import type {
+  AddressSearchView,
+  LocalitySearchView,
+  ReverseGeocodeView,
+  ZonesView,
+} from './contracts/locations';
 import type {
   ComplaintActionResult,
   ComplaintDetailView,
@@ -294,6 +299,16 @@ export class ApiClient {
   searchAddresses(q: string): Observable<AddressSearchView> {
     const params = new HttpParams().set('q', q);
     return this.http.get<AddressSearchView>(`${API_V1}/locations/search`, { params });
+  }
+
+  searchLocalities(q: string): Observable<LocalitySearchView> {
+    const params = new HttpParams().set('q', q);
+    return this.http.get<LocalitySearchView>(`${API_V1}/locations/localities`, { params });
+  }
+
+  reverseGeocode(lat: number, lon: number): Observable<ReverseGeocodeView> {
+    const params = new HttpParams().set('lat', String(lat)).set('lon', String(lon));
+    return this.http.get<ReverseGeocodeView>(`${API_V1}/locations/reverse`, { params });
   }
 
   getZones(): Observable<ZonesView> {

@@ -1,10 +1,16 @@
+using CivicPulse.Application.Locations;
+using CivicPulse.Domain;
+
 namespace CivicPulse.Infrastructure.Locations;
 
 /// <summary>
-/// Start-up / load validation: unique codes, every zoneCode exists, finite coordinates, non-empty names.
+/// Start-up / load validation: unique codes, every zoneCode exists, finite coordinates, non-empty names,
+/// non-blank aliases, a known coordinate quality, and no folded name or alias shared by two localities.
 /// </summary>
 public static class GazetteerValidator
 {
+    public const int AliasMaxLength = 100;
+
     public static void ValidateOrThrow(GazetteerDocument document)
     {
         ArgumentNullException.ThrowIfNull(document);
@@ -32,6 +38,20 @@ public static class GazetteerValidator
         }
 
         return TryValidateLocalities(document.Localities, zoneCodes, out reason);
+    }
+
+    public static bool TryParseQuality(string? value, out CoordinateQuality quality)
+    {
+        quality = value switch
+        {
+            null => CoordinateQuality.Unspecified,
+            "CROSS_CHECKED" => CoordinateQuality.CrossChecked,
+            "SOURCED" => CoordinateQuality.Sourced,
+            "APPROXIMATE" => CoordinateQuality.Approximate,
+            "INFERRED" => CoordinateQuality.Inferred,
+            _ => (CoordinateQuality)(-1),
+        };
+        return Enum.IsDefined(quality);
     }
 
     private static bool TryCollectZones(
@@ -69,6 +89,7 @@ public static class GazetteerValidator
     {
         reason = null;
         var localityCodes = new HashSet<string>(StringComparer.Ordinal);
+        var foldedNames = new Dictionary<string, string>(StringComparer.Ordinal);
 
         foreach (var locality in localities)
         {
@@ -98,6 +119,54 @@ public static class GazetteerValidator
                 reason = "locality coordinates must be finite WGS-84 values.";
                 return false;
             }
+
+            if (!TryParseQuality(locality.CoordinateQuality, out _))
+            {
+                reason = "locality coordinateQuality must be CROSS_CHECKED, SOURCED, APPROXIMATE or INFERRED.";
+                return false;
+            }
+
+            if (!TryClaimNames(locality, foldedNames, out reason))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool TryClaimNames(
+        GazetteerLocalityDto locality,
+        Dictionary<string, string> foldedNames,
+        out string? reason)
+    {
+        reason = null;
+        var aliases = locality.Aliases ?? [];
+        foreach (var alias in aliases)
+        {
+            if (string.IsNullOrWhiteSpace(alias) || alias.Length > AliasMaxLength)
+            {
+                reason = "locality aliases must be non-empty and at most 100 characters.";
+                return false;
+            }
+        }
+
+        foreach (var name in aliases.Prepend(locality.NameEn))
+        {
+            var folded = Fold.Apply(name);
+            if (folded.Length == 0)
+            {
+                continue;
+            }
+
+            if (foldedNames.TryGetValue(folded, out var owner)
+                && !string.Equals(owner, locality.Code, StringComparison.Ordinal))
+            {
+                reason = "a locality name or alias is used by more than one locality.";
+                return false;
+            }
+
+            foldedNames[folded] = locality.Code;
         }
 
         return true;

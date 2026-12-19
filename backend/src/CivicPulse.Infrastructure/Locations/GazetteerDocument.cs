@@ -1,6 +1,9 @@
 namespace CivicPulse.Infrastructure.Locations;
 
-/// <summary>JSON shape of the gazetteer file (TRD §16.1).</summary>
+/// <summary>
+/// JSON shape of the gazetteer file (TRD §16.1). The file's <c>meta</c> block and per-locality provenance
+/// fields other than those below are documentation only and are not bound.
+/// </summary>
 public sealed class GazetteerDocument
 {
     public GazetteerCityDto? City { get; set; }
@@ -13,6 +16,8 @@ public sealed class GazetteerDocument
 public sealed class GazetteerCityDto
 {
     public string? Name { get; set; }
+
+    public string? NameHi { get; set; }
 
     public GazetteerCentreDto? Centre { get; set; }
 
@@ -50,4 +55,13 @@ public sealed class GazetteerLocalityDto
     public double Lat { get; set; }
 
     public double Lon { get; set; }
+
+    /// <summary>Alternate spellings matched by locality search; optional.</summary>
+    public List<string>? Aliases { get; set; }
+
+    /// <summary>CROSS_CHECKED, SOURCED, APPROXIMATE or INFERRED; optional.</summary>
+    public string? CoordinateQuality { get; set; }
+
+    /// <summary>Source reference of the point, for example <c>osm:node/123</c>; optional, informational.</summary>
+    public string? CoordinateSource { get; set; }
 }

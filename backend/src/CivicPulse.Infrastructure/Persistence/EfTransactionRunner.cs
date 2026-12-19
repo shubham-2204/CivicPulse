@@ -55,6 +55,11 @@ public sealed class EfTransactionRunner : ITransactionRunner
                 lastDeadlock = exception;
                 _db.ChangeTracker.Clear();
             }
+            catch
+            {
+                _db.ChangeTracker.Clear();
+                throw;
+            }
         }
 
         throw lastDeadlock

@@ -33,8 +33,8 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
 
         var problem = new ProblemDetails
         {
-            Type = $"https://httpstatuses.com/{status}",
-            Title = TitleFor(status),
+            Type = ProblemContract.TypeUri(code),
+            Title = ProblemContract.TitleFor(code),
             Status = status,
             Detail = detail,
             Instance = httpContext.Request.Path,
@@ -169,19 +169,6 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
 
         LogUnexpected(_logger, exception, code, correlationId);
     }
-
-    private static string TitleFor(int status) => status switch
-    {
-        StatusCodes.Status400BadRequest => "We could not complete that action",
-        StatusCodes.Status401Unauthorized => "Sign in required",
-        StatusCodes.Status403Forbidden => "This page needs a different permission",
-        StatusCodes.Status404NotFound => "Page not found",
-        StatusCodes.Status405MethodNotAllowed => "We could not complete that action",
-        StatusCodes.Status409Conflict => "This report has changed",
-        StatusCodes.Status413PayloadTooLarge => "We could not complete that action",
-        StatusCodes.Status503ServiceUnavailable => "Service temporarily unavailable",
-        _ => "Something needs our attention",
-    };
 
     [LoggerMessage(EventId = 1, Level = LogLevel.Information, Message = "Handled application error {Code} ({Status})")]
     private static partial void LogExpected(ILogger logger, string code, int status);

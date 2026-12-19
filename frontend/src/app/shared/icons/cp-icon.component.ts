@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CP_ICON_NODES, type CpIconName } from './icon-registry';
 
+export type CpIconSize = 'sm' | 'md' | 'lg' | 'xl' | 'tile';
+
 @Component({
   selector: 'cp-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -9,6 +11,8 @@ import { CP_ICON_NODES, type CpIconName } from './icon-registry';
       class="cp-icon"
       [attr.width]="pixelSize()"
       [attr.height]="pixelSize()"
+      [style.width]="remSize()"
+      [style.height]="remSize()"
       viewBox="0 0 24 24"
       aria-hidden="true"
       focusable="false"
@@ -58,6 +62,7 @@ import { CP_ICON_NODES, type CpIconName } from './icon-registry';
       display: inline-flex;
       line-height: 0;
       color: inherit;
+      flex-shrink: 0;
     }
     .cp-icon {
       display: block;
@@ -66,7 +71,7 @@ import { CP_ICON_NODES, type CpIconName } from './icon-registry';
 })
 export class CpIconComponent {
   readonly name = input.required<CpIconName>();
-  readonly size = input<'sm' | 'md' | 'lg'>('md');
+  readonly size = input<CpIconSize>('md');
 
   readonly pixelSize = computed(() => {
     switch (this.size()) {
@@ -74,8 +79,27 @@ export class CpIconComponent {
         return 16;
       case 'lg':
         return 24;
+      case 'xl':
+        return 32;
+      case 'tile':
+        return 40;
       default:
         return 20;
+    }
+  });
+
+  readonly remSize = computed(() => {
+    switch (this.size()) {
+      case 'sm':
+        return '1rem';
+      case 'lg':
+        return '1.5rem';
+      case 'xl':
+        return '2rem';
+      case 'tile':
+        return 'var(--cp-icon-tile, 2.5rem)';
+      default:
+        return '1.25rem';
     }
   });
 

@@ -17,15 +17,23 @@ public static class CreateOfficerValidator
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
 
         var name = displayName?.Trim() ?? string.Empty;
-        if (name.Length < 2 || name.Length > 80)
+        if (name.Length == 0)
         {
-            errors["displayName"] = ["Display name must be between 2 and 80 characters."];
+            errors["displayName"] = ["REQUIRED"];
+        }
+        else if (name.Length < 2)
+        {
+            errors["displayName"] = ["TOO_SHORT"];
+        }
+        else if (name.Length > 80)
+        {
+            errors["displayName"] = ["TOO_LONG"];
         }
 
         var normalizedEmail = email?.Trim() ?? string.Empty;
         if (normalizedEmail.Length == 0 || normalizedEmail.Length > 190 || !IsValidEmail(normalizedEmail))
         {
-            errors["email"] = ["Enter a valid email address."];
+            errors["email"] = ["INVALID_EMAIL"];
         }
 
         if (!PasswordRule.IsValid(password))

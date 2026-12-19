@@ -47,6 +47,12 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = defaultMaxRequestBodyBytes;
 });
 
+// TRD 11.2: HTTP redirects to HTTPS on 7080. Testing uses TestServer without TLS.
+builder.Services.AddHttpsRedirection(options =>
+{
+    options.HttpsPort = 7080;
+});
+
 builder.Services.AddSingleton<IValidateOptions<SecurityOptions>, CivicPulseOptionsValidator>();
 builder.Services.AddSingleton<IValidateOptions<DemoOptions>, CivicPulseOptionsValidator>();
 
@@ -175,6 +181,7 @@ builder.Services.AddAntiforgery(options =>
 
 builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Services.AddRequestTimeouts();
 
 builder.Services.AddControllers(options =>
     {
@@ -196,8 +203,14 @@ var app = builder.Build();
 
 var (spaTemplate, wwwrootProvider) = await StartupSequence.RunAsync(app);
 
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    app.UseHttpsRedirection();
+}
+
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseExceptionHandler();
+app.UseRequestTimeouts();
 app.UseMiddleware<SecurityHeadersMiddleware>();
 
 if (wwwrootProvider is not null)

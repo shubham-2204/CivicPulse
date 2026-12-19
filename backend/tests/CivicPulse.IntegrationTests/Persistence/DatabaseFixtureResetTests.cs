@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Infrastructure;
 using Microsoft.EntityFrameworkCore;
@@ -51,6 +52,18 @@ public sealed class DatabaseFixtureResetTests
         history.CommandText = "SELECT COUNT(*) FROM `__EFMigrationsHistory`";
         var count = Convert.ToInt32(await history.ExecuteScalarAsync(ct), CultureInfo.InvariantCulture);
         Assert.True(count >= 1);
+    }
+
+    [Fact]
+    [Trait("Req", "IMP-063")]
+    public void Reset_deletes_only_from_the_test_schema()
+    {
+        var schemas = Regex.Matches(_fixture.ResetSql, @"DELETE FROM `(?<schema>[^`]+)`\.", RegexOptions.IgnoreCase)
+            .Select(m => m.Groups["schema"].Value)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal([DatabaseFixture.TestSchema], schemas);
     }
 
     [Fact]

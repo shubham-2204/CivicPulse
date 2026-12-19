@@ -22,6 +22,7 @@
 .cp-utility-bar__controls,
 .cp-utility-bar__emergency {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--cp-space-3);
 }
@@ -99,9 +100,12 @@
   cursor: pointer;
 }
 
-.cp-header__menu:focus-visible {
+.cp-header__menu:focus-visible,
+.cp-brand:focus-visible,
+.cp-account:focus-visible {
   outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
   outline-offset: var(--cp-focus-offset);
+  border-radius: var(--cp-radius-sm);
 }
 
 .cp-brand {

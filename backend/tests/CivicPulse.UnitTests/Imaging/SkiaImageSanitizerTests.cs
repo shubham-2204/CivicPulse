@@ -62,6 +62,23 @@ public sealed class SkiaImageSanitizerTests
                 _sanitizer.Sanitize(wide, TestContext.Current.CancellationToken)).ErrorCode);
     }
 
+    [Theory]
+    [Trait("Req", "IMP-108")]
+    [Trait("Req", "BR-EVD-01")]
+    [InlineData(SKEncodedImageFormat.Jpeg)]
+    [InlineData(SKEncodedImageFormat.Png)]
+    public void Truncated_image_is_unreadable(SKEncodedImageFormat format)
+    {
+        var input = Draw(320, 240, format);
+        Assert.True(input.Length > 64);
+        var truncated = input.AsSpan(0, input.Length - 32).ToArray();
+        var error = Assert.Throws<ValidationException>(() =>
+            _sanitizer.Sanitize(truncated, TestContext.Current.CancellationToken)).ErrorCode;
+        Assert.True(
+            error == ErrorCodes.PhotoUnreadable.Code || error == ErrorCodes.PhotoNotAnImage.Code,
+            $"Unexpected code {error.Value}");
+    }
+
     private static byte[] Draw(int w, int h, SKEncodedImageFormat format)
     {
         using var bitmap = new SKBitmap(new SKImageInfo(w, h, SKColorType.Rgba8888, SKAlphaType.Premul));

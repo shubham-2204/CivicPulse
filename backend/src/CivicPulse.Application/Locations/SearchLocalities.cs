@@ -28,18 +28,21 @@ public sealed class SearchLocalities
             return new LocalitySearchResult([]);
         }
 
-        var cityName = _gazetteer.City.Name;
+        var city = _gazetteer.City;
         var zoneByCode = _gazetteer.Zones.ToDictionary(z => z.Code, StringComparer.Ordinal);
 
         var ranked = _gazetteer.Localities
             .Select(locality =>
             {
                 zoneByCode.TryGetValue(locality.ZoneCode, out var zone);
-                var foldedEn = Fold.Apply(locality.NameEn);
-                var foldedHi = Fold.Apply(locality.NameHi);
+                var foldedNames = locality.Aliases
+                    .Select(Fold.Apply)
+                    .Prepend(Fold.Apply(locality.NameHi))
+                    .Prepend(Fold.Apply(locality.NameEn))
+                    .ToArray();
                 var foldedZoneEn = Fold.Apply(zone?.NameEn);
                 var foldedZoneHi = Fold.Apply(zone?.NameHi);
-                var rank = Rank(foldedQuery, foldedEn, foldedHi, foldedZoneEn, foldedZoneHi);
+                var rank = Rank(foldedQuery, foldedNames, foldedZoneEn, foldedZoneHi);
                 if (rank is null)
                 {
                     return null;
@@ -56,8 +59,8 @@ public sealed class SearchLocalities
                         locality.NameEn,
                         locality.NameHi,
                         locality.ZoneCode,
-                        $"{locality.NameEn}, {zoneNameEn}, {cityName}",
-                        $"{locality.NameHi}, {zoneNameHi}, {cityName}",
+                        LocalityLabel.Format(locality.NameEn, zoneNameEn, city.Name),
+                        LocalityLabel.Format(locality.NameHi, zoneNameHi, city.NameHi),
                         locality.Lat,
                         locality.Lon),
                 };
@@ -73,21 +76,19 @@ public sealed class SearchLocalities
         return new LocalitySearchResult(ranked);
     }
 
+    /// <summary>Aliases count as locality names: an alternate spelling ranks like the primary name.</summary>
     private static int? Rank(
         string foldedQuery,
-        string foldedEn,
-        string foldedHi,
+        string[] foldedNames,
         string foldedZoneEn,
         string foldedZoneHi)
     {
-        if (foldedEn.StartsWith(foldedQuery, StringComparison.Ordinal)
-            || foldedHi.StartsWith(foldedQuery, StringComparison.Ordinal))
+        if (foldedNames.Any(name => name.StartsWith(foldedQuery, StringComparison.Ordinal)))
         {
             return 1;
         }
 
-        if (foldedEn.Contains(foldedQuery, StringComparison.Ordinal)
-            || foldedHi.Contains(foldedQuery, StringComparison.Ordinal)
+        if (foldedNames.Any(name => name.Contains(foldedQuery, StringComparison.Ordinal))
             || foldedZoneEn.StartsWith(foldedQuery, StringComparison.Ordinal)
             || foldedZoneHi.StartsWith(foldedQuery, StringComparison.Ordinal))
         {

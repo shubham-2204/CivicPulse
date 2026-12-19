@@ -10,7 +10,7 @@
   "updatedAt": "2026-01-01T00:00:00Z",
   "category": { "id": 1, "code": "ROADS", "name": "Roads" },
   "department": { "id": 1, "code": "ROADS", "name": "Roads and Infrastructure" },
-  "zoneCode": "OTHER",
+  "zoneCode": "CIVIL_LINES",
   "anonymous": false,
   "assignedOfficerName": null,
   "description": "Large pothole causing traffic delay here",

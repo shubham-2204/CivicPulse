@@ -1,0 +1,3728 @@
+{
+ "source": "OpenStreetMap via Overpass API (overpass-api.de)",
+ "query": "node[place~suburb|neighbourhood|quarter|locality|village|hamlet] in bbox 26.70,75.60,27.05,76.00",
+ "osmBase": "2026-12-19T18:23:51Z",
+ "retrievedOn": "2026-12-19",
+ "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+ "places": [
+  {
+   "id": "node/245754854",
+   "place": "suburb",
+   "name": "Bani Park",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9316554,
+   "lon": 75.7958012
+  },
+  {
+   "id": "node/316420607",
+   "place": "village",
+   "name": "Amber",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9888269,
+   "lon": 75.8558916
+  },
+  {
+   "id": "node/1005825796",
+   "place": "village",
+   "name": "Padli Meena",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8834772,
+   "lon": 75.9001474
+  },
+  {
+   "id": "node/1005825820",
+   "place": "village",
+   "name": "Kanauta",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8740797,
+   "lon": 75.9493499
+  },
+  {
+   "id": "node/2670972391",
+   "place": "neighbourhood",
+   "name": "Kanak Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8864371,
+   "lon": 75.7140556
+  },
+  {
+   "id": "node/2673298035",
+   "place": "neighbourhood",
+   "name": "Green Avenue Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.876433,
+   "lon": 75.7187554
+  },
+  {
+   "id": "node/2673299561",
+   "place": "neighbourhood",
+   "name": "Kanak Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8825315,
+   "lon": 75.7151361
+  },
+  {
+   "id": "node/2692620631",
+   "place": "neighbourhood",
+   "name": "Sanjay Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9421848,
+   "lon": 75.7865122
+  },
+  {
+   "id": "node/2692620690",
+   "place": "neighbourhood",
+   "name": "Mukend Pura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9693151,
+   "lon": 75.7644242
+  },
+  {
+   "id": "node/2692620776",
+   "place": "suburb",
+   "name": "Vidyadhar Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9607854,
+   "lon": 75.7748097
+  },
+  {
+   "id": "node/2692620818",
+   "place": "neighbourhood",
+   "name": "Murlipura",
+   "nameHi": "मुरलीपुरा",
+   "alt": [],
+   "lat": 26.9777304,
+   "lon": 75.7657117
+  },
+  {
+   "id": "node/2692620858",
+   "place": "neighbourhood",
+   "name": "Hasanpura-A",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9194011,
+   "lon": 75.7811263
+  },
+  {
+   "id": "node/2692620866",
+   "place": "neighbourhood",
+   "name": "Nehru Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9484019,
+   "lon": 75.7864264
+  },
+  {
+   "id": "node/2692620868",
+   "place": "neighbourhood",
+   "name": "Amba Bari",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9414196,
+   "lon": 75.7755811
+  },
+  {
+   "id": "node/2692620879",
+   "place": "neighbourhood",
+   "name": "Murlipura Scheme",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9720704,
+   "lon": 75.7629849
+  },
+  {
+   "id": "node/2694200913",
+   "place": "suburb",
+   "name": "Gopalpura",
+   "nameHi": "गोपालपुरा",
+   "alt": [],
+   "lat": 26.8738221,
+   "lon": 75.7780496
+  },
+  {
+   "id": "node/2694200915",
+   "place": "neighbourhood",
+   "name": "Pratap Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8808145,
+   "lon": 75.7919299
+  },
+  {
+   "id": "node/2694200945",
+   "place": "neighbourhood",
+   "name": "Barkat Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8769857,
+   "lon": 75.7926809
+  },
+  {
+   "id": "node/2694200960",
+   "place": "neighbourhood",
+   "name": "Vasundhara Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8709907,
+   "lon": 75.7855521
+  },
+  {
+   "id": "node/2694200963",
+   "place": "suburb",
+   "name": "Shyam Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8922686,
+   "lon": 75.7623442
+  },
+  {
+   "id": "node/2694201021",
+   "place": "neighbourhood",
+   "name": "Durgapura",
+   "nameHi": "दुर्गापुरा",
+   "alt": [],
+   "lat": 26.8506271,
+   "lon": 75.784527
+  },
+  {
+   "id": "node/2694201032",
+   "place": "suburb",
+   "name": "Kartarpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8882071,
+   "lon": 75.784937
+  },
+  {
+   "id": "node/2694201045",
+   "place": "quarter",
+   "name": "Govindpuri",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8939659,
+   "lon": 75.7783796
+  },
+  {
+   "id": "node/2694201085",
+   "place": "neighbourhood",
+   "name": "Hasanpura-C",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9150728,
+   "lon": 75.7817811
+  },
+  {
+   "id": "node/2694208924",
+   "place": "neighbourhood",
+   "name": "Mansarovar Sector 4",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8756076,
+   "lon": 75.7509072
+  },
+  {
+   "id": "node/2694209007",
+   "place": "neighbourhood",
+   "name": "Subhash Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8091339,
+   "lon": 75.7911789
+  },
+  {
+   "id": "node/2694209023",
+   "place": "neighbourhood",
+   "name": "Barmohanpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8222345,
+   "lon": 75.7592327
+  },
+  {
+   "id": "node/2694209040",
+   "place": "neighbourhood",
+   "name": "Padmavati B Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.802086,
+   "lon": 75.7834112
+  },
+  {
+   "id": "node/2694234541",
+   "place": "suburb",
+   "name": "Vishwakarma Industrial Area",
+   "nameHi": "विश्वकर्मा इंडस्ट्रियल एरिया",
+   "alt": [],
+   "lat": 26.9921975,
+   "lon": 75.7840554
+  },
+  {
+   "id": "node/2694368991",
+   "place": "neighbourhood",
+   "name": "Govind Nagar , Jaipur",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9366541,
+   "lon": 75.841261
+  },
+  {
+   "id": "node/2694369032",
+   "place": "neighbourhood",
+   "name": "Choudary Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9434772,
+   "lon": 75.8376676
+  },
+  {
+   "id": "node/2694369038",
+   "place": "neighbourhood",
+   "name": "Deewan Colony , JAIPUR",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9447256,
+   "lon": 75.8476983
+  },
+  {
+   "id": "node/2694374452",
+   "place": "neighbourhood",
+   "name": "Transport Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9125998,
+   "lon": 75.8406173
+  },
+  {
+   "id": "node/2694374453",
+   "place": "neighbourhood",
+   "name": "Sindhi Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8939438,
+   "lon": 75.8181919
+  },
+  {
+   "id": "node/2694374455",
+   "place": "neighbourhood",
+   "name": "Hida Ki Mori",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9237743,
+   "lon": 75.8386003
+  },
+  {
+   "id": "node/2694374456",
+   "place": "neighbourhood",
+   "name": "Burmese Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8997019,
+   "lon": 75.8428285
+  },
+  {
+   "id": "node/2694374458",
+   "place": "neighbourhood",
+   "name": "Brahmapuri , Jaipur",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9445051,
+   "lon": 75.8382041
+  },
+  {
+   "id": "node/2694374469",
+   "place": "neighbourhood",
+   "name": "Topkhana Hazuri",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9188764,
+   "lon": 75.8388148
+  },
+  {
+   "id": "node/2694374470",
+   "place": "neighbourhood",
+   "name": "Sethi Colony , JAIPUR",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9043634,
+   "lon": 75.8416474
+  },
+  {
+   "id": "node/3786305768",
+   "place": "suburb",
+   "name": "Adarsh Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8986698,
+   "lon": 75.8163567
+  },
+  {
+   "id": "node/3786560743",
+   "place": "suburb",
+   "name": "Bapu Nagar",
+   "nameHi": "बापू नगर",
+   "alt": [],
+   "lat": 26.8850735,
+   "lon": 75.8009576
+  },
+  {
+   "id": "node/3786560744",
+   "place": "locality",
+   "name": "Rambagh Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8948036,
+   "lon": 75.8086632
+  },
+  {
+   "id": "node/3828782164",
+   "place": "neighbourhood",
+   "name": "Jawahar Nagar",
+   "nameHi": "जवाहरनगर",
+   "alt": [],
+   "lat": 26.8930427,
+   "lon": 75.8361965
+  },
+  {
+   "id": "node/3828782165",
+   "place": "neighbourhood",
+   "name": "Janata Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9038173,
+   "lon": 75.833922
+  },
+  {
+   "id": "node/3828782166",
+   "place": "neighbourhood",
+   "name": "Guru Nanak Pura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8997214,
+   "lon": 75.8267551
+  },
+  {
+   "id": "node/3828782167",
+   "place": "neighbourhood",
+   "name": "Frontier Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8985359,
+   "lon": 75.8302312
+  },
+  {
+   "id": "node/3828782168",
+   "place": "neighbourhood",
+   "name": "Saket Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9010991,
+   "lon": 75.8325272
+  },
+  {
+   "id": "node/3828824271",
+   "place": "neighbourhood",
+   "name": "Anand Puri",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9009461,
+   "lon": 75.8234935
+  },
+  {
+   "id": "node/3828824272",
+   "place": "neighbourhood",
+   "name": "Dhado Ka Bagh",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9066876,
+   "lon": 75.8234077
+  },
+  {
+   "id": "node/3828824275",
+   "place": "neighbourhood",
+   "name": "Fateh Tibba",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.908094,
+   "lon": 75.8240664
+  },
+  {
+   "id": "node/3860839960",
+   "place": "suburb",
+   "name": "Ramganj",
+   "nameHi": "रामगंज",
+   "alt": [],
+   "lat": 26.92119,
+   "lon": 75.8349312
+  },
+  {
+   "id": "node/3860839961",
+   "place": "locality",
+   "name": "Badi Chaupar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9225798,
+   "lon": 75.8267125
+  },
+  {
+   "id": "node/3860850191",
+   "place": "neighbourhood",
+   "name": "Mahavaton Ka Mohalla",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9150484,
+   "lon": 75.8356184
+  },
+  {
+   "id": "node/3901285065",
+   "place": "neighbourhood",
+   "name": "Subhash Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9431905,
+   "lon": 75.7606863
+  },
+  {
+   "id": "node/3901285110",
+   "place": "neighbourhood",
+   "name": "Jhotwara Industrial Area",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9585861,
+   "lon": 75.7527694
+  },
+  {
+   "id": "node/3901285119",
+   "place": "neighbourhood",
+   "name": "Maa Hinglaaj Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9462147,
+   "lon": 75.7435266
+  },
+  {
+   "id": "node/3901285123",
+   "place": "neighbourhood",
+   "name": "Sain Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9433053,
+   "lon": 75.7642911
+  },
+  {
+   "id": "node/3901285144",
+   "place": "neighbourhood",
+   "name": "Raghunath Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9444913,
+   "lon": 75.7489768
+  },
+  {
+   "id": "node/3901285403",
+   "place": "neighbourhood",
+   "name": "Shilp Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9438409,
+   "lon": 75.7540344
+  },
+  {
+   "id": "node/3901285581",
+   "place": "neighbourhood",
+   "name": "Ambabari",
+   "nameHi": "आम्बावाडी",
+   "alt": [],
+   "lat": 26.9446462,
+   "lon": 75.7783245
+  },
+  {
+   "id": "node/4511686896",
+   "place": "neighbourhood",
+   "name": "Barodia Scheme , Jaipur",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9212858,
+   "lon": 75.792766
+  },
+  {
+   "id": "node/4553445006",
+   "place": "neighbourhood",
+   "name": "Shiv Nagar",
+   "nameHi": "शिवनगरी",
+   "alt": [],
+   "lat": 26.9712771,
+   "lon": 75.7717388
+  },
+  {
+   "id": "node/4553445066",
+   "place": "neighbourhood",
+   "name": "Malhotra Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9739448,
+   "lon": 75.7823926
+  },
+  {
+   "id": "node/4553445073",
+   "place": "neighbourhood",
+   "name": "Sector 9",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9709429,
+   "lon": 75.7805687
+  },
+  {
+   "id": "node/4553445289",
+   "place": "neighbourhood",
+   "name": "Pravasi Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9709902,
+   "lon": 75.7629734
+  },
+  {
+   "id": "node/4988047060",
+   "place": "locality",
+   "name": "Rampura-kalyanpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8199609,
+   "lon": 75.7723087
+  },
+  {
+   "id": "node/5265997322",
+   "place": "locality",
+   "name": "Khasa Kothi Cross road",
+   "nameHi": "खासा कोठी चौराहा",
+   "alt": [],
+   "lat": 26.9217085,
+   "lon": 75.7969103
+  },
+  {
+   "id": "node/5333822176",
+   "place": "suburb",
+   "name": "Jagatpura",
+   "nameHi": "जगतपुूरा",
+   "alt": [],
+   "lat": 26.8335777,
+   "lon": 75.8273041
+  },
+  {
+   "id": "node/5422540635",
+   "place": "suburb",
+   "name": "Mahindra World City",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8066825,
+   "lon": 75.6295394
+  },
+  {
+   "id": "node/6184806922",
+   "place": "village",
+   "name": "Ramsar Palawala",
+   "nameHi": "रामसर पालावाला",
+   "alt": [],
+   "lat": 26.8458025,
+   "lon": 75.994513
+  },
+  {
+   "id": "node/6185077710",
+   "place": "village",
+   "name": "Rahori",
+   "nameHi": "राहोरी",
+   "alt": [],
+   "lat": 26.9599978,
+   "lon": 75.9832907
+  },
+  {
+   "id": "node/6185077711",
+   "place": "village",
+   "name": "Roopwas",
+   "nameHi": "रूपवास",
+   "alt": [],
+   "lat": 26.9716687,
+   "lon": 75.9778619
+  },
+  {
+   "id": "node/6185077712",
+   "place": "village",
+   "name": "Raniyawas",
+   "nameHi": "रानियावास",
+   "alt": [],
+   "lat": 26.9370686,
+   "lon": 75.9765529
+  },
+  {
+   "id": "node/6185079101",
+   "place": "village",
+   "name": "Geela Ki Nangal",
+   "nameHi": "गीला की नांगल",
+   "alt": [],
+   "lat": 26.9135175,
+   "lon": 75.9702122
+  },
+  {
+   "id": "node/6185079102",
+   "place": "village",
+   "name": "Kuthara Khurd",
+   "nameHi": "कुथाडा खुर्द",
+   "alt": [],
+   "lat": 26.90241,
+   "lon": 75.9778405
+  },
+  {
+   "id": "node/6186104583",
+   "place": "hamlet",
+   "name": "Palera",
+   "nameHi": "पालेडा",
+   "alt": [],
+   "lat": 26.9754886,
+   "lon": 75.9441465
+  },
+  {
+   "id": "node/6186104586",
+   "place": "hamlet",
+   "name": "Unton Ka Badh",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9745277,
+   "lon": 75.9359872
+  },
+  {
+   "id": "node/6186104680",
+   "place": "village",
+   "name": "Malawala",
+   "nameHi": "मालावाला",
+   "alt": [],
+   "lat": 27.0055987,
+   "lon": 75.9721273
+  },
+  {
+   "id": "node/6186104683",
+   "place": "village",
+   "name": "Heerawala",
+   "nameHi": "हीरावाला",
+   "alt": [],
+   "lat": 26.9918233,
+   "lon": 75.9647941
+  },
+  {
+   "id": "node/6186104684",
+   "place": "hamlet",
+   "name": "Dhaupura",
+   "nameHi": "धाउपुरा",
+   "alt": [],
+   "lat": 26.9848251,
+   "lon": 75.9904146
+  },
+  {
+   "id": "node/6188041070",
+   "place": "hamlet",
+   "name": "Indragarh",
+   "nameHi": "इन्द्रगढ",
+   "alt": [],
+   "lat": 27.0157021,
+   "lon": 75.9652877
+  },
+  {
+   "id": "node/6188041325",
+   "place": "village",
+   "name": "Saipura",
+   "nameHi": "सायपुरा",
+   "alt": [],
+   "lat": 26.9839072,
+   "lon": 75.9244537
+  },
+  {
+   "id": "node/6241349374",
+   "place": "locality",
+   "name": "Amrapali circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9115079,
+   "lon": 75.7438297
+  },
+  {
+   "id": "node/6938666406",
+   "place": "locality",
+   "name": "Sbbj Bank Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.896856,
+   "lon": 75.7391003
+  },
+  {
+   "id": "node/6966458472",
+   "place": "village",
+   "name": "Kho Nagoriya",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8656594,
+   "lon": 75.8562706
+  },
+  {
+   "id": "node/6968211483",
+   "place": "locality",
+   "name": "Vaishali Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9149531,
+   "lon": 75.7434724
+  },
+  {
+   "id": "node/6968230694",
+   "place": "locality",
+   "name": "Jharkhand Mod",
+   "nameHi": "झारखण्ड मोड़",
+   "alt": [],
+   "lat": 26.9212035,
+   "lon": 75.7541587
+  },
+  {
+   "id": "node/6968230695",
+   "place": "locality",
+   "name": "Khatipura Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9230548,
+   "lon": 75.7452808
+  },
+  {
+   "id": "node/6968230697",
+   "place": "locality",
+   "name": "Sodala Police Thana Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9027939,
+   "lon": 75.7747902
+  },
+  {
+   "id": "node/6968230698",
+   "place": "locality",
+   "name": "200ft Bypass",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8889511,
+   "lon": 75.7368021
+  },
+  {
+   "id": "node/6968230704",
+   "place": "locality",
+   "name": "Hanuman Nagar Extension",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9228384,
+   "lon": 75.7344735
+  },
+  {
+   "id": "node/6968230706",
+   "place": "locality",
+   "name": "DCM Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8987863,
+   "lon": 75.7584067
+  },
+  {
+   "id": "node/6976031025",
+   "place": "locality",
+   "name": "Akshardham Mandir Circle",
+   "nameHi": "Akshardham mandir circle chitrakoot scheme jaipur",
+   "alt": [],
+   "lat": 26.9019393,
+   "lon": 75.7389036
+  },
+  {
+   "id": "node/6976242984",
+   "place": "locality",
+   "name": "Ridhi Sidhi Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8735448,
+   "lon": 75.7765874
+  },
+  {
+   "id": "node/6976254818",
+   "place": "locality",
+   "name": "Narayan Singh Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8995882,
+   "lon": 75.8125238
+  },
+  {
+   "id": "node/6992857790",
+   "place": "quarter",
+   "name": "Block A",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9130746,
+   "lon": 75.7346941
+  },
+  {
+   "id": "node/7039225409",
+   "place": "locality",
+   "name": "Cbi fatak jagatpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8350921,
+   "lon": 75.8505488
+  },
+  {
+   "id": "node/7041631239",
+   "place": "locality",
+   "name": "Nursery Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.911369,
+   "lon": 75.7383779
+  },
+  {
+   "id": "node/7051990315",
+   "place": "suburb",
+   "name": "Jothwara",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9452403,
+   "lon": 75.7472194
+  },
+  {
+   "id": "node/7052006697",
+   "place": "quarter",
+   "name": "Krishna Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9177976,
+   "lon": 75.7363566
+  },
+  {
+   "id": "node/7054425830",
+   "place": "suburb",
+   "name": "Kanak Pura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9244116,
+   "lon": 75.7163669
+  },
+  {
+   "id": "node/7074422087",
+   "place": "neighbourhood",
+   "name": "Lalkothi",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8904122,
+   "lon": 75.7997749
+  },
+  {
+   "id": "node/7074422088",
+   "place": "neighbourhood",
+   "name": "Jyoti Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8927405,
+   "lon": 75.7952581
+  },
+  {
+   "id": "node/7082374472",
+   "place": "locality",
+   "name": "Ghati Karolan",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8503709,
+   "lon": 75.8642542
+  },
+  {
+   "id": "node/7083055212",
+   "place": "locality",
+   "name": "Hathroi Chowk",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9150248,
+   "lon": 75.7953209
+  },
+  {
+   "id": "node/7084199591",
+   "place": "neighbourhood",
+   "name": "J Block - tagore nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8945164,
+   "lon": 75.7405109
+  },
+  {
+   "id": "node/7084199601",
+   "place": "suburb",
+   "name": "Panchyawala",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9187703,
+   "lon": 75.7211393
+  },
+  {
+   "id": "node/7087432046",
+   "place": "neighbourhood",
+   "name": "Vidyanagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9189673,
+   "lon": 75.740854
+  },
+  {
+   "id": "node/7088022446",
+   "place": "locality",
+   "name": "Kanakpura Fatak",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9310163,
+   "lon": 75.7184657
+  },
+  {
+   "id": "node/7088157522",
+   "place": "locality",
+   "name": "Acharya Tulsi Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8900825,
+   "lon": 75.8192873
+  },
+  {
+   "id": "node/7090374311",
+   "place": "neighbourhood",
+   "name": "Jagdamba colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9103373,
+   "lon": 75.7377108
+  },
+  {
+   "id": "node/7090374312",
+   "place": "neighbourhood",
+   "name": "Girnar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9047302,
+   "lon": 75.7419786
+  },
+  {
+   "id": "node/7090374313",
+   "place": "neighbourhood",
+   "name": "Mahadev Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9036702,
+   "lon": 75.7414983
+  },
+  {
+   "id": "node/7090374317",
+   "place": "neighbourhood",
+   "name": "Moti Nagar",
+   "nameHi": "मोती नगर",
+   "alt": [],
+   "lat": 26.9007331,
+   "lon": 75.7452231
+  },
+  {
+   "id": "node/7090374318",
+   "place": "neighbourhood",
+   "name": "Bhrigu Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.897358,
+   "lon": 75.7509007
+  },
+  {
+   "id": "node/7090374319",
+   "place": "neighbourhood",
+   "name": "Mahatama Gandhi Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8962362,
+   "lon": 75.7469956
+  },
+  {
+   "id": "node/7090374329",
+   "place": "neighbourhood",
+   "name": "Bhura Patel Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8970858,
+   "lon": 75.7413282
+  },
+  {
+   "id": "node/7090374330",
+   "place": "neighbourhood",
+   "name": "Marudhar Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8954952,
+   "lon": 75.7421437
+  },
+  {
+   "id": "node/7090374331",
+   "place": "neighbourhood",
+   "name": "Satya Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8911924,
+   "lon": 75.7382027
+  },
+  {
+   "id": "node/7090374332",
+   "place": "neighbourhood",
+   "name": "Shalimar bagh colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8948628,
+   "lon": 75.7369184
+  },
+  {
+   "id": "node/7090374333",
+   "place": "neighbourhood",
+   "name": "Ayodhya Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.903414,
+   "lon": 75.7266174
+  },
+  {
+   "id": "node/7090374334",
+   "place": "neighbourhood",
+   "name": "Ganga nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9130086,
+   "lon": 75.7245126
+  },
+  {
+   "id": "node/7090374335",
+   "place": "neighbourhood",
+   "name": "Kesar Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9138715,
+   "lon": 75.7283134
+  },
+  {
+   "id": "node/7090374336",
+   "place": "neighbourhood",
+   "name": "Ganga Sagar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9145533,
+   "lon": 75.7325867
+  },
+  {
+   "id": "node/7090374337",
+   "place": "neighbourhood",
+   "name": "Paschim Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9179249,
+   "lon": 75.7337037
+  },
+  {
+   "id": "node/7090374338",
+   "place": "neighbourhood",
+   "name": "Nemi Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9136029,
+   "lon": 75.749665
+  },
+  {
+   "id": "node/7090374339",
+   "place": "neighbourhood",
+   "name": "Rathore Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9106847,
+   "lon": 75.7514219
+  },
+  {
+   "id": "node/7090374340",
+   "place": "neighbourhood",
+   "name": "Rani Sati Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8880092,
+   "lon": 75.7416799
+  },
+  {
+   "id": "node/7090374341",
+   "place": "neighbourhood",
+   "name": "Shanti Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8901726,
+   "lon": 75.7467207
+  },
+  {
+   "id": "node/7090374354",
+   "place": "neighbourhood",
+   "name": "Parshvanath Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8896406,
+   "lon": 75.7449996
+  },
+  {
+   "id": "node/7090374355",
+   "place": "neighbourhood",
+   "name": "Gyan Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8914127,
+   "lon": 75.7443163
+  },
+  {
+   "id": "node/7090374356",
+   "place": "neighbourhood",
+   "name": "Vrindavan Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8921264,
+   "lon": 75.7490276
+  },
+  {
+   "id": "node/7090374374",
+   "place": "locality",
+   "name": "Nirman Nagar Block C",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8900961,
+   "lon": 75.7526357
+  },
+  {
+   "id": "node/7090374375",
+   "place": "neighbourhood",
+   "name": "Rail Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8854691,
+   "lon": 75.7550409
+  },
+  {
+   "id": "node/7090374376",
+   "place": "neighbourhood",
+   "name": "Everest Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8824014,
+   "lon": 75.7532466
+  },
+  {
+   "id": "node/7090374377",
+   "place": "neighbourhood",
+   "name": "Ravi Shanti Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8838717,
+   "lon": 75.7511713
+  },
+  {
+   "id": "node/7090374378",
+   "place": "neighbourhood",
+   "name": "Nirman Nagar Block D",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8846703,
+   "lon": 75.7480669
+  },
+  {
+   "id": "node/7090374380",
+   "place": "neighbourhood",
+   "name": "Swami Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8820394,
+   "lon": 75.757061
+  },
+  {
+   "id": "node/7090374381",
+   "place": "neighbourhood",
+   "name": "Padmavati Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8814199,
+   "lon": 75.75549
+  },
+  {
+   "id": "node/7090374382",
+   "place": "neighbourhood",
+   "name": "Santosh Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8803953,
+   "lon": 75.757061
+  },
+  {
+   "id": "node/7090378419",
+   "place": "neighbourhood",
+   "name": "Padmavati Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8808091,
+   "lon": 75.7513487
+  },
+  {
+   "id": "node/7092949099",
+   "place": "suburb",
+   "name": "Badrawas",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8834106,
+   "lon": 75.7354898
+  },
+  {
+   "id": "node/7092949122",
+   "place": "locality",
+   "name": "Gujar ki thadi",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8807552,
+   "lon": 75.7667566
+  },
+  {
+   "id": "node/7092949123",
+   "place": "neighbourhood",
+   "name": "Krishna Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8859298,
+   "lon": 75.7616437
+  },
+  {
+   "id": "node/7092949218",
+   "place": "neighbourhood",
+   "name": "kirti Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8955975,
+   "lon": 75.7685126
+  },
+  {
+   "id": "node/7109218604",
+   "place": "neighbourhood",
+   "name": "Jamuna Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9059657,
+   "lon": 75.7704819
+  },
+  {
+   "id": "node/7109218605",
+   "place": "neighbourhood",
+   "name": "Gayatri Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9051346,
+   "lon": 75.7751699
+  },
+  {
+   "id": "node/7109218606",
+   "place": "neighbourhood",
+   "name": "Janta Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9082607,
+   "lon": 75.7726381
+  },
+  {
+   "id": "node/7109218607",
+   "place": "neighbourhood",
+   "name": "Krishna Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8993661,
+   "lon": 75.7645141
+  },
+  {
+   "id": "node/7109218608",
+   "place": "neighbourhood",
+   "name": "Mittal Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9006562,
+   "lon": 75.7670042
+  },
+  {
+   "id": "node/7373007126",
+   "place": "village",
+   "name": "Sardarpura",
+   "nameHi": "सरदारपुरा",
+   "alt": [],
+   "lat": 27.0306786,
+   "lon": 75.6565547
+  },
+  {
+   "id": "node/7373024812",
+   "place": "village",
+   "name": "Kukas",
+   "nameHi": "कुकस",
+   "alt": [],
+   "lat": 27.0420794,
+   "lon": 75.8942628
+  },
+  {
+   "id": "node/7375509135",
+   "place": "hamlet",
+   "name": "Khanyawala Ki Dhani",
+   "nameHi": null,
+   "alt": [],
+   "lat": 27.0475261,
+   "lon": 75.9455252
+  },
+  {
+   "id": "node/7379872665",
+   "place": "village",
+   "name": "Phalyawas",
+   "nameHi": "फाल्यावास",
+   "alt": [],
+   "lat": 26.8001706,
+   "lon": 75.9736347
+  },
+  {
+   "id": "node/7379872666",
+   "place": "village",
+   "name": "Bawanpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7650773,
+   "lon": 75.950675
+  },
+  {
+   "id": "node/7379872667",
+   "place": "village",
+   "name": "Barala",
+   "nameHi": "बराला",
+   "alt": [],
+   "lat": 26.7354733,
+   "lon": 75.9792995
+  },
+  {
+   "id": "node/7379872668",
+   "place": "village",
+   "name": "Sambhaniya",
+   "nameHi": "सांभरिया",
+   "alt": [],
+   "lat": 26.7310464,
+   "lon": 75.9933114
+  },
+  {
+   "id": "node/7379872669",
+   "place": "village",
+   "name": "Bhadadwas",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7012034,
+   "lon": 75.9809303
+  },
+  {
+   "id": "node/7379872670",
+   "place": "hamlet",
+   "name": "Balloopura",
+   "nameHi": "बल्लूपुरा",
+   "alt": [],
+   "lat": 26.7145637,
+   "lon": 75.963335
+  },
+  {
+   "id": "node/7379872671",
+   "place": "village",
+   "name": "Bara Padampura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7255269,
+   "lon": 75.9396457
+  },
+  {
+   "id": "node/7379872672",
+   "place": "village",
+   "name": "Dhorala",
+   "nameHi": "धोराला",
+   "alt": [],
+   "lat": 26.745208,
+   "lon": 75.9427893
+  },
+  {
+   "id": "node/7379872673",
+   "place": "village",
+   "name": "Relawata",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7600527,
+   "lon": 75.9312533
+  },
+  {
+   "id": "node/7379872674",
+   "place": "village",
+   "name": "Sakh",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7844451,
+   "lon": 75.9486151
+  },
+  {
+   "id": "node/7379872675",
+   "place": "village",
+   "name": "Sindoli",
+   "nameHi": "सिन्दोली",
+   "alt": [],
+   "lat": 26.7994907,
+   "lon": 75.9477997
+  },
+  {
+   "id": "node/7379872676",
+   "place": "village",
+   "name": "Dayarampura",
+   "nameHi": "दयारामपुरा",
+   "alt": [],
+   "lat": 26.8652331,
+   "lon": 75.9841275
+  },
+  {
+   "id": "node/7379872677",
+   "place": "village",
+   "name": "Hardi",
+   "nameHi": "हरडी",
+   "alt": [],
+   "lat": 26.891684,
+   "lon": 75.9871959
+  },
+  {
+   "id": "node/7379872678",
+   "place": "village",
+   "name": "Navla",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9218212,
+   "lon": 75.9775829
+  },
+  {
+   "id": "node/7379872679",
+   "place": "village",
+   "name": "Mukandpura",
+   "nameHi": "मुकुन्दपुरा",
+   "alt": [],
+   "lat": 26.8990707,
+   "lon": 75.9589147
+  },
+  {
+   "id": "node/7379872680",
+   "place": "village",
+   "name": "Ratanpura",
+   "nameHi": "रतनपुरा",
+   "alt": [],
+   "lat": 26.9124652,
+   "lon": 75.9521663
+  },
+  {
+   "id": "node/7379872681",
+   "place": "village",
+   "name": "Dyodha Chor",
+   "nameHi": "डयोढा चोड",
+   "alt": [],
+   "lat": 26.9324582,
+   "lon": 75.9490657
+  },
+  {
+   "id": "node/7379872682",
+   "place": "village",
+   "name": "Moondla",
+   "nameHi": "मूण्डला",
+   "alt": [],
+   "lat": 26.9843853,
+   "lon": 75.9716391
+  },
+  {
+   "id": "node/7962629418",
+   "place": "village",
+   "name": "Lakhana",
+   "nameHi": "लाखना",
+   "alt": [],
+   "lat": 26.7418406,
+   "lon": 75.7557559
+  },
+  {
+   "id": "node/8039165386",
+   "place": "locality",
+   "name": "Sanganer Circle / Airport Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8191159,
+   "lon": 75.7971742
+  },
+  {
+   "id": "node/8041984385",
+   "place": "locality",
+   "name": "Panipech Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9388415,
+   "lon": 75.7862405
+  },
+  {
+   "id": "node/8041984480",
+   "place": "locality",
+   "name": "Pital Factory",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9329851,
+   "lon": 75.7972491
+  },
+  {
+   "id": "node/8043763851",
+   "place": "locality",
+   "name": "Pannadhay Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8073042,
+   "lon": 75.8221381
+  },
+  {
+   "id": "node/8043797907",
+   "place": "locality",
+   "name": "Subhash Chowk , Jaipur",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9292166,
+   "lon": 75.8318158
+  },
+  {
+   "id": "node/8043906203",
+   "place": "locality",
+   "name": "Gandhi Chowk",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.98829,
+   "lon": 75.8553919
+  },
+  {
+   "id": "node/8044344706",
+   "place": "village",
+   "name": "Barh Hariharpura",
+   "nameHi": "बढ हरिहरपुरा",
+   "alt": [],
+   "lat": 26.7634296,
+   "lon": 75.6005609
+  },
+  {
+   "id": "node/8044344777",
+   "place": "village",
+   "name": "Sirani",
+   "nameHi": "सिराणी",
+   "alt": [],
+   "lat": 26.7621214,
+   "lon": 75.6279424
+  },
+  {
+   "id": "node/8044344778",
+   "place": "village",
+   "name": "Suratpura",
+   "nameHi": "सुरतपुरा",
+   "alt": [],
+   "lat": 26.7750107,
+   "lon": 75.6049919
+  },
+  {
+   "id": "node/8044376865",
+   "place": "village",
+   "name": "Basri Jogiyan",
+   "nameHi": "बासडी जोगियान",
+   "alt": [],
+   "lat": 26.7063119,
+   "lon": 75.7399928
+  },
+  {
+   "id": "node/8044376866",
+   "place": "village",
+   "name": "Hargun Ki Nangal Charanwala",
+   "nameHi": "हरगुन की नांगल/ चारनवाला",
+   "alt": [],
+   "lat": 26.7408102,
+   "lon": 75.7113361
+  },
+  {
+   "id": "node/8044382916",
+   "place": "village",
+   "name": "Pawaliya",
+   "nameHi": "पवालिया",
+   "alt": [],
+   "lat": 26.743493,
+   "lon": 75.6854153
+  },
+  {
+   "id": "node/8044382917",
+   "place": "hamlet",
+   "name": "Kishanpura Khatipura",
+   "nameHi": "किशनपुरा/खातीपुरा",
+   "alt": [],
+   "lat": 26.7672997,
+   "lon": 75.6891918
+  },
+  {
+   "id": "node/8044382918",
+   "place": "village",
+   "name": "Hasampura Bas Neota",
+   "nameHi": "हसमपुरा बास नेवटा",
+   "alt": [],
+   "lat": 26.7785259,
+   "lon": 75.6933117
+  },
+  {
+   "id": "node/8044382919",
+   "place": "village",
+   "name": "Daulatpura",
+   "nameHi": "दौलतपुरा",
+   "alt": [],
+   "lat": 26.769637,
+   "lon": 75.6427789
+  },
+  {
+   "id": "node/8044382920",
+   "place": "village",
+   "name": "Prempura",
+   "nameHi": "प्रेमपुरा",
+   "alt": [],
+   "lat": 26.7747904,
+   "lon": 75.6514907
+  },
+  {
+   "id": "node/8044382921",
+   "place": "village",
+   "name": "Sawai Jaisinghpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7735835,
+   "lon": 75.6657171
+  },
+  {
+   "id": "node/8044382922",
+   "place": "village",
+   "name": "Chatarpura",
+   "nameHi": "छतरपुरा",
+   "alt": [],
+   "lat": 26.7613988,
+   "lon": 75.6646871
+  },
+  {
+   "id": "node/8044382923",
+   "place": "village",
+   "name": "Bhapura",
+   "nameHi": "भापुरा",
+   "alt": [],
+   "lat": 26.7430618,
+   "lon": 75.6518125
+  },
+  {
+   "id": "node/8044383035",
+   "place": "village",
+   "name": "Heerapura",
+   "nameHi": "हीरापुरा",
+   "alt": [],
+   "lat": 26.7235337,
+   "lon": 75.6197118
+  },
+  {
+   "id": "node/8044383036",
+   "place": "village",
+   "name": "Jabar",
+   "nameHi": "जाबड",
+   "alt": [],
+   "lat": 26.7246788,
+   "lon": 75.6048095
+  },
+  {
+   "id": "node/8044543698",
+   "place": "locality",
+   "name": "Shiv Mandir Chowk",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7819641,
+   "lon": 75.9120903
+  },
+  {
+   "id": "node/8044543699",
+   "place": "suburb",
+   "name": "Sitapura",
+   "nameHi": "सीतापुरा",
+   "alt": [],
+   "lat": 26.7827458,
+   "lon": 75.8379471
+  },
+  {
+   "id": "node/8044543743",
+   "place": "locality",
+   "name": "Chatrala Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7791956,
+   "lon": 75.8420225
+  },
+  {
+   "id": "node/8044658509",
+   "place": "locality",
+   "name": "B2 Bypass",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8387755,
+   "lon": 75.7939896
+  },
+  {
+   "id": "node/8044658555",
+   "place": "locality",
+   "name": "Durgapura Circle",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8498636,
+   "lon": 75.7937101
+  },
+  {
+   "id": "node/8044658556",
+   "place": "locality",
+   "name": "Gopalpura Mod",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.862416,
+   "lon": 75.7959482
+  },
+  {
+   "id": "node/8044665289",
+   "place": "locality",
+   "name": "Gandhi Nagar Mod",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8866439,
+   "lon": 75.8027416
+  },
+  {
+   "id": "node/8044793100",
+   "place": "locality",
+   "name": "Rajender Chowk",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9280265,
+   "lon": 75.7640423
+  },
+  {
+   "id": "node/8059854797",
+   "place": "village",
+   "name": "Watika",
+   "nameHi": "वाटिका",
+   "alt": [],
+   "lat": 26.7117222,
+   "lon": 75.8014584
+  },
+  {
+   "id": "node/8059854798",
+   "place": "village",
+   "name": "Ramsinghpura",
+   "nameHi": "रामसिंहपुरा",
+   "alt": [],
+   "lat": 26.703082,
+   "lon": 75.7627487
+  },
+  {
+   "id": "node/8059854813",
+   "place": "village",
+   "name": "Jankinathpura",
+   "nameHi": "जानकीनाथ पुरा",
+   "alt": [],
+   "lat": 26.702066,
+   "lon": 75.6091386
+  },
+  {
+   "id": "node/8059854814",
+   "place": "village",
+   "name": "Hari Rampura",
+   "nameHi": "हरिरामपुरा",
+   "alt": [],
+   "lat": 26.7219429,
+   "lon": 75.6407404
+  },
+  {
+   "id": "node/8059854815",
+   "place": "village",
+   "name": "Beer Ramchandrapura",
+   "nameHi": "बीर रामचन्द्रपुरा",
+   "alt": [],
+   "lat": 26.7205342,
+   "lon": 75.6543982
+  },
+  {
+   "id": "node/8059880626",
+   "place": "village",
+   "name": "Raipura",
+   "nameHi": "रायपुर",
+   "alt": [],
+   "lat": 26.7085163,
+   "lon": 75.9359443
+  },
+  {
+   "id": "node/8066005880",
+   "place": "locality",
+   "name": "Niwaru Pulia",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.959097,
+   "lon": 75.7360281
+  },
+  {
+   "id": "node/8067954684",
+   "place": "suburb",
+   "name": "Vaishali Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9095703,
+   "lon": 75.7391732
+  },
+  {
+   "id": "node/8067955785",
+   "place": "neighbourhood",
+   "name": "B Block",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9082217,
+   "lon": 75.7337419
+  },
+  {
+   "id": "node/8067955786",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 9",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8998054,
+   "lon": 75.740581
+  },
+  {
+   "id": "node/8067955787",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 8",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.896272,
+   "lon": 75.7400931
+  },
+  {
+   "id": "node/8067955789",
+   "place": "neighbourhood",
+   "name": "Heera Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8932095,
+   "lon": 75.7422112
+  },
+  {
+   "id": "node/8067955805",
+   "place": "neighbourhood",
+   "name": "Neelkanth Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8994432,
+   "lon": 75.7559287
+  },
+  {
+   "id": "node/8067955824",
+   "place": "neighbourhood",
+   "name": "Green Park",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9205527,
+   "lon": 75.7525969
+  },
+  {
+   "id": "node/8067955825",
+   "place": "neighbourhood",
+   "name": "Veer Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9185811,
+   "lon": 75.7518234
+  },
+  {
+   "id": "node/8067955826",
+   "place": "neighbourhood",
+   "name": "Block A",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9211795,
+   "lon": 75.7461259
+  },
+  {
+   "id": "node/8067955827",
+   "place": "neighbourhood",
+   "name": "Block B",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9195192,
+   "lon": 75.745876
+  },
+  {
+   "id": "node/8067955828",
+   "place": "neighbourhood",
+   "name": "Block C",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9164935,
+   "lon": 75.7463801
+  },
+  {
+   "id": "node/8067955829",
+   "place": "quarter",
+   "name": "Goms Defence Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9177325,
+   "lon": 75.7460509
+  },
+  {
+   "id": "node/8067955830",
+   "place": "neighbourhood",
+   "name": "Ganga colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9193805,
+   "lon": 75.7317602
+  },
+  {
+   "id": "node/8069593222",
+   "place": "suburb",
+   "name": "Prahladpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7387293,
+   "lon": 75.8814139
+  },
+  {
+   "id": "node/8069593223",
+   "place": "locality",
+   "name": "RIICO Industrial Area, Prahladpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7359685,
+   "lon": 75.8865027
+  },
+  {
+   "id": "node/8076911250",
+   "place": "locality",
+   "name": "Maharana Pratap Chauraha",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9410761,
+   "lon": 75.7432456
+  },
+  {
+   "id": "node/8076911252",
+   "place": "quarter",
+   "name": "Shivpuri Extention",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9393779,
+   "lon": 75.7466313
+  },
+  {
+   "id": "node/8083219839",
+   "place": "suburb",
+   "name": "Nirman Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8834571,
+   "lon": 75.7476254
+  },
+  {
+   "id": "node/8083219844",
+   "place": "suburb",
+   "name": "Sodala",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9020365,
+   "lon": 75.7735936
+  },
+  {
+   "id": "node/8083219881",
+   "place": "suburb",
+   "name": "Ram Nagar",
+   "nameHi": "रामनगर",
+   "alt": [],
+   "lat": 26.8973915,
+   "lon": 75.7752559
+  },
+  {
+   "id": "node/8083441645",
+   "place": "quarter",
+   "name": "Kartarpura Industrial Area",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8923821,
+   "lon": 75.7876156
+  },
+  {
+   "id": "node/8083441646",
+   "place": "suburb",
+   "name": "Bais Godam",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8980237,
+   "lon": 75.7876733
+  },
+  {
+   "id": "node/8083908980",
+   "place": "locality",
+   "name": "Geejgarh Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9026181,
+   "lon": 75.7868721
+  },
+  {
+   "id": "node/8083908981",
+   "place": "neighbourhood",
+   "name": "Bardar Patel Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9016955,
+   "lon": 75.7879989
+  },
+  {
+   "id": "node/8084157041",
+   "place": "neighbourhood",
+   "name": "Sardar Patel Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9012642,
+   "lon": 75.7871808
+  },
+  {
+   "id": "node/8085732164",
+   "place": "neighbourhood",
+   "name": "Van Vihar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8907753,
+   "lon": 75.7828235
+  },
+  {
+   "id": "node/8085732165",
+   "place": "neighbourhood",
+   "name": "Balaji Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8847936,
+   "lon": 75.7796496
+  },
+  {
+   "id": "node/8085732166",
+   "place": "neighbourhood",
+   "name": "Mohan Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8887228,
+   "lon": 75.7767326
+  },
+  {
+   "id": "node/8085732200",
+   "place": "neighbourhood",
+   "name": "Goverdhan Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.889036,
+   "lon": 75.769246
+  },
+  {
+   "id": "node/8085732201",
+   "place": "neighbourhood",
+   "name": "Radha Vihar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.886148,
+   "lon": 75.7689357
+  },
+  {
+   "id": "node/8085732202",
+   "place": "neighbourhood",
+   "name": "Vishwakarma Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8829286,
+   "lon": 75.769662
+  },
+  {
+   "id": "node/8085732203",
+   "place": "neighbourhood",
+   "name": "Jamna Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8893008,
+   "lon": 75.7743595
+  },
+  {
+   "id": "node/8085765921",
+   "place": "suburb",
+   "name": "Tonk Phatak",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8776992,
+   "lon": 75.7939487
+  },
+  {
+   "id": "node/8085765922",
+   "place": "neighbourhood",
+   "name": "Mahesh Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8806859,
+   "lon": 75.7807548
+  },
+  {
+   "id": "node/8087903204",
+   "place": "neighbourhood",
+   "name": "Bhagirath nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8727466,
+   "lon": 75.7865265
+  },
+  {
+   "id": "node/8087903205",
+   "place": "neighbourhood",
+   "name": "Avadhpuri 2",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8783026,
+   "lon": 75.7881252
+  },
+  {
+   "id": "node/8087903206",
+   "place": "neighbourhood",
+   "name": "Jagdish Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8783276,
+   "lon": 75.783179
+  },
+  {
+   "id": "node/8087903207",
+   "place": "neighbourhood",
+   "name": "Sona Bari",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8750585,
+   "lon": 75.7816185
+  },
+  {
+   "id": "node/8087903208",
+   "place": "neighbourhood",
+   "name": "Dayal Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8729464,
+   "lon": 75.7814593
+  },
+  {
+   "id": "node/8087903209",
+   "place": "neighbourhood",
+   "name": "Avadhpuri",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8805021,
+   "lon": 75.7872012
+  },
+  {
+   "id": "node/8087903210",
+   "place": "neighbourhood",
+   "name": "Tejaji Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8795689,
+   "lon": 75.7714857
+  },
+  {
+   "id": "node/8087903211",
+   "place": "neighbourhood",
+   "name": "Sultan Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8802091,
+   "lon": 75.7693536
+  },
+  {
+   "id": "node/8087903212",
+   "place": "neighbourhood",
+   "name": "Roop Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8904019,
+   "lon": 75.7692534
+  },
+  {
+   "id": "node/8087903213",
+   "place": "neighbourhood",
+   "name": "Deepak Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8902664,
+   "lon": 75.787622
+  },
+  {
+   "id": "node/8087903214",
+   "place": "neighbourhood",
+   "name": "Hanuman Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.888328,
+   "lon": 75.7878623
+  },
+  {
+   "id": "node/8087903215",
+   "place": "neighbourhood",
+   "name": "Bhagvati Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8855676,
+   "lon": 75.7870511
+  },
+  {
+   "id": "node/8087903216",
+   "place": "neighbourhood",
+   "name": "Saini Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8859607,
+   "lon": 75.7842066
+  },
+  {
+   "id": "node/8087930117",
+   "place": "neighbourhood",
+   "name": "Bal Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8833336,
+   "lon": 75.7852232
+  },
+  {
+   "id": "node/8087930118",
+   "place": "neighbourhood",
+   "name": "Sharda Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8827803,
+   "lon": 75.7791464
+  },
+  {
+   "id": "node/8087930119",
+   "place": "neighbourhood",
+   "name": "Ganga Vihar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8759611,
+   "lon": 75.7875306
+  },
+  {
+   "id": "node/8087930120",
+   "place": "neighbourhood",
+   "name": "Ashok Vihar Vistar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8693813,
+   "lon": 75.787119
+  },
+  {
+   "id": "node/8087930121",
+   "place": "neighbourhood",
+   "name": "Krishna Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8721171,
+   "lon": 75.7822504
+  },
+  {
+   "id": "node/8087930122",
+   "place": "neighbourhood",
+   "name": "Surya Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8757912,
+   "lon": 75.7774709
+  },
+  {
+   "id": "node/8088655724",
+   "place": "neighbourhood",
+   "name": "Chiranjivi Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8771866,
+   "lon": 75.7812624
+  },
+  {
+   "id": "node/8090192663",
+   "place": "neighbourhood",
+   "name": "Hanuman Vatika - 2",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8925607,
+   "lon": 75.7402404
+  },
+  {
+   "id": "node/8090288330",
+   "place": "quarter",
+   "name": "Tagore Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8935139,
+   "lon": 75.7396573
+  },
+  {
+   "id": "node/8090288331",
+   "place": "suburb",
+   "name": "Heerapura",
+   "nameHi": "हीरापुरा",
+   "alt": [],
+   "lat": 26.8888208,
+   "lon": 75.7261172
+  },
+  {
+   "id": "node/8090288333",
+   "place": "suburb",
+   "name": "Lalarpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9008038,
+   "lon": 75.7123673
+  },
+  {
+   "id": "node/8090837079",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 6",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8972756,
+   "lon": 75.7358369
+  },
+  {
+   "id": "node/8092919930",
+   "place": "quarter",
+   "name": "Shiva Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8863954,
+   "lon": 75.7706163
+  },
+  {
+   "id": "node/8092919931",
+   "place": "neighbourhood",
+   "name": "SB Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8866793,
+   "lon": 75.7735232
+  },
+  {
+   "id": "node/8092979975",
+   "place": "suburb",
+   "name": "Devi Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8843006,
+   "lon": 75.7619873
+  },
+  {
+   "id": "node/8092979976",
+   "place": "suburb",
+   "name": "Vivek Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8876217,
+   "lon": 75.7648006
+  },
+  {
+   "id": "node/8092979977",
+   "place": "quarter",
+   "name": "Kamla Vihar Vistar(Extension)",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8891568,
+   "lon": 75.7574362
+  },
+  {
+   "id": "node/8092979978",
+   "place": "quarter",
+   "name": "G Block - Shyam Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8895996,
+   "lon": 75.7600675
+  },
+  {
+   "id": "node/8092979979",
+   "place": "neighbourhood",
+   "name": "Surendra pal singh colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8904999,
+   "lon": 75.7673327
+  },
+  {
+   "id": "node/8092979980",
+   "place": "neighbourhood",
+   "name": "Tirth Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8970826,
+   "lon": 75.7698151
+  },
+  {
+   "id": "node/8092979981",
+   "place": "quarter",
+   "name": "Ashok Pura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8985438,
+   "lon": 75.7696661
+  },
+  {
+   "id": "node/8092979982",
+   "place": "neighbourhood",
+   "name": "Kalyan Puri Extension",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8946921,
+   "lon": 75.7716314
+  },
+  {
+   "id": "node/8092979983",
+   "place": "neighbourhood",
+   "name": "Shiv Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8957075,
+   "lon": 75.7712231
+  },
+  {
+   "id": "node/8092979984",
+   "place": "neighbourhood",
+   "name": "Kalyan Puri Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8954484,
+   "lon": 75.7731232
+  },
+  {
+   "id": "node/8093005911",
+   "place": "quarter",
+   "name": "New Aatish Market",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8779693,
+   "lon": 75.7599707
+  },
+  {
+   "id": "node/8093431298",
+   "place": "neighbourhood",
+   "name": "Doctors Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8966251,
+   "lon": 75.7432262
+  },
+  {
+   "id": "node/8093431299",
+   "place": "neighbourhood",
+   "name": "Vidyut Nagar A",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8971734,
+   "lon": 75.7477925
+  },
+  {
+   "id": "node/8093431300",
+   "place": "quarter",
+   "name": "Vidyut Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8985208,
+   "lon": 75.7512971
+  },
+  {
+   "id": "node/8093431301",
+   "place": "neighbourhood",
+   "name": "Vidyut Nagar B",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9007434,
+   "lon": 75.7538983
+  },
+  {
+   "id": "node/8093866973",
+   "place": "quarter",
+   "name": "Hanuman Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.918717,
+   "lon": 75.7493906
+  },
+  {
+   "id": "node/8093866974",
+   "place": "neighbourhood",
+   "name": "Nemi Sagar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9162998,
+   "lon": 75.7509848
+  },
+  {
+   "id": "node/8093866975",
+   "place": "neighbourhood",
+   "name": "Pratap Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9202329,
+   "lon": 75.7495761
+  },
+  {
+   "id": "node/8097065829",
+   "place": "quarter",
+   "name": "Sanjay Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9025911,
+   "lon": 75.7459502
+  },
+  {
+   "id": "node/8097065830",
+   "place": "neighbourhood",
+   "name": "Aditya Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9029424,
+   "lon": 75.7435536
+  },
+  {
+   "id": "node/8097065831",
+   "place": "neighbourhood",
+   "name": "Nityanand Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.903367,
+   "lon": 75.7488063
+  },
+  {
+   "id": "node/8097065832",
+   "place": "neighbourhood",
+   "name": "Bhan Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9032206,
+   "lon": 75.7522206
+  },
+  {
+   "id": "node/8097065833",
+   "place": "quarter",
+   "name": "Chitrakoot",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9014106,
+   "lon": 75.7377841
+  },
+  {
+   "id": "node/8097065834",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 4",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9002216,
+   "lon": 75.7325212
+  },
+  {
+   "id": "node/8097065835",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 3",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9037381,
+   "lon": 75.7308952
+  },
+  {
+   "id": "node/8097065836",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 2",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9035897,
+   "lon": 75.7342367
+  },
+  {
+   "id": "node/8097065837",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 1",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9037381,
+   "lon": 75.7375142
+  },
+  {
+   "id": "node/8097065838",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 5",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.897059,
+   "lon": 75.7337502
+  },
+  {
+   "id": "node/8097065839",
+   "place": "neighbourhood",
+   "name": "Chitrakoot - Sector 10",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.900176,
+   "lon": 75.7378471
+  },
+  {
+   "id": "node/8097065840",
+   "place": "neighbourhood",
+   "name": "Govind Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9003438,
+   "lon": 75.7426761
+  },
+  {
+   "id": "node/8097065841",
+   "place": "quarter",
+   "name": "D Block",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9138713,
+   "lon": 75.7480666
+  },
+  {
+   "id": "node/8097065842",
+   "place": "quarter",
+   "name": "C Block",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9129293,
+   "lon": 75.7413726
+  },
+  {
+   "id": "node/8097065843",
+   "place": "neighbourhood",
+   "name": "Nemi Nagar Extension",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9132783,
+   "lon": 75.7320368
+  },
+  {
+   "id": "node/8097065844",
+   "place": "quarter",
+   "name": "Nemi Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9082626,
+   "lon": 75.7408218
+  },
+  {
+   "id": "node/8097065845",
+   "place": "quarter",
+   "name": "Block E",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9085677,
+   "lon": 75.7443544
+  },
+  {
+   "id": "node/8097065846",
+   "place": "quarter",
+   "name": "Guru Jhambeshwar Nagar A",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9066019,
+   "lon": 75.7493416
+  },
+  {
+   "id": "node/8097065847",
+   "place": "neighbourhood",
+   "name": "Comso Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9108829,
+   "lon": 75.7463953
+  },
+  {
+   "id": "node/8097065848",
+   "place": "neighbourhood",
+   "name": "Acharya Vinoba Bhave Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9099255,
+   "lon": 75.7353238
+  },
+  {
+   "id": "node/8097211825",
+   "place": "neighbourhood",
+   "name": "Jai Bharat Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8817099,
+   "lon": 75.7684296
+  },
+  {
+   "id": "node/8097211826",
+   "place": "neighbourhood",
+   "name": "Roop Vihar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8876707,
+   "lon": 75.7695076
+  },
+  {
+   "id": "node/8097211827",
+   "place": "quarter",
+   "name": "Ganesh Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8928286,
+   "lon": 75.7737252
+  },
+  {
+   "id": "node/8097211831",
+   "place": "neighbourhood",
+   "name": "Radha Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8929617,
+   "lon": 75.7710146
+  },
+  {
+   "id": "node/8097211832",
+   "place": "neighbourhood",
+   "name": "Sunder Singh Bhandari Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8934832,
+   "lon": 75.7726203
+  },
+  {
+   "id": "node/8097211833",
+   "place": "neighbourhood",
+   "name": "Katariya Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8946306,
+   "lon": 75.7757736
+  },
+  {
+   "id": "node/8097211840",
+   "place": "quarter",
+   "name": "Ram Nagar Extension",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8993761,
+   "lon": 75.7741546
+  },
+  {
+   "id": "node/8125619212",
+   "place": "neighbourhood",
+   "name": "Janata Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9082582,
+   "lon": 75.8351465
+  },
+  {
+   "id": "node/8127134879",
+   "place": "locality",
+   "name": "Dadi Ka Fatak",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9686279,
+   "lon": 75.7539105
+  },
+  {
+   "id": "node/8140726991",
+   "place": "quarter",
+   "name": "Rajendra Nagar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9173155,
+   "lon": 75.7320697
+  },
+  {
+   "id": "node/8140727752",
+   "place": "locality",
+   "name": "Gupta Store",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9109621,
+   "lon": 75.7440325
+  },
+  {
+   "id": "node/8142087746",
+   "place": "locality",
+   "name": "Vaidji Ji Ka Chauraha",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9649236,
+   "lon": 75.7252936
+  },
+  {
+   "id": "node/8142087747",
+   "place": "suburb",
+   "name": "Niwaru",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9738996,
+   "lon": 75.7164461
+  },
+  {
+   "id": "node/8171561963",
+   "place": "quarter",
+   "name": "Talvandi",
+   "nameHi": "तलवंडी",
+   "alt": [],
+   "lat": 26.8826359,
+   "lon": 75.8178382
+  },
+  {
+   "id": "node/8171621447",
+   "place": "locality",
+   "name": "JNU Mod",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8475366,
+   "lon": 75.8566399
+  },
+  {
+   "id": "node/8175876901",
+   "place": "neighbourhood",
+   "name": "Sharma Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8936972,
+   "lon": 75.7864419
+  },
+  {
+   "id": "node/8175876902",
+   "place": "neighbourhood",
+   "name": "Nandpuri",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8970269,
+   "lon": 75.7829443
+  },
+  {
+   "id": "node/8175876903",
+   "place": "quarter",
+   "name": "Geejgarh Vihar Colony",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9000122,
+   "lon": 75.7865707
+  },
+  {
+   "id": "node/8175876904",
+   "place": "quarter",
+   "name": "Sudarshanpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8979838,
+   "lon": 75.7905189
+  },
+  {
+   "id": "node/8179967816",
+   "place": "village",
+   "name": "Nagal Susawatan",
+   "nameHi": "नागंलसुसावतान",
+   "alt": [],
+   "lat": 27.0187797,
+   "lon": 75.9136176
+  },
+  {
+   "id": "node/8180032317",
+   "place": "village",
+   "name": "Amer Chak No. 2",
+   "nameHi": "आमेर चक-२",
+   "alt": [],
+   "lat": 27.0300575,
+   "lon": 75.9074807
+  },
+  {
+   "id": "node/8180032318",
+   "place": "village",
+   "name": "Kunda",
+   "nameHi": "कुंडा",
+   "alt": [],
+   "lat": 26.9943854,
+   "lon": 75.8785987
+  },
+  {
+   "id": "node/8180032319",
+   "place": "neighbourhood",
+   "name": "kundalaoo Colony",
+   "nameHi": "कुन्डलू कॉलोनी",
+   "alt": [],
+   "lat": 26.9878845,
+   "lon": 75.8503175
+  },
+  {
+   "id": "node/8180032320",
+   "place": "neighbourhood",
+   "name": "Mehndi ka Was",
+   "nameHi": "मेहँदी का वास",
+   "alt": [],
+   "lat": 26.9875977,
+   "lon": 75.8642649
+  },
+  {
+   "id": "node/8180032321",
+   "place": "neighbourhood",
+   "name": "Chandra Mahal Colony",
+   "nameHi": "चन्द्र महल कॉलोनी",
+   "alt": [],
+   "lat": 26.9897966,
+   "lon": 75.8710456
+  },
+  {
+   "id": "node/8180032322",
+   "place": "neighbourhood",
+   "name": "Handipura",
+   "nameHi": "हांडीपुरा",
+   "alt": [],
+   "lat": 26.9864313,
+   "lon": 75.8600163
+  },
+  {
+   "id": "node/8180032323",
+   "place": "neighbourhood",
+   "name": "Saraswat Ka Mohalla",
+   "nameHi": "सारस्वत का मोहल्ला",
+   "alt": [],
+   "lat": 26.9881904,
+   "lon": 75.8584177
+  },
+  {
+   "id": "node/8180032324",
+   "place": "neighbourhood",
+   "name": "Koliyon Ka Mohalla",
+   "nameHi": "कोलियों का मोहल्ला",
+   "alt": [],
+   "lat": 26.9903893,
+   "lon": 75.860188
+  },
+  {
+   "id": "node/8180032325",
+   "place": "village",
+   "name": "Amer Chak No. 1",
+   "nameHi": "आमेर चक न-१",
+   "alt": [],
+   "lat": 26.9906092,
+   "lon": 75.8613682
+  },
+  {
+   "id": "node/8180032326",
+   "place": "village",
+   "name": "Akedadoongar",
+   "nameHi": "अकीदा डूंगर",
+   "alt": [
+    "Akeda"
+   ],
+   "lat": 27.0173843,
+   "lon": 75.8084106
+  },
+  {
+   "id": "node/8191088091",
+   "place": "locality",
+   "name": "Civil Lines Fatak",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9090491,
+   "lon": 75.7896431
+  },
+  {
+   "id": "node/8191662139",
+   "place": "village",
+   "name": "Baragaon Jarkhya",
+   "nameHi": "बडागांव जरख्या",
+   "alt": [],
+   "lat": 27.0283754,
+   "lon": 75.8345997
+  },
+  {
+   "id": "node/8194230343",
+   "place": "village",
+   "name": "Bhatiyan",
+   "nameHi": "भटियाँ",
+   "alt": [],
+   "lat": 27.0297325,
+   "lon": 75.827465
+  },
+  {
+   "id": "node/8194230344",
+   "place": "hamlet",
+   "name": "Bishangarh",
+   "nameHi": "बिशनगढ़",
+   "alt": [],
+   "lat": 27.0323702,
+   "lon": 75.824461
+  },
+  {
+   "id": "node/8194230392",
+   "place": "village",
+   "name": "Benarwith Daulatpura",
+   "nameHi": "बैनाड मय दौलतपुरा",
+   "alt": [],
+   "lat": 27.0096994,
+   "lon": 75.726614
+  },
+  {
+   "id": "node/8432274932",
+   "place": "village",
+   "name": "Lali",
+   "nameHi": "लाली",
+   "alt": [],
+   "lat": 27.0033045,
+   "lon": 75.9795892
+  },
+  {
+   "id": "node/8432274933",
+   "place": "village",
+   "name": "Saiwar",
+   "nameHi": "साईवाड",
+   "alt": [],
+   "lat": 27.0108847,
+   "lon": 75.9332299
+  },
+  {
+   "id": "node/8432274934",
+   "place": "village",
+   "name": "Naradpura",
+   "nameHi": "नारदपुरा",
+   "alt": [],
+   "lat": 27.0031802,
+   "lon": 75.9195399
+  },
+  {
+   "id": "node/8432274935",
+   "place": "village",
+   "name": "Dangarwara Khurd",
+   "nameHi": "डांगरवाड़ा खुर्द",
+   "alt": [],
+   "lat": 26.952792,
+   "lon": 75.9595477
+  },
+  {
+   "id": "node/8432274936",
+   "place": "hamlet",
+   "name": "Guwardi",
+   "nameHi": "गुवारडी",
+   "alt": [],
+   "lat": 26.9594862,
+   "lon": 75.9199905
+  },
+  {
+   "id": "node/8432274937",
+   "place": "village",
+   "name": "Mathura Das Pura",
+   "nameHi": "मुथरा दास पुरा",
+   "alt": [],
+   "lat": 26.9576884,
+   "lon": 75.9281659
+  },
+  {
+   "id": "node/8432274938",
+   "place": "village",
+   "name": "Langareeywas",
+   "nameHi": "लांगडियावास",
+   "alt": [],
+   "lat": 26.9631392,
+   "lon": 75.9336054
+  },
+  {
+   "id": "node/8432274939",
+   "place": "village",
+   "name": "Chak Chainpura",
+   "nameHi": "चक चैनपुरा",
+   "alt": [],
+   "lat": 26.9866416,
+   "lon": 75.9456968
+  },
+  {
+   "id": "node/8432274942",
+   "place": "hamlet",
+   "name": "Kawariya Ki Dhani",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9337208,
+   "lon": 75.9923243
+  },
+  {
+   "id": "node/8432938896",
+   "place": "village",
+   "name": "Jeetawala",
+   "nameHi": "जीतावाला",
+   "alt": [],
+   "lat": 26.8454771,
+   "lon": 75.9722507
+  },
+  {
+   "id": "node/8432938897",
+   "place": "hamlet",
+   "name": "Bhatesari",
+   "nameHi": "भटेसरी",
+   "alt": [],
+   "lat": 26.838307,
+   "lon": 75.9298128
+  },
+  {
+   "id": "node/8432938898",
+   "place": "village",
+   "name": "Hingoniya",
+   "nameHi": "हिंगोनिया",
+   "alt": [],
+   "lat": 26.8443092,
+   "lon": 75.9344959
+  },
+  {
+   "id": "node/8432938899",
+   "place": "hamlet",
+   "name": "Shrirampura",
+   "nameHi": "श्री रामनगर",
+   "alt": [],
+   "lat": 26.8182494,
+   "lon": 75.9601164
+  },
+  {
+   "id": "node/8432938900",
+   "place": "village",
+   "name": "Khijooriya Brahmanan",
+   "nameHi": "खिजूरिया ब्राहमणान",
+   "alt": [],
+   "lat": 26.7583524,
+   "lon": 75.9761238
+  },
+  {
+   "id": "node/8432938901",
+   "place": "village",
+   "name": "Khijooriya Ahiran",
+   "nameHi": "खिजूरिया अहीरान",
+   "alt": [],
+   "lat": 26.7692922,
+   "lon": 75.9787631
+  },
+  {
+   "id": "node/8432938907",
+   "place": "hamlet",
+   "name": "Malpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9084566,
+   "lon": 75.9273183
+  },
+  {
+   "id": "node/8432938908",
+   "place": "village",
+   "name": "Kuthara Kalan",
+   "nameHi": "कुथाडा कलां",
+   "alt": [],
+   "lat": 26.9067058,
+   "lon": 75.9753728
+  },
+  {
+   "id": "node/8434299319",
+   "place": "hamlet",
+   "name": "Nanjipura",
+   "nameHi": "नानजीपुरा",
+   "alt": [],
+   "lat": 26.7073183,
+   "lon": 75.8492875
+  },
+  {
+   "id": "node/8434299320",
+   "place": "hamlet",
+   "name": "Narya Ka Bas",
+   "nameHi": "नारिया का वास",
+   "alt": [],
+   "lat": 26.7092926,
+   "lon": 75.8631921
+  },
+  {
+   "id": "node/8434299321",
+   "place": "hamlet",
+   "name": "Malwa",
+   "nameHi": "मलवा",
+   "alt": [],
+   "lat": 26.7144487,
+   "lon": 75.8710348
+  },
+  {
+   "id": "node/8434299322",
+   "place": "village",
+   "name": "Shivdaspura",
+   "nameHi": "शिवदास पुरा",
+   "alt": [],
+   "lat": 26.710251,
+   "lon": 75.8962369
+  },
+  {
+   "id": "node/8434299324",
+   "place": "hamlet",
+   "name": "Thuni Jaylalpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7123499,
+   "lon": 75.9206772
+  },
+  {
+   "id": "node/8434299325",
+   "place": "hamlet",
+   "name": "Niyawali Dhani",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.723917,
+   "lon": 75.9175014
+  },
+  {
+   "id": "node/8434299326",
+   "place": "hamlet",
+   "name": "Pachoora",
+   "nameHi": "पाचूण्डा",
+   "alt": [],
+   "lat": 26.723687,
+   "lon": 75.9086394
+  },
+  {
+   "id": "node/8434299327",
+   "place": "village",
+   "name": "Rampura Bas Goner",
+   "nameHi": "रामपुरा बास गोनेर",
+   "alt": [],
+   "lat": 26.7421612,
+   "lon": 75.9168792
+  },
+  {
+   "id": "node/8434299328",
+   "place": "hamlet",
+   "name": "Santoshpura",
+   "nameHi": "संतोषपुरा",
+   "alt": [],
+   "lat": 26.7457254,
+   "lon": 75.9362983
+  },
+  {
+   "id": "node/8435437790",
+   "place": "village",
+   "name": "Kishanpura",
+   "nameHi": "किशनपुरा",
+   "alt": [],
+   "lat": 26.7026028,
+   "lon": 75.6272006
+  },
+  {
+   "id": "node/8435437796",
+   "place": "hamlet",
+   "name": "Dabla Bujurg",
+   "nameHi": "ड़ाबला बुजुर्ग",
+   "alt": [],
+   "lat": 26.7294174,
+   "lon": 75.7391023
+  },
+  {
+   "id": "node/8435437797",
+   "place": "village",
+   "name": "Dabla Khurd",
+   "nameHi": "डाबला खुर्द",
+   "alt": [],
+   "lat": 26.7204096,
+   "lon": 75.7274187
+  },
+  {
+   "id": "node/8435437798",
+   "place": "village",
+   "name": "Ganeshpura",
+   "nameHi": "गनेशपुरा",
+   "alt": [],
+   "lat": 26.7131262,
+   "lon": 75.7167005
+  },
+  {
+   "id": "node/8435739199",
+   "place": "village",
+   "name": "Mohanpura",
+   "nameHi": "मोहनपुरा",
+   "alt": [],
+   "lat": 26.7120528,
+   "lon": 75.8316493
+  },
+  {
+   "id": "node/8435739200",
+   "place": "village",
+   "name": "Dayalpura",
+   "nameHi": "दयालपुरा",
+   "alt": [],
+   "lat": 26.7290149,
+   "lon": 75.8255553
+  },
+  {
+   "id": "node/8435739201",
+   "place": "hamlet",
+   "name": "Manpura Bhatawala",
+   "nameHi": "मानपुरा/भाटावाला",
+   "alt": [],
+   "lat": 26.7294749,
+   "lon": 75.8113718
+  },
+  {
+   "id": "node/8435739202",
+   "place": "village",
+   "name": "Bhater",
+   "nameHi": "भाटेर",
+   "alt": [],
+   "lat": 26.7145446,
+   "lon": 75.7675767
+  },
+  {
+   "id": "node/8435739203",
+   "place": "village",
+   "name": "Balawala",
+   "nameHi": "बालावाला",
+   "alt": [],
+   "lat": 26.7507457,
+   "lon": 75.7348966
+  },
+  {
+   "id": "node/8435739204",
+   "place": "hamlet",
+   "name": "Tejala",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7579501,
+   "lon": 75.7254553
+  },
+  {
+   "id": "node/8435739205",
+   "place": "hamlet",
+   "name": "Kishorpura",
+   "nameHi": "किशोरपुरा",
+   "alt": [],
+   "lat": 26.748638,
+   "lon": 75.707817
+  },
+  {
+   "id": "node/8435739206",
+   "place": "village",
+   "name": "Kalwara",
+   "nameHi": "कलवाडा",
+   "alt": [],
+   "lat": 26.7974892,
+   "lon": 75.6362342
+  },
+  {
+   "id": "node/8435739207",
+   "place": "hamlet",
+   "name": "Dadiya",
+   "nameHi": "दादिया",
+   "alt": [],
+   "lat": 26.7973168,
+   "lon": 75.6088757
+  },
+  {
+   "id": "node/8435739210",
+   "place": "village",
+   "name": "Hasampura Bas Neota",
+   "nameHi": "हसमपुरा बास नेवटा",
+   "alt": [],
+   "lat": 26.8744974,
+   "lon": 75.6756949
+  },
+  {
+   "id": "node/8435739211",
+   "place": "village",
+   "name": "Sarangpura",
+   "nameHi": "सारंगपुरा",
+   "alt": [],
+   "lat": 26.843955,
+   "lon": 75.6338739
+  },
+  {
+   "id": "node/8435739212",
+   "place": "village",
+   "name": "Mahapura",
+   "nameHi": "महापुरा",
+   "alt": [],
+   "lat": 26.8457738,
+   "lon": 75.66841
+  },
+  {
+   "id": "node/8435739213",
+   "place": "village",
+   "name": "Thikariya",
+   "nameHi": "ठीकरिया",
+   "alt": [],
+   "lat": 26.8480425,
+   "lon": 75.6193685
+  },
+  {
+   "id": "node/8435739214",
+   "place": "village",
+   "name": "Teelawas",
+   "nameHi": "टीलावास",
+   "alt": [],
+   "lat": 26.8259665,
+   "lon": 75.6024384
+  },
+  {
+   "id": "node/8435893609",
+   "place": "village",
+   "name": "Mukandpura",
+   "nameHi": "मुकुन्दपुरा",
+   "alt": [],
+   "lat": 26.8783253,
+   "lon": 75.6623912
+  },
+  {
+   "id": "node/8435893610",
+   "place": "village",
+   "name": "Neemera",
+   "nameHi": "नीमेडा",
+   "alt": [],
+   "lat": 26.8994056,
+   "lon": 75.6310844
+  },
+  {
+   "id": "node/8435893611",
+   "place": "hamlet",
+   "name": "Natlalpura",
+   "nameHi": "नटलालपुरा",
+   "alt": [],
+   "lat": 26.8865168,
+   "lon": 75.6168794
+  },
+  {
+   "id": "node/8435893612",
+   "place": "village",
+   "name": "Jaisinghpura Kankroda",
+   "nameHi": "जयसिंहपुरा ककरोदा",
+   "alt": [],
+   "lat": 26.8820384,
+   "lon": 75.6046485
+  },
+  {
+   "id": "node/8435934119",
+   "place": "village",
+   "name": "Sinwar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9231031,
+   "lon": 75.632801
+  },
+  {
+   "id": "node/8435934120",
+   "place": "village",
+   "name": "Sabrampura",
+   "nameHi": "सबरामपुरा",
+   "alt": [],
+   "lat": 26.957478,
+   "lon": 75.6328869
+  },
+  {
+   "id": "node/8435934121",
+   "place": "village",
+   "name": "Bhambhori",
+   "nameHi": "भम्भोरी",
+   "alt": [],
+   "lat": 26.960366,
+   "lon": 75.6158924
+  },
+  {
+   "id": "node/10094685383",
+   "place": "neighbourhood",
+   "name": "Kachi Basti",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.8994907,
+   "lon": 75.797166
+  },
+  {
+   "id": "node/10124786939",
+   "place": "hamlet",
+   "name": "Khanyawala",
+   "nameHi": null,
+   "alt": [],
+   "lat": 27.043551,
+   "lon": 75.9392917
+  },
+  {
+   "id": "node/10124813369",
+   "place": "village",
+   "name": "Maheshwas Kalan",
+   "nameHi": null,
+   "alt": [],
+   "lat": 27.0316821,
+   "lon": 75.6136823
+  },
+  {
+   "id": "node/10126634944",
+   "place": "hamlet",
+   "name": "Jaisinghpura Bas Jeerota",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7960336,
+   "lon": 75.8830619
+  },
+  {
+   "id": "node/10126634945",
+   "place": "village",
+   "name": "Goner",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7786983,
+   "lon": 75.9118581
+  },
+  {
+   "id": "node/10126634946",
+   "place": "village",
+   "name": "Khera Jagannathpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7515888,
+   "lon": 75.8976102
+  },
+  {
+   "id": "node/10126634947",
+   "place": "hamlet",
+   "name": "Chatarbhujpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.743196,
+   "lon": 75.9263098
+  },
+  {
+   "id": "node/10126821880",
+   "place": "hamlet",
+   "name": "Jaisinghpura @ Roopwas",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.727635,
+   "lon": 75.6811881
+  },
+  {
+   "id": "node/10126821881",
+   "place": "hamlet",
+   "name": "Manpur Teelawala",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7204431,
+   "lon": 75.7007307
+  },
+  {
+   "id": "node/10126821882",
+   "place": "hamlet",
+   "name": "Ganwar Jatan",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7321962,
+   "lon": 75.7906973
+  },
+  {
+   "id": "node/10126821883",
+   "place": "village",
+   "name": "Purshottampura @ Dadiya",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7376771,
+   "lon": 75.7868028
+  },
+  {
+   "id": "node/10126852847",
+   "place": "hamlet",
+   "name": "Khetpura",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7327711,
+   "lon": 75.8384943
+  },
+  {
+   "id": "node/10126852848",
+   "place": "hamlet",
+   "name": "Nanakpura @ Hema Ki Nangal",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7217129,
+   "lon": 75.8741999
+  },
+  {
+   "id": "node/10126852849",
+   "place": "hamlet",
+   "name": "Nanakpura @ Hema Ki Nangal",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.7241853,
+   "lon": 75.8633637
+  },
+  {
+   "id": "node/11690480658",
+   "place": "locality",
+   "name": "PRATAP VIHAR",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9571227,
+   "lon": 75.7047578
+  },
+  {
+   "id": "node/11697023991",
+   "place": "locality",
+   "name": "Tirupati Town",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9585264,
+   "lon": 75.7125898
+  },
+  {
+   "id": "node/11697042112",
+   "place": "locality",
+   "name": "9-Dukaan",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9499687,
+   "lon": 75.7107551
+  },
+  {
+   "id": "node/11697061819",
+   "place": "locality",
+   "name": "Yadav Vihar",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9555064,
+   "lon": 75.7029369
+  },
+  {
+   "id": "node/11774168328",
+   "place": "locality",
+   "name": "Sagat Singh Chowk",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9210611,
+   "lon": 75.7543918
+  },
+  {
+   "id": "node/13953692101",
+   "place": "locality",
+   "name": "House",
+   "nameHi": null,
+   "alt": [],
+   "lat": 26.9460408,
+   "lon": 75.8023138
+  }
+ ]
+}

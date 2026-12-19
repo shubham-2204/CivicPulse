@@ -41,7 +41,7 @@ const STATUS_KEYS = [
   'REJECTED',
 ] as const;
 
-/** SCR-12 All reports (IMP-135). PD-01 query syntax is provisional (AF-07). */
+/** SCR-12 All reports (IMP-135). PD-01 query syntax decided by OD-5 (AF-07). */
 @Component({
   selector: 'cp-admin-reports-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -146,6 +146,8 @@ const STATUS_KEYS = [
                 <p class="cp-admin-reports__ref">{{ item.reference }}</p>
                 <h3>{{ item.title }}</h3>
                 <p>{{ 'catalogue.categories.' + item.category.code | transloco }}</p>
+                <p>{{ 'catalogue.departments.' + item.department.code | transloco }}</p>
+                <p>{{ item.assignedOfficerName ?? ('common.notAvailable' | transloco) }}</p>
                 <cp-status-chip [status]="asStatus(item.status)" />
                 @if (item.overdue) {
                   <cp-overdue-badge />
@@ -376,16 +378,24 @@ export class AdminReportsPageComponent implements OnInit {
     } catch (error) {
       this.items.set([]);
       if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
         const code = error.problem.code;
         if (
           code === 'PAGE_INVALID' ||
           code === 'STATUS_FILTER_INVALID' ||
           code === 'CATEGORY_INVALID'
         ) {
+          markProblemHandled(error);
           this.errorKey.set(`errors.${code}`);
           return;
         }
+        if (
+          error.problem.status === 413 ||
+          error.problem.status === 503 ||
+          error.problem.status === 500
+        ) {
+          return;
+        }
+        markProblemHandled(error);
       }
       this.errorKey.set('adminReports.loadFailed');
     } finally {

@@ -9,12 +9,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-17 complaint submission T-01 (TRD §9.6, §14.6).</summary>
+/// <summary>API-17 complaint submission T-01 (TRD §9.6, §14.6, §33.7 DBO-01).</summary>
 public sealed class SubmitComplaint
 {
+    public const int MaxReferenceAttempts = 3;
+    public const string ReferenceUniqueConstraint = "UX_complaints_reference";
+
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
     private readonly IComplaintRowLock _locks;
+    private readonly IDatabaseErrorClassifier _errorClassifier;
     private readonly IImageSanitizer _sanitizer;
     private readonly EvidenceService _evidence;
     private readonly ReporterIdentity _reporterIdentity;
@@ -26,6 +30,7 @@ public sealed class SubmitComplaint
         IApplicationDbContext db,
         ITransactionRunner transactions,
         IComplaintRowLock locks,
+        IDatabaseErrorClassifier errorClassifier,
         IImageSanitizer sanitizer,
         EvidenceService evidence,
         ReporterIdentity reporterIdentity,
@@ -36,6 +41,7 @@ public sealed class SubmitComplaint
         _db = db;
         _transactions = transactions;
         _locks = locks;
+        _errorClassifier = errorClassifier;
         _sanitizer = sanitizer;
         _evidence = evidence;
         _reporterIdentity = reporterIdentity;
@@ -81,9 +87,45 @@ public sealed class SubmitComplaint
         var now = _timeProvider.GetUtcNow().UtcDateTime;
         var zone = _zoneResolver.Resolve(command.Latitude!.Value, command.Longitude!.Value);
         var dueAt = SlaCalculator.DueAt(now, category.TargetHours);
-        var reference = ReferenceNumber.Create(now.Year, _random);
 
-        return await _transactions.RunAsync(
+        for (var attempt = 1; ; attempt++)
+        {
+            var reference = ReferenceNumber.Create(now.Year, _random);
+            try
+            {
+                return await PersistAttemptAsync(
+                    caller,
+                    command,
+                    category,
+                    department,
+                    sanitized,
+                    zone.ZoneCode,
+                    dueAt,
+                    now,
+                    reference,
+                    cancellationToken);
+            }
+            catch (DbUpdateException exception) when (
+                attempt < MaxReferenceAttempts
+                && _errorClassifier.IsUniqueConstraintViolation(exception, ReferenceUniqueConstraint))
+            {
+                // Rollback already occurred in ITransactionRunner; retry with a fresh reference (DBO-01).
+            }
+        }
+    }
+
+    private Task<SubmitComplaintResult> PersistAttemptAsync(
+        User caller,
+        SubmitComplaintCommand command,
+        Category category,
+        Department department,
+        SanitizedImage sanitized,
+        string zoneCode,
+        DateTime dueAt,
+        DateTime now,
+        string reference,
+        CancellationToken cancellationToken) =>
+        _transactions.RunAsync(
             async ct =>
             {
                 long? issueRootId = null;
@@ -111,7 +153,7 @@ public sealed class SubmitComplaint
                     identity.ReporterId,
                     identity.Fingerprint,
                     identity.Anonymous,
-                    zone.ZoneCode,
+                    zoneCode,
                     dueAt,
                     now);
 
@@ -144,7 +186,6 @@ public sealed class SubmitComplaint
                     complaint.DueAt);
             },
             cancellationToken);
-    }
 
     private async Task<long> ValidateLinkAsync(
         long linkedId,

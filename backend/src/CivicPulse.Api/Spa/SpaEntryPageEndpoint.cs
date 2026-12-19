@@ -1,3 +1,4 @@
+using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Security;
 using CivicPulse.Domain;
@@ -62,8 +63,8 @@ public static class SpaEntryPageEndpoint
         var entry = ErrorCodes.PageNotFound;
         var problem = new ProblemDetails
         {
-            Type = "https://httpstatuses.com/404",
-            Title = "Not Found",
+            Type = ProblemContract.TypeUri(entry.Code.Value),
+            Title = ProblemContract.TitleFor(entry.Code.Value),
             Status = StatusCodes.Status404NotFound,
             Detail = entry.EnglishDetail,
             Instance = context.Request.Path,

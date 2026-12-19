@@ -1,7 +1,6 @@
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Infrastructure;
 using Microsoft.EntityFrameworkCore;
-// CivicPulseApiFactory lives in Infrastructure namespace.
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 using MySql.Data.MySqlClient;
@@ -10,14 +9,19 @@ using Respawn;
 namespace CivicPulse.IntegrationTests.Persistence;
 
 /// <summary>
-/// Shared MySQL fixture: migrate once, Respawn between tests, keep catalogue + history (IMP-063, S-14).
+/// Shared MySQL fixture: migrate once using the migration account, Respawn between tests,
+/// and run application/API tests under the DML-only runtime account (IMP-063, S-14, DBO-06).
 /// </summary>
 public sealed class DatabaseFixture : IAsyncLifetime
 {
+    internal const string TestSchema = "civicpulse_test";
+
     private Respawner? _respawner;
-    private ServiceProvider? _provider;
+    private ServiceProvider? _migrationProvider;
 
     public string ConnectionString { get; private set; } = null!;
+
+    public string MigrationConnectionString { get; private set; } = null!;
 
     // Must stay near wall-clock so HttpClient CookieContainer accepts Expires on cp_session.
     public FakeTimeProvider TimeProvider { get; } = new(DateTimeOffset.UtcNow);
@@ -25,12 +29,13 @@ public sealed class DatabaseFixture : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         ConnectionString = TestDatabase.RequireConnectionString();
+        MigrationConnectionString = TestDatabase.TryGetMigrationConnectionString() ?? ConnectionString;
 
-        _provider = new ServiceCollection()
-            .AddCivicPulsePersistence(ConnectionString)
+        _migrationProvider = new ServiceCollection()
+            .AddCivicPulsePersistence(MigrationConnectionString)
             .BuildServiceProvider();
 
-        await using (var scope = _provider.CreateAsyncScope())
+        await using (var scope = _migrationProvider.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
             await EnsureCivicPulseTestAsync(db);
@@ -39,13 +44,23 @@ public sealed class DatabaseFixture : IAsyncLifetime
             await db.Database.MigrateAsync();
         }
 
-        await using var connection = new MySqlConnection(ConnectionString);
+        // Also guard that the runtime connection points to civicpulse_test only.
+        await using (var runtimeProvider = CreateProvider())
+        await using (var runtimeScope = runtimeProvider.CreateAsyncScope())
+        {
+            var runtimeDb = runtimeScope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
+            await EnsureCivicPulseTestAsync(runtimeDb);
+        }
+
+        await using var connection = new MySqlConnection(MigrationConnectionString);
         await connection.OpenAsync();
         _respawner = await Respawner.CreateAsync(
             connection,
             new RespawnerOptions
             {
                 DbAdapter = DbAdapter.MySql,
+                // Without this, the MySQL adapter clears every schema the account can read.
+                SchemasToInclude = [TestSchema],
                 TablesToIgnore =
                 [
                     "__EFMigrationsHistory",
@@ -55,6 +70,9 @@ public sealed class DatabaseFixture : IAsyncLifetime
             });
     }
 
+    internal string ResetSql
+        => _respawner?.DeleteSql ?? throw new InvalidOperationException("DatabaseFixture was not initialised.");
+
     public async Task ResetAsync(CancellationToken cancellationToken = default)
     {
         if (_respawner is null)
@@ -62,7 +80,7 @@ public sealed class DatabaseFixture : IAsyncLifetime
             throw new InvalidOperationException("DatabaseFixture was not initialised.");
         }
 
-        await using var connection = new MySqlConnection(ConnectionString);
+        await using var connection = new MySqlConnection(MigrationConnectionString);
         await connection.OpenAsync(cancellationToken);
         await _respawner.ResetAsync(connection);
     }
@@ -76,11 +94,17 @@ public sealed class DatabaseFixture : IAsyncLifetime
             .AddCivicPulsePersistence(ConnectionString)
             .BuildServiceProvider();
 
+    public ServiceProvider CreateMigrationProvider()
+        => new ServiceCollection()
+            .AddLogging()
+            .AddCivicPulsePersistence(MigrationConnectionString)
+            .BuildServiceProvider();
+
     public async ValueTask DisposeAsync()
     {
-        if (_provider is not null)
+        if (_migrationProvider is not null)
         {
-            await _provider.DisposeAsync();
+            await _migrationProvider.DisposeAsync();
         }
     }
 
@@ -93,10 +117,10 @@ public sealed class DatabaseFixture : IAsyncLifetime
             await using var command = connection.CreateCommand();
             command.CommandText = "SELECT DATABASE()";
             var name = (string?)await command.ExecuteScalarAsync();
-            if (!string.Equals(name, "civicpulse_test", StringComparison.Ordinal))
+            if (!string.Equals(name, TestSchema, StringComparison.Ordinal))
             {
                 throw new InvalidOperationException(
-                    $"DatabaseFixture refuses '{name}'. Expected civicpulse_test.");
+                    $"DatabaseFixture refuses '{name}'. Expected {TestSchema}.");
             }
         }
         finally

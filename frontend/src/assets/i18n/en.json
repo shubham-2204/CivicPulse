@@ -80,7 +80,14 @@
     "CITIZEN_CONFIRMED": "Citizen confirmed",
     "REOPENED": "Reopened",
     "DELETED": "Deleted",
-    "RESTORED": "Restored"
+    "RESTORED": "Restored",
+    "systemNote": {
+      "REPORTED": "Report submitted for review.",
+      "REPORTED_ANONYMOUS": "Anonymous report submitted for review.",
+      "CITIZEN_CONFIRMED": "Citizen verified the repair and closed the report.",
+      "DELETED": "Report moved to deleted reports by its citizen.",
+      "RESTORED": "Report restored by its citizen."
+    }
   },
   "catalogue": {
     "departments": {
@@ -149,6 +156,9 @@
     "utilityBar": "Service controls",
     "emergency": "Emergency: 112",
     "textSize": "Text size",
+    "textSizeSmall": "Smaller text",
+    "textSizeNormal": "Normal text",
+    "textSizeLarge": "Larger text",
     "language": "Language",
     "langEn": "English",
     "langHi": "हिन्दी",
@@ -288,6 +298,7 @@
       "welcomeTitle": "Welcome",
       "welcomeBody": "Your account is ready. Optionally share your location to localise the community feed for this browser session only.",
       "useMyLocation": "Use my location",
+      "dismissWelcome": "Dismiss",
       "locationSaved": "Location saved for this browser session.",
       "locationDenied": "Location was not shared. You can set an area later from the community feed.",
       "demoLabel": "Demo accounts",
@@ -308,7 +319,12 @@
     "street": "Street",
     "satellite": "Satellite",
     "layer": "Map layer",
-    "tilesFailed": "Map tiles could not be loaded"
+    "tilesFailed": "Map tiles could not be loaded",
+    "search": "Search for a locality or address",
+    "searchUnavailable": "Address search is temporarily unavailable.",
+    "near": "Near {{locality}}",
+    "otherAreas": "Other areas",
+    "selectedLocation": "Selected location"
   },
   "community": {
     "feedTitle": "Nearby feed",
@@ -422,6 +438,7 @@
     "viewerTitle": "Photograph",
     "fileTooLarge": "Choose a photograph of 5 MB or less.",
     "fileType": "Choose a PNG or JPEG photograph.",
+    "fileDimensions": "Use an image up to 5,000 pixels per side and 12 megapixels.",
     "cameraDenied": "Camera permission was denied. You can still choose a file.",
     "cameraUnavailable": "Camera is unavailable. You can still choose a file."
   },
@@ -438,6 +455,10 @@
     "submit": "Submit",
     "geocodeNotice": "Search and reverse geocoding may use a third-party service.",
     "anonymousHelp": "Anonymous reports hide your identity from other citizens. Staff still receive a hashed ownership key so you can track and act on the report.",
+    "liveSummary": "Your report so far",
+    "checklistTitle": "Review before submitting",
+    "checklistDone": "Complete",
+    "checklistNotYet": "Not yet",
     "reviewTitle": "Review",
     "duplicatesLabel": "Similar nearby reports",
     "duplicatesTitle": "Similar nearby reports",
@@ -446,6 +467,89 @@
     "sameIssue": "Same issue",
     "linked": "Linked",
     "removeLink": "Remove link",
+    "quickTitlesLabel": "Suggested titles",
+    "quickTitles": {
+      "ROADS": {
+        "0": "Deep pothole on main road",
+        "1": "Broken road surface near junction",
+        "2": "Damaged speed breaker on street"
+      },
+      "STREETLIGHTS": {
+        "0": "Streetlight not working at night",
+        "1": "Flickering streetlight on pole",
+        "2": "Damaged streetlight pole or fixture"
+      },
+      "GARBAGE": {
+        "0": "Uncollected garbage pile on street",
+        "1": "Overflowing roadside dustbin",
+        "2": "Door-to-door waste pickup missed"
+      },
+      "WATER_SUPPLY": {
+        "0": "Water pipeline leakage on road",
+        "1": "Low water pressure in locality",
+        "2": "No drinking water supply today"
+      },
+      "DRAINAGE": {
+        "0": "Blocked roadside stormwater drain",
+        "1": "Broken or missing drain cover",
+        "2": "Silt accumulation inside open drain"
+      },
+      "SEWER_OVERFLOW": {
+        "0": "Sewage overflowing from manhole",
+        "1": "Damaged or uncovered sewer manhole",
+        "2": "Choked sewer line in lane"
+      },
+      "WATERLOGGING": {
+        "0": "Rainwater standing on carriageway",
+        "1": "Waterlogged lane near residential gate",
+        "2": "Stagnant water blocking road crossing"
+      },
+      "STRAY_ANIMALS": {
+        "0": "Stray cattle blocking traffic flow",
+        "1": "Aggressive stray dogs in lane",
+        "2": "Injured stray animal needing rescue"
+      },
+      "DEAD_ANIMAL_REMOVAL": {
+        "0": "Dead animal lying on roadside",
+        "1": "Animal carcass near residential area",
+        "2": "Dead bird or animal in public space"
+      },
+      "ENCROACHMENT": {
+        "0": "Footpath blocked by temporary structure",
+        "1": "Public lane narrowed by obstruction",
+        "2": "Construction material stored on road"
+      },
+      "ILLEGAL_HOARDINGS": {
+        "0": "Unauthorised banner on streetlight pole",
+        "1": "Hoarding obstructing traffic visibility",
+        "2": "Loose or unsafe roadside signboard"
+      },
+      "PARKS_AND_GARDENS": {
+        "0": "Broken bench or play equipment in park",
+        "1": "Overgrown grass and shrubs in garden",
+        "2": "Damaged boundary gate or path in park"
+      },
+      "FALLEN_TREES": {
+        "0": "Fallen tree blocking road passage",
+        "1": "Broken branch hanging over street",
+        "2": "Uprooted roadside tree after storm"
+      },
+      "PUBLIC_TOILETS": {
+        "0": "Public toilet needing urgent cleaning",
+        "1": "No water supply in public toilet",
+        "2": "Broken door or tap in public washroom"
+      },
+      "MOSQUITO_CONTROL": {
+        "0": "Heavy mosquito breeding in locality",
+        "1": "Fogging needed around stagnant water",
+        "2": "Mosquito larvae seen in open drain"
+      },
+      "DAMAGED_FOOTPATHS": {
+        "0": "Broken paving slabs on footpath",
+        "1": "Sunken footpath section near bus stop",
+        "2": "Damaged kerb stones along walkway"
+      }
+    },
     "steps": {
       "service": "Service",
       "details": "Details",
@@ -464,6 +568,7 @@
       "department": "Department",
       "photo": "Photograph",
       "location": "Location",
+      "targetTime": "Target time",
       "anonymous": "Anonymous — identity hashed",
       "named": "Your name is visible to staff"
     },
@@ -517,6 +622,7 @@
     "evidenceRepair": "Repair photograph",
     "beforeAfter": "Before and after",
     "beforeAfterControl": "Compare before and after",
+    "beforeAfterValueText": "Showing {{percent}}% before",
     "before": "Before",
     "after": "After",
     "timeline": "Timeline",
@@ -533,9 +639,16 @@
     "reportedRegistered": "Registered citizen",
     "createdAt": "Created",
     "dueAt": "Target date",
+    "lastUpdate": "Last update",
+    "awaitingAssignment": "Awaiting assignment",
     "resolvedAt": "Resolved",
     "closedAt": "Closed",
-    "updated": "The report has been updated."
+    "updated": "The report has been updated.",
+    "copy": "Copy reference",
+    "copied": "Copied",
+    "print": "Print acknowledgement",
+    "identityProtected": "Reporter identity protected",
+    "identityProtectedBody": "This report was filed anonymously. Other citizens cannot see who reported it."
   },
   "actions": {
     "confirmTitle": "Confirm the repair",
@@ -553,6 +666,7 @@
     "deleteSubmit": "Delete report",
     "restoreSubmit": "Restore report",
     "actionFailed": "We could not complete that action.",
+    "deleteFailed": "We could not delete this report. It is still in your active reports.",
     "assignTitle": "Assign the right team",
     "assignExplain": "Choose a department, an enabled officer of that department, and a reason.",
     "department": "Department",
@@ -678,6 +792,7 @@
     "hoursUnit": "hours",
     "tileOverdue": "Open complaints past target time",
     "tileZones": "Zones with complaints",
+    "averageNoData": "No closed complaints yet",
     "byServiceTitle": "Complaints by service",
     "byZoneTitle": "Complaints by zone",
     "workloadTitle": "Department workload",

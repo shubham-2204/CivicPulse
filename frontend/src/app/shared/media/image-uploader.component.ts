@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   OnDestroy,
+  OnInit,
   inject,
   input,
   output,
@@ -147,13 +148,15 @@ import { ImageThumbnailsComponent } from './image-thumbnails.component';
     }
   `,
 })
-export class ImageUploaderComponent implements OnDestroy {
+export class ImageUploaderComponent implements OnInit, OnDestroy {
   private readonly session = inject(SessionService);
   private readonly camera = inject(CameraCaptureService);
   private readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileInput');
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('video');
 
   readonly disabled = input(false);
+  /** Already-accepted photo to show again when a wizard step is re-entered; not re-emitted. */
+  readonly initialFile = input<File | null>(null);
   readonly fileChange = output<File | null>();
 
   readonly file = signal<File | null>(null);
@@ -166,6 +169,14 @@ export class ImageUploaderComponent implements OnDestroy {
 
   private stream: MediaStream | null = null;
   private objectUrl: string | null = null;
+
+  ngOnInit(): void {
+    const initial = this.initialFile();
+    if (initial) {
+      this.file.set(initial);
+      this.setPreview(URL.createObjectURL(initial));
+    }
+  }
 
   ngOnDestroy(): void {
     this.teardownCamera();
@@ -191,7 +202,7 @@ export class ImageUploaderComponent implements OnDestroy {
     if (!chosen) {
       return;
     }
-    this.applyFile(chosen);
+    void this.applyFile(chosen);
   }
 
   clear(): void {
@@ -252,7 +263,7 @@ export class ImageUploaderComponent implements OnDestroy {
     const file = new File([blob], `capture-${Date.now()}.jpg`, { type: 'image/jpeg' });
     this.cameraOpen.set(false);
     this.pendingBlob.set(null);
-    this.applyFile(file);
+    void this.applyFile(file);
   }
 
   retake(): void {
@@ -271,7 +282,7 @@ export class ImageUploaderComponent implements OnDestroy {
     }
   }
 
-  private applyFile(file: File): void {
+  private async applyFile(file: File): Promise<void> {
     const limits = this.session.limits();
     const maxBytes = limits?.photoMaxBytes ?? 5_242_880;
     if (file.size > maxBytes) {
@@ -280,6 +291,14 @@ export class ImageUploaderComponent implements OnDestroy {
     }
     if (!/^image\/(png|jpeg)$/i.test(file.type) && !/\.(png|jpe?g)$/i.test(file.name)) {
       this.errorKey.set('media.fileType');
+      return;
+    }
+    const size = await readImageSize(file);
+    if (
+      size &&
+      (size.width > 5000 || size.height > 5000 || size.width * size.height > 12_000_000)
+    ) {
+      this.errorKey.set('media.fileDimensions');
       return;
     }
     this.errorKey.set(null);
@@ -310,4 +329,20 @@ export class ImageUploaderComponent implements OnDestroy {
       video.srcObject = null;
     }
   }
+}
+
+function readImageSize(file: File): Promise<{ width: number; height: number } | null> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve({ width: image.naturalWidth, height: image.naturalHeight });
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(null);
+    };
+    image.src = url;
+  });
 }
