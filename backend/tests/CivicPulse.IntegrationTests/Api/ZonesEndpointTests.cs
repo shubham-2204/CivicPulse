@@ -29,7 +29,7 @@ public sealed class ZonesEndpointTests
 
         using var document = JsonDocument.Parse(
             await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
-        Assert.True(document.RootElement.TryGetProperty("zones", out _));
+        Assert.Equal(12, document.RootElement.GetProperty("zones").GetArrayLength());
         Assert.Equal("OTHER", document.RootElement.GetProperty("other").GetProperty("code").GetString());
     }
 }

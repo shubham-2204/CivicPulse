@@ -1,7 +1,6 @@
 /**
- * PD-01 provisional URL query syntax for SCR-15 (AF-07 / IMP-032 still open).
+ * PD-01 URL query syntax for SCR-15, decided by OD-5 (AF-07).
  * Uses status, q, page (0-based, matching API-21).
- * Never treat as approved product behaviour until the owner confirms PD-01.
  */
 export interface OfficerWorkQuery {
   status: string;

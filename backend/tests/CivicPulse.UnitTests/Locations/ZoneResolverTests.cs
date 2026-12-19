@@ -6,11 +6,6 @@ namespace CivicPulse.UnitTests.Locations;
 
 public sealed class ZoneResolverTests
 {
-    private static readonly System.Text.Json.JsonSerializerOptions _jsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true,
-    };
-
     [Fact]
     [Trait("Req", "IMP-105")]
     [Trait("Req", "BR-LOC-01")]
@@ -45,39 +40,6 @@ public sealed class ZoneResolverTests
         var document = InventedFixture();
         document.Localities[0].ZoneCode = "MISSING";
         Assert.False(GazetteerValidator.TryValidate(document, out _));
-    }
-
-    [Fact]
-    [Trait("Req", "IMP-105")]
-    public void Production_file_test_runs_only_when_file_exists()
-    {
-        var path = Path.Combine(
-            AppContext.BaseDirectory,
-            "..",
-            "..",
-            "..",
-            "..",
-            "..",
-            "src",
-            "CivicPulse.Api",
-            "Config",
-            "jaipur-places.json");
-        path = Path.GetFullPath(path);
-
-        if (!File.Exists(path))
-        {
-            // OI-05: shipped gazetteer is not created until the owner decides provenance.
-            return;
-        }
-
-        var json = File.ReadAllText(path);
-        var document = System.Text.Json.JsonSerializer.Deserialize<GazetteerDocument>(
-            json,
-            _jsonOptions);
-        Assert.NotNull(document);
-        GazetteerValidator.ValidateOrThrow(document!);
-        Assert.Equal(12, document!.Zones.Count);
-        Assert.Equal(116, document.Localities.Count);
     }
 
     private static GazetteerDocument InventedFixture() =>

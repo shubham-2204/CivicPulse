@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DOCUMENT,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CpIconComponent } from '../icons/cp-icon.component';
@@ -18,7 +26,9 @@ import type { ComplaintStatus } from '../labels/cp-status-chip.component';
             [attr.data-status]="statusBorder()"
             [routerLink]="link"
             [queryParams]="queryParams()"
+            [fragment]="fragment() ?? undefined"
             [attr.aria-label]="accessibleName()"
+            (click)="focusFragmentTarget()"
           >
             <span class="cp-kpi__stripe" aria-hidden="true"></span>
             @if (icon(); as iconName) {
@@ -102,6 +112,7 @@ import type { ComplaintStatus } from '../labels/cp-status-chip.component';
       flex-direction: column;
       gap: var(--cp-space-1);
       min-height: 6rem;
+      min-width: 0;
       padding: var(--cp-space-4);
       border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
       border-radius: var(--cp-radius-md);
@@ -112,6 +123,7 @@ import type { ComplaintStatus } from '../labels/cp-status-chip.component';
       font: inherit;
       width: 100%;
       cursor: default;
+      overflow-wrap: anywhere;
     }
     .cp-kpi--filter {
       cursor: pointer;
@@ -162,6 +174,7 @@ import type { ComplaintStatus } from '../labels/cp-status-chip.component';
     }
     .cp-kpi__label {
       font-size: var(--cp-font-size-label);
+      line-height: var(--cp-line-height-label);
       font-weight: var(--cp-font-weight-semibold);
     }
     .cp-kpi__unit {
@@ -178,6 +191,7 @@ import type { ComplaintStatus } from '../labels/cp-status-chip.component';
 })
 export class CpKpiTileComponent {
   private readonly transloco = inject(TranslocoService);
+  private readonly document = inject(DOCUMENT);
 
   readonly variant = input<'static' | 'linked' | 'filter'>('static');
   readonly value = input.required<string | number>();
@@ -188,6 +202,8 @@ export class CpKpiTileComponent {
   readonly href = input<string | null>(null);
   readonly routerLink = input<string | unknown[] | null>(null);
   readonly queryParams = input<Record<string, string> | null>(null);
+  /** In-page target id; the element should carry tabindex="-1" so it can take focus. */
+  readonly fragment = input<string | null>(null);
   readonly pressed = input(false);
   readonly pressedChange = output<boolean>();
 
@@ -196,4 +212,20 @@ export class CpKpiTileComponent {
   readonly accessibleName = computed(
     () => `${this.transloco.translate(this.labelKey())}, ${this.value()}`,
   );
+
+  /** Router anchor scrolling skips a repeated same-URL fragment, so focus the target directly. */
+  focusFragmentTarget(): void {
+    const id = this.fragment();
+    if (!id) {
+      return;
+    }
+    setTimeout(() => {
+      const target = this.document.getElementById(id);
+      if (!target) {
+        return;
+      }
+      target.scrollIntoView?.({ block: 'start' });
+      target.focus({ preventScroll: true });
+    });
+  }
 }

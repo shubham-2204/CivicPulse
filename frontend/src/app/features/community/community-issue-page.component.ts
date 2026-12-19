@@ -8,10 +8,13 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import type { CommunityIssueSummaryView } from '../../core/contracts/community';
+import type { ZonesView } from '../../core/contracts/locations';
+import { PreferenceService } from '../../core/preference.service';
+import { zoneDisplayName } from '../../core/zone-label';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session.service';
@@ -182,10 +185,13 @@ export class CommunityIssuePageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly session = inject(SessionService);
+  private readonly preferences = inject(PreferenceService);
+  private readonly transloco = inject(TranslocoService);
   readonly format = inject(TimeFormat);
 
   readonly loading = signal(true);
   readonly issue = signal<CommunityIssueSummaryView | null>(null);
+  readonly zones = signal<ZonesView | null>(null);
   readonly supporting = signal(false);
   readonly supported = signal(false);
   readonly supportError = signal<string | null>(null);
@@ -200,8 +206,14 @@ export class CommunityIssuePageComponent implements OnInit {
       return [];
     }
     return [
-      { labelKey: 'community.issue.category', value: item.category.name },
-      { labelKey: 'community.issue.zone', value: item.zoneCode },
+      {
+        labelKey: 'community.issue.category',
+        value: this.transloco.translate(`catalogue.categories.${item.category.code}`),
+      },
+      {
+        labelKey: 'community.issue.zone',
+        value: zoneDisplayName(item.zoneCode, this.zones(), this.preferences.language()),
+      },
       { labelKey: 'community.issue.location', value: item.address },
       { labelKey: 'community.issue.citizens', value: String(item.reporterCount) },
       { labelKey: 'community.issue.supporters', value: String(item.supporterCount) },
@@ -277,8 +289,12 @@ export class CommunityIssuePageComponent implements OnInit {
       return;
     }
     try {
-      const summary = await firstValueFrom(this.api.getCommunityIssue(id));
+      const [summary, zones] = await Promise.all([
+        firstValueFrom(this.api.getCommunityIssue(id)),
+        firstValueFrom(this.api.getZones()).catch(() => null),
+      ]);
       this.issue.set(summary);
+      this.zones.set(zones);
       this.supported.set(summary.supportedByMe);
     } catch (error) {
       const status =

@@ -28,6 +28,7 @@ const i18n = {
     noticeRestored: 'restored notice',
   },
   tabs: { active: 'Active', deleted: 'Deleted' },
+  catalogue: { categories: { ROADS: 'Roads' } },
   status: {
     REPORTED: 'Reported',
     ASSIGNED: 'Assigned',

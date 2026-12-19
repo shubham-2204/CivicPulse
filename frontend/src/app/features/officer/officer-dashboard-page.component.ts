@@ -6,13 +6,14 @@ import { ApiClient } from '../../core/api-client';
 import type { OfficerDashboardView } from '../../core/contracts/officer';
 import { TimeFormat } from '../../core/time-format';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { formatAverageHours } from '../../shared/display/average-hours';
 import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
 import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 
-/** SCR-14 Officer dashboard (IMP-146). AF-02: Past target and Average time stay static. */
+/** SCR-14 Officer dashboard (IMP-146). Tile destinations follow OD-3 (TRD §33.7). */
 @Component({
   selector: 'cp-officer-dashboard-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,7 +64,13 @@ import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.co
             [queryParams]="{ status: 'RESOLVED' }"
             statusBorder="RESOLVED"
           />
-          <cp-kpi-tile labelKey="officerDashboard.tileOverdue" [value]="data.tiles.overdue" />
+          <cp-kpi-tile
+            variant="linked"
+            labelKey="officerDashboard.tileOverdue"
+            [value]="data.tiles.overdue"
+            routerLink="/officer/dashboard"
+            fragment="needs-attention-heading"
+          />
           <cp-kpi-tile
             variant="linked"
             labelKey="officerDashboard.tileClosed"
@@ -73,15 +80,17 @@ import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.co
             statusBorder="CLOSED"
           />
           <cp-kpi-tile
+            variant="linked"
             labelKey="officerDashboard.tileAverage"
             [value]="averageLabel(data.tiles.averageHoursToClosure)"
             unitKey="officerDashboard.hoursUnit"
+            routerLink="/insights"
           />
         </div>
 
         <div class="cp-officer-dashboard__lists">
           <section class="cp-officer-dashboard__card" aria-labelledby="needs-attention-heading">
-            <h2 id="needs-attention-heading">
+            <h2 id="needs-attention-heading" tabindex="-1">
               {{ 'officerDashboard.needsAttention' | transloco }}
             </h2>
             @if (data.needsAttention.length === 0) {
@@ -198,8 +207,8 @@ export class OfficerDashboardPageComponent implements OnInit {
     void this.load();
   }
 
-  averageLabel(value: number | null): string {
-    return value === null ? '—' : value.toFixed(1);
+  averageLabel(value: number | null | undefined): string {
+    return formatAverageHours(value);
   }
 
   categoryLabel(code: string): string {

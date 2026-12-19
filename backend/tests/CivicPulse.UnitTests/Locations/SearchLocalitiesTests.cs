@@ -28,6 +28,25 @@ public sealed class SearchLocalitiesTests
 
     [Fact]
     [Trait("Req", "IMP-106")]
+    public void Alias_matches_like_a_name()
+    {
+        var starts = _search.Execute("royal");
+        Assert.Equal("L2", Assert.Single(starts.Items).Code);
+        Assert.Equal("Raja Park", starts.Items[0].NameEn);
+
+        var contains = _search.Execute("garden");
+        Assert.Equal("L2", Assert.Single(contains.Items).Code);
+    }
+
+    [Fact]
+    [Trait("Req", "IMP-106")]
+    public void Unknown_query_returns_empty()
+    {
+        Assert.Empty(_search.Execute("Nowhere Town").Items);
+    }
+
+    [Fact]
+    [Trait("Req", "IMP-106")]
     public void Fewer_than_two_folded_characters_returns_empty()
     {
         Assert.Empty(_search.Execute("a").Items);

@@ -72,9 +72,9 @@ interface StageView {
       font-weight: var(--cp-font-weight-semibold);
     }
     .cp-stepper__item[data-state='completed'] .cp-stepper__marker {
-      background: var(--cp-color-text-primary);
-      border-color: var(--cp-color-text-primary);
-      color: var(--cp-color-text-on-primary);
+      background: var(--cp-color-bg-inverse);
+      border-color: var(--cp-color-bg-inverse);
+      color: var(--cp-color-text-inverse);
     }
     .cp-stepper__item[data-state='current'] .cp-stepper__marker {
       border-color: var(--cp-color-primary);

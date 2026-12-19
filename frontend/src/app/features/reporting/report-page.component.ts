@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnInit,
   computed,
   inject,
@@ -9,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import type { CatalogueCategory, CatalogueDepartment } from '../../core/contracts/catalogue';
@@ -18,6 +19,7 @@ import type {
   SubmissionAcknowledgement,
 } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
+import { ErrorMapper } from '../../core/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session.service';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
@@ -30,13 +32,13 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
 import { ImageUploaderComponent } from '../../shared/media/image-uploader.component';
 import { MapPickerComponent } from '../../shared/map/map-picker.component';
 import type { MapCoordinates } from '../../shared/map/map-types';
-import { firstFieldMessage } from '../auth/auth-validators';
 import { Af03WizardRules } from './af03-wizard-rules';
 import { CategoryTilesComponent } from './category-tiles.component';
 import { DuplicateSuggestionsComponent } from './duplicate-suggestions.component';
+import { quickTitleKeysForCategory } from './quick-titles';
 import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.component';
 
-/** SCR-05 Report an issue — four-step wizard (IMP-123/124). AF-03 provisional. */
+/** SCR-05 Report an issue — four-step wizard (IMP-123/124). AF-03 rules decided under OD-4. */
 @Component({
   selector: 'cp-report-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -62,8 +64,40 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
       <cp-wizard-stepper [currentIndex]="stepIndex()" [errorSteps]="errorSteps()" />
 
       @if (formErrorKey(); as err) {
-        <cp-message-banner tone="error" [bodyKey]="err" />
+        <div #formError tabindex="-1">
+          <cp-message-banner tone="error" [bodyKey]="err" />
+        </div>
       }
+
+      <aside class="cp-report__summary" aria-labelledby="report-live-summary">
+        <h2 id="report-live-summary">{{ 'report.liveSummary' | transloco }}</h2>
+        <ul>
+          <li>
+            {{ 'report.review.category' | transloco }}:
+            {{ selectedCategoryLabel() || ('common.notAvailable' | transloco) }}
+          </li>
+          <li>
+            {{ 'report.review.department' | transloco }}:
+            {{ selectedDepartmentName() || ('common.notAvailable' | transloco) }}
+          </li>
+          <li>
+            {{ 'report.review.targetTime' | transloco }}:
+            {{
+              selectedTargetHours() !== null
+                ? ('report.targetHours' | transloco: { hours: selectedTargetHours() })
+                : ('common.notAvailable' | transloco)
+            }}
+          </li>
+          <li>
+            {{ 'report.review.photo' | transloco }}:
+            {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}
+          </li>
+          <li>
+            {{ 'report.review.location' | transloco }}:
+            {{ locationForm.controls.address.value || ('common.notAvailable' | transloco) }}
+          </li>
+        </ul>
+      </aside>
 
       @if (step() === 'service') {
         <cp-category-tiles
@@ -73,7 +107,9 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
           (categorySelect)="selectCategory($event)"
         />
         @if (stepAttempted() && !categoryId()) {
-          <p class="cp-report__error" role="alert">{{ 'report.errors.category' | transloco }}</p>
+          <p id="report-error-category" class="cp-report__error" role="alert" tabindex="-1">
+            {{ 'report.errors.category' | transloco }}
+          </p>
         }
       }
 
@@ -93,6 +129,29 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
               [invalid]="!!detailsClientError('title')"
             />
           </cp-form-field>
+          @if (quickTitleKeys().length) {
+            <div
+              class="cp-report__quick-titles"
+              role="group"
+              [attr.aria-label]="'report.quickTitlesLabel' | transloco"
+            >
+              <span class="cp-report__quick-titles-label">{{
+                'report.quickTitlesLabel' | transloco
+              }}</span>
+              <div class="cp-report__quick-titles-list">
+                @for (key of quickTitleKeys(); track key) {
+                  <cp-button
+                    variant="tertiary"
+                    size="sm"
+                    type="button"
+                    (click)="applyQuickTitle(key)"
+                  >
+                    {{ key | transloco }}
+                  </cp-button>
+                }
+              </div>
+            </div>
+          }
           <cp-form-field
             labelKey="report.fields.description"
             controlId="report-description"
@@ -110,9 +169,11 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
           </cp-form-field>
           <div>
             <h2 class="cp-report__subhead">{{ 'report.fields.photo' | transloco }}</h2>
-            <cp-image-uploader (fileChange)="onPhoto($event)" />
+            <cp-image-uploader [initialFile]="photo()" (fileChange)="onPhoto($event)" />
             @if (stepAttempted() && !photo()) {
-              <p class="cp-report__error" role="alert">{{ 'report.errors.photo' | transloco }}</p>
+              <p id="report-error-photo" class="cp-report__error" role="alert" tabindex="-1">
+                {{ 'report.errors.photo' | transloco }}
+              </p>
             }
           </div>
         </form>
@@ -121,7 +182,11 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
       @if (step() === 'location') {
         <form class="cp-report__form" [formGroup]="locationForm">
           <p class="cp-report__note">{{ 'report.geocodeNotice' | transloco }}</p>
-          <cp-map-picker [initial]="pin()" (pinChange)="onPin($event)" />
+          <cp-map-picker
+            [initial]="pin()"
+            (pinChange)="onPin($event)"
+            (addressSuggestion)="onAddressSuggestion($event)"
+          />
           @if (Af03.duplicateSuggestionsPlacement === 'under-map-step-3') {
             <cp-duplicate-suggestions
               [items]="similar()"
@@ -140,7 +205,9 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
             <cp-text-input controlId="report-address" formControlName="address" />
           </cp-form-field>
           @if (stepAttempted() && !pin()) {
-            <p class="cp-report__error" role="alert">{{ 'report.errors.pin' | transloco }}</p>
+            <p id="report-error-pin" class="cp-report__error" role="alert" tabindex="-1">
+              {{ 'report.errors.pin' | transloco }}
+            </p>
           }
         </form>
       }
@@ -153,11 +220,30 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
             [formControl]="privacyForm.controls.anonymous"
           />
           <p class="cp-report__note">{{ 'report.anonymousHelp' | transloco }}</p>
+          <section class="cp-report__checklist" aria-labelledby="report-checklist">
+            <h2 id="report-checklist">{{ 'report.checklistTitle' | transloco }}</h2>
+            <ul>
+              @for (item of checklist(); track item.key) {
+                <li>
+                  {{ item.labelKey | transloco }}:
+                  {{ (item.done ? 'report.checklistDone' : 'report.checklistNotYet') | transloco }}
+                </li>
+              }
+            </ul>
+          </section>
           <section class="cp-report__review">
             <h2>{{ 'report.reviewTitle' | transloco }}</h2>
             <ul>
               <li>{{ 'report.review.category' | transloco }}: {{ selectedCategoryLabel() }}</li>
               <li>{{ 'report.review.department' | transloco }}: {{ selectedDepartmentName() }}</li>
+              <li>
+                {{ 'report.review.targetTime' | transloco }}:
+                {{
+                  selectedTargetHours() !== null
+                    ? ('report.targetHours' | transloco: { hours: selectedTargetHours() })
+                    : ('common.notAvailable' | transloco)
+                }}
+              </li>
               <li>
                 {{ 'report.review.photo' | transloco }}:
                 {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}
@@ -219,6 +305,21 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
       margin: 0 0 var(--cp-space-2);
       font-size: var(--cp-font-size-h3);
     }
+    .cp-report__quick-titles {
+      display: flex;
+      flex-direction: column;
+      gap: var(--cp-space-2);
+    }
+    .cp-report__quick-titles-label {
+      font-size: var(--cp-font-size-caption);
+      font-weight: var(--cp-font-weight-semibold);
+      color: var(--cp-color-text-secondary);
+    }
+    .cp-report__quick-titles-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--cp-space-2);
+    }
     .cp-report__note {
       margin: 0;
       color: var(--cp-color-text-muted);
@@ -238,9 +339,23 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
       margin: 0 0 var(--cp-space-3);
       font-size: var(--cp-font-size-h3);
     }
-    .cp-report__review ul {
+    .cp-report__review ul,
+    .cp-report__summary ul,
+    .cp-report__checklist ul {
       margin: 0;
       padding-inline-start: 1.25rem;
+    }
+    .cp-report__summary,
+    .cp-report__checklist {
+      padding: var(--cp-space-4);
+      border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+      border-radius: var(--cp-radius-md);
+      background: var(--cp-color-bg-sunken);
+    }
+    .cp-report__summary h2,
+    .cp-report__checklist h2 {
+      margin: 0 0 var(--cp-space-3);
+      font-size: var(--cp-font-size-h3);
     }
     .cp-report__nav {
       justify-content: flex-end;
@@ -255,7 +370,11 @@ export class ReportPageComponent implements OnInit {
   private readonly session = inject(SessionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
+  private readonly errors = inject(ErrorMapper);
+  private readonly host = inject(ElementRef);
   private readonly uploader = viewChild(ImageUploaderComponent);
+  private readonly formError = viewChild<ElementRef<HTMLElement>>('formError');
 
   readonly step = signal<WizardStepId>('service');
   readonly stepIndex = computed(() => {
@@ -274,6 +393,11 @@ export class ReportPageComponent implements OnInit {
   readonly similar = signal<SimilarComplaintItem[]>([]);
   readonly linkedId = signal<number | null>(null);
   private readonly fieldErrors = signal<Record<string, string[]> | null>(null);
+
+  readonly quickTitleKeys = computed(() => {
+    const cat = this.categories().find((c) => c.id === this.categoryId());
+    return quickTitleKeysForCategory(cat?.code);
+  });
 
   readonly limits = {
     titleMinLength: this.session.limits()?.titleMinLength ?? 5,
@@ -336,6 +460,17 @@ export class ReportPageComponent implements OnInit {
     this.categoryId.set(id);
   }
 
+  applyQuickTitle(key: string): void {
+    const text = this.transloco.translate(key).trim();
+    if (!text) {
+      return;
+    }
+    this.detailsForm.controls.title.setValue(text);
+    this.detailsForm.controls.title.markAsDirty();
+    this.detailsForm.controls.title.markAsTouched();
+    this.detailsForm.controls.title.updateValueAndValidity();
+  }
+
   onPhoto(file: File | null): void {
     this.photo.set(file);
   }
@@ -345,9 +480,15 @@ export class ReportPageComponent implements OnInit {
     void this.refreshSimilar();
   }
 
+  onAddressSuggestion(address: string): void {
+    if (!this.locationForm.controls.address.value.trim()) {
+      this.locationForm.controls.address.setValue(address);
+    }
+  }
+
   selectedCategoryLabel(): string {
     const cat = this.categories().find((c) => c.id === this.categoryId());
-    return cat?.code ?? '';
+    return cat ? this.transloco.translate(`catalogue.categories.${cat.code}`) : '';
   }
 
   selectedDepartmentName(): string {
@@ -355,7 +496,29 @@ export class ReportPageComponent implements OnInit {
     if (!cat) {
       return '';
     }
-    return this.departments().find((d) => d.id === cat.departmentId)?.name ?? '';
+    const department = this.departments().find((d) => d.id === cat.departmentId);
+    return department ? this.transloco.translate(`catalogue.departments.${department.code}`) : '';
+  }
+
+  selectedTargetHours(): number | null {
+    return this.categories().find((c) => c.id === this.categoryId())?.targetHours ?? null;
+  }
+
+  checklist(): { key: string; labelKey: string; done: boolean }[] {
+    return [
+      { key: 'service', labelKey: 'report.steps.service', done: this.categoryId() !== null },
+      {
+        key: 'details',
+        labelKey: 'report.steps.details',
+        done: this.detailsForm.valid,
+      },
+      { key: 'photo', labelKey: 'report.fields.photo', done: this.photo() !== null },
+      {
+        key: 'location',
+        labelKey: 'report.steps.location',
+        done: this.locationForm.valid && this.pin() !== null,
+      },
+    ];
   }
 
   detailsClientError(field: 'title' | 'description'): string | null {
@@ -378,7 +541,7 @@ export class ReportPageComponent implements OnInit {
   }
 
   serverError(field: string): string | null {
-    return firstFieldMessage(this.fieldErrors() ?? undefined, field);
+    return this.errors.fieldMessageFrom(this.fieldErrors(), field);
   }
 
   back(): void {
@@ -393,6 +556,7 @@ export class ReportPageComponent implements OnInit {
   next(): void {
     this.stepAttempted.set(true);
     if (!this.validateCurrentStep()) {
+      this.focusFirstInvalid();
       return;
     }
     const order: WizardStepId[] = ['service', 'details', 'location', 'privacy'];
@@ -437,18 +601,59 @@ export class ReportPageComponent implements OnInit {
       };
       await this.router.navigate(['/complaints', result.id], { state: { acknowledgement } });
     } catch (error) {
-      markProblemHandled(error);
       this.uploader()?.resetPhoto();
       this.photo.set(null);
       if (error instanceof ApiProblemError) {
+        const status = error.problem.status;
+        if (status === 413 || status === 503 || status === 500) {
+          return;
+        }
+        markProblemHandled(error);
         this.fieldErrors.set(error.problem.errors ?? null);
         this.formErrorKey.set('report.errors.submit');
+        queueMicrotask(() => this.formError()?.nativeElement.focus());
       } else {
+        markProblemHandled(error);
         this.formErrorKey.set('report.errors.submit');
+        queueMicrotask(() => this.formError()?.nativeElement.focus());
       }
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /** Id of the first field (or field error) the citizen must fix on the current step. */
+  firstInvalidTargetId(): string | null {
+    switch (this.step()) {
+      case 'service':
+        return this.categoryId() ? null : 'report-error-category';
+      case 'details':
+        if (this.detailsForm.controls.title.invalid) {
+          return 'report-title';
+        }
+        if (this.detailsForm.controls.description.invalid) {
+          return 'report-description';
+        }
+        return this.photo() ? null : 'report-error-photo';
+      case 'location':
+        if (!this.pin()) {
+          return 'report-error-pin';
+        }
+        return this.locationForm.controls.address.invalid ? 'report-address' : null;
+      default:
+        return null;
+    }
+  }
+
+  private focusFirstInvalid(): void {
+    const id = this.firstInvalidTargetId();
+    if (!id) {
+      return;
+    }
+    setTimeout(() => {
+      const target = (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>(`#${id}`);
+      target?.focus();
+    });
   }
 
   private validateCurrentStep(): boolean {
@@ -508,7 +713,6 @@ export class ReportPageComponent implements OnInit {
         const match = catalogue.categories.find((c) => c.code === code);
         if (match) {
           this.categoryId.set(match.id);
-          // AF-03 provisional: preselect only; do not skip service step.
           if (Af03WizardRules.skipServiceStepWhenCategoryQuery) {
             this.step.set('details');
           }

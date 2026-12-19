@@ -23,4 +23,12 @@ export class ErrorMapper {
     const translated = this.transloco.translate(key);
     return translated && translated !== key ? translated : code;
   }
+
+  fieldMessageFrom(
+    errors: Record<string, string[]> | null | undefined,
+    field: string,
+  ): string | null {
+    const raw = errors?.[field]?.[0];
+    return raw ? this.fieldMessage(raw) : null;
+  }
 }

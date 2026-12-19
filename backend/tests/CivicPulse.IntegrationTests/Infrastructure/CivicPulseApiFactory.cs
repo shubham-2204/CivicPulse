@@ -62,6 +62,7 @@ public sealed class CivicPulseApiFactory : WebApplicationFactory<Program>
                 new Dictionary<string, string?>
                 {
                     ["ConnectionStrings:Default"] = _connectionString,
+                    ["ConnectionStrings:Migration"] = string.Empty,
                     ["Security:FingerprintKey"] = fingerprint,
                     ["Security:SessionSigningKey"] = session,
                     ["Security:SessionMinutes"] = "30",

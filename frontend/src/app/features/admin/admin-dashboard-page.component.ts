@@ -11,8 +11,12 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import type { AdminDashboardView } from '../../core/contracts/admin';
+import type { ZonesView } from '../../core/contracts/locations';
+import { PreferenceService } from '../../core/preference.service';
 import { TimeFormat } from '../../core/time-format';
+import { zoneDisplayName } from '../../core/zone-label';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { formatAverageHours } from '../../shared/display/average-hours';
 import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
 import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
@@ -24,7 +28,7 @@ import {
 } from '../../shared/filters/cp-bar-list.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 
-/** SCR-11 Administrator dashboard (IMP-137). AF-02: only matching status tiles are links. */
+/** SCR-11 Administrator dashboard (IMP-137). Tile destinations follow OD-3 (TRD §33.7). */
 @Component({
   selector: 'cp-admin-dashboard-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,11 +68,19 @@ import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.co
             statusBorder="REPORTED"
           />
           <cp-kpi-tile
+            variant="linked"
             labelKey="adminDashboard.tileAssigned"
             [value]="data.tiles.assignedOrInProgress"
+            routerLink="/admin/reports"
             statusBorder="ASSIGNED"
           />
-          <cp-kpi-tile labelKey="adminDashboard.tileOverdue" [value]="data.tiles.overdue" />
+          <cp-kpi-tile
+            variant="linked"
+            labelKey="adminDashboard.tileOverdue"
+            [value]="data.tiles.overdue"
+            routerLink="/admin/dashboard"
+            fragment="overdue-heading"
+          />
           <cp-kpi-tile
             variant="linked"
             labelKey="adminDashboard.tileClosed"
@@ -78,11 +90,18 @@ import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.co
             statusBorder="CLOSED"
           />
           <cp-kpi-tile
+            variant="linked"
             labelKey="adminDashboard.tileAverage"
             [value]="averageLabel(data.tiles.averageHoursToClosure)"
             unitKey="adminDashboard.hoursUnit"
+            routerLink="/insights"
           />
-          <cp-kpi-tile labelKey="adminDashboard.tileOfficers" [value]="data.tiles.activeOfficers" />
+          <cp-kpi-tile
+            variant="linked"
+            labelKey="adminDashboard.tileOfficers"
+            [value]="data.tiles.activeOfficers"
+            routerLink="/admin/officers"
+          />
         </div>
 
         <div class="cp-admin-dashboard__attention">
@@ -113,7 +132,9 @@ import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.co
 
           <section class="cp-admin-dashboard__card" aria-labelledby="overdue-heading">
             <div class="cp-admin-dashboard__card-head">
-              <h2 id="overdue-heading">{{ 'adminDashboard.overdueTitle' | transloco }}</h2>
+              <h2 id="overdue-heading" tabindex="-1">
+                {{ 'adminDashboard.overdueTitle' | transloco }}
+              </h2>
               <p class="cp-admin-dashboard__count">
                 {{
                   'adminDashboard.overdueOf'
@@ -236,11 +257,13 @@ import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.co
 export class AdminDashboardPageComponent implements OnInit {
   private readonly api = inject(ApiClient);
   private readonly transloco = inject(TranslocoService);
+  private readonly preferences = inject(PreferenceService);
   readonly format = inject(TimeFormat);
 
   readonly loading = signal(true);
   readonly errorKey = signal<string | null>(null);
   readonly dashboard = signal<AdminDashboardView | null>(null);
+  readonly zones = signal<ZonesView | null>(null);
 
   readonly workloadItems = computed((): CpWorkloadItem[] => {
     const data = this.dashboard();
@@ -260,7 +283,10 @@ export class AdminDashboardPageComponent implements OnInit {
     if (!data) {
       return [];
     }
-    return data.byZone.map((item) => ({ label: item.zoneCode, value: item.count }));
+    return data.byZone.map((item) => ({
+      label: zoneDisplayName(item.zoneCode, this.zones(), this.preferences.language()),
+      value: item.count,
+    }));
   });
 
   readonly serviceItems = computed((): CpBarListItem[] => {
@@ -278,8 +304,8 @@ export class AdminDashboardPageComponent implements OnInit {
     void this.load();
   }
 
-  averageLabel(value: number | null): string {
-    return value === null ? '—' : value.toFixed(1);
+  averageLabel(value: number | null | undefined): string {
+    return formatAverageHours(value);
   }
 
   categoryLabel(code: string): string {
@@ -290,7 +316,12 @@ export class AdminDashboardPageComponent implements OnInit {
     this.loading.set(true);
     this.errorKey.set(null);
     try {
-      this.dashboard.set(await firstValueFrom(this.api.getAdminDashboard()));
+      const [dashboard, zones] = await Promise.all([
+        firstValueFrom(this.api.getAdminDashboard()),
+        firstValueFrom(this.api.getZones()).catch(() => null),
+      ]);
+      this.dashboard.set(dashboard);
+      this.zones.set(zones);
     } catch {
       this.dashboard.set(null);
       this.errorKey.set('adminDashboard.loadFailed');

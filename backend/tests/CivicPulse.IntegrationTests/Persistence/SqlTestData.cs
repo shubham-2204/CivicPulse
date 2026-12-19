@@ -65,6 +65,7 @@ internal static class SqlTestData
         long departmentId = 1,
         bool deleted = false,
         string? fingerprint = null,
+        string zoneCode = "ZONE_A",
         CancellationToken cancellationToken = default)
     {
         await using var command = connection.CreateCommand();
@@ -78,7 +79,7 @@ internal static class SqlTestData
             VALUES
               (@ref, 'Title', 'Description text for test', 'Address', @lat, @lon,
                @cat, @dept, @reporter, @fp, 0,
-               @status, @officer, 'ZONE_A',
+               @status, @officer, @zone,
                DATE_ADD(UTC_TIMESTAMP(6), INTERVAL 1 DAY), NULL,
                UTC_TIMESTAMP(6), UTC_TIMESTAMP(6),
                IF(@status IN ('RESOLVED','CLOSED'), UTC_TIMESTAMP(6), NULL),
@@ -96,6 +97,7 @@ internal static class SqlTestData
         Add(command, "@cat", categoryId);
         Add(command, "@dept", departmentId);
         Add(command, "@deleted", deleted ? 1 : 0);
+        Add(command, "@zone", zoneCode);
         var id = await command.ExecuteScalarAsync(cancellationToken);
         var complaintId = Convert.ToInt64(id, CultureInfo.InvariantCulture);
 
@@ -104,6 +106,19 @@ internal static class SqlTestData
         Add(root, "@id", complaintId);
         await root.ExecuteNonQueryAsync(cancellationToken);
         return complaintId;
+    }
+
+    internal static async Task SetIssueRootAsync(
+        DbConnection connection,
+        long complaintId,
+        long issueRootId,
+        CancellationToken cancellationToken = default)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE complaints SET issue_root_id = @root WHERE id = @id";
+        Add(command, "@root", issueRootId);
+        Add(command, "@id", complaintId);
+        await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
     internal static async Task ForceResolvedAsync(

@@ -111,6 +111,127 @@ public sealed class ComplaintListsDetailActionsTests
     }
 
     [Fact]
+    [Trait("Req", "DBO-07")]
+    [Trait("Req", "IMP-114")]
+    [Trait("Req", "API-23")]
+    public async Task Detail_timeline_distinguishes_named_and_anonymous_reported_events_and_hides_identity()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        await using var factory = _fixture.CreateApiFactory();
+
+        using var citizenClient = factory.CreateClient(new() { HandleCookies = true });
+        await RefreshCsrfAsync(citizenClient);
+        using (var register = await citizenClient.PostAsJsonAsync(
+                   "/api/v1/auth/register",
+                   new
+                   {
+                       displayName = "Ananya Sharma",
+                       email = "ananya.sharma@example.com",
+                       password = "password12",
+                       passwordConfirmation = "password12",
+                   },
+                   TestContext.Current.CancellationToken))
+        {
+            Assert.Equal(HttpStatusCode.Created, register.StatusCode);
+        }
+
+        await RefreshCsrfAsync(citizenClient);
+        using (var login = await ApiTestHelpers.SignInAsync(
+                   citizenClient,
+                   "ananya.sharma@example.com",
+                   "password12",
+                   TestContext.Current.CancellationToken))
+        {
+            Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        }
+
+        await RefreshCsrfAsync(citizenClient);
+
+        long namedId;
+        using (var namedForm = BuildSubmitForm("Named streetlight complaint", anonymous: false))
+        using (var namedResp = await citizenClient.PostAsync(
+                   "/api/v1/complaints",
+                   namedForm,
+                   TestContext.Current.CancellationToken))
+        {
+            Assert.Equal(HttpStatusCode.Created, namedResp.StatusCode);
+            using var body = JsonDocument.Parse(
+                await namedResp.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+            namedId = body.RootElement.GetProperty("id").GetInt64();
+        }
+
+        await RefreshCsrfAsync(citizenClient);
+
+        long anonId;
+        using (var anonForm = BuildSubmitForm("Anonymous garbage complaint", anonymous: true))
+        using (var anonResp = await citizenClient.PostAsync(
+                   "/api/v1/complaints",
+                   anonForm,
+                   TestContext.Current.CancellationToken))
+        {
+            Assert.Equal(HttpStatusCode.Created, anonResp.StatusCode);
+            using var body = JsonDocument.Parse(
+                await anonResp.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+            anonId = body.RootElement.GetProperty("id").GetInt64();
+        }
+
+        await using (var scope = factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
+            var hasher = scope.ServiceProvider.GetRequiredService<CivicPulse.Application.Security.IPasswordHasher>();
+            db.Users.Add(CivicPulse.Domain.Entities.User.CreateAdministrator(
+                "dbo07-admin@example.com",
+                hasher.Hash("password12"),
+                "Admin Reviewer",
+                new DateTime(2026, 12, 20, 10, 0, 0, DateTimeKind.Utc)));
+            await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        using var adminClient = factory.CreateClient(new() { HandleCookies = true });
+        await RefreshCsrfAsync(adminClient);
+        using (var adminLogin = await ApiTestHelpers.SignInAsync(
+                   adminClient,
+                   "dbo07-admin@example.com",
+                   "password12",
+                   TestContext.Current.CancellationToken))
+        {
+            Assert.Equal(HttpStatusCode.OK, adminLogin.StatusCode);
+        }
+
+        using var namedDetail = await adminClient.GetAsync(
+            $"/api/v1/complaints/{namedId}",
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, namedDetail.StatusCode);
+        using var namedDoc = JsonDocument.Parse(
+            await namedDetail.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        Assert.False(namedDoc.RootElement.GetProperty("anonymous").GetBoolean());
+        var namedEvent = namedDoc.RootElement.GetProperty("timeline")[0];
+        Assert.Equal("REPORTED", namedEvent.GetProperty("eventCode").GetString());
+        Assert.Equal("SYSTEM", namedEvent.GetProperty("noteKind").GetString());
+        Assert.Equal("Report submitted for review.", namedEvent.GetProperty("note").GetString());
+        Assert.False(namedEvent.GetProperty("actorIsAnonymous").GetBoolean());
+        Assert.Equal("Ananya Sharma", namedEvent.GetProperty("actorName").GetString());
+
+        using var anonDetail = await adminClient.GetAsync(
+            $"/api/v1/complaints/{anonId}",
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, anonDetail.StatusCode);
+        var anonRaw = await anonDetail.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+        Assert.DoesNotContain("Ananya Sharma", anonRaw, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("ananya.sharma", anonRaw, StringComparison.OrdinalIgnoreCase);
+
+        using var anonDoc = JsonDocument.Parse(anonRaw);
+        Assert.True(anonDoc.RootElement.GetProperty("anonymous").GetBoolean());
+        Assert.Equal("ANONYMOUS", anonDoc.RootElement.GetProperty("reportedBy").GetString());
+        var anonEvent = anonDoc.RootElement.GetProperty("timeline")[0];
+        Assert.Equal("REPORTED", anonEvent.GetProperty("eventCode").GetString());
+        Assert.Equal("SYSTEM", anonEvent.GetProperty("noteKind").GetString());
+        Assert.Equal("Anonymous report submitted for review.", anonEvent.GetProperty("note").GetString());
+        Assert.True(anonEvent.GetProperty("actorIsAnonymous").GetBoolean());
+        Assert.Equal("Anonymous citizen", anonEvent.GetProperty("actorName").GetString());
+    }
+
+    [Fact]
     [Trait("Req", "IMP-115")]
     [Trait("Req", "API-24")]
     public async Task Evidence_bytes_serve_headers_and_refuse_deleted()
@@ -181,6 +302,7 @@ public sealed class ComplaintListsDetailActionsTests
             using var body = JsonDocument.Parse(
                 await confirm.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
             Assert.Equal("CLOSED", body.RootElement.GetProperty("status").GetString());
+            Assert.False(body.RootElement.TryGetProperty("deleted", out _));
         }
 
         await using (var setup = _fixture.CreateProvider())
@@ -316,7 +438,7 @@ public sealed class ComplaintListsDetailActionsTests
         return body.RootElement.GetProperty("id").GetInt64();
     }
 
-    private static MultipartFormDataContent BuildSubmitForm(string title)
+    private static MultipartFormDataContent BuildSubmitForm(string title, bool anonymous = false)
     {
         var form = new MultipartFormDataContent
         {
@@ -326,7 +448,7 @@ public sealed class ComplaintListsDetailActionsTests
             { new StringContent("Near the main gate entrance"), "address" },
             { new StringContent("26.9124"), "latitude" },
             { new StringContent("75.7873"), "longitude" },
-            { new StringContent("false"), "anonymous" },
+            { new StringContent(anonymous ? "true" : "false"), "anonymous" },
         };
         var file = new ByteArrayContent(DrawJpeg());
         file.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");

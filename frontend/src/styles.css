@@ -140,6 +140,22 @@
   --cp-skip-text: var(--cp-color-text-inverse);
 }
 
+:root:lang(hi) {
+  --cp-line-height-kpi: var(--cp-line-height-kpi-hi);
+  --cp-line-height-h1: var(--cp-line-height-h1-hi);
+  --cp-line-height-h2: var(--cp-line-height-h2-hi);
+  --cp-line-height-h3: var(--cp-line-height-h3-hi);
+  --cp-line-height-h4: var(--cp-line-height-h4-hi);
+  --cp-line-height-body: var(--cp-line-height-body-hi);
+  --cp-line-height-body-sm: var(--cp-line-height-body-sm-hi);
+  --cp-line-height-label: var(--cp-line-height-label-hi);
+  --cp-line-height-caption: var(--cp-line-height-caption-hi);
+  --cp-line-height-button: var(--cp-line-height-button-hi);
+  --cp-line-height-table-head: var(--cp-line-height-table-head-hi);
+  --cp-line-height-table-cell: var(--cp-line-height-table-cell-hi);
+  --cp-line-height-mono: var(--cp-line-height-mono-hi);
+}
+
 @media (min-width: 768px) {
   :root {
     --cp-gutter: 1.5rem;
@@ -182,6 +198,12 @@
   }
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: var(--cp-font-family-ui);
@@ -189,6 +211,22 @@ body {
   line-height: var(--cp-line-height-body);
   color: var(--cp-color-text-primary);
   background: var(--cp-color-bg-page);
+}
+
+h1 {
+  line-height: var(--cp-line-height-h1);
+}
+
+h2 {
+  line-height: var(--cp-line-height-h2);
+}
+
+h3 {
+  line-height: var(--cp-line-height-h3);
+}
+
+h4 {
+  line-height: var(--cp-line-height-h4);
 }
 
 [data-theme='light'] {

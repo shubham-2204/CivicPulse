@@ -6,7 +6,7 @@ using Microsoft.Extensions.Configuration;
 namespace CivicPulse.Infrastructure.Locations;
 
 /// <summary>
-/// Loads <c>Locations:FilePath</c> once (TRD §16.1). Empty path → empty gazetteer (OI-05).
+/// Loads <c>Locations:FilePath</c> once (TRD §16.1). Empty path → empty gazetteer.
 /// </summary>
 public sealed class JsonGazetteer : IGazetteer
 {
@@ -18,8 +18,8 @@ public sealed class JsonGazetteer : IGazetteer
     public JsonGazetteer(IConfiguration configuration)
     {
         ArgumentNullException.ThrowIfNull(configuration);
-        var path = configuration["Locations:FilePath"];
-        if (string.IsNullOrWhiteSpace(path))
+        var configured = configuration["Locations:FilePath"];
+        if (string.IsNullOrWhiteSpace(configured))
         {
             City = EmptyCity();
             Zones = [];
@@ -27,14 +27,7 @@ public sealed class JsonGazetteer : IGazetteer
             return;
         }
 
-        if (!File.Exists(path))
-        {
-            throw new InvalidOperationException(
-                "Configuration setting 'Locations:FilePath' is missing or invalid.");
-        }
-
-        using var stream = File.OpenRead(path);
-        var document = JsonSerializer.Deserialize<GazetteerDocument>(stream, _json)
+        var document = Read(GazetteerFilePath.Resolve(configured))
             ?? throw new InvalidOperationException(
                 "Configuration setting 'Locations:FilePath' is missing or invalid.");
 
@@ -46,6 +39,25 @@ public sealed class JsonGazetteer : IGazetteer
     {
         ArgumentNullException.ThrowIfNull(document);
         (City, Zones, Localities) = Materialize(document);
+    }
+
+    /// <summary>Reads the file; <see langword="null"/> when it is missing or is not a gazetteer document.</summary>
+    public static GazetteerDocument? Read(string path)
+    {
+        if (!File.Exists(path))
+        {
+            return null;
+        }
+
+        try
+        {
+            using var stream = File.OpenRead(path);
+            return JsonSerializer.Deserialize<GazetteerDocument>(stream, _json);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
     }
 
     private static (
@@ -60,17 +72,32 @@ public sealed class JsonGazetteer : IGazetteer
             document.City?.Centre?.Lat ?? CityDefaults.CentreLatitude,
             document.City?.Centre?.Lon ?? CityDefaults.CentreLongitude,
             document.City?.ZoneRadiusMeters ?? Limits.ZoneRadiusMeters,
-            document.City?.LocalityRadiusMeters ?? Limits.ReverseFallbackRadiusMeters);
+            document.City?.LocalityRadiusMeters ?? Limits.ReverseFallbackRadiusMeters,
+            document.City?.NameHi ?? CityDefaults.NameHi);
 
         var zones = document.Zones
             .Select(z => new GazetteerZone(z.Code, z.NameEn, z.NameHi))
             .ToArray();
 
-        var localities = document.Localities
-            .Select(l => new GazetteerLocality(l.Code, l.NameEn, l.NameHi, l.ZoneCode, l.Lat, l.Lon))
-            .ToArray();
+        var localities = document.Localities.Select(ToLocality).ToArray();
 
         return (city, zones, localities);
+    }
+
+    private static GazetteerLocality ToLocality(GazetteerLocalityDto dto)
+    {
+        var quality = GazetteerValidator.TryParseQuality(dto.CoordinateQuality, out var parsed)
+            ? parsed
+            : CoordinateQuality.Unspecified;
+        return new GazetteerLocality(
+            dto.Code,
+            dto.NameEn,
+            dto.NameHi,
+            dto.ZoneCode,
+            dto.Lat,
+            dto.Lon,
+            dto.Aliases?.ToArray() ?? [],
+            quality);
     }
 
     private static GazetteerCity EmptyCity() =>
@@ -79,7 +106,8 @@ public sealed class JsonGazetteer : IGazetteer
             CityDefaults.CentreLatitude,
             CityDefaults.CentreLongitude,
             Limits.ZoneRadiusMeters,
-            Limits.ReverseFallbackRadiusMeters);
+            Limits.ReverseFallbackRadiusMeters,
+            CityDefaults.NameHi);
 
     public GazetteerCity City { get; }
 

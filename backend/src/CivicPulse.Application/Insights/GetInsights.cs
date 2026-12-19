@@ -1,5 +1,6 @@
 using CivicPulse.Application.Administration;
 using CivicPulse.Application.Complaints;
+using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain;
@@ -63,7 +64,11 @@ public sealed class GetInsights
             : await active.CountAsync(
                 c => openIds.Contains(c.Id) && c.DueAt < now, cancellationToken);
 
-        var zones = await active.Select(c => c.ZoneCode).Distinct().CountAsync(cancellationToken);
+        var zones = await active
+            .Where(c => c.ZoneCode != ZoneResolver.OtherZoneCode)
+            .Select(c => c.ZoneCode)
+            .Distinct()
+            .CountAsync(cancellationToken);
         var averageHours = await AverageHoursAsync(role, userId, fingerprint, cancellationToken);
         var byCategory = await ByCategoryAsync(active, cancellationToken);
         var byZone = await ByZoneAsync(active, cancellationToken);

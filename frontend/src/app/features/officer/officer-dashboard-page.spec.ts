@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { PreferenceService } from '../../core/preference.service';
 import { provideTestTransloco } from '../../testing/transloco-testing';
 import { OfficerDashboardPageComponent } from './officer-dashboard-page.component';
@@ -89,20 +89,72 @@ describe('OfficerDashboardPageComponent (IMP-146)', () => {
     expect(root.textContent).toContain('10.5');
     expect(root.textContent).toContain('Late assigned work');
     expect(root.textContent).toContain('Newest assigned');
-    const linked = [...root.querySelectorAll('a.cp-kpi')];
-    expect(linked).toHaveLength(4);
-    expect(linked.some((el) => el.textContent?.includes('New assignments'))).toBe(true);
-    expect(linked.some((el) => el.textContent?.includes('In progress'))).toBe(true);
-    expect(linked.some((el) => el.textContent?.includes('Awaiting citizen check'))).toBe(true);
-    expect(linked.some((el) => el.textContent?.includes('Verified closed'))).toBe(true);
-    const staticOverdue = [...root.querySelectorAll('div.cp-kpi')].find((el) =>
-      el.textContent?.includes('Past target'),
-    );
-    expect(staticOverdue).toBeTruthy();
-    const staticAverage = [...root.querySelectorAll('div.cp-kpi')].find((el) =>
-      el.textContent?.includes('Average time to closure'),
-    );
-    expect(staticAverage).toBeTruthy();
+    expect(root.querySelectorAll('a.cp-kpi')).toHaveLength(6);
     http.verify();
+  });
+
+  async function renderWith(view: typeof dashboard) {
+    const fixture = TestBed.createComponent(OfficerDashboardPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/v1/officer/dashboard').flush(view);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    http.verify();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  function tile(root: HTMLElement, label: string): HTMLElement {
+    const found = [...root.querySelectorAll<HTMLElement>('.cp-kpi')].find(
+      (el) => el.querySelector('.cp-kpi__label')?.textContent?.trim() === label,
+    );
+    expect(found, label).toBeTruthy();
+    return found!;
+  }
+
+  it('links every SCR-14 tile to its OD-3 destination (G-01)', async () => {
+    const root = await renderWith(dashboard);
+    const expected: [string, string][] = [
+      ['New assignments', '/officer/work?status=ASSIGNED'],
+      ['In progress', '/officer/work?status=IN_PROGRESS'],
+      ['Awaiting citizen check', '/officer/work?status=RESOLVED'],
+      ['Past target', '/officer/dashboard#needs-attention-heading'],
+      ['Verified closed', '/officer/work?status=CLOSED'],
+      ['Average time to closure', '/insights'],
+    ];
+    expect(root.querySelectorAll('div.cp-kpi')).toHaveLength(0);
+    for (const [label, href] of expected) {
+      const el = tile(root, label);
+      expect(el.tagName, label).toBe('A');
+      expect(el.getAttribute('href'), label).toBe(href);
+      expect(el.getAttribute('aria-label'), label).toContain(label);
+    }
+    expect(root.querySelector('a[href^="/admin"]')).toBeNull();
+  });
+
+  it('moves focus to "Needs attention first" from the Past target tile', async () => {
+    const root = await renderWith(dashboard);
+    const heading = root.querySelector<HTMLElement>('#needs-attention-heading');
+    expect(heading?.getAttribute('tabindex')).toBe('-1');
+    document.body.appendChild(root);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    tile(root, 'Past target').click();
+    expect(String(navigate.mock.calls[0]?.[0])).toBe('/officer/dashboard#needs-attention-heading');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.activeElement).toBe(heading);
+    root.remove();
+  });
+
+  it('renders the empty average as an em dash and a genuine zero as 0.0', async () => {
+    const empty = await renderWith({
+      ...dashboard,
+      tiles: { ...dashboard.tiles, averageHoursToClosure: null as unknown as number },
+    });
+    expect(tile(empty, 'Average time to closure').textContent).toContain('—');
+    const zero = await renderWith({
+      ...dashboard,
+      tiles: { ...dashboard.tiles, averageHoursToClosure: 0 },
+    });
+    expect(tile(zero, 'Average time to closure').textContent).toContain('0.0');
   });
 });

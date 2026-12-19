@@ -78,7 +78,7 @@ public static class ComplaintEventWriter
     }
 
     private static string? TrimUserNote(string? userNote) =>
-        userNote is null ? null : userNote.Trim();
+        string.IsNullOrWhiteSpace(userNote) ? null : userNote.Trim();
 
     private static bool IsSystemEvent(ComplaintEventCode code) =>
         code is ComplaintEventCode.Reported

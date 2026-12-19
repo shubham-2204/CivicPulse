@@ -47,7 +47,7 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
   'REJECTED',
 ];
 
-/** SCR-07 My reports (IMP-126). PD-01 query syntax is provisional (AF-07). */
+/** SCR-07 My reports (IMP-126). PD-01 query syntax decided by OD-5 (AF-07). */
 @Component({
   selector: 'cp-my-reports-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -136,7 +136,10 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
                       <div>
                         <p class="cp-reports__ref">{{ item.reference }}</p>
                         <h3 class="cp-reports__title">{{ item.title }}</h3>
-                        <p class="cp-reports__meta">{{ item.address }}</p>
+                        <p class="cp-reports__meta">
+                          {{ 'catalogue.categories.' + item.category.code | transloco }}
+                          · {{ item.address }}
+                        </p>
                       </div>
                       <div class="cp-reports__badges">
                         <cp-status-chip [status]="asStatus(item.status)" />
@@ -173,6 +176,9 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
       } @else {
         @if (deletedItems().length === 0) {
           <cp-empty-state messageKey="reports.emptyDeleted" />
+          <p>
+            <a routerLink="/report">{{ 'reports.reportLink' | transloco }}</a>
+          </p>
         } @else {
           <ul class="cp-reports__list">
             @for (item of deletedItems(); track item.id) {
@@ -470,10 +476,26 @@ export class MyReportsPageComponent implements OnInit {
         this.totalPages.set(Math.max(1, result.page.totalPages));
         this.deletedItems.set([]);
       }
-    } catch {
-      this.errorKey.set('reports.loadFailed');
+    } catch (error) {
       this.activeItems.set([]);
       this.deletedItems.set([]);
+      if (error instanceof ApiProblemError) {
+        const code = error.problem.code;
+        if (code === 'PAGE_INVALID' || code === 'STATUS_FILTER_INVALID') {
+          markProblemHandled(error);
+          this.errorKey.set(`errors.${code}`);
+          return;
+        }
+        if (
+          error.problem.status === 413 ||
+          error.problem.status === 503 ||
+          error.problem.status === 500
+        ) {
+          return;
+        }
+        markProblemHandled(error);
+      }
+      this.errorKey.set('reports.loadFailed');
     } finally {
       this.loading.set(false);
     }

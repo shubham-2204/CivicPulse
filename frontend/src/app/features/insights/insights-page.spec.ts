@@ -18,6 +18,7 @@ const i18n = {
     hoursUnit: 'hours',
     tileOverdue: 'Open complaints past target time',
     tileZones: 'Zones with complaints',
+    averageNoData: 'No closed complaints yet',
     byServiceTitle: 'Complaints by service',
     byZoneTitle: 'Complaints by zone',
     workloadTitle: 'Department workload',
@@ -102,7 +103,8 @@ describe('InsightsPageComponent (IMP-159)', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Your own reports');
     expect(root.textContent).toContain('Awaiting review');
-    expect(root.textContent).toContain('-');
+    expect(averageValue(root)).toBe('—');
+    expect(root.textContent).toContain('No closed complaints yet');
     expect(root.textContent).toContain('Complaints by service');
     expect(root.textContent).not.toContain('Department workload');
     expect(root.querySelectorAll('a.cp-kpi')).toHaveLength(0);
@@ -125,8 +127,53 @@ describe('InsightsPageComponent (IMP-159)', () => {
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('All community reports');
-    expect(root.textContent).toContain('12.5');
+    expect(averageValue(root)).toBe('12.5');
+    expect(root.textContent).not.toContain('No closed complaints yet');
     expect(root.textContent).toContain('Department workload');
     http.verify();
   });
+
+  async function renderAverage(average: number | null | undefined): Promise<HTMLElement> {
+    const fixture = TestBed.createComponent(InsightsPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    const view: Record<string, unknown> = { ...citizenInsights };
+    if (average === undefined) {
+      delete view['averageHoursToClosure'];
+    } else {
+      view['averageHoursToClosure'] = average;
+    }
+    http.expectOne('/api/v1/insights').flush(view);
+    http.expectOne('/api/v1/zones').flush(null);
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.componentInstance.loading()).toBe(false);
+    });
+    http.verify();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('shows the exact em dash when the average is absent (G-04, EC-51)', async () => {
+    const root = await renderAverage(undefined);
+    expect(averageValue(root)).toBe('—');
+    expect(averageValue(root)).not.toBe('-');
+  });
+
+  it('keeps a genuine zero average as a number, not the empty dash (G-04)', async () => {
+    const root = await renderAverage(0);
+    expect(averageValue(root)).toBe('0.0');
+    expect(root.textContent).not.toContain('No closed complaints yet');
+  });
+
+  it('formats a non-zero average to one decimal (G-04)', async () => {
+    const root = await renderAverage(3);
+    expect(averageValue(root)).toBe('3.0');
+  });
 });
+
+function averageValue(root: HTMLElement): string | undefined {
+  const tile = [...root.querySelectorAll('.cp-kpi')].find((el) =>
+    el.textContent?.includes('Average time to verified closure'),
+  );
+  return tile?.querySelector('.cp-kpi__value')?.textContent?.trim();
+}

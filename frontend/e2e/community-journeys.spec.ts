@@ -3,7 +3,7 @@ import { attachCspViolationListener } from './csp';
 
 /**
  * Phase 8 community screens (IMP-156 to IMP-158).
- * Route stubs keep the SPA independent of demo seed. PD-01 area query stays provisional.
+ * Route stubs keep the SPA independent of demo seed. PD-01 area query decided by OD-5.
  */
 
 function sessionBody(role: 'CITIZEN' | 'OFFICER', language: 'en' | 'hi' = 'en'): object {

@@ -41,18 +41,20 @@ export interface CpTabItem {
   styles: `
     .cp-tabs__list {
       display: flex;
+      flex-wrap: wrap;
       gap: var(--cp-space-2);
       border-bottom: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
     }
     .cp-tabs__tab {
       min-height: var(--cp-touch-target);
       min-width: var(--cp-touch-target);
-      padding: 0 var(--cp-space-3);
+      padding: var(--cp-space-1) var(--cp-space-3);
       border: none;
       border-bottom: 3px solid transparent;
       background: transparent;
       color: var(--cp-color-text-secondary);
       font: inherit;
+      line-height: var(--cp-line-height-button);
       cursor: pointer;
     }
     .cp-tabs__tab[aria-selected='true'] {

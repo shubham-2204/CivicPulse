@@ -4,6 +4,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
+import { ErrorMapper } from '../../core/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { PreferenceService, type AppLanguage, type AppTheme } from '../../core/preference.service';
 import { SessionService } from '../../core/session.service';
@@ -17,7 +18,7 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import { MapPickerComponent } from '../../shared/map/map-picker.component';
 import type { MapCoordinates } from '../../shared/map/map-types';
-import { firstFieldMessage } from '../auth/auth-validators';
+import { profileClientErrors } from './profile-client-errors';
 
 /** SCR-16 Account (IMP-121). Language/theme apply on Save only (DO-04 provisional). */
 @Component({
@@ -57,7 +58,7 @@ import { firstFieldMessage } from '../auth/auth-validators';
               labelKey="account.fields.displayName"
               controlId="account-display-name"
               [required]="true"
-              [errorText]="serverError('displayName')"
+              [errorText]="fieldError('displayName')"
             >
               <cp-text-input
                 controlId="account-display-name"
@@ -122,14 +123,14 @@ import { firstFieldMessage } from '../auth/auth-validators';
             <cp-form-field
               labelKey="account.fields.dateOfBirth"
               controlId="account-dob"
-              [errorText]="serverError('dateOfBirth')"
+              [errorText]="fieldError('dateOfBirth')"
             >
               <cp-text-input controlId="account-dob" type="date" formControlName="dateOfBirth" />
             </cp-form-field>
             <cp-form-field
               labelKey="account.fields.phone"
               controlId="account-phone"
-              [errorText]="serverError('phone')"
+              [errorText]="fieldError('phone')"
             >
               <cp-text-input
                 controlId="account-phone"
@@ -141,7 +142,7 @@ import { firstFieldMessage } from '../auth/auth-validators';
             <cp-form-field
               labelKey="account.fields.address"
               controlId="account-address"
-              [errorText]="serverError('address')"
+              [errorText]="fieldError('address')"
             >
               <cp-text-input
                 controlId="account-address"
@@ -152,7 +153,7 @@ import { firstFieldMessage } from '../auth/auth-validators';
             <cp-form-field
               labelKey="account.fields.city"
               controlId="account-city"
-              [errorText]="serverError('city')"
+              [errorText]="fieldError('city')"
             >
               <cp-text-input
                 controlId="account-city"
@@ -163,7 +164,7 @@ import { firstFieldMessage } from '../auth/auth-validators';
             <cp-form-field
               labelKey="account.fields.postalCode"
               controlId="account-postal"
-              [errorText]="serverError('postalCode')"
+              [errorText]="fieldError('postalCode')"
             >
               <cp-text-input
                 controlId="account-postal"
@@ -174,7 +175,7 @@ import { firstFieldMessage } from '../auth/auth-validators';
             <cp-form-field
               labelKey="account.fields.neighbourhood"
               controlId="account-neighbourhood"
-              [errorText]="serverError('neighbourhood')"
+              [errorText]="fieldError('neighbourhood')"
             >
               <cp-text-input controlId="account-neighbourhood" formControlName="neighbourhood" />
             </cp-form-field>
@@ -183,7 +184,11 @@ import { firstFieldMessage } from '../auth/auth-validators';
           <section class="cp-account__card">
             <h2>{{ 'account.homeLocation' | transloco }}</h2>
             <p class="cp-account__note">{{ 'account.geocodeNotice' | transloco }}</p>
-            <cp-map-picker [initial]="homePin()" (pinChange)="onHomePin($event)" />
+            <cp-map-picker
+              [initial]="homePin()"
+              (pinChange)="onHomePin($event)"
+              (addressSuggestion)="onAddressSuggestion($event)"
+            />
           </section>
 
           <cp-button variant="primary" type="submit" [busy]="busy()" [disabled]="form.invalid">
@@ -252,6 +257,7 @@ export class AccountPageComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly preferences = inject(PreferenceService);
   private readonly session = inject(SessionService);
+  private readonly errors = inject(ErrorMapper);
 
   readonly loading = signal(true);
   readonly busy = signal(false);
@@ -289,11 +295,21 @@ export class AccountPageComponent implements OnInit {
   }
 
   serverError(field: string): string | null {
-    return firstFieldMessage(this.fieldErrors() ?? undefined, field);
+    return this.errors.fieldMessageFrom(this.fieldErrors(), field);
+  }
+
+  fieldError(field: string): string | null {
+    return this.serverError(field);
   }
 
   onHomePin(coords: MapCoordinates): void {
     this.homePin.set(coords);
+  }
+
+  onAddressSuggestion(address: string): void {
+    if (!this.form.controls.address.value.trim()) {
+      this.form.controls.address.setValue(address);
+    }
   }
 
   async save(): Promise<void> {
@@ -301,13 +317,30 @@ export class AccountPageComponent implements OnInit {
     this.saved.set(false);
     this.formErrorKey.set(null);
     this.fieldErrors.set(null);
+    const raw = this.form.getRawValue();
+    const client = profileClientErrors(
+      {
+        displayName: raw.displayName,
+        dateOfBirth: raw.dateOfBirth,
+        phone: raw.phone,
+        address: raw.address,
+        city: raw.city,
+        postalCode: raw.postalCode,
+        neighbourhood: raw.neighbourhood,
+      },
+      new Date().toISOString().slice(0, 10),
+    );
+    if (Object.keys(client).length > 0) {
+      this.fieldErrors.set(client);
+      this.formErrorKey.set('account.errors.generic');
+      return;
+    }
     if (this.form.invalid || this.busy()) {
       return;
     }
 
     this.busy.set(true);
     try {
-      const raw = this.form.getRawValue();
       const pin = this.homePin();
       const updated = await firstValueFrom(
         this.api.updateProfile({

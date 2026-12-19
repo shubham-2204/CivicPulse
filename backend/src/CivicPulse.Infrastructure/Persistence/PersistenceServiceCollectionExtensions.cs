@@ -3,6 +3,7 @@ using CivicPulse.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
@@ -42,6 +43,7 @@ public static class PersistenceServiceCollectionExtensions
             provider.GetRequiredService<CivicPulseDbContext>());
         services.AddScoped<ITransactionRunner, EfTransactionRunner>();
         services.AddScoped<IComplaintRowLock, MySqlRowLock>();
+        services.TryAddSingleton<IDatabaseErrorClassifier, MySqlDatabaseErrorClassifier>();
         services.AddSingleton<IComplaintTextSearch, EfComplaintTextSearch>();
         services.AddScoped<IClosedComplaintAggregates, EfClosedComplaintAggregates>();
 

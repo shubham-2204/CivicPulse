@@ -68,3 +68,5 @@ export const CATEGORY_CODES = [
   'MOSQUITO_CONTROL',
   'DAMAGED_FOOTPATHS',
 ] as const;
+
+export type CatalogueCategoryCode = (typeof CATEGORY_CODES)[number];

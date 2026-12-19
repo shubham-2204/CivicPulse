@@ -123,4 +123,43 @@ public sealed class InsightsTests
         Assert.Equal(0, doc.RootElement.GetProperty("statusCounts").GetProperty("REPORTED").GetInt32());
         Assert.NotEqual(JsonValueKind.Null, doc.RootElement.GetProperty("averageHoursToClosure").ValueKind);
     }
+
+    [Fact]
+    [Trait("Req", "IMP-153")]
+    [Trait("Req", "TA-19")]
+    public async Task Zones_with_complaints_excludes_other()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        await using var factory = _fixture.CreateApiFactory();
+        using var admin = factory.CreateClient(new() { HandleCookies = true });
+        await OfficerTestSupport.SeedAdministratorAsync(factory);
+        await OfficerTestSupport.SignInAsync(
+            admin, OfficerTestSupport.AdminEmail, OfficerTestSupport.AdminPassword);
+
+        await using (var connection = new MySqlConnection(_fixture.ConnectionString))
+        {
+            await connection.OpenAsync(TestContext.Current.CancellationToken);
+            var reporter = await SqlTestData.InsertCitizenAsync(
+                connection, "insights-zones@example.com", TestContext.Current.CancellationToken);
+            _ = await SqlTestData.InsertComplaintAsync(
+                connection,
+                reporter,
+                "CP-INSIGHT-ZONEA001",
+                zoneCode: "ZONE_A",
+                cancellationToken: TestContext.Current.CancellationToken);
+            _ = await SqlTestData.InsertComplaintAsync(
+                connection,
+                reporter,
+                "CP-INSIGHT-OTHER001",
+                zoneCode: "OTHER",
+                cancellationToken: TestContext.Current.CancellationToken);
+        }
+
+        using var insights = await admin.GetAsync(
+            "/api/v1/insights", TestContext.Current.CancellationToken);
+        using var doc = JsonDocument.Parse(
+            await insights.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        Assert.Equal(1, doc.RootElement.GetProperty("zonesWithComplaints").GetInt32());
+        Assert.Equal(2, doc.RootElement.GetProperty("byZone").GetArrayLength());
+    }
 }

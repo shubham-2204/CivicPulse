@@ -5,6 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
+import { ErrorMapper } from '../../core/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session.service';
 import { ShellNoticesService } from '../../layout/shell-notices.service';
@@ -16,7 +17,7 @@ import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
 import { DeviceLocationService } from '../../shared/map/device-location.service';
 import { CommunityAreaStore } from '../../shared/map/community-area.store';
-import { emailValidator, firstFieldMessage } from './auth-validators';
+import { emailValidator } from './auth-validators';
 
 /** SCR-04 Sign-in (IMP-119). */
 @Component({
@@ -51,6 +52,9 @@ import { emailValidator, firstFieldMessage } from './auth-validators';
           >
             {{ 'auth.signIn.useMyLocation' | transloco }}
           </cp-button>
+          <cp-button bannerAction variant="tertiary" size="sm" (click)="dismissWelcome()">
+            {{ 'auth.signIn.dismissWelcome' | transloco }}
+          </cp-button>
         </cp-message-banner>
       }
 
@@ -70,7 +74,7 @@ import { emailValidator, firstFieldMessage } from './auth-validators';
                   class="cp-auth-page__demo-fill"
                   (click)="fillDemo(account.email)"
                 >
-                  {{ account.role }} — {{ account.email }}
+                  {{ 'role.' + account.role | transloco }} — {{ account.email }}
                 </button>
               </li>
             }
@@ -116,7 +120,7 @@ import { emailValidator, firstFieldMessage } from './auth-validators';
           />
         </cp-form-field>
 
-        <cp-button variant="primary" type="submit" [busy]="busy()" [disabled]="form.invalid">
+        <cp-button variant="primary" type="submit" [busy]="busy()">
           {{ 'auth.signIn.submit' | transloco }}
         </cp-button>
       </form>
@@ -183,6 +187,7 @@ export class SignInPageComponent {
   private readonly notices = inject(ShellNoticesService);
   private readonly deviceLocation = inject(DeviceLocationService);
   private readonly communityArea = inject(CommunityAreaStore);
+  private readonly errors = inject(ErrorMapper);
 
   readonly busy = signal(false);
   readonly locating = signal(false);
@@ -203,7 +208,12 @@ export class SignInPageComponent {
     const state = (nav?.extras.state ?? history.state) as { fromRegistration?: boolean } | null;
     if (state?.fromRegistration) {
       this.showWelcome.set(true);
+      history.replaceState({ ...history.state, fromRegistration: undefined }, '');
     }
+  }
+
+  dismissWelcome(): void {
+    this.showWelcome.set(false);
   }
 
   fillDemo(email: string): void {
@@ -223,7 +233,7 @@ export class SignInPageComponent {
   }
 
   serverError(field: string): string | null {
-    return firstFieldMessage(this.fieldErrors() ?? undefined, field);
+    return this.errors.fieldMessageFrom(this.fieldErrors(), field);
   }
 
   async useMyLocation(): Promise<void> {
@@ -249,7 +259,13 @@ export class SignInPageComponent {
     this.form.markAllAsTouched();
     this.formErrorKey.set(null);
     this.fieldErrors.set(null);
-    if (this.form.invalid || this.busy()) {
+    if (this.busy()) {
+      return;
+    }
+    const email = this.form.controls.email.value.trim();
+    const password = this.form.controls.password.value;
+    if (!email || !password) {
+      this.formErrorKey.set('auth.errors.invalidCredentials');
       return;
     }
 

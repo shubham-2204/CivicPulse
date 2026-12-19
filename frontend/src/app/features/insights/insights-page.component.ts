@@ -16,6 +16,7 @@ import { downloadComplaintsCsv } from '../../core/csv-download';
 import { PreferenceService } from '../../core/preference.service';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
+import { formatAverageHours, hasAverageHours } from '../../shared/display/average-hours';
 import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
@@ -26,6 +27,7 @@ import {
 } from '../../shared/filters/cp-bar-list.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import type { ZonesView } from '../../core/contracts/locations';
+import { zoneDisplayName } from '../../core/zone-label';
 
 const STATUS_TILES = [
   { key: 'REPORTED' as const, labelKey: 'status.chip.REPORTED' },
@@ -36,7 +38,7 @@ const STATUS_TILES = [
   { key: 'REJECTED' as const, labelKey: 'status.chip.REJECTED' },
 ];
 
-/** SCR-10 Insights (IMP-159). Tiles are static (DESIGN §14.11). */
+/** SCR-10 Insights (IMP-159). Tiles are static (DESIGN §14.11); empty average is "—" (OD-7). */
 @Component({
   selector: 'cp-insights-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -83,11 +85,16 @@ const STATUS_TILES = [
               [statusBorder]="tile.key"
             />
           }
-          <cp-kpi-tile
-            labelKey="insights.tileAverage"
-            [value]="averageLabel(data.averageHoursToClosure)"
-            unitKey="insights.hoursUnit"
-          />
+          <div class="cp-insights__average">
+            <cp-kpi-tile
+              labelKey="insights.tileAverage"
+              [value]="averageLabel(data.averageHoursToClosure)"
+              unitKey="insights.hoursUnit"
+            />
+            @if (!hasAverage(data.averageHoursToClosure)) {
+              <span class="cp-visually-hidden">{{ 'insights.averageNoData' | transloco }}</span>
+            }
+          </div>
           <cp-kpi-tile labelKey="insights.tileOverdue" [value]="data.overdueCount" />
           <cp-kpi-tile labelKey="insights.tileZones" [value]="data.zonesWithComplaints" />
         </div>
@@ -126,6 +133,19 @@ const STATUS_TILES = [
     .cp-insights__charts {
       display: grid;
       gap: var(--cp-space-4);
+    }
+    .cp-insights__average {
+      position: relative;
+    }
+    .cp-visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
     }
     @media (min-width: 56rem) {
       .cp-insights__tiles {
@@ -207,8 +227,12 @@ export class InsightsPageComponent implements OnInit {
     void this.load();
   }
 
-  averageLabel(value: number | null): string {
-    return value === null ? '-' : value.toFixed(1);
+  averageLabel(value: number | null | undefined): string {
+    return formatAverageHours(value);
+  }
+
+  hasAverage(value: number | null | undefined): boolean {
+    return hasAverageHours(value);
   }
 
   async exportCsv(): Promise<void> {
@@ -231,18 +255,7 @@ export class InsightsPageComponent implements OnInit {
   }
 
   private zoneLabel(code: string): string {
-    const view = this.zones();
-    if (!view) {
-      return code;
-    }
-    if (view.other.code === code) {
-      return this.preferences.language() === 'hi' ? view.other.nameHi : view.other.nameEn;
-    }
-    const zone = view.zones.find((item) => item.code === code);
-    if (!zone) {
-      return code;
-    }
-    return this.preferences.language() === 'hi' ? zone.nameHi : zone.nameEn;
+    return zoneDisplayName(code, this.zones(), this.preferences.language());
   }
 
   private async load(): Promise<void> {

@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CpIconButtonComponent } from '../actions/cp-icon-button.component';
@@ -12,7 +13,7 @@ export interface ImageThumbItem {
 @Component({
   selector: 'cp-image-thumbnails',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, CpIconButtonComponent],
+  imports: [A11yModule, TranslocoPipe, CpIconButtonComponent],
   template: `
     <ul class="cp-thumbs" role="list">
       @for (item of items(); track item.id; let i = $index) {
@@ -20,7 +21,7 @@ export interface ImageThumbItem {
           <button
             type="button"
             class="cp-thumbs__btn"
-            (click)="open(i)"
+            (click)="open(i, $event)"
             [attr.aria-label]="item.captionKey | transloco"
           >
             <img [src]="item.url" alt="" class="cp-thumbs__img" />
@@ -36,16 +37,11 @@ export interface ImageThumbItem {
         role="dialog"
         aria-modal="true"
         [attr.aria-label]="'media.viewerTitle' | transloco"
+        cdkTrapFocus
+        [cdkTrapFocusAutoCapture]="true"
+        (keydown.escape)="close()"
       >
-        <div
-          class="cp-thumbs-viewer__scrim"
-          role="button"
-          tabindex="0"
-          [attr.aria-label]="'a11y.close' | transloco"
-          (click)="close()"
-          (keydown.enter)="close()"
-          (keydown.escape)="close()"
-        ></div>
+        <div class="cp-thumbs-viewer__scrim" aria-hidden="true" (click)="close()"></div>
         <div class="cp-thumbs-viewer__panel">
           <cp-icon-button
             class="cp-thumbs-viewer__close"
@@ -53,7 +49,11 @@ export interface ImageThumbItem {
             labelKey="a11y.close"
             (click)="close()"
           />
-          <img [src]="activeUrl()" alt="" class="cp-thumbs-viewer__img" />
+          <img
+            [src]="activeUrl()"
+            [attr.alt]="activeCaptionKey() | transloco"
+            class="cp-thumbs-viewer__img"
+          />
           @if (items().length > 1) {
             <div class="cp-thumbs-viewer__nav">
               <cp-icon-button icon="chevron-left" labelKey="common.previous" (click)="prev()" />
@@ -123,6 +123,7 @@ export interface ImageThumbItem {
       padding: var(--cp-space-4);
       background: var(--cp-color-bg-raised);
       border-radius: var(--cp-radius-lg);
+      box-shadow: var(--cp-shadow-3);
     }
     .cp-thumbs-viewer__img {
       max-width: 100%;
@@ -144,6 +145,8 @@ export interface ImageThumbItem {
   `,
 })
 export class ImageThumbnailsComponent {
+  private opener: HTMLElement | null = null;
+
   readonly items = input<ImageThumbItem[]>([]);
   readonly viewerIndex = signal<number | null>(null);
 
@@ -155,12 +158,27 @@ export class ImageThumbnailsComponent {
     return this.items()[index]?.url ?? '';
   }
 
-  open(index: number): void {
+  activeCaptionKey(): string {
+    const index = this.viewerIndex();
+    if (index === null) {
+      return 'media.viewerTitle';
+    }
+    return this.items()[index]?.captionKey ?? 'media.viewerTitle';
+  }
+
+  open(index: number, event?: Event): void {
+    this.opener =
+      event?.currentTarget instanceof HTMLElement
+        ? event.currentTarget
+        : document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
     this.viewerIndex.set(index);
   }
 
   close(): void {
     this.viewerIndex.set(null);
+    queueMicrotask(() => this.opener?.focus());
   }
 
   prev(): void {
