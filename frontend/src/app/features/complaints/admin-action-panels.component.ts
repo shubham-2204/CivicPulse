@@ -301,6 +301,16 @@ export class AdminActionPanelsComponent {
       ) {
         return;
       }
+      if (
+        error.problem.code === 'REPORT_NOT_AVAILABLE' ||
+        error.problem.code === 'REPORT_NOT_FOUND' ||
+        error.problem.code === 'ROLE_NOT_ALLOWED' ||
+        error.problem.status === 413 ||
+        error.problem.status === 503 ||
+        error.problem.status === 500
+      ) {
+        return;
+      }
       if (error.problem.code) {
         markProblemHandled(error);
         this.inlineErrorKey.set(`errors.${error.problem.code}`);

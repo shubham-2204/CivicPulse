@@ -1,8 +1,14 @@
+import {
+  CATEGORY_SVG_SHAPES,
+  type CategoryIconSlug,
+  type CpCategoryIconName,
+} from './category-icons';
+
 /**
- * Own SVG icon family (C-52, DO-07 provisional).
+ * Own SVG icon family (C-52, G-09).
  * Structured elements only — no third-party pack, no data: URLs, no [innerHTML].
  */
-export const CP_ICON_NAMES = [
+export const CP_UI_ICON_NAMES = [
   'status-reported',
   'status-assigned',
   'status-in-progress',
@@ -46,7 +52,14 @@ export const CP_ICON_NAMES = [
   'theme',
 ] as const;
 
-export type CpIconName = (typeof CP_ICON_NAMES)[number];
+export const CP_CATEGORY_ICON_NAMES = (Object.keys(CATEGORY_SVG_SHAPES) as CategoryIconSlug[]).map(
+  (slug): CpCategoryIconName => `cat-${slug}`,
+);
+
+export const CP_ICON_NAMES = [...CP_UI_ICON_NAMES, ...CP_CATEGORY_ICON_NAMES] as const;
+
+export type CpUiIconName = (typeof CP_UI_ICON_NAMES)[number];
+export type CpIconName = CpUiIconName | CpCategoryIconName;
 
 export interface CpIconNode {
   tag: 'path' | 'circle' | 'rect';
@@ -59,7 +72,36 @@ const stroke = {
   'stroke-width': 2,
 } as const;
 
-/** 24×24 viewBox nodes (stroke icons use currentColor). */
+const categoryStroke = {
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': 2,
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+} as const;
+
+function buildCategoryIconNodes(): Record<CpCategoryIconName, readonly CpIconNode[]> {
+  const entries: [CpCategoryIconName, readonly CpIconNode[]][] = [];
+  for (const [slug, shape] of Object.entries(CATEGORY_SVG_SHAPES) as [
+    CategoryIconSlug,
+    (typeof CATEGORY_SVG_SHAPES)[CategoryIconSlug],
+  ][]) {
+    const nodes: CpIconNode[] = [
+      ...shape.paths.map((d): CpIconNode => ({
+        tag: 'path',
+        attrs: { d, ...categoryStroke },
+      })),
+      ...(shape.circles ?? []).map((c): CpIconNode => ({
+        tag: 'circle',
+        attrs: { cx: c.cx, cy: c.cy, r: c.r, ...categoryStroke },
+      })),
+    ];
+    entries.push([`cat-${slug}`, nodes]);
+  }
+  return Object.fromEntries(entries) as Record<CpCategoryIconName, readonly CpIconNode[]>;
+}
+
+/** 24x24 viewBox nodes (stroke icons use currentColor). */
 export const CP_ICON_NODES: Record<CpIconName, readonly CpIconNode[]> = {
   'status-reported': [
     { tag: 'rect', attrs: { x: 4, y: 6, width: 16, height: 12, rx: 2, ...stroke } },
@@ -332,4 +374,5 @@ export const CP_ICON_NODES: Record<CpIconName, readonly CpIconNode[]> = {
       },
     },
   ],
+  ...buildCategoryIconNodes(),
 };

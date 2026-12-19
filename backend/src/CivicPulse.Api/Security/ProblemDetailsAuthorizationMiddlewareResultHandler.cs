@@ -63,7 +63,7 @@ public sealed class ProblemDetailsAuthorizationMiddlewareResultHandler : IAuthor
 
         var problem = new Dictionary<string, object?>
         {
-            ["type"] = $"https://httpstatuses.com/{status}",
+            ["type"] = ProblemContract.TypeUri(entry.Code.Value),
             ["title"] = title,
             ["status"] = status,
             ["detail"] = _catalogue.GetEnglishDetail(entry.Code),

@@ -167,6 +167,124 @@ public sealed class AdministrationEventsVerificationTests
         }
     }
 
+    [Fact]
+    [Trait("Req", "DBO-02")]
+    [Trait("Req", "IMP-133")]
+    [Trait("Req", "IMP-139")]
+    public async Task Administration_notes_persist_null_for_blank_inputs_and_trimmed_text_for_non_empty()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        await using var factory = _fixture.CreateApiFactory();
+        using var adminClient = factory.CreateClient(new() { HandleCookies = true });
+        await SeedAdministratorAsync(factory);
+        await SignInAsync(adminClient);
+
+        long adminId;
+        long officerId;
+        await using (var scope = factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
+            adminId = await db.Users.Where(u => u.Email == AdminEmail)
+                .Select(u => u.Id)
+                .SingleAsync(TestContext.Current.CancellationToken);
+        }
+
+        using (var create = await adminClient.PostAsJsonAsync(
+                   "/api/v1/admin/officers",
+                   new
+                   {
+                       displayName = "Note Check Officer",
+                       email = "note-officer@example.com",
+                       password = "password12",
+                       departmentId = 1,
+                   },
+                   TestContext.Current.CancellationToken))
+        {
+            Assert.Equal(HttpStatusCode.Created, create.StatusCode);
+            using var body = JsonDocument.Parse(
+                await create.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+            officerId = body.RootElement.GetProperty("id").GetInt64();
+        }
+
+        var now = new DateTime(2026, 12, 20, 10, 0, 0, DateTimeKind.Utc);
+        await using (var scope = factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
+            db.AdministrationEvents.AddRange(
+                AdministrationEvent.Create(AdministrationEventCode.OfficerDisabled, adminId, officerId, now, null),
+                AdministrationEvent.Create(AdministrationEventCode.OfficerEnabled, adminId, officerId, now, string.Empty),
+                AdministrationEvent.Create(AdministrationEventCode.OfficerDisabled, adminId, officerId, now, "   \t\r\n "),
+                AdministrationEvent.Create(AdministrationEventCode.OfficerEnabled, adminId, officerId, now, "  Verified admin note  "));
+            await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await using (var connection = new MySqlConnection(_fixture.ConnectionString))
+        {
+            await connection.OpenAsync(TestContext.Current.CancellationToken);
+            await using var cmd = connection.CreateCommand();
+            cmd.CommandText =
+                """
+                SELECT note IS NULL, note
+                FROM administration_events
+                WHERE target_user_id = @officerId
+                ORDER BY id
+                """;
+            cmd.Parameters.AddWithValue("@officerId", officerId);
+
+            var persisted = new List<(bool IsNull, string? Value)>();
+            await using var reader = await cmd.ExecuteReaderAsync(TestContext.Current.CancellationToken);
+            while (await reader.ReadAsync(TestContext.Current.CancellationToken))
+            {
+                persisted.Add((reader.GetBoolean(0), await reader.IsDBNullAsync(1, TestContext.Current.CancellationToken) ? null : reader.GetString(1)));
+            }
+
+            // 1 API-created row + 3 null/empty/whitespace rows = SQL NULL; 5th non-empty row = trimmed string.
+            Assert.Equal(5, persisted.Count);
+            Assert.All(persisted.Take(4), row =>
+            {
+                Assert.True(row.IsNull);
+                Assert.Null(row.Value);
+            });
+            Assert.False(persisted[4].IsNull);
+            Assert.Equal("Verified admin note", persisted[4].Value);
+        }
+
+        // Administrator assign/reject API paths reject null/empty/whitespace notes and trim non-empty notes.
+        using var citizenClient = factory.CreateClient(new() { HandleCookies = true });
+        await RegisterAndSignInCitizenAsync(citizenClient, "dbo02-citizen@example.com");
+        var complaintId = await SubmitAsync(citizenClient);
+
+        foreach (var blank in new string?[] { null, string.Empty, "     " })
+        {
+            await RefreshCsrfAsync(adminClient);
+            using var badAssign = await adminClient.PostAsJsonAsync(
+                $"/api/v1/complaints/{complaintId}/assign",
+                new { departmentId = 1, officerId, note = blank },
+                TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.BadRequest, badAssign.StatusCode);
+        }
+
+        await RefreshCsrfAsync(adminClient);
+        using (var okAssign = await adminClient.PostAsJsonAsync(
+                   $"/api/v1/complaints/{complaintId}/assign",
+                   new { departmentId = 1, officerId, note = "  Assigning to Ward 1 team  " },
+                   TestContext.Current.CancellationToken))
+        {
+            Assert.Equal(HttpStatusCode.OK, okAssign.StatusCode);
+        }
+
+        using var detail = await adminClient.GetAsync(
+            $"/api/v1/complaints/{complaintId}",
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, detail.StatusCode);
+        using var detailDoc = JsonDocument.Parse(
+            await detail.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        var assignedEvent = detailDoc.RootElement.GetProperty("timeline")
+            .EnumerateArray()
+            .Single(e => e.GetProperty("eventCode").GetString() == "ASSIGNED");
+        Assert.Equal("Assigning to Ward 1 team", assignedEvent.GetProperty("note").GetString());
+    }
+
     private static void AssertNoAdminEventLeak(JsonElement element)
     {
         var json = element.GetRawText();

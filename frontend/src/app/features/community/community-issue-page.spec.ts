@@ -43,6 +43,7 @@ const i18n = {
       REJECTED: 'Rejected',
     },
   },
+  catalogue: { categories: { ROADS: 'Roads' } },
   priority: { HIGH: 'High', MEDIUM: 'Medium', LOW: 'Low' },
   progress: { explanation: 'Shows the stage reached, not time remaining.' },
   stepper: {
@@ -173,8 +174,14 @@ describe('CommunityIssuePageComponent (IMP-158)', () => {
     const http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
     http.expectOne('/api/v1/community/issues/11').flush(summary);
-    await fixture.whenStable();
-    fixture.detectChanges();
+    http.expectOne('/api/v1/zones').flush({
+      zones: [],
+      other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+    });
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.componentInstance.loading()).toBe(false);
+    });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Pothole near market');
     expect(root.textContent).toContain('CP-11');
@@ -190,8 +197,14 @@ describe('CommunityIssuePageComponent (IMP-158)', () => {
     const http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
     http.expectOne('/api/v1/community/issues/11').flush(summary);
-    await fixture.whenStable();
-    fixture.detectChanges();
+    http.expectOne('/api/v1/zones').flush({
+      zones: [],
+      other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+    });
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.componentInstance.loading()).toBe(false);
+    });
     const button = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('button'),
     ).find((el) => el.textContent?.includes('Support'));
@@ -216,7 +229,12 @@ describe('CommunityIssuePageComponent (IMP-158)', () => {
     http
       .expectOne('/api/v1/community/issues/11')
       .flush({ code: 'REPORT_NOT_FOUND', status: 404 }, { status: 404, statusText: 'Not Found' });
-    await fixture.whenStable();
-    expect(nav).toHaveBeenCalledWith(['/error', 'report-missing']);
+    http.expectOne('/api/v1/zones').flush({
+      zones: [],
+      other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+    });
+    await vi.waitFor(() => {
+      expect(nav).toHaveBeenCalledWith(['/error', 'report-missing']);
+    });
   });
 });

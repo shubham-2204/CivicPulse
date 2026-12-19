@@ -12,7 +12,9 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import type { CommunityCardView, CommunityListView } from '../../core/contracts/community';
-import type { ZoneItemView } from '../../core/contracts/locations';
+import type { ZoneItemView, ZonesView } from '../../core/contracts/locations';
+import { PreferenceService } from '../../core/preference.service';
+import { zoneDisplayName } from '../../core/zone-label';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session.service';
@@ -35,7 +37,7 @@ import {
 
 const COMMUNITY_CAP = 200;
 
-/** SCR-08 Community map and nearby feed (IMP-156/157). PD-01 query stays provisional. */
+/** SCR-08 Community map and nearby feed (IMP-156/157). PD-01 query syntax decided by OD-5. */
 @Component({
   selector: 'cp-community-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -112,6 +114,7 @@ const COMMUNITY_CAP = 200;
                 <li>
                   <cp-community-issue-card
                     [item]="item"
+                    [zoneLabel]="zoneLabel(item.zoneCode)"
                     [selected]="selectedId() === item.complaintId"
                     [showYours]="showYours(item)"
                     [showDistance]="areaHasCentre()"
@@ -208,6 +211,7 @@ export class CommunityPageComponent implements OnInit {
   private readonly session = inject(SessionService);
   private readonly areaStore = inject(CommunityAreaStore);
   private readonly transloco = inject(TranslocoService);
+  private readonly preferences = inject(PreferenceService);
   private readonly areaBar = viewChild(AreaBarComponent);
 
   readonly cap = COMMUNITY_CAP;
@@ -224,6 +228,7 @@ export class CommunityPageComponent implements OnInit {
   readonly hasSavedHome = signal(false);
   readonly homeCoords = signal<MapCoordinates | null>(null);
   readonly zones = signal<ZoneItemView[]>([]);
+  readonly zonesView = signal<ZonesView | null>(null);
   readonly selectedZone = signal('');
   readonly radiusKm = signal(5);
   readonly areaSet = signal(false);
@@ -247,6 +252,10 @@ export class CommunityPageComponent implements OnInit {
       accessibleName: this.markerName(item),
     })),
   );
+
+  zoneLabel(code: string): string {
+    return zoneDisplayName(code, this.zonesView(), this.preferences.language());
+  }
 
   readonly selectionAnnouncement = computed(() => {
     const id = this.selectedId();
@@ -372,8 +381,10 @@ export class CommunityPageComponent implements OnInit {
         this.homeCoords.set({ lat: profile.homeLatitude, lon: profile.homeLongitude });
       }
       this.zones.set(zones.zones);
+      this.zonesView.set(zones);
     } catch {
       this.zones.set([]);
+      this.zonesView.set(null);
     }
 
     const params = this.route.snapshot.queryParamMap;

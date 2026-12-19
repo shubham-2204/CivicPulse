@@ -1,0 +1,1970 @@
+{
+  "meta": {
+    "name": "CivicPulse Jaipur demo gazetteer",
+    "builtOn": "2026-12-19",
+    "status": "DEMO_REFERENCE_DATA",
+    "notice": "Locality names and points are collected from public sources for a localhost demo. Zones follow the CivicPulse product model (12 zones); zone membership is an editorial, inferred mapping and not an official municipal boundary. Not verified by any government authority.",
+    "coordinateQualityValues": {
+      "CROSS_CHECKED": "Point from one source family confirmed by a point of the same name from an independent family within 1,500 m.",
+      "SOURCED": "Point of a place feature (suburb, neighbourhood, locality, quarter or village) from one public source.",
+      "APPROXIMATE": "Representative point of a road, landmark, station or post office standing in for the locality.",
+      "INFERRED": "Editorial placement without a source point (none in this build)."
+    },
+    "sources": [
+      {
+        "id": "osm",
+        "name": "OpenStreetMap (Nominatim search API and Overpass API)",
+        "url": "https://www.openstreetmap.org/copyright",
+        "retrievedOn": "2026-12-19",
+        "licence": "Open Database License (ODbL) 1.0",
+        "attribution": "© OpenStreetMap contributors"
+      },
+      {
+        "id": "wikidata",
+        "name": "Wikidata Query Service",
+        "url": "https://query.wikidata.org/",
+        "retrievedOn": "2026-12-19",
+        "licence": "CC0 1.0",
+        "attribution": "Wikidata"
+      },
+      {
+        "id": "ogd-pincode",
+        "name": "All India Pincode Directory (Department of Posts) on the Open Government Data Platform India",
+        "url": "https://www.data.gov.in/",
+        "retrievedOn": "2026-12-19",
+        "licence": "Government Open Data License – India",
+        "attribution": "Department of Posts, Government of India, via data.gov.in"
+      },
+      {
+        "id": "editorial",
+        "name": "CivicPulse editorial curation (scripts/gazetteer/curation.json)",
+        "url": null,
+        "retrievedOn": "2026-12-19",
+        "licence": "CivicPulse project",
+        "attribution": null
+      }
+    ]
+  },
+  "city": {
+    "name": "Jaipur",
+    "nameHi": "जयपुर",
+    "centre": {
+      "lat": 26.9124,
+      "lon": 75.7873
+    },
+    "zoneRadiusMeters": 4500,
+    "localityRadiusMeters": 2000
+  },
+  "zones": [
+    {
+      "code": "WALLED_CITY",
+      "nameEn": "Walled City",
+      "nameHi": "परकोटा"
+    },
+    {
+      "code": "HAWA_MAHAL_AMER",
+      "nameEn": "Hawa Mahal–Amer",
+      "nameHi": "हवामहल-आमेर"
+    },
+    {
+      "code": "CIVIL_LINES",
+      "nameEn": "Civil Lines",
+      "nameHi": "सिविल लाइंस"
+    },
+    {
+      "code": "ADARSH_NAGAR",
+      "nameEn": "Adarsh Nagar",
+      "nameHi": "आदर्श नगर"
+    },
+    {
+      "code": "MALVIYA_NAGAR",
+      "nameEn": "Malviya Nagar",
+      "nameHi": "मालवीय नगर"
+    },
+    {
+      "code": "MANSAROVAR",
+      "nameEn": "Mansarovar",
+      "nameHi": "मानसरोवर"
+    },
+    {
+      "code": "SANGANER",
+      "nameEn": "Sanganer",
+      "nameHi": "सांगानेर"
+    },
+    {
+      "code": "JAGATPURA",
+      "nameEn": "Jagatpura",
+      "nameHi": "जगतपुरा"
+    },
+    {
+      "code": "VAISHALI_NAGAR",
+      "nameEn": "Vaishali Nagar",
+      "nameHi": "वैशाली नगर"
+    },
+    {
+      "code": "JHOTWARA",
+      "nameEn": "Jhotwara",
+      "nameHi": "झोटवाड़ा"
+    },
+    {
+      "code": "VIDHYADHAR_NAGAR",
+      "nameEn": "Vidhyadhar Nagar",
+      "nameHi": "विद्याधर नगर"
+    },
+    {
+      "code": "MURLIPURA",
+      "nameEn": "Murlipura",
+      "nameHi": "मुरलीपुरा"
+    }
+  ],
+  "localities": [
+    {
+      "code": "johari-bazar",
+      "nameEn": "Johari Bazar",
+      "nameHi": "जौहरी बाज़ार",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91934,
+      "lon": 75.82584,
+      "aliases": [
+        "Johri Bazar",
+        "Jauhari Bazaar"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/170101078",
+      "crossCheckedBy": [
+        "wikidata:Q131081437"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "bapu-bazar",
+      "nameEn": "Bapu Bazar",
+      "nameHi": "बापू बाज़ार",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91646,
+      "lon": 75.82278,
+      "aliases": [
+        "Bapu Bazaar"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/382876590",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "tripolia-bazar",
+      "nameEn": "Tripolia Bazar",
+      "nameHi": "त्रिपोलिया बाज़ार",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92387,
+      "lon": 75.82267,
+      "aliases": [
+        "Tripolia Bazaar",
+        "Tripolia"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/170101082",
+      "crossCheckedBy": [
+        "ogd-pincode:Tripolia Bazar S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "chandpole-bazar",
+      "nameEn": "Chandpole Bazar",
+      "nameHi": "चांदपोल बाज़ार",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92291,
+      "lon": 75.80892,
+      "aliases": [
+        "Chandpol",
+        "Chandpole"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/7698578056",
+      "crossCheckedBy": [
+        "wikidata:Q102453479"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "kishanpole-bazar",
+      "nameEn": "Kishanpole Bazar",
+      "nameHi": "किशनपोल बाज़ार",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92061,
+      "lon": 75.81734,
+      "aliases": [
+        "Kishanpol",
+        "Kishanpole"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/200660971",
+      "crossCheckedBy": [
+        "ogd-pincode:Kishanpole Bazar S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "badi-chaupar",
+      "nameEn": "Badi Chaupar",
+      "nameHi": "बड़ी चौपड़",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92296,
+      "lon": 75.82682,
+      "aliases": [
+        "Badi Chopar",
+        "Manak Chowk"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/8044083223",
+      "crossCheckedBy": [
+        "wikidata:Q141336105"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "chhoti-chaupar",
+      "nameEn": "Chhoti Chaupar",
+      "nameHi": "छोटी चौपड़",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92439,
+      "lon": 75.81834,
+      "aliases": [
+        "Choti Chopar",
+        "Chhoti Chopar"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/863303420",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "ramganj",
+      "nameEn": "Ramganj",
+      "nameHi": "रामगंज",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92119,
+      "lon": 75.83493,
+      "aliases": [
+        "Ramganj Bazar"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/3860839960",
+      "crossCheckedBy": [],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "ghat-gate",
+      "nameEn": "Ghat Gate",
+      "nameHi": "घाटगेट",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91417,
+      "lon": 75.83306,
+      "aliases": [
+        "Ghatgate"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "wikidata:Q140772127",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "surajpol",
+      "nameEn": "Surajpol",
+      "nameHi": "सूरजपोल",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91917,
+      "lon": 75.845,
+      "aliases": [
+        "Suraj Pol",
+        "Surajpole"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "wikidata:Q140770830",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sanganeri-gate",
+      "nameEn": "Sanganeri Gate",
+      "nameHi": "सांगानेरी गेट",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91587,
+      "lon": 75.82472,
+      "aliases": [
+        "Sanganeri Darwaza"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/170101097",
+      "crossCheckedBy": [
+        "wikidata:Q140772082"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "ajmeri-gate",
+      "nameEn": "Ajmeri Gate",
+      "nameHi": "अजमेरी गेट",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91722,
+      "lon": 75.81682,
+      "aliases": [
+        "Ajmeri Darwaza"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/547207098",
+      "crossCheckedBy": [
+        "wikidata:Q140771308"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "new-gate",
+      "nameEn": "New Gate",
+      "nameHi": "न्यू गेट",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91674,
+      "lon": 75.82067,
+      "aliases": [
+        "Naya Darwaza"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/442768311",
+      "crossCheckedBy": [
+        "wikidata:Q140771975"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "chaura-rasta",
+      "nameEn": "Chaura Rasta",
+      "nameHi": "चौड़ा रास्ता",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91988,
+      "lon": 75.82165,
+      "aliases": [
+        "Chora Rasta"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/278200316",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "gangori-bazar",
+      "nameEn": "Gangori Bazar",
+      "nameHi": "गणगौरी बाज़ार",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.93039,
+      "lon": 75.82035,
+      "aliases": [
+        "Gangauri Bazar",
+        "Gangori Bazaar"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/7035294692",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "purani-basti",
+      "nameEn": "Purani Basti",
+      "nameHi": "पुरानी बस्ती",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.93083,
+      "lon": 75.81549,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:Purani Basti S.O (Jaipur)",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "topkhana-hazuri",
+      "nameEn": "Topkhana Hazuri",
+      "nameHi": "तोपखाना हजूरी",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91888,
+      "lon": 75.83881,
+      "aliases": [
+        "Topkhana"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694374469",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "hida-ki-mori",
+      "nameEn": "Hida Ki Mori",
+      "nameHi": "हीदा की मोरी",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92377,
+      "lon": 75.8386,
+      "aliases": [
+        "Heeda Ki Mori"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694374455",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "subhash-chowk",
+      "nameEn": "Subhash Chowk",
+      "nameHi": "सुभाष चौक",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.92928,
+      "lon": 75.83092,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/8043797915",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "galta-gate",
+      "nameEn": "Galta Gate",
+      "nameHi": "गलता गेट",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91834,
+      "lon": 75.8487,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/8042166840",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "indra-bazar",
+      "nameEn": "Indra Bazar",
+      "nameHi": "इंद्रा बाज़ार",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.91836,
+      "lon": 75.81322,
+      "aliases": [
+        "Indira Bazar"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:Indra Bazar S.O",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "gangapole",
+      "nameEn": "Gangapole",
+      "nameHi": "गंगापोल",
+      "zoneCode": "WALLED_CITY",
+      "lat": 26.93472,
+      "lon": 75.83944,
+      "aliases": [
+        "Gangapol"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "wikidata:Q140772357",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "amer",
+      "nameEn": "Amer",
+      "nameHi": "आमेर",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.98851,
+      "lon": 75.85948,
+      "aliases": [
+        "Amber"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/8043906205",
+      "crossCheckedBy": [
+        "ogd-pincode:Amer S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "kunda",
+      "nameEn": "Kunda",
+      "nameHi": "कुंडा",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.99439,
+      "lon": 75.8786,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8180032318",
+      "crossCheckedBy": [],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "handipura",
+      "nameEn": "Handipura",
+      "nameHi": "हांडीपुरा",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.98643,
+      "lon": 75.86002,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8180032322",
+      "crossCheckedBy": [],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "brahmpuri",
+      "nameEn": "Brahmpuri",
+      "nameHi": "ब्रह्मपुरी",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.93451,
+      "lon": 75.8225,
+      "aliases": [
+        "Brahmapuri"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/86623380",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "govind-nagar",
+      "nameEn": "Govind Nagar",
+      "nameHi": "गोविंद नगर",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.93665,
+      "lon": 75.84126,
+      "aliases": [
+        "Govind Nagar East"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/2694368991",
+      "crossCheckedBy": [
+        "ogd-pincode:Govind Nagar S.O (Jaipur)"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jal-mahal",
+      "nameEn": "Jal Mahal",
+      "nameHi": "जल महल",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.95347,
+      "lon": 75.84613,
+      "aliases": [
+        "Man Sagar"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/134990320",
+      "crossCheckedBy": [
+        "wikidata:Q2757538"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "choudhary-colony",
+      "nameEn": "Choudhary Colony",
+      "nameHi": "चौधरी कॉलोनी",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.94348,
+      "lon": 75.83767,
+      "aliases": [
+        "Choudary Colony",
+        "Chaudhary Colony"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694369032",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "ramgarh-mod",
+      "nameEn": "Ramgarh Mod",
+      "nameHi": "रामगढ़ मोड़",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.9441,
+      "lon": 75.83951,
+      "aliases": [
+        "Ramgarh Mode"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/316420529",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "deewan-colony",
+      "nameEn": "Deewan Colony",
+      "nameHi": "दीवान कॉलोनी",
+      "zoneCode": "HAWA_MAHAL_AMER",
+      "lat": 26.94473,
+      "lon": 75.8477,
+      "aliases": [
+        "Diwan Colony"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694369038",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "civil-lines",
+      "nameEn": "Civil Lines",
+      "nameHi": "सिविल लाइंस",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.90968,
+      "lon": 75.78125,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/6783208321",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "c-scheme",
+      "nameEn": "C-Scheme",
+      "nameHi": "सी-स्कीम",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.91625,
+      "lon": 75.80869,
+      "aliases": [
+        "C Scheme"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/3842381184",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "bani-park",
+      "nameEn": "Bani Park",
+      "nameHi": "बनीपार्क",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.93166,
+      "lon": 75.7958,
+      "aliases": [
+        "Banipark"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/245754854",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sindhi-camp",
+      "nameEn": "Sindhi Camp",
+      "nameHi": "सिंधी कैंप",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.92247,
+      "lon": 75.79963,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/5391526672",
+      "crossCheckedBy": [
+        "wikidata:Q16909762"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "mi-road",
+      "nameEn": "MI Road",
+      "nameHi": "एमआई रोड",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.91603,
+      "lon": 75.80154,
+      "aliases": [
+        "Mirza Ismail Road",
+        "M.I. Road"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/863319589",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "station-road",
+      "nameEn": "Station Road",
+      "nameHi": "स्टेशन रोड",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.92402,
+      "lon": 75.80378,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/758060816",
+      "crossCheckedBy": [
+        "ogd-pincode:Station Road S.O (Jaipur)"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "hasanpura",
+      "nameEn": "Hasanpura",
+      "nameHi": "हसनपुरा",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.91542,
+      "lon": 75.77931,
+      "aliases": [
+        "Hasan Pura"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/676126114",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sodala",
+      "nameEn": "Sodala",
+      "nameHi": "सोडाला",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.90204,
+      "lon": 75.77359,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8083219844",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "shyam-nagar",
+      "nameEn": "Shyam Nagar",
+      "nameHi": "श्याम नगर",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.89227,
+      "lon": 75.76234,
+      "aliases": [
+        "Shyamnagar"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694200963",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "ram-nagar",
+      "nameEn": "Ram Nagar",
+      "nameHi": "रामनगर",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.89739,
+      "lon": 75.77526,
+      "aliases": [
+        "Ramnagar"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8083219881",
+      "crossCheckedBy": [],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sardar-patel-nagar",
+      "nameEn": "Sardar Patel Nagar",
+      "nameHi": "सरदार पटेल नगर",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.90126,
+      "lon": 75.78718,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8084157041",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "gopalbari",
+      "nameEn": "Gopalbari",
+      "nameHi": "गोपालबाड़ी",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.91707,
+      "lon": 75.80042,
+      "aliases": [
+        "Gopal Bari"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/3258246837",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jalupura",
+      "nameEn": "Jalupura",
+      "nameHi": "जालूपुरा",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.91908,
+      "lon": 75.80346,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/1294750035",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "kartarpura",
+      "nameEn": "Kartarpura",
+      "nameHi": "करतारपुरा",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.88821,
+      "lon": 75.78494,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694201032",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "bais-godam",
+      "nameEn": "Bais Godam",
+      "nameHi": "बाईस गोदाम",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.89802,
+      "lon": 75.78767,
+      "aliases": [
+        "22 Godam",
+        "Baees Godam"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8083441646",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "nandpuri",
+      "nameEn": "Nandpuri",
+      "nameHi": "नंदपुरी",
+      "zoneCode": "CIVIL_LINES",
+      "lat": 26.89703,
+      "lon": 75.78294,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8175876902",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "adarsh-nagar",
+      "nameEn": "Adarsh Nagar",
+      "nameHi": "आदर्श नगर",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.89867,
+      "lon": 75.81636,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/3786305768",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "raja-park",
+      "nameEn": "Raja Park",
+      "nameHi": "राजा पार्क",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.89664,
+      "lon": 75.82711,
+      "aliases": [
+        "Rajapark"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/6978725505",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "bapu-nagar",
+      "nameEn": "Bapu Nagar",
+      "nameHi": "बापू नगर",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.88507,
+      "lon": 75.80096,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/3786560743",
+      "crossCheckedBy": [],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "tilak-nagar",
+      "nameEn": "Tilak Nagar",
+      "nameHi": "तिलक नगर",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.89024,
+      "lon": 75.82472,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/7279102595",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jawahar-nagar",
+      "nameEn": "Jawahar Nagar",
+      "nameHi": "जवाहर नगर",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.89304,
+      "lon": 75.8362,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/3828782164",
+      "crossCheckedBy": [
+        "ogd-pincode:Jawahar Nagar H.O"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "moti-doongri",
+      "nameEn": "Moti Doongri",
+      "nameHi": "मोती डूंगरी",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.90418,
+      "lon": 75.82169,
+      "aliases": [
+        "Moti Dungri"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/28828045",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "rambagh",
+      "nameEn": "Rambagh",
+      "nameHi": "रामबाग",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.8948,
+      "lon": 75.80866,
+      "aliases": [
+        "Ram Bagh"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/3786560744",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "lalkothi",
+      "nameEn": "Lalkothi",
+      "nameHi": "लालकोठी",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.89041,
+      "lon": 75.79977,
+      "aliases": [
+        "Lal Kothi"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/7074422087",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "janta-colony",
+      "nameEn": "Janta Colony",
+      "nameHi": "जनता कॉलोनी",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.90626,
+      "lon": 75.83815,
+      "aliases": [
+        "Janata Colony"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/8125619003",
+      "crossCheckedBy": [
+        "ogd-pincode:Janta Colony S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "transport-nagar",
+      "nameEn": "Transport Nagar",
+      "nameHi": "ट्रांसपोर्ट नगर",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.9126,
+      "lon": 75.84062,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694374452",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "gandhi-nagar",
+      "nameEn": "Gandhi Nagar",
+      "nameHi": "गांधी नगर",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.8728,
+      "lon": 75.79922,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/1753726590",
+      "crossCheckedBy": [
+        "ogd-pincode:Gandhi Nagar S.O (Jaipur)"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sethi-colony",
+      "nameEn": "Sethi Colony",
+      "nameHi": "सेठी कॉलोनी",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.90595,
+      "lon": 75.84031,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/8125106446",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "fateh-tibba",
+      "nameEn": "Fateh Tibba",
+      "nameHi": "फतेह टीबा",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.90809,
+      "lon": 75.82407,
+      "aliases": [
+        "Fateh Teeba"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/3828824275",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "guru-nanak-pura",
+      "nameEn": "Guru Nanak Pura",
+      "nameHi": "गुरु नानक पुरा",
+      "zoneCode": "ADARSH_NAGAR",
+      "lat": 26.89972,
+      "lon": 75.82676,
+      "aliases": [
+        "Gurunanakpura"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/3828782166",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "malviya-nagar",
+      "nameEn": "Malviya Nagar",
+      "nameHi": "मालवीय नगर",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.85501,
+      "lon": 75.82409,
+      "aliases": [
+        "Malviyanagar",
+        "Malvia Nagar"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "wikidata:Q6745135",
+      "crossCheckedBy": [],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jhalana-doongri",
+      "nameEn": "Jhalana Doongri",
+      "nameHi": "झालाना डूंगरी",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.87117,
+      "lon": 75.82056,
+      "aliases": [
+        "Jhalana",
+        "Jhalana Dungri"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:Jhalana Doongri S.O",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jawahar-circle",
+      "nameEn": "Jawahar Circle",
+      "nameHi": "जवाहर सर्किल",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.83978,
+      "lon": 75.80092,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/370170825",
+      "crossCheckedBy": [
+        "wikidata:Q6165899"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "durgapura",
+      "nameEn": "Durgapura",
+      "nameHi": "दुर्गापुरा",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.85509,
+      "lon": 75.78702,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/2188691233",
+      "crossCheckedBy": [
+        "ogd-pincode:Durgapura S.O"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "tonk-phatak",
+      "nameEn": "Tonk Phatak",
+      "nameHi": "टोंक फाटक",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.8777,
+      "lon": 75.79395,
+      "aliases": [
+        "Tonk Fatak"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8085765921",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "barkat-nagar",
+      "nameEn": "Barkat Nagar",
+      "nameHi": "बरकत नगर",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.87699,
+      "lon": 75.79268,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694200945",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "mahesh-nagar",
+      "nameEn": "Mahesh Nagar",
+      "nameHi": "महेश नगर",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.88069,
+      "lon": 75.78075,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8085765922",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "gopalpura",
+      "nameEn": "Gopalpura",
+      "nameHi": "गोपालपुरा",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.87382,
+      "lon": 75.77805,
+      "aliases": [
+        "Gopalpura Mod"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694200913",
+      "crossCheckedBy": [],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "malviya-industrial-area",
+      "nameEn": "Malviya Industrial Area",
+      "nameHi": "मालवीय औद्योगिक क्षेत्र",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.85937,
+      "lon": 75.80981,
+      "aliases": [
+        "MIA"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/865638260",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "bajaj-nagar",
+      "nameEn": "Bajaj Nagar",
+      "nameHi": "बजाज नगर",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.87057,
+      "lon": 75.80333,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/367135188",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "mahaveer-nagar",
+      "nameEn": "Mahaveer Nagar",
+      "nameHi": "महावीर नगर",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.85725,
+      "lon": 75.79532,
+      "aliases": [
+        "Mahavir Nagar"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/3787809626",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "vasundhara-colony",
+      "nameEn": "Vasundhara Colony",
+      "nameHi": "वसुंधरा कॉलोनी",
+      "zoneCode": "MALVIYA_NAGAR",
+      "lat": 26.87099,
+      "lon": 75.78555,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2694200960",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "mansarovar",
+      "nameEn": "Mansarovar",
+      "nameHi": "मानसरोवर",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.86333,
+      "lon": 75.76639,
+      "aliases": [
+        "Mansarowar",
+        "Mansrovar"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "wikidata:Q25210878",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "shipra-path",
+      "nameEn": "Shipra Path",
+      "nameHi": "शिप्रा पथ",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.86698,
+      "lon": 75.77005,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/374541237",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "madhyam-marg",
+      "nameEn": "Madhyam Marg",
+      "nameHi": "मध्यम मार्ग",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.86273,
+      "lon": 75.76103,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/374928530",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "rajat-path",
+      "nameEn": "Rajat Path",
+      "nameHi": "रजत पथ",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.86496,
+      "lon": 75.75897,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/190147722",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "kaveri-path",
+      "nameEn": "Kaveri Path",
+      "nameHi": "कावेरी पथ",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.87501,
+      "lon": 75.75342,
+      "aliases": [
+        "Kaveri Marg"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:Kaveri Path Mansarovar SO",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sfs-mansarovar",
+      "nameEn": "SFS Mansarovar",
+      "nameHi": "एसएफएस मानसरोवर",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.83889,
+      "lon": 75.77056,
+      "aliases": [
+        "S.F.S. Mansarovar"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:S.F.S.Mansarovar S.O",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "new-aatish-market",
+      "nameEn": "New Aatish Market",
+      "nameHi": "न्यू आतिश मार्केट",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.87797,
+      "lon": 75.75997,
+      "aliases": [
+        "Aatish Market"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8093005911",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "city-park",
+      "nameEn": "City Park",
+      "nameHi": "सिटी पार्क",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.8575,
+      "lon": 75.7625,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "wikidata:Q127787701",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "heerapura",
+      "nameEn": "Heerapura",
+      "nameHi": "हीरापुरा",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.88882,
+      "lon": 75.72612,
+      "aliases": [
+        "Hirapura"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/8090288331",
+      "crossCheckedBy": [
+        "ogd-pincode:Heerapura BO"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "gurjar-ki-thadi",
+      "nameEn": "Gurjar Ki Thadi",
+      "nameHi": "गुर्जर की थड़ी",
+      "zoneCode": "MANSAROVAR",
+      "lat": 26.88036,
+      "lon": 75.76732,
+      "aliases": [
+        "Gujar Ki Thadi"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/375044263",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sanganer",
+      "nameEn": "Sanganer",
+      "nameHi": "सांगानेर",
+      "zoneCode": "SANGANER",
+      "lat": 26.81111,
+      "lon": 75.78333,
+      "aliases": [
+        "Sanganer Bazar"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:Sanganer Bazar S.O",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "pratap-nagar",
+      "nameEn": "Pratap Nagar",
+      "nameHi": "प्रताप नगर",
+      "zoneCode": "SANGANER",
+      "lat": 26.80664,
+      "lon": 75.82784,
+      "aliases": [
+        "Pratap Nagar Housing Board"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/835437904",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sitapura",
+      "nameEn": "Sitapura",
+      "nameHi": "सीतापुरा",
+      "zoneCode": "SANGANER",
+      "lat": 26.78275,
+      "lon": 75.83795,
+      "aliases": [
+        "Sitapura Industrial Area"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/8044543699",
+      "crossCheckedBy": [
+        "ogd-pincode:Sitapura Industrial Area S.O"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "muhana",
+      "nameEn": "Muhana",
+      "nameHi": "मुहाना",
+      "zoneCode": "SANGANER",
+      "lat": 26.80686,
+      "lon": 75.74968,
+      "aliases": [
+        "Muhana Mandi"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:Muhana S.O",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "kalyanpura",
+      "nameEn": "Kalyanpura",
+      "nameHi": "कल्याणपुरा",
+      "zoneCode": "SANGANER",
+      "lat": 26.81996,
+      "lon": 75.77231,
+      "aliases": [
+        "Rampura-Kalyanpura"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/4988047060",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jagatpura",
+      "nameEn": "Jagatpura",
+      "nameHi": "जगतपुरा",
+      "zoneCode": "JAGATPURA",
+      "lat": 26.83358,
+      "lon": 75.8273,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/5333822176",
+      "crossCheckedBy": [
+        "ogd-pincode:Jagatpura S.O"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "khoh-nagoriyan",
+      "nameEn": "Khoh Nagoriyan",
+      "nameHi": "खोह नागोरियान",
+      "zoneCode": "JAGATPURA",
+      "lat": 26.86556,
+      "lon": 75.85639,
+      "aliases": [
+        "Kho Nagoriya",
+        "Kho Nagorian"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "wikidata:Q142346259",
+      "crossCheckedBy": [
+        "osm:node/6966458472"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "ramnagariya",
+      "nameEn": "Ramnagariya",
+      "nameHi": "रामनगरिया",
+      "zoneCode": "JAGATPURA",
+      "lat": 26.81978,
+      "lon": 75.8628,
+      "aliases": [
+        "Ram Nagariya"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/12015015850",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "goner-road",
+      "nameEn": "Goner Road",
+      "nameHi": "गोनेर रोड",
+      "zoneCode": "JAGATPURA",
+      "lat": 26.85483,
+      "lon": 75.89582,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/409590588",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "vaishali-nagar",
+      "nameEn": "Vaishali Nagar",
+      "nameHi": "वैशाली नगर",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.90957,
+      "lon": 75.73917,
+      "aliases": [
+        "Vaishalinagar"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/8067954684",
+      "crossCheckedBy": [
+        "ogd-pincode:Vaishali Nagar S.O",
+        "wikidata:Q7908861"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "chitrakoot",
+      "nameEn": "Chitrakoot",
+      "nameHi": "चित्रकूट",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.90141,
+      "lon": 75.73778,
+      "aliases": [
+        "Chitrakut"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8097065833",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "nirman-nagar",
+      "nameEn": "Nirman Nagar",
+      "nameHi": "निर्माण नगर",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.88346,
+      "lon": 75.74763,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8083219839",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "queens-road",
+      "nameEn": "Queens Road",
+      "nameHi": "क्वींस रोड",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.9018,
+      "lon": 75.75494,
+      "aliases": [
+        "Queen's Road"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/757545683",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "khatipura",
+      "nameEn": "Khatipura",
+      "nameHi": "खातीपुरा",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.92305,
+      "lon": 75.74528,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/6968230695",
+      "crossCheckedBy": [
+        "ogd-pincode:Khatipura S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "hanuman-nagar",
+      "nameEn": "Hanuman Nagar",
+      "nameHi": "हनुमान नगर",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.91872,
+      "lon": 75.74939,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8093866973",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "panchyawala",
+      "nameEn": "Panchyawala",
+      "nameHi": "पांच्यावाला",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.91877,
+      "lon": 75.72114,
+      "aliases": [
+        "Panchyawala Mod"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/7084199601",
+      "crossCheckedBy": [
+        "wikidata:Q139039640"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "gandhi-path",
+      "nameEn": "Gandhi Path",
+      "nameHi": "गांधी पथ",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.90514,
+      "lon": 75.74691,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/375891124",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "kanakpura",
+      "nameEn": "Kanakpura",
+      "nameHi": "कनकपुरा",
+      "zoneCode": "VAISHALI_NAGAR",
+      "lat": 26.9292,
+      "lon": 75.70328,
+      "aliases": [
+        "Kanak Pura"
+      ],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:node/1946937441",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jhotwara",
+      "nameEn": "Jhotwara",
+      "nameHi": "झोटवाड़ा",
+      "zoneCode": "JHOTWARA",
+      "lat": 26.94524,
+      "lon": 75.74722,
+      "aliases": [
+        "Jothwara"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/7051990315",
+      "crossCheckedBy": [
+        "ogd-pincode:Jhotwara S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "niwaru",
+      "nameEn": "Niwaru",
+      "nameHi": "निवारू",
+      "zoneCode": "JHOTWARA",
+      "lat": 26.9739,
+      "lon": 75.71645,
+      "aliases": [
+        "Niwaru Road"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8142087747",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "shivpuri",
+      "nameEn": "Shivpuri",
+      "nameHi": "शिवपुरी",
+      "zoneCode": "JHOTWARA",
+      "lat": 26.93938,
+      "lon": 75.74663,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/8076911252",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "jhotwara-industrial-area",
+      "nameEn": "Jhotwara Industrial Area",
+      "nameHi": "झोटवाड़ा औद्योगिक क्षेत्र",
+      "zoneCode": "JHOTWARA",
+      "lat": 26.95859,
+      "lon": 75.75277,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/3901285110",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "govindpura",
+      "nameEn": "Govindpura",
+      "nameHi": "गोविंदपुरा",
+      "zoneCode": "JHOTWARA",
+      "lat": 26.95339,
+      "lon": 75.70268,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "ogd-pincode:Govindpura S.O.",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "vidhyadhar-nagar",
+      "nameEn": "Vidhyadhar Nagar",
+      "nameHi": "विद्याधर नगर",
+      "zoneCode": "VIDHYADHAR_NAGAR",
+      "lat": 26.96079,
+      "lon": 75.77481,
+      "aliases": [
+        "Vidyadhar Nagar"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/2692620776",
+      "crossCheckedBy": [
+        "ogd-pincode:Vidhyadhar Nagar S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "shastri-nagar",
+      "nameEn": "Shastri Nagar",
+      "nameHi": "शास्त्री नगर",
+      "zoneCode": "VIDHYADHAR_NAGAR",
+      "lat": 26.94604,
+      "lon": 75.80231,
+      "aliases": [],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/13953692101",
+      "crossCheckedBy": [
+        "ogd-pincode:Shastri Nagar H.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "vishwakarma-industrial-area",
+      "nameEn": "Vishwakarma Industrial Area",
+      "nameHi": "विश्वकर्मा औद्योगिक क्षेत्र",
+      "zoneCode": "VIDHYADHAR_NAGAR",
+      "lat": 26.9922,
+      "lon": 75.78406,
+      "aliases": [
+        "VKI Area",
+        "VKIA"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:way/863231886",
+      "crossCheckedBy": [
+        "ogd-pincode:Vishwakarma Industrial Area S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sikar-road",
+      "nameEn": "Sikar Road",
+      "nameHi": "सीकर रोड",
+      "zoneCode": "VIDHYADHAR_NAGAR",
+      "lat": 27.01372,
+      "lon": 75.76918,
+      "aliases": [],
+      "coordinateQuality": "APPROXIMATE",
+      "coordinateSource": "osm:way/375269976",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "amba-bari",
+      "nameEn": "Amba Bari",
+      "nameHi": "अंबाबाड़ी",
+      "zoneCode": "VIDHYADHAR_NAGAR",
+      "lat": 26.94142,
+      "lon": 75.77558,
+      "aliases": [
+        "Ambabari"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/2692620868",
+      "crossCheckedBy": [
+        "ogd-pincode:Amba Bari S.O"
+      ],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "nehru-nagar",
+      "nameEn": "Nehru Nagar",
+      "nameHi": "नेहरू नगर",
+      "zoneCode": "VIDHYADHAR_NAGAR",
+      "lat": 26.9484,
+      "lon": 75.78643,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2692620866",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "sanjay-colony",
+      "nameEn": "Sanjay Colony",
+      "nameHi": "संजय कॉलोनी",
+      "zoneCode": "VIDHYADHAR_NAGAR",
+      "lat": 26.94218,
+      "lon": 75.78651,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2692620631",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "murlipura",
+      "nameEn": "Murlipura",
+      "nameHi": "मुरलीपुरा",
+      "zoneCode": "MURLIPURA",
+      "lat": 26.97773,
+      "lon": 75.76571,
+      "aliases": [
+        "Murlipura Scheme"
+      ],
+      "coordinateQuality": "CROSS_CHECKED",
+      "coordinateSource": "osm:node/2692620818",
+      "crossCheckedBy": [
+        "ogd-pincode:Murlipura B.O"
+      ],
+      "nameHiQuality": "CROSS_CHECKED",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "pravasi-nagar",
+      "nameEn": "Pravasi Nagar",
+      "nameHi": "प्रवासी नगर",
+      "zoneCode": "MURLIPURA",
+      "lat": 26.97099,
+      "lon": 75.76297,
+      "aliases": [],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/4553445289",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    },
+    {
+      "code": "mukundpura",
+      "nameEn": "Mukundpura",
+      "nameHi": "मुकुंदपुरा",
+      "zoneCode": "MURLIPURA",
+      "lat": 26.96932,
+      "lon": 75.76442,
+      "aliases": [
+        "Mukend Pura",
+        "Mukandpura"
+      ],
+      "coordinateQuality": "SOURCED",
+      "coordinateSource": "osm:node/2692620690",
+      "crossCheckedBy": [],
+      "nameHiQuality": "EDITORIAL",
+      "zoneAssignment": "INFERRED"
+    }
+  ]
+}

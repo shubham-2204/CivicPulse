@@ -1,6 +1,6 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
 import { CpCardComponent } from './cp-card.component';
@@ -75,6 +75,38 @@ describe('display components (IMP-093)', () => {
     staticTile.detectChanges();
     expect((staticTile.nativeElement as HTMLElement).querySelector('[role="group"]')).toBeTruthy();
     expect((staticTile.nativeElement as HTMLElement).querySelector('a,button')).toBeNull();
+  });
+
+  it('renders a linked KPI as one keyboard-reachable link with query and fragment (G-01)', async () => {
+    const query = TestBed.createComponent(CpKpiTileComponent);
+    query.componentRef.setInput('variant', 'linked');
+    query.componentRef.setInput('value', 3);
+    query.componentRef.setInput('labelKey', 'kpi.awaiting');
+    query.componentRef.setInput('routerLink', '/admin/reports');
+    query.componentRef.setInput('queryParams', { status: 'REPORTED' });
+    query.detectChanges();
+    const link = (query.nativeElement as HTMLElement).querySelector('a.cp-kpi')!;
+    expect(link.getAttribute('href')).toBe('/admin/reports?status=REPORTED');
+    expect(link.getAttribute('aria-label')).toBe('Awaiting review, 3');
+    expect(link.hasAttribute('tabindex')).toBe(false);
+
+    const host = document.createElement('div');
+    host.innerHTML = '<h2 id="kpi-target" tabindex="-1">Target</h2>';
+    document.body.appendChild(host);
+    const anchor = TestBed.createComponent(CpKpiTileComponent);
+    anchor.componentRef.setInput('variant', 'linked');
+    anchor.componentRef.setInput('value', 1);
+    anchor.componentRef.setInput('labelKey', 'kpi.awaiting');
+    anchor.componentRef.setInput('routerLink', '/admin/dashboard');
+    anchor.componentRef.setInput('fragment', 'kpi-target');
+    anchor.detectChanges();
+    const anchorLink = (anchor.nativeElement as HTMLElement).querySelector('a.cp-kpi')!;
+    expect(anchorLink.getAttribute('href')).toBe('/admin/dashboard#kpi-target');
+    vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    (anchorLink as HTMLAnchorElement).click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.activeElement?.id).toBe('kpi-target');
+    host.remove();
   });
 
   it('renders table headers and stacked presentation', () => {

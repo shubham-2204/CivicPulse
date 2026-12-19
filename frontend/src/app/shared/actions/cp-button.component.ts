@@ -46,6 +46,7 @@ export type CpButtonSize = 'md' | 'sm';
       flex-direction: column;
       align-items: flex-start;
       gap: var(--cp-space-1);
+      max-width: 100%;
     }
     .cp-button {
       display: inline-flex;
@@ -54,13 +55,16 @@ export type CpButtonSize = 'md' | 'sm';
       gap: var(--cp-space-2);
       min-height: var(--cp-control-height-md);
       min-width: var(--cp-touch-target);
-      padding: 0 var(--cp-space-4);
+      max-width: 100%;
+      padding: var(--cp-space-1h, 0.375rem) var(--cp-space-4);
       border-radius: var(--cp-radius-md);
       border: var(--cp-border-width-1) solid transparent;
       font: inherit;
       font-size: var(--cp-font-size-button);
       font-weight: var(--cp-font-weight-semibold);
       line-height: var(--cp-line-height-button);
+      white-space: normal;
+      text-align: center;
       cursor: pointer;
     }
     .cp-button:focus-visible {
@@ -75,8 +79,14 @@ export type CpButtonSize = 'md' | 'sm';
       border-color: var(--cp-color-border-disabled);
     }
     .cp-button--sm {
-      min-height: var(--cp-control-height-sm);
-      padding: 0 var(--cp-space-3);
+      min-height: var(--cp-touch-target);
+      padding: var(--cp-space-1) var(--cp-space-3);
+      font-size: var(--cp-font-size-body-sm);
+    }
+    @media (min-width: 1024px) {
+      .cp-button--sm {
+        min-height: var(--cp-control-height-sm);
+      }
     }
     .cp-button--primary:not(:disabled) {
       background: var(--cp-color-primary);
@@ -102,11 +112,12 @@ export type CpButtonSize = 'md' | 'sm';
       text-decoration: none;
     }
     .cp-button--tertiary:not(:disabled):hover {
+      background: var(--cp-color-primary-subtle);
       text-decoration: underline;
     }
     .cp-button--danger:not(:disabled) {
       background: var(--cp-color-error-fg);
-      color: var(--cp-color-text-on-primary);
+      color: var(--cp-color-text-on-danger);
     }
     .cp-button__reason {
       font-size: var(--cp-font-size-caption);

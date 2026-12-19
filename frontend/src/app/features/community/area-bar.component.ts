@@ -27,7 +27,7 @@ export interface AreaPick {
   label: string;
 }
 
-/** C-49 area bar (IMP-156). Zone centres come from API-08 (TA-05, provisional). */
+/** C-49 area bar (IMP-156). Zone centres come from API-08 (TA-05, OD-2). */
 @Component({
   selector: 'cp-area-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -321,7 +321,7 @@ export class AreaBarComponent {
       clearTimeout(this.searchTimer);
     }
     const trimmed = value.trim();
-    if (trimmed.length < 3) {
+    if (trimmed.length < 2) {
       this.results.set([]);
       return;
     }
@@ -411,10 +411,18 @@ export class AreaBarComponent {
 
   private async runSearch(q: string): Promise<void> {
     try {
-      const result = await firstValueFrom(this.api.searchAddresses(q));
-      this.results.set(result.items);
+      const result = await firstValueFrom(this.api.searchLocalities(q));
+      const language = this.preferences.language();
+      this.results.set(
+        result.items.map((item) => ({
+          label: language === 'hi' ? item.labelHi : item.labelEn,
+          lat: item.lat,
+          lon: item.lon,
+          source: 'LOCAL',
+        })),
+      );
       this.highlight.set(0);
-      this.searchUnavailable.set(result.externalAvailable === false && result.items.length === 0);
+      this.searchUnavailable.set(false);
     } catch {
       this.results.set([]);
       this.searchUnavailable.set(true);

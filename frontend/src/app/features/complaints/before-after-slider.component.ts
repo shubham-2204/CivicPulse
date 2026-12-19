@@ -9,11 +9,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
   template: `
     <section class="cp-ba" [attr.aria-label]="'detail.beforeAfter' | transloco">
       <div class="cp-ba__frame">
-        <img class="cp-ba__img" [src]="afterUrl()" alt="" />
+        <img class="cp-ba__img" [src]="afterUrl()" [attr.alt]="'detail.after' | transloco" />
         <img
           class="cp-ba__img cp-ba__img--before"
           [src]="beforeUrl()"
-          alt=""
+          [attr.alt]="'detail.before' | transloco"
           [style.clip-path]="'inset(0 ' + (100 - position()) + '% 0 0)'"
         />
         <div class="cp-ba__divider" [style.left.%]="position()" aria-hidden="true"></div>
@@ -28,6 +28,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
         min="0"
         max="100"
         [value]="position()"
+        [attr.aria-valuetext]="'detail.beforeAfterValueText' | transloco: { percent: position() }"
         (input)="onInput($event)"
       />
       <div class="cp-ba__captions">
@@ -78,6 +79,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
     .cp-ba__range {
       width: 100%;
       min-height: var(--cp-touch-target);
+      accent-color: var(--cp-color-primary);
+    }
+    .cp-ba__range:focus-visible {
+      outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
+      outline-offset: var(--cp-focus-offset);
     }
     .cp-ba__captions {
       display: flex;

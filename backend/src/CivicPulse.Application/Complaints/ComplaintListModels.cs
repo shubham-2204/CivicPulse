@@ -95,4 +95,5 @@ public sealed record ComplaintActionResult(
     long Id,
     string Status,
     DateTime UpdatedAt,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     bool? Deleted = null);

@@ -83,11 +83,11 @@ public sealed class ReverseGeocode
             string.Equals(z.Code, nearest.ZoneCode, StringComparison.Ordinal));
         var zoneNameEn = zone?.NameEn ?? nearest.ZoneCode;
         var zoneNameHi = zone?.NameHi ?? nearest.ZoneCode;
-        var city = _gazetteer.City.Name;
+        var city = _gazetteer.City;
         return new NearestLocalityItem(
             nearest.Code,
-            $"{nearest.NameEn}, {zoneNameEn}, {city}",
-            $"{nearest.NameHi}, {zoneNameHi}, {city}");
+            LocalityLabel.Format(nearest.NameEn, zoneNameEn, city.Name),
+            LocalityLabel.Format(nearest.NameHi, zoneNameHi, city.NameHi));
     }
 
     private static bool IsValidCoordinate(double? lat, double? lon) =>

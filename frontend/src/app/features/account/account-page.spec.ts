@@ -67,6 +67,9 @@ const i18n = {
     invalidCoordinates: 'Bad',
     locationDenied: 'Denied',
     locationUnavailable: 'Unavailable',
+    search: 'Search',
+    searchUnavailable: 'Search unavailable',
+    near: 'Near {{locality}}',
   },
 };
 
@@ -91,6 +94,8 @@ describe('AccountPageComponent (IMP-121)', () => {
         {
           provide: PreferenceService,
           useValue: {
+            language: signal('en'),
+            theme: signal('system'),
             setLanguage: vi.fn(),
             setTheme: vi.fn(),
           },
@@ -106,6 +111,12 @@ describe('AccountPageComponent (IMP-121)', () => {
 
     fixture.detectChanges();
     http.expectOne('/api/v1/profile').flush(profile);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    http.expectOne('/api/v1/zones').flush({
+      zones: [],
+      other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+    });
     await fixture.whenStable();
     fixture.detectChanges();
 

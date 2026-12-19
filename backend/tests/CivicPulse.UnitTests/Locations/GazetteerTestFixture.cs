@@ -38,6 +38,7 @@ internal static class GazetteerTestFixture
                     ZoneCode = "Z1",
                     Lat = 26.915,
                     Lon = 75.790,
+                    Aliases = ["Royal Garden"],
                 },
                 new GazetteerLocalityDto
                 {

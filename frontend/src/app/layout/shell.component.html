@@ -12,6 +12,7 @@
         <button
           type="button"
           class="cp-seg__btn"
+          [attr.aria-label]="'shell.textSizeSmall' | transloco"
           [attr.aria-pressed]="textSize() === 'small'"
           (click)="setTextSize('small')"
         >
@@ -20,6 +21,7 @@
         <button
           type="button"
           class="cp-seg__btn"
+          [attr.aria-label]="'shell.textSizeNormal' | transloco"
           [attr.aria-pressed]="textSize() === 'normal'"
           (click)="setTextSize('normal')"
         >
@@ -28,6 +30,7 @@
         <button
           type="button"
           class="cp-seg__btn"
+          [attr.aria-label]="'shell.textSizeLarge' | transloco"
           [attr.aria-pressed]="textSize() === 'large'"
           (click)="setTextSize('large')"
         >
@@ -223,6 +226,12 @@
           <span class="cp-account__role">{{ roleLabelKey() | transloco }}</span>
         </a>
       } @else {
+        <cp-button
+          class="cp-drawer__sign-in"
+          variant="secondary"
+          (click)="goSignIn(); closeDrawer()"
+          >{{ 'shell.signIn' | transloco }}</cp-button
+        >
         <cp-button
           class="cp-drawer__register"
           variant="primary"

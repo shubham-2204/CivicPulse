@@ -5,6 +5,8 @@ import type { CommunityCardView } from '../../core/contracts/community';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpCardComponent } from '../../shared/display/cp-card.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
+import { resolveCategoryIconName } from '../../shared/icons/category-icons';
+import { CpIconComponent } from '../../shared/icons/cp-icon.component';
 import {
   CpPriorityChipComponent,
   type ComplaintPriority,
@@ -33,6 +35,7 @@ import {
     CpTagComponent,
     CpButtonComponent,
     CpMessageBannerComponent,
+    CpIconComponent,
   ],
   template: `
     <article
@@ -47,9 +50,11 @@ import {
           <a [routerLink]="['/community/issues', item().complaintId]">{{ item().title }}</a>
         </h3>
         <p class="cp-community-card__meta">
-          <span class="cp-community-card__icon" aria-hidden="true">{{ categoryGlyph() }}</span>
+          <span class="cp-community-card__icon" aria-hidden="true">
+            <cp-icon [name]="categoryIcon()" size="sm" />
+          </span>
           {{ 'catalogue.categories.' + item().category.code | transloco }}
-          · {{ item().address }} · {{ item().zoneCode }}
+          · {{ item().address }} · {{ zoneLabel() || item().zoneCode }}
         </p>
         <div class="cp-community-card__chips">
           <cp-status-chip [status]="asStatus(item().status)" />
@@ -137,6 +142,12 @@ import {
       margin: var(--cp-space-2) 0 0;
       color: var(--cp-color-text-secondary);
     }
+    .cp-community-card__icon {
+      display: inline-flex;
+      vertical-align: -0.15em;
+      margin-inline-end: var(--cp-space-1);
+      color: var(--cp-color-primary);
+    }
     .cp-community-card__chips,
     .cp-community-card__counts,
     .cp-community-card__support {
@@ -163,6 +174,7 @@ import {
 })
 export class CommunityIssueCardComponent {
   readonly item = input.required<CommunityCardView>();
+  readonly zoneLabel = input('');
   readonly selected = input(false);
   readonly showYours = input(false);
   readonly showDistance = input(false);
@@ -171,10 +183,7 @@ export class CommunityIssueCardComponent {
   readonly supportErrorKey = input<string | null>(null);
   readonly support = output<void>();
 
-  readonly categoryGlyph = computed(() => {
-    const code = this.item().category.code;
-    return code ? code.slice(0, 2).toUpperCase() : '··';
-  });
+  readonly categoryIcon = computed(() => resolveCategoryIconName(this.item().category.code));
 
   readonly supportName = computed(() => this.item().title);
 

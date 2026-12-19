@@ -6,6 +6,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -17,16 +18,28 @@ import type { PublicStatisticsView } from '../../core/contracts/public';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { PreferenceService } from '../../core/preference.service';
+import { SessionService } from '../../core/session.service';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
+import { formatAverageHours } from '../../shared/display/average-hours';
 import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
+import {
+  resolveCategoryIconName,
+  type CpCategoryIconName,
+} from '../../shared/icons/category-icons';
+import { CpIconComponent } from '../../shared/icons/cp-icon.component';
 
-/** SCR-01 Home (IMP-161). AF-06 in-page hashes; DO-03 staff report CTA drawn the same. */
+/**
+ * SCR-01 Home (IMP-161). AF-06 in-page hashes. DO-03 / OD-3: "Report an issue" and the
+ * catalogue report links are offered to visitors and citizens only; staff see the
+ * catalogue as information. Nothing role-specific renders until the session is known.
+ */
 @Component({
   selector: 'cp-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    NgTemplateOutlet,
     FormsModule,
     RouterLink,
     TranslocoPipe,
@@ -34,6 +47,7 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
     CpKpiTileComponent,
     CpLoadingIndicatorComponent,
     CpMessageBannerComponent,
+    CpIconComponent,
   ],
   template: `
     <div class="cp-home">
@@ -42,9 +56,11 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
           <h1 id="home-heading" tabindex="-1">{{ 'home.title' | transloco }}</h1>
           <p>{{ 'home.intro' | transloco }}</p>
           <div class="cp-home__actions">
-            <a class="cp-home__cta cp-home__cta--primary" routerLink="/report">{{
-              'home.report' | transloco
-            }}</a>
+            @if (reportPath(); as path) {
+              <a class="cp-home__cta cp-home__cta--primary" [routerLink]="path">{{
+                'home.report' | transloco
+              }}</a>
+            }
             <a class="cp-home__cta" routerLink="/track">{{ 'home.track' | transloco }}</a>
           </div>
         </div>
@@ -107,24 +123,45 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
         } @else {
           <div class="cp-home__category-grid">
             @for (category of categories(); track category.id) {
-              <a
-                class="cp-home__category"
-                [routerLink]="['/report']"
-                [queryParams]="{ category: category.code }"
-                [attr.aria-label]="categoryName(category)"
-              >
-                <span class="cp-home__category-icon" aria-hidden="true">{{
-                  iconGlyph(category.iconCode)
-                }}</span>
-                <span class="cp-home__category-name">{{ categoryLabel(category.code) }}</span>
-                <span class="cp-home__category-dept">{{
-                  departmentLabel(category.departmentId)
-                }}</span>
-                <span class="cp-home__category-hours">{{
-                  'report.targetHours' | transloco: { hours: category.targetHours }
-                }}</span>
-              </a>
+              @if (catalogueLinksReport()) {
+                <a
+                  class="cp-home__category"
+                  [routerLink]="['/report']"
+                  [queryParams]="{ category: category.code }"
+                  [attr.aria-label]="categoryName(category)"
+                  [attr.data-category-code]="category.code"
+                  [attr.data-category-icon]="categoryIcon(category)"
+                >
+                  <ng-container
+                    [ngTemplateOutlet]="categoryBody"
+                    [ngTemplateOutletContext]="{ $implicit: category }"
+                  />
+                </a>
+              } @else {
+                <div
+                  class="cp-home__category cp-home__category--info"
+                  [attr.data-category-code]="category.code"
+                  [attr.data-category-icon]="categoryIcon(category)"
+                >
+                  <ng-container
+                    [ngTemplateOutlet]="categoryBody"
+                    [ngTemplateOutletContext]="{ $implicit: category }"
+                  />
+                </div>
+              }
             }
+            <ng-template #categoryBody let-category>
+              <span class="cp-home__category-icon" aria-hidden="true">
+                <cp-icon [name]="categoryIcon(category)" size="xl" />
+              </span>
+              <span class="cp-home__category-name">{{ categoryLabel(category.code) }}</span>
+              <span class="cp-home__category-dept">{{
+                departmentLabel(category.departmentId)
+              }}</span>
+              <span class="cp-home__category-hours">{{
+                'report.targetHours' | transloco: { hours: category.targetHours }
+              }}</span>
+            </ng-template>
           </div>
         }
       </section>
@@ -266,14 +303,20 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
     .cp-home__category {
       display: flex;
       flex-direction: column;
-      gap: var(--cp-space-1);
+      gap: var(--cp-space-1h, 0.375rem);
       min-height: var(--cp-touch-target);
+      min-width: 0;
       padding: var(--cp-space-4);
       border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
       border-radius: var(--cp-radius-md);
       background: var(--cp-color-bg-surface);
       color: inherit;
       text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    a.cp-home__category:hover {
+      border-color: var(--cp-color-border-control);
+      background: var(--cp-color-bg-row-hover);
     }
     .cp-home__category:focus-visible,
     .cp-home__cta:focus-visible,
@@ -282,7 +325,10 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
       outline-offset: var(--cp-focus-offset);
     }
     .cp-home__category-icon {
-      font-size: 1.5rem;
+      display: inline-flex;
+      color: var(--cp-color-primary);
+      line-height: 0;
+      margin-bottom: var(--cp-space-1);
     }
     .cp-home__category-name {
       font-weight: var(--cp-font-weight-semibold);
@@ -382,6 +428,20 @@ export class HomePageComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly preferences = inject(PreferenceService);
+  private readonly session = inject(SessionService);
+
+  /** Visitors are sent to sign-in (same as the visitor navigation); citizens go to SCR-05. */
+  readonly reportPath = computed((): string | null => {
+    if (!this.session.resolved()) {
+      return null;
+    }
+    if (!this.session.authenticated()) {
+      return '/sign-in';
+    }
+    return this.session.user()?.role === 'CITIZEN' ? '/report' : null;
+  });
+
+  readonly catalogueLinksReport = computed(() => this.reportPath() !== null);
 
   readonly trackReference = signal('');
   readonly statsLoading = signal(true);
@@ -421,8 +481,8 @@ export class HomePageComponent implements OnInit {
     return `${value}%`;
   }
 
-  averageLabel(value: number | null): string {
-    return value === null ? '—' : value.toFixed(1);
+  averageLabel(value: number | null | undefined): string {
+    return formatAverageHours(value);
   }
 
   categoryLabel(code: string): string {
@@ -441,8 +501,8 @@ export class HomePageComponent implements OnInit {
     return `${this.categoryLabel(category.code)}, ${this.departmentLabel(category.departmentId)}`;
   }
 
-  iconGlyph(iconCode: string): string {
-    return iconCode?.trim() ? iconCode.slice(0, 2).toUpperCase() : '··';
+  categoryIcon(category: Pick<CatalogueCategory, 'code' | 'iconCode'>): CpCategoryIconName {
+    return resolveCategoryIconName(category);
   }
 
   private async load(): Promise<void> {

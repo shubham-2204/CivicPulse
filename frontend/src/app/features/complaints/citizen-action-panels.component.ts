@@ -14,8 +14,8 @@ import { utf16Length } from '../../shared/forms/utf16-length';
 
 /**
  * Citizen confirm / reopen / delete panels (IMP-128).
- * Delete confirmation wording is DO-06 provisional.
- * Post-delete navigation is decided by the parent via deleted output (AF-01).
+ * `deleted` is emitted only after the API confirms the delete; the parent then
+ * applies the AF-01 destination. A failed delete stays on the page with an error.
  */
 @Component({
   selector: 'cp-citizen-action-panels',
@@ -181,13 +181,14 @@ export class CitizenActionPanelsComponent {
       this.deleteOpen.set(false);
       this.deleted.emit();
     } catch (error) {
-      this.handleActionError(error);
+      this.deleteOpen.set(false);
+      this.handleActionError(error, 'actions.deleteFailed');
     } finally {
       this.busy.set(null);
     }
   }
 
-  private handleActionError(error: unknown): void {
+  private handleActionError(error: unknown, failureKey = 'actions.actionFailed'): void {
     if (error instanceof ApiProblemError) {
       // Leave STATUS_CONFLICT for SCR-17 via the interceptor.
       if (
@@ -197,9 +198,9 @@ export class CitizenActionPanelsComponent {
       ) {
         return;
       }
-      this.inlineErrorKey.set('actions.actionFailed');
+      this.inlineErrorKey.set(failureKey);
       return;
     }
-    this.inlineErrorKey.set('actions.actionFailed');
+    this.inlineErrorKey.set(failureKey);
   }
 }

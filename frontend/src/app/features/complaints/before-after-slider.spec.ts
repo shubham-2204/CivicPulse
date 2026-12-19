@@ -13,6 +13,7 @@ describe('BeforeAfterSliderComponent (IMP-127)', () => {
           detail: {
             beforeAfter: 'Before and after',
             beforeAfterControl: 'Compare',
+            beforeAfterValueText: 'Showing {{percent}}% before',
             before: 'Before',
             after: 'After',
           },
@@ -27,7 +28,12 @@ describe('BeforeAfterSliderComponent (IMP-127)', () => {
     fixture.componentRef.setInput('afterUrl', '/api/v1/complaints/1/evidence/2');
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelectorAll('img').length).toBe(2);
-    expect(root.querySelector('input[type="range"]')).toBeTruthy();
+    const imgs = root.querySelectorAll('img');
+    expect(imgs.length).toBe(2);
+    expect(imgs[0]?.getAttribute('alt')).toBe('After');
+    expect(imgs[1]?.getAttribute('alt')).toBe('Before');
+    const range = root.querySelector('input[type="range"]');
+    expect(range).toBeTruthy();
+    expect(range?.getAttribute('aria-valuetext')).toBe('Showing 50% before');
   });
 });

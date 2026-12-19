@@ -68,7 +68,7 @@ public sealed class SkiaImageSanitizer : IImageSanitizer
         var decodeInfo = new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul);
         using var decoded = new SKBitmap(decodeInfo);
         var pixels = codec.GetPixels(decodeInfo, decoded.GetPixels());
-        if (pixels is not (SKCodecResult.Success or SKCodecResult.IncompleteInput))
+        if (pixels != SKCodecResult.Success)
         {
             throw new ValidationException(ErrorCodes.PhotoUnreadable);
         }

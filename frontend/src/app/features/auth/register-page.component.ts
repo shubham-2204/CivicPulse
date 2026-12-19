@@ -5,6 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
+import { ErrorMapper } from '../../core/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session.service';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
@@ -16,7 +17,6 @@ import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component
 import {
   displayNameValidator,
   emailValidator,
-  firstFieldMessage,
   passwordMatchValidator,
   passwordRuleValidator,
 } from './auth-validators';
@@ -145,6 +145,7 @@ export class RegisterPageComponent {
   private readonly api = inject(ApiClient);
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
+  private readonly errors = inject(ErrorMapper);
 
   readonly busy = signal(false);
   readonly formErrorKey = signal<string | null>(null);
@@ -214,7 +215,7 @@ export class RegisterPageComponent {
   }
 
   serverError(field: string): string | null {
-    return firstFieldMessage(this.fieldErrors() ?? undefined, field);
+    return this.errors.fieldMessageFrom(this.fieldErrors(), field);
   }
 
   async submit(): Promise<void> {
