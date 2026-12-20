@@ -32,7 +32,7 @@ import {
                 <cp-status-chip [status]="asStatus(item.status)" />
                 <cp-priority-chip [priority]="asPriority(item.priority)" />
                 <span>{{
-                  'report.distanceMeters' | transloco: { meters: item.distanceMeters }
+                  'report.distanceMeters' | transloco: { meters: wholeMetres(item.distanceMeters) }
                 }}</span>
                 <span>{{ 'report.supporters' | transloco: { count: item.supporterCount } }}</span>
               </div>
@@ -114,6 +114,11 @@ export class DuplicateSuggestionsComponent {
   readonly linkedId = input<number | null>(null);
   readonly link = output<number>();
   readonly unlink = output<void>();
+
+  /** Display only: the API keeps full precision and decides canLink from the raw distance. */
+  wholeMetres(value: number): number {
+    return Math.round(value);
+  }
 
   asStatus(value: string): ComplaintStatus {
     return value as ComplaintStatus;

@@ -104,8 +104,29 @@ async function stubCsv(page: Page): Promise<{ lastUrl: () => string; contentType
   };
 }
 
+const phase8Copy = {
+  en: {
+    largerText: 'Larger text',
+    pageNotFound: 'Page not found',
+    createAccount: 'Create an account',
+    signIn: 'Sign in',
+    exportCsv: 'Export CSV',
+    account: 'Account',
+    save: 'Save',
+  },
+  hi: {
+    largerText: 'बड़ा अक्षर आकार',
+    pageNotFound: 'पृष्ठ नहीं मिला',
+    createAccount: 'नया खाता बनाएँ',
+    signIn: 'साइन इन',
+    exportCsv: 'CSV निर्यात करें',
+    account: 'खाता',
+    save: 'सहेजें',
+  },
+};
+
 for (const language of ['en', 'hi'] as const) {
-  const prefix = language === 'hi' ? '[hi] ' : '';
+  const copy = phase8Copy[language];
 
   test.describe(`phase 8 journeys (${language})`, () => {
     test(`VJ-04 language, theme and text size change on the current page`, async ({ page }) => {
@@ -144,18 +165,15 @@ for (const language of ['en', 'hi'] as const) {
         });
       });
       await page.goto('/');
-      await page.getByRole('button', { name: 'A+' }).click();
-      await expect(page.getByRole('button', { name: 'A+' })).toHaveAttribute(
+      await page.getByRole('button', { name: copy.largerText }).click();
+      await expect(page.getByRole('button', { name: copy.largerText })).toHaveAttribute(
         'aria-pressed',
         'true',
       );
       await page.getByRole('button', { name: 'हिन्दी' }).click();
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await page
-        .getByRole('button', {
-          name: language === 'hi' ? '[hi] Switch to dark theme' : 'Switch to dark theme',
-        })
-        .click();
+      // The page is now in Hindi whichever language it started in.
+      await page.getByRole('button', { name: 'गहरी थीम चुनें' }).click();
     });
 
     test(`VJ-05 protected page sends a visitor to sign-in`, async ({ page }) => {
@@ -163,15 +181,13 @@ for (const language of ['en', 'hi'] as const) {
       await page.goto('/community');
       await expect(page).toHaveURL(/\/sign-in/);
       await page.goto('/this-route-does-not-exist');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Page not found`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.pageNotFound);
     });
 
     test(`VJ-06 register screen is reachable`, async ({ page }) => {
       await stubSession(page, language, null);
       await page.goto('/register');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-        `${prefix}Create an account`,
-      );
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.createAccount);
     });
 
     test(`VJ-07 sign-in screen is reachable and hides the demo box when demo is off`, async ({
@@ -179,7 +195,7 @@ for (const language of ['en', 'hi'] as const) {
     }) => {
       await stubSession(page, language, null);
       await page.goto('/sign-in');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Sign in`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.signIn);
       await expect(page.locator('.cp-auth-page__demo')).toHaveCount(0);
     });
 
@@ -221,7 +237,7 @@ for (const language of ['en', 'hi'] as const) {
       const csv = await stubCsv(page);
       await page.goto('/insights');
       const downloadPromise = page.waitForEvent('download');
-      await page.getByRole('button', { name: `${prefix}Export CSV` }).click();
+      await page.getByRole('button', { name: copy.exportCsv }).click();
       const download = await downloadPromise;
       expect(download.suggestedFilename()).toBe('civicpulse-reports.csv');
       expect(csv.contentType()).toBe('text/csv; charset=utf-8');
@@ -252,8 +268,8 @@ for (const language of ['en', 'hi'] as const) {
         });
       });
       await page.goto('/account');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Account`);
-      await expect(page.getByRole('button', { name: `${prefix}Save` })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.account);
+      await expect(page.getByRole('button', { name: copy.save })).toBeVisible();
     });
 
     test(`CJ-10 utility preferences stay on the current page`, async ({ page }) => {
@@ -288,7 +304,7 @@ for (const language of ['en', 'hi'] as const) {
         });
       });
       await page.goto('/account');
-      await page.getByRole('button', { name: 'A+' }).click();
+      await page.getByRole('button', { name: copy.largerText }).click();
       await expect(page).toHaveURL(/\/account/);
     });
   });

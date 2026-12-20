@@ -174,7 +174,7 @@
                 class="cp-nav__item"
                 [routerLink]="navLink(item.path)"
                 [fragment]="navFragment(item.path)"
-                [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
+                [attr.aria-current]="isCurrent(item) ? 'page' : null"
               >
                 <cp-icon [name]="item.icon" size="md" />
                 <span>{{ item.labelKey | transloco }}</span>
@@ -256,7 +256,7 @@
                   class="cp-nav__item"
                   [routerLink]="navLink(item.path)"
                   [fragment]="navFragment(item.path)"
-                  [attr.aria-current]="isCurrent(item.path) ? 'page' : null"
+                  [attr.aria-current]="isCurrent(item) ? 'page' : null"
                   (click)="closeDrawer()"
                 >
                   <cp-icon [name]="item.icon" size="md" />
