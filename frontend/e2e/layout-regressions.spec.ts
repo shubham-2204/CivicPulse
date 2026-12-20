@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Regression coverage for E2E defects DEF-01, DEF-03 and DEF-05.
+ * Regression coverage for E2E defects DEF-01, DEF-03, DEF-05, DEF-06 and DEF-08.
  * Stacking is only observable in a real browser, so these assertions use real pointer
  * clicks and elementFromPoint rather than DOM visibility.
  */
@@ -170,6 +170,100 @@ test.describe('DEF-03 desktop navigation is unaffected', () => {
     await page.locator('.cp-nav--sidebar').getByRole('link', { name: 'Track complaint' }).click();
     await expect(page).toHaveURL(/\/track$/);
   });
+});
+
+async function stubInsights(page: Page): Promise<void> {
+  await page.route('**/api/v1/insights', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        scope: 'OWN',
+        statusCounts: {
+          REPORTED: 0,
+          ASSIGNED: 0,
+          IN_PROGRESS: 0,
+          RESOLVED: 0,
+          CLOSED: 0,
+          REJECTED: 0,
+        },
+        averageHoursToClosure: null,
+        overdueCount: 0,
+        zonesWithComplaints: 0,
+        byCategory: [],
+        byZone: [],
+        departmentWorkload: null,
+      }),
+    }),
+  );
+  await page.route('**/api/v1/zones', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        zones: [],
+        other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
+      }),
+    }),
+  );
+}
+
+test.describe('DEF-06 sidebar current page', () => {
+  test.use({ viewport: { width: 1366, height: 900 } });
+
+  const sidebar = (page: Page) => page.locator('.cp-nav--sidebar');
+
+  for (const path of ['/sign-in', '/sign-in?next=%2Freport', '/sign-in?expired=1']) {
+    test(`no item is current on ${path}`, async ({ page }) => {
+      await stubSession(page, false);
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
+      await expect(sidebar(page).locator('[aria-current="page"]')).toHaveCount(0);
+      await expect(sidebar(page).getByRole('link', { name: 'Report an issue' })).toHaveAttribute(
+        'href',
+        '/sign-in',
+      );
+    });
+  }
+
+  test('the visitor item for the current public page is still current', async ({ page }) => {
+    await stubSession(page, false);
+    await page.goto('/track');
+    const current = sidebar(page).locator('[aria-current="page"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveAttribute('href', '/track');
+  });
+});
+
+test.describe('DEF-08 skip link stays on the current page', () => {
+  test.use({ viewport: { width: 1366, height: 900 } });
+
+  for (const item of [
+    { path: '/track', authenticated: false },
+    { path: '/sign-in', authenticated: false },
+    { path: '/insights', authenticated: true },
+  ]) {
+    test(`keyboard skip on ${item.path} focuses main without navigating`, async ({ page }) => {
+      await stubSession(page, item.authenticated);
+      if (item.authenticated) {
+        await stubInsights(page);
+      }
+      await page.goto(item.path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const historyBefore = await page.evaluate(() => history.length);
+
+      // Route focus moves to the h1 after navigation, so the skip link is focused directly.
+      const skip = page.getByRole('link', { name: 'Skip to content' });
+      await skip.focus();
+      await expect(skip).toBeFocused();
+      await page.keyboard.press('Enter');
+
+      await expect(page.locator('main#main-content')).toBeFocused();
+      expect(new URL(page.url()).pathname).toBe(item.path);
+      expect(new URL(page.url()).hash).toBe('');
+      expect(await page.evaluate(() => history.length)).toBe(historyBefore);
+    });
+  }
 });
 
 test.describe('DEF-05 map controls stay beneath dialogs', () => {
