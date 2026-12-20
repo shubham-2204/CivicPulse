@@ -1,4 +1,4 @@
-import { isNavItemCurrent, navItemsFor } from './shell-nav';
+import { isNavEntryCurrent, isNavItemCurrent, navItemsFor } from './shell-nav';
 
 describe('shell navigation (IMP-097)', () => {
   it('returns visitor items including AF-06 hash links and locked report', () => {
@@ -27,5 +27,21 @@ describe('shell navigation (IMP-097)', () => {
     expect(isNavItemCurrent('/community/map', '/community/map')).toBe(true);
     expect(isNavItemCurrent('/#services', '/')).toBe(false);
     expect(isNavItemCurrent('/track', '/track/CP-2026-ABC')).toBe(true);
+  });
+
+  it('never marks the visitor sign-in-required report item current', () => {
+    const report = navItemsFor(null).find((i) => i.id === 'report')!;
+    expect(isNavEntryCurrent(report, '/sign-in')).toBe(false);
+    expect(isNavEntryCurrent(report, '/sign-in?next=%2Freport')).toBe(false);
+    expect(isNavEntryCurrent(report, '/sign-in?expired=1')).toBe(false);
+  });
+
+  it('keeps ordinary items and the citizen report item current on their own routes', () => {
+    const track = navItemsFor(null).find((i) => i.id === 'track')!;
+    const citizenReport = navItemsFor('CITIZEN').find((i) => i.id === 'report')!;
+    expect(isNavEntryCurrent(track, '/track')).toBe(true);
+    expect(isNavEntryCurrent(citizenReport, '/report')).toBe(true);
+    expect(isNavEntryCurrent(citizenReport, '/report?category=ROADS')).toBe(true);
+    expect(isNavEntryCurrent(citizenReport, '/reports')).toBe(false);
   });
 });

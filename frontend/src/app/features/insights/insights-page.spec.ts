@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { PreferenceService } from '../../core/preference.service';
 import { provideTestTransloco } from '../../testing/transloco-testing';
 import { InsightsPageComponent } from './insights-page.component';
@@ -168,6 +169,94 @@ describe('InsightsPageComponent (IMP-159)', () => {
   it('formats a non-zero average to one decimal (G-04)', async () => {
     const root = await renderAverage(3);
     expect(averageValue(root)).toBe('3.0');
+  });
+});
+
+describe('InsightsPageComponent live language switch (DEF-09)', () => {
+  const hi = {
+    ...i18n,
+    catalogue: {
+      departments: { ROADS: 'सड़क विभाग' },
+      categories: { ROADS: 'सड़क' },
+    },
+    status: {
+      chip: {
+        REPORTED: 'समीक्षा की प्रतीक्षा',
+        ASSIGNED: 'सौंपी गई',
+        IN_PROGRESS: 'कार्य प्रगति पर',
+        RESOLVED: 'सत्यापन हेतु तैयार',
+        CLOSED: 'सत्यापित व बंद',
+        REJECTED: 'अस्वीकृत',
+      },
+    },
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [InsightsPageComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideTestTransloco({ en: i18n, hi }),
+        {
+          provide: PreferenceService,
+          useValue: { language: signal('en'), theme: signal('system') },
+        },
+      ],
+    });
+  });
+
+  function bars(root: HTMLElement, title: string): { label: string; values: string }[] {
+    const section = [...root.querySelectorAll('.cp-bar-list')].find(
+      (el) => el.querySelector('.cp-bar-list__title')?.textContent?.trim() === title,
+    );
+    return [...(section?.querySelectorAll('.cp-bar-list__row') ?? [])].map((row) => ({
+      label: row.querySelector('.cp-bar-list__label')?.textContent?.trim() ?? '',
+      values:
+        (
+          row.querySelector('.cp-bar-list__value') ?? row.querySelector('.cp-bar-list__values')
+        )?.textContent
+          ?.replace(/\s+/g, ' ')
+          .trim() ?? '',
+    }));
+  }
+
+  it('re-labels service and workload bars on EN to HI and back without reload', async () => {
+    const transloco = TestBed.inject(TranslocoService);
+    transloco.setActiveLang('en');
+    const fixture = TestBed.createComponent(InsightsPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/v1/insights').flush(adminInsights);
+    http.expectOne('/api/v1/zones').flush(null);
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.componentInstance.loading()).toBe(false);
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(bars(root, 'Complaints by service')).toEqual([{ label: 'Roads', values: '4' }]);
+    expect(bars(root, 'Department workload')).toEqual([{ label: 'Roads', values: '3 / 1 / 2' }]);
+
+    transloco.setActiveLang('hi');
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(bars(root, 'Complaints by service')).toEqual([{ label: 'सड़क', values: '4' }]);
+    });
+    expect(bars(root, 'Department workload')).toEqual([
+      { label: 'सड़क विभाग', values: '3 / 1 / 2' },
+    ]);
+    const labels = [...root.querySelectorAll('.cp-kpi__label')].map((l) => l.textContent?.trim());
+    expect(labels).toContain('समीक्षा की प्रतीक्षा');
+
+    transloco.setActiveLang('en');
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(bars(root, 'Complaints by service')).toEqual([{ label: 'Roads', values: '4' }]);
+    });
+    expect(bars(root, 'Department workload')).toEqual([{ label: 'Roads', values: '3 / 1 / 2' }]);
+    http.verify();
   });
 });
 

@@ -155,6 +155,29 @@ function adminDetail(status: string, actions: string[]): object {
   };
 }
 
+const adminCopy = {
+  en: {
+    adminDashboard: 'Administrator dashboard',
+    overdueOneOfTwo: '1 of 2',
+    allComplaintsTile: 'All complaints, 12',
+    anonymousReporter: 'Anonymous citizen',
+    assignTeam: 'Assign the right team',
+    assignReport: 'Assign report',
+    rejectWithReason: 'Reject with reason',
+    updated: 'The report has been updated.',
+  },
+  hi: {
+    adminDashboard: 'प्रशासक डैशबोर्ड',
+    overdueOneOfTwo: '2 में से 1',
+    allComplaintsTile: 'कुल शिकायतें, 12',
+    anonymousReporter: 'गुमनाम नागरिक',
+    assignTeam: 'उपयुक्त टीम को सौंपें',
+    assignReport: 'शिकायत सौंपें',
+    rejectWithReason: 'कारण सहित अस्वीकार करें',
+    updated: 'शिकायत अपडेट कर दी गई है।',
+  },
+};
+
 test.describe('administrator journeys (IMP-135, IMP-136)', () => {
   test('SCR-12 filters and paging (en)', async ({ page }) => {
     await stubAdmin(page, 'en');
@@ -211,7 +234,7 @@ test.describe('administrator journeys (IMP-135, IMP-136)', () => {
       });
     });
     await page.goto('/admin/reports');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('[hi] All reports');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('सभी शिकायतें');
     await expect(
       page.locator('.cp-admin-reports__table').getByRole('link', { name: 'Admin queue item' }),
     ).toBeVisible();
@@ -219,7 +242,7 @@ test.describe('administrator journeys (IMP-135, IMP-136)', () => {
     await expect(page).toHaveURL(/status=REPORTED/);
     await page.locator('#cp-filter-category').selectOption('1');
     await expect(page).toHaveURL(/categoryId=1/);
-    await page.getByRole('button', { name: '[hi] Next' }).click();
+    await page.getByRole('button', { name: 'अगला' }).click();
     await expect(
       page.locator('.cp-admin-reports__table').getByRole('link', { name: 'Second page item' }),
     ).toBeVisible();
@@ -357,15 +380,13 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
         });
       });
       await page.goto('/admin/dashboard');
-      const prefix = language === 'hi' ? '[hi] ' : '';
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-        `${prefix}Administrator dashboard`,
-      );
+      const copy = adminCopy[language];
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.adminDashboard);
       await expect(page.getByText('12', { exact: true }).first()).toBeVisible();
       await expect(page.getByText('10.5')).toBeVisible();
       await expect(page.getByText('Admin queue item')).toBeVisible();
-      await expect(page.getByText(`${prefix}1 of 2`)).toBeVisible();
-      await page.getByRole('link', { name: `${prefix}All complaints, 12` }).click();
+      await expect(page.getByText(copy.overdueOneOfTwo)).toBeVisible();
+      await page.getByRole('link', { name: copy.allComplaintsTile }).click();
       await expect(page).toHaveURL(/\/admin\/reports/);
     });
 
@@ -415,7 +436,9 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
         .getByRole('link', { name: 'Admin queue item' })
         .click();
       await expect(page.getByText('Administrator detail for assignment.')).toBeVisible();
-      await expect(page.getByText('ANONYMOUS', { exact: true })).toBeVisible();
+      await expect(
+        page.getByText(adminCopy[language].anonymousReporter, { exact: true }),
+      ).toBeVisible();
     });
 
     test(`AJ-03 assign a reported complaint (${language})`, async ({ page }) => {
@@ -459,14 +482,12 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
         });
       });
       await page.goto('/complaints/21');
-      const prefix = language === 'hi' ? '[hi] ' : '';
-      await expect(
-        page.getByRole('heading', { name: `${prefix}Assign the right team` }),
-      ).toBeVisible();
+      const copy = adminCopy[language];
+      await expect(page.getByRole('heading', { name: copy.assignTeam })).toBeVisible();
       await page.locator('#admin-assign-officer').selectOption('5');
       await page.locator('#admin-assign-reason').fill('Please handle this report');
-      await page.getByRole('button', { name: `${prefix}Assign report` }).click();
-      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
+      await page.getByRole('button', { name: copy.assignReport }).click();
+      await expect(page.getByText(copy.updated)).toBeVisible();
     });
 
     test(`AJ-04 reject a reported complaint (${language})`, async ({ page }) => {
@@ -508,10 +529,10 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
         });
       });
       await page.goto('/complaints/21');
-      const prefix = language === 'hi' ? '[hi] ' : '';
+      const copy = adminCopy[language];
       await page.locator('#admin-reject-reason').fill('Outside municipal remit area');
-      await page.getByRole('button', { name: `${prefix}Reject with reason` }).click();
-      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
+      await page.getByRole('button', { name: copy.rejectWithReason }).click();
+      await expect(page.getByText(copy.updated)).toBeVisible();
     });
 
     test(`AJ-04 reject and stale conflict (${language})`, async ({ page }) => {
@@ -542,9 +563,8 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
         });
       });
       await page.goto('/complaints/21');
-      const prefix = language === 'hi' ? '[hi] ' : '';
       await page.locator('#admin-reject-reason').fill('Outside municipal remit area');
-      await page.getByRole('button', { name: `${prefix}Reject with reason` }).click();
+      await page.getByRole('button', { name: adminCopy[language].rejectWithReason }).click();
       await expect(page).toHaveURL(/\/error\/status-conflict/);
     });
   }
@@ -559,6 +579,6 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
       });
     });
     await page.goto('/admin/officers');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('[hi] Officers');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('अधिकारीगण');
   });
 });

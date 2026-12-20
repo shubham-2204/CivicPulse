@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
@@ -6,7 +6,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslocoPipe],
   template: `
-    <a class="cp-skip-link" [attr.href]="'#' + targetId()">{{
+    <a class="cp-skip-link" [attr.href]="'#' + targetId()" (click)="skip($event)">{{
       'shell.skipToContent' | transloco
     }}</a>
   `,
@@ -32,5 +32,17 @@ import { TranslocoPipe } from '@jsverse/transloco';
   `,
 })
 export class CpSkipLinkComponent {
+  private readonly document = inject(DOCUMENT);
+
   readonly targetId = input('main-content');
+
+  /** With <base href="/"> a bare "#id" href resolves to "/#id" and leaves the current route. */
+  skip(event: Event): void {
+    const target = this.document.getElementById(this.targetId());
+    if (!target) {
+      return;
+    }
+    event.preventDefault();
+    target.focus();
+  }
 }
