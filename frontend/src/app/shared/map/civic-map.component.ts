@@ -68,6 +68,8 @@ interface ClusterLayer {
     }
     .cp-civic-map-wrap {
       position: relative;
+      /* Contain Leaflet's internal z-indexes (panes 400-700, controls 1000) below app overlays. */
+      isolation: isolate;
       width: 100%;
       height: 100%;
       min-height: 16rem;
