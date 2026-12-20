@@ -1,14 +1,17 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'cp-text-link',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [RouterLink, NgTemplateOutlet],
   template: `
+    <!-- Angular projects default content into one <ng-content> only, so both branches share it. -->
+    <ng-template #label><ng-content /></ng-template>
     @if (routerLink(); as link) {
       <a class="cp-text-link" [class.cp-text-link--standalone]="standalone()" [routerLink]="link">
-        <ng-content />
+        <ng-container [ngTemplateOutlet]="label" />
       </a>
     } @else {
       <a
@@ -19,7 +22,7 @@ import { RouterLink } from '@angular/router';
         [attr.target]="external() ? '_blank' : null"
         [attr.rel]="external() ? 'noopener noreferrer' : null"
       >
-        <ng-content />
+        <ng-container [ngTemplateOutlet]="label" />
       </a>
     }
   `,
