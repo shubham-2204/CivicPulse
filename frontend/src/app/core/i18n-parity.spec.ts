@@ -126,6 +126,22 @@ describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () =>
     }
   });
 
+  it('uses the BR-AUTH-04 / BR-AUTH-16 duplicate email wording', () => {
+    expect(enFlat['errors.EMAIL_ALREADY_REGISTERED']).toBe('This email is already registered.');
+    expect(hiFlat['errors.EMAIL_ALREADY_REGISTERED']).toBe('यह ईमेल पहले से पंजीकृत है।');
+  });
+
+  it('explains anonymity per BR-ANO-06 without claiming it hides identity from citizens', () => {
+    for (const key of ['report.anonymousHelp', 'detail.identityProtectedBody']) {
+      expect(enFlat[key], key).toContain('Anonymous citizen');
+      expect(enFlat[key]!.toLowerCase(), key).not.toContain('other citizens cannot');
+      expect(enFlat[key]!.toLowerCase(), key).not.toContain('from other citizens');
+      expect(hiFlat[key], key).toContain('गुमनाम नागरिक');
+      expect(hiFlat[key], key).not.toContain('अन्य नागरिकों से');
+      expect(hiFlat[key], key).not.toContain('अन्य नागरिक यह नहीं देख सकते');
+    }
+  });
+
   it('defines 3 unique, valid quick titles in English and Hindi for all 16 categories (G-10)', () => {
     const seenEn = new Set<string>();
     const seenHi = new Set<string>();

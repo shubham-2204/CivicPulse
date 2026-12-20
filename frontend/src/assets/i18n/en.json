@@ -49,7 +49,7 @@
     "INVALID_EMAIL": "Enter a valid email address.",
     "PASSWORD_RULE": "Use at least 10 characters and no more than 72 UTF-8 bytes for your password.",
     "PASSWORDS_DO_NOT_MATCH": "Passwords do not match.",
-    "EMAIL_ALREADY_REGISTERED": "An account with this email already exists.",
+    "EMAIL_ALREADY_REGISTERED": "This email is already registered.",
     "INVALID_PHONE": "Enter a valid phone number.",
     "INVALID_POSTAL_CODE": "Enter a valid postal code.",
     "DATE_NOT_IN_PAST": "Choose a date in the past.",
@@ -454,7 +454,7 @@
     "next": "Next",
     "submit": "Submit",
     "geocodeNotice": "Search and reverse geocoding may use a third-party service.",
-    "anonymousHelp": "Anonymous reports hide your identity from other citizens. Staff still receive a hashed ownership key so you can track and act on the report.",
+    "anonymousHelp": "If you report anonymously, your name, email and account are not stored with the report, and staff see \"Anonymous citizen\". A one-way fingerprint still lets you track, verify or delete it. If you report with your name, staff can see your name. Other citizens never see who reported an issue.",
     "liveSummary": "Your report so far",
     "checklistTitle": "Review before submitting",
     "checklistDone": "Complete",
@@ -648,7 +648,7 @@
     "copied": "Copied",
     "print": "Print acknowledgement",
     "identityProtected": "Reporter identity protected",
-    "identityProtectedBody": "This report was filed anonymously. Other citizens cannot see who reported it."
+    "identityProtectedBody": "This report was filed anonymously. Staff see \"Anonymous citizen\" instead of the reporter's name."
   },
   "actions": {
     "confirmTitle": "Confirm the repair",

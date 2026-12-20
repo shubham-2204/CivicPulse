@@ -297,7 +297,8 @@
 .cp-drawer-scrim {
   position: fixed;
   inset: 0;
-  z-index: var(--cp-z-scrim);
+  /* --cp-z-scrim belongs to dialogs and sits above the drawer; this scrim must sit beneath it. */
+  z-index: calc(var(--cp-z-drawer) - 1);
   background: var(--cp-color-bg-overlay);
 }
 

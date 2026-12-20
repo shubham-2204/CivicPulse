@@ -74,6 +74,35 @@ describe('SCR-17 error page (IMP-098)', () => {
     expect(text).toContain('Use the workspace assigned to your account.');
   });
 
+  it('defines only the approved actions: Reload on conflict, home on page not found', () => {
+    for (const kind of ERROR_PAGE_KINDS) {
+      const expected =
+        kind === 'status-conflict' ? 'reload' : kind === 'page-not-found' ? 'home' : null;
+      expect(errorPageSpec(kind).action, kind).toBe(expected);
+    }
+  });
+
+  it('renders a labelled home link on page not found', async () => {
+    await TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [ErrorPageComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: routeWithKind('page-not-found') },
+        ...provideTestTransloco(translations),
+      ],
+    }).compileComponents();
+    seedTranslations(TestBed.inject(TranslocoService), translations);
+
+    const fixture = TestBed.createComponent(ErrorPageComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const anchor = (fixture.nativeElement as HTMLElement).querySelector('cp-text-link a')!;
+    expect(anchor.getAttribute('href')).toBe('/');
+    expect(anchor.textContent?.trim()).toBe('Return to the home page');
+  });
+
   it('offers Reload for status conflict', async () => {
     await TestBed.resetTestingModule();
     await TestBed.configureTestingModule({

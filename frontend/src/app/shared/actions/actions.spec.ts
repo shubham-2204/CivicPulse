@@ -1,4 +1,4 @@
-import { provideZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
@@ -9,6 +9,15 @@ import { CpTextLinkComponent } from './cp-text-link.component';
 import { CpSkipLinkComponent } from '../a11y/cp-skip-link.component';
 import { CpIconComponent } from '../icons/cp-icon.component';
 import { CP_ICON_NAMES } from '../icons/icon-registry';
+
+@Component({
+  imports: [CpTextLinkComponent],
+  template: `
+    <cp-text-link class="router" routerLink="/register">Register</cp-text-link>
+    <cp-text-link class="native" href="/track">Track a complaint</cp-text-link>
+  `,
+})
+class TextLinkHostComponent {}
 
 const translations = {
   common: { sending: 'Sending…' },
@@ -68,6 +77,18 @@ describe('actions and icons (IMP-090)', () => {
     fixture.detectChanges();
     const anchor = (fixture.nativeElement as HTMLElement).querySelector('a')!;
     expect(anchor.getAttribute('href')).toBe('/track');
+  });
+
+  it('projects the label into both router and native text links', () => {
+    const fixture = TestBed.createComponent(TextLinkHostComponent);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const router = host.querySelector('cp-text-link.router a')!;
+    const native = host.querySelector('cp-text-link.native a')!;
+    expect(router.getAttribute('href')).toBe('/register');
+    expect(router.textContent?.trim()).toBe('Register');
+    expect(native.getAttribute('href')).toBe('/track');
+    expect(native.textContent?.trim()).toBe('Track a complaint');
   });
 
   it('targets main content from the skip link', () => {
