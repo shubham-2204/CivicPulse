@@ -180,10 +180,46 @@ const jpeg = Buffer.from(
   'base64',
 );
 
+const officerCopy = {
+  en: {
+    officerDashboard: 'Officer dashboard',
+    needsAttention: 'Needs attention first',
+    newAssignments: 'New assignments',
+    myWork: 'My work',
+    next: 'Next',
+    startWork: 'Start work',
+    updated: 'The report has been updated.',
+    postUpdate: 'Post update',
+    sendForVerification: 'Send for verification',
+    beforeAfter: 'Before and after',
+    nearbyFeed: 'Nearby feed',
+    communityMap: 'Community map',
+    insights: 'Insights',
+    account: 'Account',
+    signOut: 'Sign out',
+  },
+  hi: {
+    officerDashboard: 'अधिकारी डैशबोर्ड',
+    needsAttention: 'पहले ध्यान देने योग्य',
+    newAssignments: 'नए सौंपे गए कार्य',
+    myWork: 'मेरा कार्य',
+    next: 'अगला',
+    startWork: 'कार्य शुरू करें',
+    updated: 'शिकायत अपडेट कर दी गई है।',
+    postUpdate: 'अपडेट भेजें',
+    sendForVerification: 'सत्यापन के लिए भेजें',
+    beforeAfter: 'पहले और बाद की तुलना',
+    nearbyFeed: 'आसपास की समस्याएँ',
+    communityMap: 'सामुदायिक मानचित्र',
+    insights: 'विश्लेषण',
+    account: 'खाता',
+    signOut: 'साइन आउट',
+  },
+};
+
 test.describe('Officer journeys OJ-01 to OJ-07', () => {
   for (const language of ['en', 'hi'] as const) {
-    const prefix = language === 'hi' ? '[hi] ' : '';
-    const prefixRe = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const copy = officerCopy[language];
 
     test(`OJ-01 dashboard figures equal API-40 (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
@@ -195,16 +231,15 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
         });
       });
       await page.goto('/officer/dashboard');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-        `${prefix}Officer dashboard`,
-      );
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.officerDashboard);
       await expect(page.getByText('3', { exact: true }).first()).toBeVisible();
       await expect(page.getByText('10.5')).toBeVisible();
-      await expect(page.getByText(`${prefix}Needs attention first`)).toBeVisible();
-      await expect(
-        page.getByRole('link', { name: new RegExp(`${prefixRe}New assignments`) }),
-      ).toHaveAttribute('href', /status=ASSIGNED/);
-      await page.getByRole('link', { name: new RegExp(`${prefixRe}New assignments`) }).click();
+      await expect(page.getByText(copy.needsAttention)).toBeVisible();
+      await expect(page.getByRole('link', { name: copy.newAssignments })).toHaveAttribute(
+        'href',
+        /status=ASSIGNED/,
+      );
+      await page.getByRole('link', { name: copy.newAssignments }).click();
       await expect(page).toHaveURL(/\/officer\/work\?status=ASSIGNED/);
     });
 
@@ -233,13 +268,13 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
         });
       });
       await page.goto('/officer/work');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}My work`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.myWork);
       await expect(page.getByText('Assigned drain cover').first()).toBeVisible();
       await page.locator('#cp-filter-status').selectOption('IN_PROGRESS');
       await expect(page).toHaveURL(/status=IN_PROGRESS/);
       await expect(page.getByText('In progress item').first()).toBeVisible();
       await page.goto('/officer/work');
-      await page.getByRole('button', { name: `${prefix}Next` }).click();
+      await page.getByRole('button', { name: copy.next }).click();
       await expect(page.getByText('Second page item').first()).toBeVisible();
     });
 
@@ -271,9 +306,9 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       });
       await page.goto('/complaints/31');
       await page.locator('#officer-start-plan').fill('Replace the missing drain cover');
-      await page.getByRole('button', { name: `${prefix}Start work` }).click();
-      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
-      await expect(page.getByRole('button', { name: `${prefix}Post update` })).toBeVisible();
+      await page.getByRole('button', { name: copy.startWork }).click();
+      await expect(page.getByText(copy.updated)).toBeVisible();
+      await expect(page.getByRole('button', { name: copy.postUpdate })).toBeVisible();
     });
 
     test(`OJ-04 post a progress update (${language})`, async ({ page }) => {
@@ -298,8 +333,8 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       });
       await page.goto('/complaints/31');
       await page.locator('#officer-progress-note').fill('Crew is on site this morning');
-      await page.getByRole('button', { name: `${prefix}Post update` }).click();
-      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
+      await page.getByRole('button', { name: copy.postUpdate }).click();
+      await expect(page.getByText(copy.updated)).toBeVisible();
     });
 
     test(`OJ-05 resolve with repair evidence (${language})`, async ({ page }) => {
@@ -352,10 +387,10 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
         mimeType: 'image/jpeg',
         buffer: jpeg,
       });
-      await page.getByRole('button', { name: `${prefix}Send for verification` }).click();
-      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
-      await expect(page.getByRole('heading', { name: `${prefix}Before and after` })).toBeVisible();
-      await expect(page.getByRole('button', { name: `${prefix}Post update` })).toHaveCount(0);
+      await page.getByRole('button', { name: copy.sendForVerification }).click();
+      await expect(page.getByText(copy.updated)).toBeVisible();
+      await expect(page.getByRole('heading', { name: copy.beforeAfter })).toBeVisible();
+      await expect(page.getByRole('button', { name: copy.postUpdate })).toHaveCount(0);
     });
 
     test(`OJ-03 stale status goes to SCR-17 (${language})`, async ({ page }) => {
@@ -380,7 +415,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       });
       await page.goto('/complaints/31');
       await page.locator('#officer-start-plan').fill('Replace the missing drain cover');
-      await page.getByRole('button', { name: `${prefix}Start work` }).click();
+      await page.getByRole('button', { name: copy.startWork }).click();
       await expect(page).toHaveURL(/\/error\/status-conflict/);
     });
 
@@ -473,7 +508,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
 
       await page.goto('/complaints/31');
       await expect(page.getByText('Citizen confirmed the repair.')).toBeVisible();
-      await expect(page.getByRole('button', { name: `${prefix}Start work` })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: copy.startWork })).toHaveCount(0);
       await expect(page.locator('.cp-ba__img').first()).toHaveAttribute(
         'src',
         '/api/v1/complaints/31/evidence/2',
@@ -482,15 +517,15 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       cycle = 'reopened';
       await page.reload();
       await expect(page.getByText('The cover is still loose.')).toBeVisible();
-      await expect(page.getByRole('button', { name: `${prefix}Post update` })).toBeVisible();
+      await expect(page.getByRole('button', { name: copy.postUpdate })).toBeVisible();
       await page.locator('#officer-resolve-note').fill('Reset the cover and tightened bolts');
       await page.locator('cp-officer-action-panels input[type=file]').setInputFiles({
         name: 'repair-2.jpg',
         mimeType: 'image/jpeg',
         buffer: jpeg,
       });
-      await page.getByRole('button', { name: `${prefix}Send for verification` }).click();
-      await expect(page.getByText(`${prefix}The report has been updated.`)).toBeVisible();
+      await page.getByRole('button', { name: copy.sendForVerification }).click();
+      await expect(page.getByText(copy.updated)).toBeVisible();
       await expect(page.locator('.cp-ba__img').first()).toHaveAttribute(
         'src',
         '/api/v1/complaints/31/evidence/3',
@@ -574,9 +609,9 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
         });
       });
       await page.goto('/community');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Nearby feed`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.nearbyFeed);
       await page.goto('/community/map');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Community map`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.communityMap);
       await page.route('**/api/v1/insights', async (route) => {
         await route.fulfill({
           status: 200,
@@ -610,10 +645,10 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
         });
       });
       await page.goto('/insights');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Insights`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.insights);
       await page.goto('/account');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Account`);
-      await page.getByRole('button', { name: `${prefix}Sign out` }).click();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.account);
+      await page.getByRole('button', { name: copy.signOut }).click();
       await expect(page).toHaveURL(/\/sign-in/);
     });
   }

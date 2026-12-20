@@ -201,8 +201,39 @@ async function stubInsights(
   });
 }
 
+const publicCopy = {
+  en: {
+    figures: 'City-wide figures',
+    services: 'Services',
+    howItWorks: 'How it works',
+    anonymity: 'Anonymity',
+    zones: 'Zones',
+    report: 'Report an issue',
+    trackTitle: 'Track a complaint',
+    whereToFind: 'Where to find a reference',
+    trackAction: 'Track',
+    overdue: 'Overdue',
+    privacy: 'Names, contacts and officer notes are private.',
+    notFound: 'No complaint found with this reference number.',
+  },
+  hi: {
+    figures: 'शहर-व्यापी आँकड़े',
+    services: 'नागरिक सेवाएँ',
+    howItWorks: 'यह कैसे काम करता है',
+    anonymity: 'गोपनीय शिकायत सुविधा',
+    zones: 'नगर ज़ोन',
+    report: 'समस्या दर्ज करें',
+    trackTitle: 'शिकायत ट्रैक करें',
+    whereToFind: 'संदर्भ संख्या कहाँ मिलेगी',
+    trackAction: 'खोजें',
+    overdue: 'समयावधि पार',
+    privacy: 'नाम, संपर्क जानकारी और अधिकारियों की आंतरिक टिप्पणियाँ गोपनीय रहती हैं।',
+    notFound: 'इस संदर्भ संख्या से कोई शिकायत नहीं मिली।',
+  },
+};
+
 for (const language of ['en', 'hi'] as const) {
-  const prefix = language === 'hi' ? '[hi] ' : '';
+  const copy = publicCopy[language];
 
   test.describe(`public journeys (${language})`, () => {
     test(`VJ-01 home shows figures, catalogue, zones, how it works and anonymity`, async ({
@@ -210,17 +241,15 @@ for (const language of ['en', 'hi'] as const) {
     }) => {
       await stubPublic(page, language);
       await page.goto('/');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}CivicPulse`);
-      await expect(page.getByText(`${prefix}City-wide figures`)).toBeVisible();
-      await expect(page.getByRole('heading', { name: `${prefix}Services` })).toBeVisible();
-      await expect(page.getByRole('heading', { name: `${prefix}How it works` })).toBeVisible();
-      await expect(page.getByRole('heading', { name: `${prefix}Anonymity` })).toBeVisible();
-      await expect(page.getByRole('heading', { name: `${prefix}Zones` })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('CivicPulse');
+      await expect(page.getByText(copy.figures)).toBeVisible();
+      await expect(page.getByRole('heading', { name: copy.services })).toBeVisible();
+      await expect(page.getByRole('heading', { name: copy.howItWorks })).toBeVisible();
+      await expect(page.getByRole('heading', { name: copy.anonymity })).toBeVisible();
+      await expect(page.getByRole('heading', { name: copy.zones })).toBeVisible();
       await expect(page.locator('#services')).toBeVisible();
       await expect(page.locator('#how-it-works')).toBeVisible();
-      await expect(
-        page.getByRole('link', { name: `${prefix}Report an issue` }).first(),
-      ).toBeVisible();
+      await expect(page.getByRole('link', { name: copy.report }).first()).toBeVisible();
     });
 
     test(`VJ-02 track by reference shows public progress and uniform not-found`, async ({
@@ -249,32 +278,19 @@ for (const language of ['en', 'hi'] as const) {
       });
 
       await page.goto('/track');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-        `${prefix}Track a complaint`,
-      );
-      await expect(page.getByText(`${prefix}Where to find a reference`)).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.trackTitle);
+      await expect(page.getByText(copy.whereToFind)).toBeVisible();
       await page.locator('#cp-track-reference').fill('CP-2026-ABCDEF123456');
-      await page
-        .locator('.cp-track-page')
-        .getByRole('button', { name: `${prefix}Track` })
-        .click();
+      await page.locator('.cp-track-page').getByRole('button', { name: copy.trackAction }).click();
       await expect(page).toHaveURL(/\/track\/CP-2026-ABCDEF123456/);
       await expect(page.getByText('Pothole near market')).toBeVisible();
       await expect(page.getByText('Market road')).toBeVisible();
-      await expect(page.getByText(`${prefix}Overdue`)).toBeVisible();
-      await expect(
-        page.getByText(`${prefix}Names, contacts and officer notes are private.`),
-      ).toBeVisible();
+      await expect(page.getByText(copy.overdue)).toBeVisible();
+      await expect(page.getByText(copy.privacy)).toBeVisible();
       await expect(page.getByRole('link', { name: /full report/i })).toHaveCount(0);
 
       await page.goto('/track/UNKNOWN-REF');
-      await expect(
-        page.getByText(
-          language === 'hi'
-            ? '[hi] No complaint found with this reference number.'
-            : 'No complaint found with this reference number.',
-        ),
-      ).toBeVisible();
+      await expect(page.getByText(copy.notFound)).toBeVisible();
     });
 
     test(`VJ-03 category and report send a visitor to sign-in`, async ({ page }) => {
@@ -283,10 +299,7 @@ for (const language of ['en', 'hi'] as const) {
       await page.locator('a.cp-home__category').first().click();
       await expect(page).toHaveURL(/\/sign-in/);
       await page.goto('/');
-      await page
-        .getByRole('link', { name: `${prefix}Report an issue` })
-        .first()
-        .click();
+      await page.getByRole('link', { name: copy.report }).first().click();
       await expect(page).toHaveURL(/\/sign-in/);
     });
   });
@@ -296,40 +309,56 @@ const roles = [
   {
     role: 'CITIZEN',
     scope: 'OWN' as const,
-    label: 'Your own reports',
+    label: { en: 'Your own reports', hi: 'आपकी अपनी शिकायतें' },
     user: { displayName: 'Citizen', role: 'CITIZEN', landingPath: '/community' },
   },
   {
     role: 'OFFICER',
     scope: 'ASSIGNED' as const,
-    label: 'Your assigned reports',
+    label: { en: 'Your assigned reports', hi: 'आपको सौंपी गई शिकायतें' },
     user: { displayName: 'Officer', role: 'OFFICER', landingPath: '/officer/dashboard' },
   },
   {
     role: 'ADMINISTRATOR',
     scope: 'ALL' as const,
-    label: 'All community reports',
+    label: { en: 'All community reports', hi: 'सभी सामुदायिक शिकायतें' },
     user: { displayName: 'Admin', role: 'ADMINISTRATOR', landingPath: '/admin/dashboard' },
   },
 ];
 
+const insightsCopy = {
+  en: {
+    title: 'Insights',
+    byService: 'Complaints by service',
+    byZone: 'Complaints by zone',
+    workload: 'Department workload',
+  },
+  hi: {
+    title: 'विश्लेषण',
+    byService: 'सेवा श्रेणी के अनुसार शिकायतें',
+    byZone: 'ज़ोन के अनुसार शिकायतें',
+    workload: 'विभागवार कार्यभार',
+  },
+};
+
 for (const language of ['en', 'hi'] as const) {
-  const prefix = language === 'hi' ? '[hi] ' : '';
+  const copy = insightsCopy[language];
   for (const item of roles) {
     test(`SCR-10 insights for ${item.role} (${language})`, async ({ page }) => {
       await stubInsights(page, language, item.user, item.scope);
       await page.goto('/insights');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${prefix}Insights`);
-      await expect(page.getByText(`${prefix}${item.label}`)).toBeVisible();
-      await expect(page.getByText(`${prefix}Complaints by service`)).toBeVisible();
-      await expect(page.getByText(`${prefix}Complaints by zone`)).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.title);
+      await expect(page.getByText(item.label[language])).toBeVisible();
+      await expect(page.getByText(copy.byService)).toBeVisible();
+      await expect(page.getByText(copy.byZone)).toBeVisible();
       if (item.scope === 'ALL') {
-        await expect(page.getByText(`${prefix}Department workload`)).toBeVisible();
+        await expect(page.getByText(copy.workload)).toBeVisible();
       } else {
-        await expect(page.getByText(`${prefix}Department workload`)).toHaveCount(0);
+        await expect(page.getByText(copy.workload)).toHaveCount(0);
       }
       if (item.scope === 'OWN') {
-        await expect(page.getByText('-', { exact: true })).toBeVisible();
+        // OD-7: an absent average shows an em dash, never a hyphen.
+        await expect(page.locator('.cp-kpi__value', { hasText: /^—$/ })).toBeVisible();
       }
     });
   }

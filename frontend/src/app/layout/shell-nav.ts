@@ -109,6 +109,14 @@ export function navItemsFor(role: ShellRole | null | undefined): ShellNavItem[] 
   }
 }
 
+/**
+ * A sign-in-required item only points at /sign-in on the way to a page the visitor cannot
+ * open yet, so /sign-in is never its own route (DESIGN §12.3).
+ */
+export function isNavEntryCurrent(item: ShellNavItem, url: string): boolean {
+  return !item.requiresSignIn && isNavItemCurrent(item.path, url);
+}
+
 /** Exact route match; /community ≠ /community/map (DESIGN §12.3). */
 export function isNavItemCurrent(itemPath: string | null, url: string): boolean {
   if (!itemPath || itemPath.includes('#')) {

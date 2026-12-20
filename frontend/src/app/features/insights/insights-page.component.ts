@@ -6,6 +6,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
@@ -161,6 +162,8 @@ export class InsightsPageComponent implements OnInit {
   private readonly api = inject(ApiClient);
   private readonly transloco = inject(TranslocoService);
   private readonly preferences = inject(PreferenceService);
+  /** Emits once the active language's file is loaded, so translate() below is never stale. */
+  private readonly activeTranslation = toSignal(this.transloco.selectTranslation());
 
   readonly statusTiles = STATUS_TILES;
   readonly loading = signal(true);
@@ -185,6 +188,7 @@ export class InsightsPageComponent implements OnInit {
   });
 
   readonly serviceItems = computed((): CpBarListItem[] => {
+    this.activeTranslation();
     const data = this.insights();
     if (!data) {
       return [];
@@ -211,6 +215,7 @@ export class InsightsPageComponent implements OnInit {
   });
 
   readonly workloadItems = computed((): CpWorkloadItem[] => {
+    this.activeTranslation();
     const data = this.insights();
     if (!data?.departmentWorkload) {
       return [];

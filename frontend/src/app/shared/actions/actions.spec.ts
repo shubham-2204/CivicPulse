@@ -99,6 +99,24 @@ describe('actions and icons (IMP-090)', () => {
     expect(link.textContent).toContain('Skip to content');
   });
 
+  it('focuses main content in place instead of following the href', () => {
+    const main = document.createElement('main');
+    main.id = 'main-content';
+    main.tabIndex = -1;
+    document.body.appendChild(main);
+    try {
+      const fixture = TestBed.createComponent(CpSkipLinkComponent);
+      fixture.detectChanges();
+      const link = (fixture.nativeElement as HTMLElement).querySelector('a')!;
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+      link.dispatchEvent(click);
+      expect(click.defaultPrevented).toBe(true);
+      expect(document.activeElement).toBe(main);
+    } finally {
+      main.remove();
+    }
+  });
+
   it('renders every registered icon without throwing', () => {
     for (const name of CP_ICON_NAMES) {
       const fixture = TestBed.createComponent(CpIconComponent);

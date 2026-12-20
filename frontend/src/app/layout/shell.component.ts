@@ -22,7 +22,7 @@ import { CpButtonComponent } from '../shared/actions/cp-button.component';
 import { CpIconButtonComponent } from '../shared/actions/cp-icon-button.component';
 import { CpMessageBannerComponent } from '../shared/feedback/cp-message-banner.component';
 import { CpIconComponent } from '../shared/icons/cp-icon.component';
-import { isNavItemCurrent, navItemsFor, type ShellRole } from './shell-nav';
+import { isNavEntryCurrent, navItemsFor, type ShellNavItem, type ShellRole } from './shell-nav';
 import { ShellNoticesService } from './shell-notices.service';
 
 @Component({
@@ -117,8 +117,8 @@ export class ShellComponent {
       });
   }
 
-  isCurrent(path: string | null): boolean {
-    return isNavItemCurrent(path, this.url());
+  isCurrent(item: ShellNavItem): boolean {
+    return isNavEntryCurrent(item, this.url());
   }
 
   /** Split AF-06 in-page hashes so Angular can scroll to the Home sections. */
