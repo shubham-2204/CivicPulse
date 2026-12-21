@@ -1,0 +1,138 @@
+{
+  "scope": "ALL",
+  "statusCounts": {
+    "REPORTED": 2,
+    "ASSIGNED": 0,
+    "IN_PROGRESS": 1,
+    "RESOLVED": 0,
+    "CLOSED": 1,
+    "REJECTED": 0
+  },
+  "overdueCount": 1,
+  "zonesWithComplaints": 1,
+  "averageHoursToClosure": 10,
+  "byCategory": [
+    {
+      "category": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads"
+      },
+      "count": 2
+    },
+    {
+      "category": {
+        "id": 16,
+        "code": "DAMAGED_FOOTPATHS",
+        "name": "Damaged footpaths"
+      },
+      "count": 1
+    },
+    {
+      "category": {
+        "id": 3,
+        "code": "GARBAGE",
+        "name": "Garbage"
+      },
+      "count": 1
+    }
+  ],
+  "byZone": [
+    {
+      "zoneCode": "CIVIL_LINES",
+      "count": 4
+    }
+  ],
+  "departmentWorkload": [
+    {
+      "department": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads and Infrastructure"
+      },
+      "open": 2,
+      "overdue": 1,
+      "closed": 1
+    },
+    {
+      "department": {
+        "id": 3,
+        "code": "SANITATION",
+        "name": "Sanitation"
+      },
+      "open": 1,
+      "overdue": 0,
+      "closed": 0
+    },
+    {
+      "department": {
+        "id": 6,
+        "code": "ANIMAL_CONTROL",
+        "name": "Animal Control"
+      },
+      "open": 0,
+      "overdue": 0,
+      "closed": 0
+    },
+    {
+      "department": {
+        "id": 7,
+        "code": "ENFORCEMENT_VIGILANCE",
+        "name": "Enforcement and Vigilance"
+      },
+      "open": 0,
+      "overdue": 0,
+      "closed": 0
+    },
+    {
+      "department": {
+        "id": 8,
+        "code": "HORTICULTURE",
+        "name": "Horticulture"
+      },
+      "open": 0,
+      "overdue": 0,
+      "closed": 0
+    },
+    {
+      "department": {
+        "id": 9,
+        "code": "PUBLIC_HEALTH",
+        "name": "Public Health"
+      },
+      "open": 0,
+      "overdue": 0,
+      "closed": 0
+    },
+    {
+      "department": {
+        "id": 5,
+        "code": "SEWERAGE_DRAINAGE",
+        "name": "Sewerage and Drainage"
+      },
+      "open": 0,
+      "overdue": 0,
+      "closed": 0
+    },
+    {
+      "department": {
+        "id": 2,
+        "code": "STREET_LIGHTING",
+        "name": "Street Lighting"
+      },
+      "open": 0,
+      "overdue": 0,
+      "closed": 0
+    },
+    {
+      "department": {
+        "id": 4,
+        "code": "WATER_SERVICES",
+        "name": "Water Services"
+      },
+      "open": 0,
+      "overdue": 0,
+      "closed": 0
+    }
+  ]
+}
