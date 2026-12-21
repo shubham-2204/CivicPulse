@@ -3,8 +3,8 @@ import type { CategoryRef } from './complaints';
 export type CommunityAreaSource = 'REQUEST' | 'HOME' | 'CITY';
 
 export interface CommunityAreaView {
-  latitude: number | null;
-  longitude: number | null;
+  lat: number | null;
+  lon: number | null;
   radiusKm: number;
   source: CommunityAreaSource;
 }

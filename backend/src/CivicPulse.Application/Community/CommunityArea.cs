@@ -1,12 +1,14 @@
 using System.Globalization;
+using System.Text.Json.Serialization;
 using CivicPulse.Domain;
 
 namespace CivicPulse.Application.Community;
 
 /// <summary>Resolved community area for API-34 and API-35 (BR-COM-05, EC-54).</summary>
+/// <remarks>Serialized as <c>area:{ lat, lon, radiusKm, source }</c> (TRD 9.10).</remarks>
 public sealed record CommunityArea(
-    double? Latitude,
-    double? Longitude,
+    [property: JsonPropertyName("lat")] double? Latitude,
+    [property: JsonPropertyName("lon")] double? Longitude,
     int RadiusKm,
     string Source)
 {
@@ -14,6 +16,7 @@ public sealed record CommunityArea(
     public const string Home = "HOME";
     public const string City = "CITY";
 
+    [JsonIgnore]
     public bool HasCentre => Latitude is not null && Longitude is not null;
 }
 

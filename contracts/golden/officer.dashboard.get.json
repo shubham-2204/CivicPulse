@@ -1,0 +1,86 @@
+{
+  "tiles": {
+    "newAssignments": 0,
+    "inProgress": 1,
+    "awaitingCitizenCheck": 0,
+    "overdue": 1,
+    "verifiedClosed": 1,
+    "averageHoursToClosure": 10
+  },
+  "needsAttention": [
+    {
+      "id": 1,
+      "reference": "CP-REF-1",
+      "title": "Broken footpath on the main road",
+      "address": "Near the main gate entrance",
+      "status": "IN_PROGRESS",
+      "overdue": true,
+      "dueAt": "2026-01-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "category": {
+        "id": 16,
+        "code": "DAMAGED_FOOTPATHS",
+        "name": "Damaged footpaths"
+      },
+      "department": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads and Infrastructure"
+      },
+      "zoneCode": "CIVIL_LINES",
+      "anonymous": false,
+      "assignedOfficerName": "Golden Officer"
+    }
+  ],
+  "latest": [
+    {
+      "id": 2,
+      "reference": "CP-REF-2",
+      "title": "Road cave-in beside the school",
+      "address": "Near the main gate entrance",
+      "status": "CLOSED",
+      "overdue": false,
+      "dueAt": "2026-01-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "category": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads"
+      },
+      "department": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads and Infrastructure"
+      },
+      "zoneCode": "CIVIL_LINES",
+      "anonymous": false,
+      "assignedOfficerName": "Golden Officer"
+    },
+    {
+      "id": 1,
+      "reference": "CP-REF-1",
+      "title": "Broken footpath on the main road",
+      "address": "Near the main gate entrance",
+      "status": "IN_PROGRESS",
+      "overdue": true,
+      "dueAt": "2026-01-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "category": {
+        "id": 16,
+        "code": "DAMAGED_FOOTPATHS",
+        "name": "Damaged footpaths"
+      },
+      "department": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads and Infrastructure"
+      },
+      "zoneCode": "CIVIL_LINES",
+      "anonymous": false,
+      "assignedOfficerName": "Golden Officer"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": 1,
+  "reference": "CP-REF-1",
+  "title": "Road cave-in beside the school",
+  "address": "Near the main gate entrance",
+  "status": "CLOSED",
+  "overdue": false,
+  "dueAt": "2026-01-01T00:00:00Z",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "category": {
+    "id": 1,
+    "code": "ROADS",
+    "name": "Roads"
+  },
+  "department": {
+    "id": 1,
+    "code": "ROADS",
+    "name": "Roads and Infrastructure"
+  },
+  "zoneCode": "CIVIL_LINES",
+  "anonymous": false,
+  "assignedOfficerName": "Golden Officer",
+  "description": "Reported for the golden contract scenario",
+  "latitude": 26.914,
+  "longitude": 75.789,
+  "reportedBy": "REGISTERED",
+  "resolvedAt": "2026-01-01T00:00:00Z",
+  "closedAt": "2026-01-01T00:00:00Z",
+  "evidence": [
+    {
+      "id": 1,
+      "purpose": "ORIGINAL",
+      "contentType": "image/jpeg",
+      "width": 64,
+      "height": 64,
+      "createdAt": "2026-01-01T00:00:00Z",
+      "url": "/api/v1/complaints/1/evidence/1"
+    },
+    {
+      "id": 2,
+      "purpose": "REPAIR",
+      "contentType": "image/jpeg",
+      "width": 64,
+      "height": 64,
+      "createdAt": "2026-01-01T00:00:00Z",
+      "url": "/api/v1/complaints/1/evidence/2"
+    }
+  ],
+  "timeline": [
+    {
+      "id": 1,
+      "eventCode": "REPORTED",
+      "toStatus": "REPORTED",
+      "note": "Report submitted for review.",
+      "noteKind": "SYSTEM",
+      "subjectName": null,
+      "actorName": "Golden Citizen",
+      "actorIsAnonymous": false,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": 2,
+      "eventCode": "ASSIGNED",
+      "toStatus": "ASSIGNED",
+      "note": "Please handle this report",
+      "noteKind": "USER",
+      "subjectName": "Golden Officer",
+      "actorName": "Golden Admin",
+      "actorIsAnonymous": false,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": 3,
+      "eventCode": "WORK_STARTED",
+      "toStatus": "IN_PROGRESS",
+      "note": "Crew is on site now",
+      "noteKind": "USER",
+      "subjectName": null,
+      "actorName": "Golden Officer",
+      "actorIsAnonymous": false,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": 4,
+      "eventCode": "REPAIR_SUBMITTED",
+      "toStatus": "RESOLVED",
+      "note": "Crew is on site now",
+      "noteKind": "USER",
+      "subjectName": null,
+      "actorName": "Golden Officer",
+      "actorIsAnonymous": false,
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": 5,
+      "eventCode": "CITIZEN_CONFIRMED",
+      "toStatus": "CLOSED",
+      "note": "Citizen verified the repair and closed the report.",
+      "noteKind": "SYSTEM",
+      "subjectName": null,
+      "actorName": "Golden Citizen",
+      "actorIsAnonymous": false,
+      "createdAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "actions": []
+}

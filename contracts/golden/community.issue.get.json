@@ -1,0 +1,32 @@
+{
+  "complaintId": 1,
+  "reference": "CP-REF-1",
+  "title": "Garbage pile behind the park",
+  "category": {
+    "id": 3,
+    "code": "GARBAGE",
+    "name": "Garbage"
+  },
+  "address": "Near the main gate entrance",
+  "zoneCode": "CIVIL_LINES",
+  "status": "REPORTED",
+  "progressPercent": 0,
+  "reporterCount": 1,
+  "supporterCount": 0,
+  "priority": "LOW",
+  "distanceMeters": null,
+  "latitude": 26.915,
+  "longitude": 75.79,
+  "mine": false,
+  "supportedByMe": false,
+  "createdAt": "2026-01-01T00:00:00Z",
+  "publicTimeline": [
+    {
+      "eventCode": "REPORTED",
+      "status": "REPORTED",
+      "at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "canOpenFullReport": false,
+  "canSupport": true
+}
