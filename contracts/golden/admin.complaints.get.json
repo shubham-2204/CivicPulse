@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "reference": "CP-REF-1",
+      "title": "Garbage pile behind the park",
+      "address": "Near the main gate entrance",
+      "status": "REPORTED",
+      "overdue": false,
+      "dueAt": "2026-01-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "category": {
+        "id": 3,
+        "code": "GARBAGE",
+        "name": "Garbage"
+      },
+      "department": {
+        "id": 3,
+        "code": "SANITATION",
+        "name": "Sanitation"
+      },
+      "zoneCode": "CIVIL_LINES",
+      "anonymous": true,
+      "assignedOfficerName": null
+    },
+    {
+      "id": 2,
+      "reference": "CP-REF-2",
+      "title": "Pothole near the market gate",
+      "address": "Near the main gate entrance",
+      "status": "REPORTED",
+      "overdue": false,
+      "dueAt": "2026-01-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "category": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads"
+      },
+      "department": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads and Infrastructure"
+      },
+      "zoneCode": "CIVIL_LINES",
+      "anonymous": false,
+      "assignedOfficerName": null
+    },
+    {
+      "id": 3,
+      "reference": "CP-REF-3",
+      "title": "Road cave-in beside the school",
+      "address": "Near the main gate entrance",
+      "status": "CLOSED",
+      "overdue": false,
+      "dueAt": "2026-01-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "category": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads"
+      },
+      "department": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads and Infrastructure"
+      },
+      "zoneCode": "CIVIL_LINES",
+      "anonymous": false,
+      "assignedOfficerName": "Golden Officer"
+    },
+    {
+      "id": 4,
+      "reference": "CP-REF-4",
+      "title": "Broken footpath on the main road",
+      "address": "Near the main gate entrance",
+      "status": "IN_PROGRESS",
+      "overdue": true,
+      "dueAt": "2026-01-01T00:00:00Z",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "category": {
+        "id": 16,
+        "code": "DAMAGED_FOOTPATHS",
+        "name": "Damaged footpaths"
+      },
+      "department": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads and Infrastructure"
+      },
+      "zoneCode": "CIVIL_LINES",
+      "anonymous": false,
+      "assignedOfficerName": "Golden Officer"
+    }
+  ],
+  "page": 0,
+  "pageSize": 10,
+  "totalItems": 4,
+  "totalPages": 1
+}

@@ -1,0 +1,10 @@
+{
+  "total": 4,
+  "awaitingReview": 2,
+  "beingWorkedOn": 1,
+  "resolved": 1,
+  "resolvedPercent": 25,
+  "averageHoursToClosure": 10,
+  "categoryCount": 16,
+  "zoneCount": 12
+}

@@ -418,11 +418,11 @@ export class CommunityPageComponent implements OnInit {
         : await firstValueFrom(this.api.getNearbyFeed(query));
       this.items.set(result.items);
       this.radiusKm.set(result.area.radiusKm);
-      this.areaHasCentre.set(result.area.latitude != null && result.area.longitude != null);
+      this.areaHasCentre.set(result.area.lat != null && result.area.lon != null);
       this.areaSet.set(result.area.source !== 'CITY');
       this.areaLabel.set(this.labelFor(result));
-      if (result.area.latitude != null && result.area.longitude != null) {
-        this.mapCentre.set({ lat: result.area.latitude, lon: result.area.longitude });
+      if (result.area.lat != null && result.area.lon != null) {
+        this.mapCentre.set({ lat: result.area.lat, lon: result.area.lon });
       } else {
         this.mapCentre.set(this.session.city()?.centre ?? null);
       }

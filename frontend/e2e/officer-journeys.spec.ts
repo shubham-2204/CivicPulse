@@ -593,7 +593,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
           status: 200,
           contentType: 'application/json',
           body: JSON.stringify({
-            area: { latitude: null, longitude: null, radiusKm: 5, source: 'CITY' },
+            area: { lat: null, lon: null, radiusKm: 5, source: 'CITY' },
             items: [],
           }),
         });
@@ -603,7 +603,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
           status: 200,
           contentType: 'application/json',
           body: JSON.stringify({
-            area: { latitude: null, longitude: null, radiusKm: 5, source: 'CITY' },
+            area: { lat: null, lon: null, radiusKm: 5, source: 'CITY' },
             items: [],
           }),
         });

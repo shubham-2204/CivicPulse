@@ -1,0 +1,98 @@
+{
+  "area": {
+    "lat": 26.9124,
+    "lon": 75.7873,
+    "radiusKm": 10,
+    "source": "REQUEST"
+  },
+  "items": [
+    {
+      "complaintId": 1,
+      "reference": "CP-REF-1",
+      "title": "Garbage pile behind the park",
+      "category": {
+        "id": 3,
+        "code": "GARBAGE",
+        "name": "Garbage"
+      },
+      "address": "Near the main gate entrance",
+      "zoneCode": "CIVIL_LINES",
+      "status": "REPORTED",
+      "progressPercent": 0,
+      "reporterCount": 1,
+      "supporterCount": 0,
+      "priority": "LOW",
+      "distanceMeters": 394,
+      "latitude": 26.915,
+      "longitude": 75.79,
+      "mine": false,
+      "supportedByMe": false
+    },
+    {
+      "complaintId": 2,
+      "reference": "CP-REF-2",
+      "title": "Broken footpath on the main road",
+      "category": {
+        "id": 16,
+        "code": "DAMAGED_FOOTPATHS",
+        "name": "Damaged footpaths"
+      },
+      "address": "Near the main gate entrance",
+      "zoneCode": "CIVIL_LINES",
+      "status": "IN_PROGRESS",
+      "progressPercent": 50,
+      "reporterCount": 1,
+      "supporterCount": 0,
+      "priority": "LOW",
+      "distanceMeters": 96,
+      "latitude": 26.913,
+      "longitude": 75.788,
+      "mine": true,
+      "supportedByMe": false
+    },
+    {
+      "complaintId": 3,
+      "reference": "CP-REF-3",
+      "title": "Pothole near the market gate",
+      "category": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads"
+      },
+      "address": "Near the main gate entrance",
+      "zoneCode": "CIVIL_LINES",
+      "status": "REPORTED",
+      "progressPercent": 0,
+      "reporterCount": 1,
+      "supporterCount": 0,
+      "priority": "LOW",
+      "distanceMeters": 0,
+      "latitude": 26.9124,
+      "longitude": 75.7873,
+      "mine": true,
+      "supportedByMe": false
+    },
+    {
+      "complaintId": 4,
+      "reference": "CP-REF-4",
+      "title": "Road cave-in beside the school",
+      "category": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads"
+      },
+      "address": "Near the main gate entrance",
+      "zoneCode": "CIVIL_LINES",
+      "status": "CLOSED",
+      "progressPercent": 100,
+      "reporterCount": 1,
+      "supporterCount": 0,
+      "priority": "LOW",
+      "distanceMeters": 245,
+      "latitude": 26.914,
+      "longitude": 75.789,
+      "mine": true,
+      "supportedByMe": false
+    }
+  ]
+}
