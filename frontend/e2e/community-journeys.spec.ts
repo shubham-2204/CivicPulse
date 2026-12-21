@@ -141,8 +141,8 @@ async function stubCommunity(page: Page, role: 'CITIZEN' | 'OFFICER' = 'CITIZEN'
       contentType: 'application/json',
       body: JSON.stringify({
         area: {
-          latitude: Number(url.searchParams.get('lat') ?? 26.9124),
-          longitude: Number(url.searchParams.get('lon') ?? 75.7873),
+          lat: Number(url.searchParams.get('lat') ?? 26.9124),
+          lon: Number(url.searchParams.get('lon') ?? 75.7873),
           radiusKm: Number(radius),
           source: url.searchParams.get('lat') ? 'REQUEST' : 'HOME',
         },
@@ -155,7 +155,7 @@ async function stubCommunity(page: Page, role: 'CITIZEN' | 'OFFICER' = 'CITIZEN'
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
-        area: { latitude: 26.9124, longitude: 75.7873, radiusKm: 5, source: 'HOME' },
+        area: { lat: 26.9124, lon: 75.7873, radiusKm: 5, source: 'HOME' },
         items: [card, ownCard],
       }),
     });

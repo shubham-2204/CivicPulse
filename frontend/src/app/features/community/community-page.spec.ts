@@ -238,7 +238,7 @@ describe('CommunityPageComponent (IMP-157)', () => {
     });
     const feed = http.expectOne((req) => req.url.includes('/api/v1/community/feed'));
     feed.flush({
-      area: { latitude: 26.9, longitude: 75.8, radiusKm: 5, source: 'HOME' },
+      area: { lat: 26.9, lon: 75.8, radiusKm: 5, source: 'HOME' },
       items: [card],
     });
     await fixture.whenStable();
