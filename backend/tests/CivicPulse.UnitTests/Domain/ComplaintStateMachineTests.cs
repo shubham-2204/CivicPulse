@@ -85,7 +85,7 @@ public sealed class ComplaintStateMachineTests
     {
         var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.InProgress);
         var before = complaint.UpdatedAt;
-        var transition = complaint.PostProgress(DateTime.UnixEpoch.AddDays(1));
+        var transition = complaint.PostProgress();
         Assert.False(transition.TouchUpdatedAt);
         Assert.Equal(before, complaint.UpdatedAt);
         Assert.Equal(ComplaintStatus.InProgress, complaint.Status);

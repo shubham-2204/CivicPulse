@@ -55,7 +55,7 @@ public sealed class PostProgressComplaint
                 }
 
                 var now = _timeProvider.GetUtcNow().UtcDateTime;
-                var transition = complaint.PostProgress(now);
+                var transition = complaint.PostProgress();
                 _db.ComplaintEvents.Add(
                     ComplaintEventWriter.Create(
                         complaint.Id,
