@@ -1,4 +1,4 @@
-// Builds backend/src/CivicPulse.Api/Config/jaipur-places.json and docs/gazetteer/JAIPUR_GAZETTEER_SOURCES.md
+// Builds backend/src/CivicPulse.Api/Config/jaipur-places.json and docs/gazetteer/jaipur-gazetteer-sources.md
 // from curation.json and the cached source snapshots in sources/. Runs offline and is deterministic:
 // the same inputs always produce byte-identical outputs. Fails (exit code 1) on any data problem.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const outputPath = join(root, 'backend', 'src', 'CivicPulse.Api', 'Config', 'jaipur-places.json');
-const reportPath = join(root, 'docs', 'gazetteer', 'JAIPUR_GAZETTEER_SOURCES.md');
+const reportPath = join(root, 'docs', 'gazetteer', 'jaipur-gazetteer-sources.md');
 
 const BUILT_ON = '2026-12-19';
 const CROSS_CHECK_METRES = 1500;
