@@ -4,8 +4,9 @@ using System.Net;
 using System.Text.Json;
 using CivicPulse.Application.Locations;
 using CivicPulse.Domain;
-using Microsoft.Extensions.Configuration;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace CivicPulse.Infrastructure.Geocoding;
@@ -21,7 +22,7 @@ public sealed partial class PhotonGeocoder : IGeocoder
     public static readonly TimeSpan MinInterval = TimeSpan.FromSeconds(1);
 
     private readonly IHttpClientFactory _httpClientFactory;
-    private readonly IConfiguration _configuration;
+    private readonly GeocoderOptions _geocoder;
     private readonly ILogger<PhotonGeocoder> _logger;
     private readonly TimeProvider _timeProvider;
     private readonly object _gate = new();
@@ -30,12 +31,13 @@ public sealed partial class PhotonGeocoder : IGeocoder
 
     public PhotonGeocoder(
         IHttpClientFactory httpClientFactory,
-        IConfiguration configuration,
+        IOptions<GeocoderOptions> geocoder,
         ILogger<PhotonGeocoder> logger,
         TimeProvider timeProvider)
     {
         _httpClientFactory = httpClientFactory;
-        _configuration = configuration;
+        ArgumentNullException.ThrowIfNull(geocoder);
+        _geocoder = geocoder.Value;
         _logger = logger;
         _timeProvider = timeProvider;
     }
@@ -167,7 +169,7 @@ public sealed partial class PhotonGeocoder : IGeocoder
 
     private string RequireBaseUrl()
     {
-        var baseUrl = _configuration["Geocoder:BaseUrl"];
+        var baseUrl = _geocoder.BaseUrl;
         if (string.IsNullOrWhiteSpace(baseUrl))
         {
             throw new InvalidOperationException("Geocoder:BaseUrl is missing.");

@@ -1,8 +1,9 @@
 using System.Net;
 using System.Text;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Geocoding;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;
 
 namespace CivicPulse.UnitTests.Locations;
@@ -109,16 +110,15 @@ public sealed class PhotonGeocoderTests
     private static PhotonGeocoder Create(StubHandler handler, out FakeTimeProvider time)
     {
         time = new FakeTimeProvider(DateTimeOffset.UnixEpoch);
-        var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?>
+        var geocoder = Options.Create(
+            new GeocoderOptions
             {
-                ["Geocoder:BaseUrl"] = "https://photon.test",
-                ["Geocoder:UserAgent"] = "CivicPulse-Test",
-            })
-            .Build();
+                BaseUrl = "https://photon.test",
+                UserAgent = "CivicPulse-Test",
+            });
 
         var factory = new StubFactory(handler);
-        return new PhotonGeocoder(factory, configuration, NullLogger<PhotonGeocoder>.Instance, time);
+        return new PhotonGeocoder(factory, geocoder, NullLogger<PhotonGeocoder>.Instance, time);
     }
 
     private static HttpResponseMessage JsonResponse(string json) =>

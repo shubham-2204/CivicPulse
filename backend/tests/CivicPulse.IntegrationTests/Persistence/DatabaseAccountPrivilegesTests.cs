@@ -1,4 +1,5 @@
 using CivicPulse.Application.Security;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
 using CivicPulse.Infrastructure.Seeding;
@@ -218,14 +219,12 @@ public sealed class DatabaseAccountPrivilegesTests
         var ct = TestContext.Current.CancellationToken;
         await _fixture.ResetAsync(ct);
 
-        var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["Admin:Email"] = "bootstrap-dbo06@example.com",
-                ["Admin:Password"] = "BootstrapPass#2026",
-                ["Admin:DisplayName"] = "Bootstrap Admin",
-            })
-            .Build();
+        var adminOptions = new AdminOptions
+        {
+            Email = "bootstrap-dbo06@example.com",
+            Password = "BootstrapPass#2026",
+            DisplayName = "Bootstrap Admin",
+        };
 
         await using var provider = new ServiceCollection()
             .AddLogging()
@@ -233,9 +232,9 @@ public sealed class DatabaseAccountPrivilegesTests
             .AddCivicPulsePersistence(_fixture.ConnectionString)
             .BuildServiceProvider();
 
-        await BootstrapAdministrator.RunAsync(provider, configuration, _fixture.TimeProvider, ct);
+        await BootstrapAdministrator.RunAsync(provider, adminOptions, _fixture.TimeProvider, ct);
         // Second invocation is an idempotent no-op under the same DML-only runtime account.
-        await BootstrapAdministrator.RunAsync(provider, configuration, _fixture.TimeProvider, ct);
+        await BootstrapAdministrator.RunAsync(provider, adminOptions, _fixture.TimeProvider, ct);
 
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();

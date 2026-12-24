@@ -1,7 +1,9 @@
 using CivicPulse.Api.Spa;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
 using CivicPulse.Infrastructure.Seeding;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.FileProviders;
 
 namespace CivicPulse.Api.Startup;
@@ -43,12 +45,13 @@ public static class StartupSequence
         await StartupMigration.ApplyAsync(app.Services, environment.EnvironmentName, cancellationToken);
 
         var timeProvider = app.Services.GetRequiredService<TimeProvider>();
-        await BootstrapAdministrator.RunAsync(app.Services, configuration, timeProvider, cancellationToken);
+        await BootstrapAdministrator.RunAsync(
+            app.Services,
+            app.Services.GetRequiredService<IOptions<AdminOptions>>().Value,
+            timeProvider,
+            cancellationToken);
 
-        var demoEnabled = string.Equals(
-            configuration["Demo:Enabled"],
-            "true",
-            StringComparison.OrdinalIgnoreCase);
+        var demoEnabled = app.Services.GetRequiredService<IOptions<DemoOptions>>().Value.Enabled;
         if (demoEnabled)
         {
             await DemoDataSeeder.RunAsync(app.Services, cancellationToken);
@@ -59,7 +62,7 @@ public static class StartupSequence
             environment.EnvironmentName,
             demoEnabled,
             template is not null,
-            TryHost(configuration["Geocoder:BaseUrl"]),
+            TryHost(app.Services.GetRequiredService<IOptions<GeocoderOptions>>().Value.BaseUrl),
             null);
 
         IFileProvider? wwwroot = null;

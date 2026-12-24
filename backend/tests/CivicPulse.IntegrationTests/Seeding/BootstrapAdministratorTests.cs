@@ -1,13 +1,14 @@
 using CivicPulse.Application.Security;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
 using CivicPulse.Infrastructure.Seeding;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
@@ -30,19 +31,17 @@ public sealed class BootstrapAdministratorTests
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
 
-        var config = new ConfigurationBuilder().AddInMemoryCollection(
-            new Dictionary<string, string?>
-            {
-                ["Admin:Email"] = "bootstrap-admin@example.com",
-                ["Admin:Password"] = "BootstrapPass12",
-                ["Admin:DisplayName"] = "City Admin",
-                ["Security:FingerprintKey"] = Convert.ToBase64String(new byte[32]),
-            }).Build();
+        var admin = new AdminOptions
+        {
+            Email = "bootstrap-admin@example.com",
+            Password = "BootstrapPass12",
+            DisplayName = "City Admin",
+        };
 
         await using var provider = CreateProvider();
         var time = new FakeTimeProvider(DateTimeOffset.UtcNow);
 
-        await BootstrapAdministrator.RunAsync(provider, config, time, TestContext.Current.CancellationToken);
+        await BootstrapAdministrator.RunAsync(provider, admin, time, TestContext.Current.CancellationToken);
 
         string firstHash;
         await using (var scope = provider.CreateAsyncScope())
@@ -57,16 +56,14 @@ public sealed class BootstrapAdministratorTests
             firstHash = user.PasswordHash;
         }
 
-        var configChanged = new ConfigurationBuilder().AddInMemoryCollection(
-            new Dictionary<string, string?>
-            {
-                ["Admin:Email"] = "bootstrap-admin@example.com",
-                ["Admin:Password"] = "DifferentPass99",
-                ["Admin:DisplayName"] = "Other Name",
-                ["Security:FingerprintKey"] = Convert.ToBase64String(new byte[32]),
-            }).Build();
+        var adminChanged = new AdminOptions
+        {
+            Email = "bootstrap-admin@example.com",
+            Password = "DifferentPass99",
+            DisplayName = "Other Name",
+        };
 
-        await BootstrapAdministrator.RunAsync(provider, configChanged, time, TestContext.Current.CancellationToken);
+        await BootstrapAdministrator.RunAsync(provider, adminChanged, time, TestContext.Current.CancellationToken);
 
         await using (var scope = provider.CreateAsyncScope())
         {
@@ -98,17 +95,16 @@ public sealed class BootstrapAdministratorTests
             await db.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
-        var config = new ConfigurationBuilder().AddInMemoryCollection(
-            new Dictionary<string, string?>
-            {
-                ["Admin:Email"] = "citizen-taken@example.com",
-                ["Admin:Password"] = "BootstrapPass12",
-            }).Build();
+        var admin = new AdminOptions
+        {
+            Email = "citizen-taken@example.com",
+            Password = "BootstrapPass12",
+        };
 
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() =>
             BootstrapAdministrator.RunAsync(
                 provider,
-                config,
+                admin,
                 _fixture.TimeProvider,
                 TestContext.Current.CancellationToken));
         Assert.Contains("non-administrator", exception.Message, StringComparison.OrdinalIgnoreCase);
@@ -121,16 +117,9 @@ public sealed class BootstrapAdministratorTests
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var provider = CreateProvider();
-        var config = new ConfigurationBuilder().AddInMemoryCollection(
-            new Dictionary<string, string?>
-            {
-                ["Admin:Email"] = "",
-                ["Admin:Password"] = "",
-            }).Build();
-
         await BootstrapAdministrator.RunAsync(
             provider,
-            config,
+            new AdminOptions(),
             _fixture.TimeProvider,
             TestContext.Current.CancellationToken);
 
@@ -145,11 +134,10 @@ public sealed class BootstrapAdministratorTests
             .AddSingleton<ILoggerFactory>(_ => NullLoggerFactory.Instance)
             .AddCivicPulsePersistence(_fixture.ConnectionString)
             .AddCivicPulseSecurity()
-            .AddSingleton<IConfiguration>(new ConfigurationBuilder().AddInMemoryCollection(
-                new Dictionary<string, string?>
-                {
-                    ["Security:FingerprintKey"] = Convert.ToBase64String(new byte[32]),
-                    ["Security:SessionSigningKey"] = Convert.ToBase64String(Enumerable.Repeat((byte)9, 32).ToArray()),
-                }).Build())
+            .AddSingleton<IOptions<SecurityOptions>>(Options.Create(new SecurityOptions
+            {
+                FingerprintKey = Convert.ToBase64String(new byte[32]),
+                SessionSigningKey = Convert.ToBase64String(Enumerable.Repeat((byte)9, 32).ToArray()),
+            }))
             .BuildServiceProvider();
 }

@@ -1,9 +1,11 @@
 using CivicPulse.Application.Insights;
 using CivicPulse.Application.Persistence;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
@@ -27,8 +29,7 @@ public static class PersistenceServiceCollectionExtensions
             var resolved = connectionString;
             if (string.IsNullOrWhiteSpace(resolved))
             {
-                resolved = provider.GetRequiredService<IConfiguration>().GetConnectionString("Default")
-                    ?? string.Empty;
+                resolved = ReadDefaultConnectionString(provider);
             }
 
             var normalized = string.IsNullOrWhiteSpace(resolved)
@@ -48,5 +49,24 @@ public static class PersistenceServiceCollectionExtensions
         services.AddScoped<IClosedComplaintAggregates, EfClosedComplaintAggregates>();
 
         return services;
+    }
+
+    internal static string ReadDefaultConnectionString(IServiceProvider provider) =>
+        ReadConnectionStrings(provider).Default;
+
+    internal static string? ReadMigrationConnectionString(IServiceProvider provider) =>
+        ReadConnectionStrings(provider).Migration;
+
+    private static ConnectionStringsOptions ReadConnectionStrings(IServiceProvider provider)
+    {
+        var configuration = provider.GetService<IConfiguration>();
+        if (configuration is not null)
+        {
+            var bound = new ConnectionStringsOptions();
+            configuration.GetSection(ConnectionStringsOptions.SectionName).Bind(bound);
+            return bound;
+        }
+
+        return provider.GetRequiredService<IOptions<ConnectionStringsOptions>>().Value;
     }
 }

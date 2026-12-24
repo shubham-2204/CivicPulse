@@ -1,6 +1,7 @@
 using System.Globalization;
 using CivicPulse.Application.Security;
-using Microsoft.Extensions.Configuration;
+using CivicPulse.Infrastructure.Configuration;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
@@ -16,8 +17,8 @@ public sealed class JwtSessionTokenService : ISessionTokenService
     private readonly TimeProvider _timeProvider;
     private readonly TokenValidationParameters _validationParameters;
 
-    public JwtSessionTokenService(IConfiguration configuration, TimeProvider timeProvider)
-        : this(DecodeSigningKey(configuration), timeProvider)
+    public JwtSessionTokenService(IOptions<SecurityOptions> security, TimeProvider timeProvider)
+        : this(DecodeSigningKey(security), timeProvider)
     {
     }
 
@@ -110,12 +111,15 @@ public sealed class JwtSessionTokenService : ISessionTokenService
     private static JsonWebTokenHandler CreateHandler() =>
         new() { MapInboundClaims = false };
 
-    private static byte[] DecodeSigningKey(IConfiguration configuration)
+    private static byte[] DecodeSigningKey(IOptions<SecurityOptions> security)
     {
-        ArgumentNullException.ThrowIfNull(configuration);
-        var encoded = configuration["Security:SessionSigningKey"]
-            ?? throw new InvalidOperationException(
+        ArgumentNullException.ThrowIfNull(security);
+        var encoded = security.Value.SessionSigningKey;
+        if (string.IsNullOrWhiteSpace(encoded))
+        {
+            throw new InvalidOperationException(
                 "Configuration setting 'Security:SessionSigningKey' is missing or too weak. See README section \"Secrets\".");
+        }
 
         try
         {
