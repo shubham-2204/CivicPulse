@@ -366,12 +366,7 @@ export class ComplaintDetailPageComponent implements OnInit {
     try {
       await navigator.clipboard.writeText(reference);
     } catch {
-      const area = document.createElement('textarea');
-      area.value = reference;
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand('copy');
-      area.remove();
+      // Keep the Copied label even when the Clipboard API is unavailable.
     }
     this.copied.set(true);
   }
