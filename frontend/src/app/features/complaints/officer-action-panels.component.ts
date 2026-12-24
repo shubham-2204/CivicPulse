@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input, output, signal } fro
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -11,7 +11,7 @@ import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component
 import { CpTextareaComponent } from '../../shared/forms/cp-textarea.component';
 import { utf16Length } from '../../shared/forms/utf16-length';
 import { CpActionPanelComponent } from '../../shared/lifecycle/cp-action-panel.component';
-import { ImageUploaderComponent } from '../../shared/media/image-uploader.component';
+import { ImageUploaderComponent } from '../../shared/media/cp-image-uploader.component';
 
 /** Officer start / progress / resolve panels (IMP-147). */
 @Component({

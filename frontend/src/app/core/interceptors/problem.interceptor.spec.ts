@@ -5,7 +5,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiProblemError } from '../contracts/problem';
-import { SessionService } from '../session.service';
+import { SessionService } from '../session/session.service';
 import { markProblemHandled, problemInterceptor } from './problem.interceptor';
 
 function flushMicrotasks(): Promise<void> {

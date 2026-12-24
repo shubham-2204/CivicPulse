@@ -9,12 +9,12 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { ComplaintListItem } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { TimeFormat } from '../../core/time-format';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { TimeFormat } from '../../core/formatting/time-format';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpPaginationComponent } from '../../shared/display/cp-pagination.component';
 import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';

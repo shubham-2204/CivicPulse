@@ -11,7 +11,7 @@ import {
   type Routes,
 } from '@angular/router';
 import { TRD_ROUTE_PATHS, routes } from './app.routes';
-import { SessionService } from './core/session.service';
+import { SessionService } from './core/session/session.service';
 import { PUBLIC_ROUTES } from './features/public/public.routes';
 import { AUTH_ROUTES } from './features/auth/auth.routes';
 import { REPORTING_ROUTES } from './features/reporting/reporting.routes';

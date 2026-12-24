@@ -11,9 +11,9 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { AddressSearchItem, ZoneItemView } from '../../core/contracts/locations';
-import { PreferenceService } from '../../core/preference.service';
+import { PreferenceService } from '../../core/preferences/preference.service';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import {

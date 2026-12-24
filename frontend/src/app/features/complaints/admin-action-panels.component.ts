@@ -13,7 +13,7 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { OfficerListItem } from '../../core/contracts/admin';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import { ApiProblemError } from '../../core/contracts/problem';

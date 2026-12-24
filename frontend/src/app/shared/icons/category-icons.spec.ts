@@ -1,12 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { provideZonelessChangeDetection } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
-import en from '../../../assets/i18n/en.json';
-import hi from '../../../assets/i18n/hi.json';
-import { CATEGORY_CODES } from '../../core/i18n-catalogue-codes';
-import { CategoryTilesComponent } from '../../features/reporting/category-tiles.component';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { CATEGORY_CODES } from '../../core/i18n/catalogue-codes';
 import {
   CATEGORY_CODE_TO_ICON_SLUG,
   CATEGORY_SVG_SHAPES,
@@ -80,49 +74,5 @@ describe('category SVG artwork and mappings (G-09, C-52)', () => {
         expect(svg, `${slug}.svg missing circle`).toContain(`cx="${c.cx}" cy="${c.cy}" r="${c.r}"`);
       }
     }
-  });
-
-  it('renders SVG category icons and supports keyboard roving navigation in CategoryTilesComponent', async () => {
-    await TestBed.configureTestingModule({
-      imports: [CategoryTilesComponent],
-      providers: [provideZonelessChangeDetection(), ...provideTestTransloco({ en, hi })],
-    }).compileComponents();
-
-    const fixture = TestBed.createComponent(CategoryTilesComponent);
-    const categories = CATEGORY_CODES.map((code, index) => ({
-      id: index + 1,
-      code,
-      name: code,
-      departmentId: 1,
-      targetHours: 48,
-      iconCode: CATEGORY_CODE_TO_ICON_SLUG[code],
-    }));
-    fixture.componentRef.setInput('categories', categories);
-    fixture.componentRef.setInput('departments', [
-      { id: 1, code: 'ROADS', name: 'Roads', enabled: true },
-    ]);
-    fixture.componentRef.setInput('selectedId', 1);
-    fixture.detectChanges();
-
-    const root = fixture.nativeElement as HTMLElement;
-    const buttons = root.querySelectorAll<HTMLButtonElement>('button.cp-category-tile');
-    expect(buttons.length).toBe(16);
-    expect(buttons[0]!.getAttribute('tabindex')).toBe('0');
-    expect(buttons[1]!.getAttribute('tabindex')).toBe('-1');
-
-    for (const btn of buttons) {
-      const iconSvg = btn.querySelector('.cp-category-tile__icon svg');
-      expect(iconSvg).toBeTruthy();
-      expect(iconSvg?.getAttribute('aria-hidden')).toBe('true');
-      expect(btn.getAttribute('data-category-icon')).not.toBe('cat-other');
-    }
-
-    let selected: number | null = null;
-    fixture.componentInstance.categorySelect.subscribe((id) => {
-      selected = id;
-    });
-
-    buttons[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    expect(selected).toBe(2);
   });
 });

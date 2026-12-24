@@ -1,9 +1,9 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from './api-client';
-import { CookieProbe } from './cookie-probe';
-import type { SessionLimitsView, SessionUserView, SessionView } from './contracts/session';
-import { PreferenceService } from './preference.service';
+import { ApiClient } from '../api/api-client';
+import { CookieProbe } from '../preferences/cookie-probe';
+import type { SessionLimitsView, SessionUserView, SessionView } from '../contracts/session';
+import { PreferenceService } from '../preferences/preference.service';
 
 @Injectable({ providedIn: 'root' })
 export class SessionService {

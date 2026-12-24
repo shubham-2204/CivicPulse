@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { AdminActionPanelsComponent } from './admin-action-panels.component';
 
 const i18n = {

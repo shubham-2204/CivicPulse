@@ -11,10 +11,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { SessionService } from '../../core/session.service';
+import { SessionService } from '../../core/session/session.service';
 import { CpButtonComponent } from '../actions/cp-button.component';
 import { CameraCaptureService, CameraError } from './camera-capture.service';
-import { ImageThumbnailsComponent } from './image-thumbnails.component';
+import { ImageThumbnailsComponent } from './cp-image-thumbnails.component';
 
 /** C-31 image uploader with C-32 camera path (IMP-122). */
 @Component({

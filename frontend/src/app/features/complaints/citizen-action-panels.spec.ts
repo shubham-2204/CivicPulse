@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import en from '../../../assets/i18n/en.json';
 import hi from '../../../assets/i18n/hi.json';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { CitizenActionPanelsComponent } from './citizen-action-panels.component';
 
 const i18n = {

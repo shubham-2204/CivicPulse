@@ -13,11 +13,15 @@ import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { filter, firstValueFrom, map, startWith } from 'rxjs';
-import { ApiClient } from '../core/api-client';
-import { CookieProbe } from '../core/cookie-probe';
-import { PreferenceService, type AppLanguage, type TextSize } from '../core/preference.service';
-import { resolveSafePath } from '../core/safe-path';
-import { SessionService } from '../core/session.service';
+import { ApiClient } from '../core/api/api-client';
+import { resolveSafePath } from '../core/navigation/safe-path';
+import { CookieProbe } from '../core/preferences/cookie-probe';
+import {
+  PreferenceService,
+  type AppLanguage,
+  type TextSize,
+} from '../core/preferences/preference.service';
+import { SessionService } from '../core/session/session.service';
 import { CpButtonComponent } from '../shared/actions/cp-button.component';
 import { CpIconButtonComponent } from '../shared/actions/cp-icon-button.component';
 import { CpMessageBannerComponent } from '../shared/feedback/cp-message-banner.component';

@@ -1,4 +1,4 @@
-import type { CatalogueCategoryCode } from '../../core/i18n-catalogue-codes';
+import type { CatalogueCategoryCode } from '../../core/i18n/catalogue-codes';
 
 export type CategoryIconSlug =
   | 'road'

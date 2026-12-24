@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { SubmissionAcknowledgementComponent } from './submission-acknowledgement.component';
 
 describe('SubmissionAcknowledgementComponent (IMP-125)', () => {

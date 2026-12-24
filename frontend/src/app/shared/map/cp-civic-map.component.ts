@@ -13,10 +13,9 @@ import {
 } from '@angular/core';
 import type { LatLngExpression, Map as LeafletMap, Marker, TileLayer } from 'leaflet';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { SessionService } from '../../core/session.service';
+import { SessionService } from '../../core/session/session.service';
 import { loadLeaflet, loadMarkerCluster, type LeafletModule } from './leaflet-loader';
-import type { CivicMapMarker } from './community-map-types';
-import type { MapCoordinates } from './map-types';
+import type { CivicMapMarker, MapCoordinates } from './map-types';
 
 export type CivicMapMode = 'display' | 'picker';
 

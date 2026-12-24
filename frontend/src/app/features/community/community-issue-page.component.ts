@@ -10,15 +10,15 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { CommunityIssueSummaryView } from '../../core/contracts/community';
 import type { ZonesView } from '../../core/contracts/locations';
-import { PreferenceService } from '../../core/preference.service';
-import { zoneDisplayName } from '../../core/zone-label';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { SessionService } from '../../core/session.service';
-import { TimeFormat } from '../../core/time-format';
+import { SessionService } from '../../core/session/session.service';
+import { TimeFormat } from '../../core/formatting/time-format';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import {
   CpDetailListComponent,
@@ -37,7 +37,7 @@ import {
   CpTimelineComponent,
   type CpTimelineEvent,
 } from '../../shared/lifecycle/cp-timeline.component';
-import { CivicMapComponent } from '../../shared/map/civic-map.component';
+import { CivicMapComponent } from '../../shared/map/cp-civic-map.component';
 
 /** SCR-09 community issue summary (IMP-158). Back destination is PD while AF leaves it open. */
 @Component({

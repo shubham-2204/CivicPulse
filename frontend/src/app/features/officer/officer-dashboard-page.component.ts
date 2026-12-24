@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@ang
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { OfficerDashboardView } from '../../core/contracts/officer';
-import { TimeFormat } from '../../core/time-format';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { TimeFormat } from '../../core/formatting/time-format';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { formatAverageHours } from '../../shared/display/average-hours';
 import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
 import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';

@@ -3,21 +3,21 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { ErrorMapper } from '../../core/error-mapper';
+import { ErrorMapper } from '../../core/errors/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { SessionService } from '../../core/session.service';
+import { CommunityAreaStore } from '../../core/session/community-area.store';
+import { SessionService } from '../../core/session/session.service';
 import { ShellNoticesService } from '../../layout/shell-notices.service';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpTextLinkComponent } from '../../shared/actions/cp-text-link.component';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
+import { emailValidator } from '../../shared/forms/form-validators';
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
 import { DeviceLocationService } from '../../shared/map/device-location.service';
-import { CommunityAreaStore } from '../../shared/map/community-area.store';
-import { emailValidator } from './auth-validators';
 
 /** SCR-04 Sign-in (IMP-119). */
 @Component({

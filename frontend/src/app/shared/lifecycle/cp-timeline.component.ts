@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { TimeFormat } from '../../core/time-format';
+import { TimeFormat } from '../../core/formatting/time-format';
 import { CpStatusChipComponent, type ComplaintStatus } from '../labels/cp-status-chip.component';
 
 export interface CpTimelineEvent {

@@ -12,25 +12,25 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { CatalogueCategory, CatalogueDepartment } from '../../core/contracts/catalogue';
 import type {
   SimilarComplaintItem,
   SubmissionAcknowledgement,
 } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { ErrorMapper } from '../../core/error-mapper';
+import { ErrorMapper } from '../../core/errors/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { SessionService } from '../../core/session.service';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { SessionService } from '../../core/session/session.service';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpSwitchComponent } from '../../shared/forms/cp-choice.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
 import { CpTextareaComponent } from '../../shared/forms/cp-textarea.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
-import { ImageUploaderComponent } from '../../shared/media/image-uploader.component';
-import { MapPickerComponent } from '../../shared/map/map-picker.component';
+import { ImageUploaderComponent } from '../../shared/media/cp-image-uploader.component';
+import { MapPickerComponent } from '../../shared/map/cp-map-picker.component';
 import type { MapCoordinates } from '../../shared/map/map-types';
 import { Af03WizardRules } from './af03-wizard-rules';
 import { CategoryTilesComponent } from './category-tiles.component';

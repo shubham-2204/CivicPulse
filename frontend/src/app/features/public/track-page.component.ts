@@ -13,15 +13,15 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import type { PublicTrackingView } from '../../core/contracts/public';
 import type { ZonesView } from '../../core/contracts/locations';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { PreferenceService } from '../../core/preference.service';
-import { zoneDisplayName } from '../../core/zone-label';
-import { TimeFormat } from '../../core/time-format';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
+import { TimeFormat } from '../../core/formatting/time-format';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import {
   CpDetailListComponent,

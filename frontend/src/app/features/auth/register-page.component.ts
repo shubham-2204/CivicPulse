@@ -3,14 +3,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { ErrorMapper } from '../../core/error-mapper';
+import { ErrorMapper } from '../../core/errors/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { SessionService } from '../../core/session.service';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { SessionService } from '../../core/session/session.service';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpTextLinkComponent } from '../../shared/actions/cp-text-link.component';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
@@ -19,7 +19,7 @@ import {
   emailValidator,
   passwordMatchValidator,
   passwordRuleValidator,
-} from './auth-validators';
+} from '../../shared/forms/form-validators';
 
 /** SCR-03 Register (IMP-119). */
 @Component({
