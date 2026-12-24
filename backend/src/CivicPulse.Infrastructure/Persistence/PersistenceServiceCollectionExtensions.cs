@@ -1,4 +1,4 @@
-using CivicPulse.Application.Administration;
+using CivicPulse.Application.Insights;
 using CivicPulse.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

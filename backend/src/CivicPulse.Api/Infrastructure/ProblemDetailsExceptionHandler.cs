@@ -1,6 +1,5 @@
 using System.Text.Json;
 using CivicPulse.Api.Middleware;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 using CivicPulse.Infrastructure.Persistence;
@@ -13,12 +12,10 @@ namespace CivicPulse.Api.Infrastructure;
 /// <summary>Maps exceptions to RFC 9457 problem details with a stable code (TRD 22.3, 8.4).</summary>
 public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
 {
-    private readonly MessageCatalogue _catalogue;
     private readonly ILogger<ProblemDetailsExceptionHandler> _logger;
 
-    public ProblemDetailsExceptionHandler(MessageCatalogue catalogue, ILogger<ProblemDetailsExceptionHandler> logger)
+    public ProblemDetailsExceptionHandler(ILogger<ProblemDetailsExceptionHandler> logger)
     {
-        _catalogue = catalogue;
         _logger = logger;
     }
 
@@ -62,7 +59,7 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
         return true;
     }
 
-    private (int Status, string Code, string Detail, IReadOnlyDictionary<string, string[]>? Errors) Map(
+    private static (int Status, string Code, string Detail, IReadOnlyDictionary<string, string[]>? Errors) Map(
         Exception exception)
     {
         switch (exception)
@@ -71,42 +68,42 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
                 return (
                     StatusCodes.Status400BadRequest,
                     validation.ErrorCode.Value,
-                    _catalogue.GetEnglishDetail(validation.ErrorCode),
+                    ErrorCodes.GetRequired(validation.ErrorCode).EnglishDetail,
                     validation.Errors);
 
             case ForbiddenException forbidden:
                 return (
                     StatusCodes.Status403Forbidden,
                     forbidden.ErrorCode.Value,
-                    _catalogue.GetEnglishDetail(forbidden.ErrorCode),
+                    ErrorCodes.GetRequired(forbidden.ErrorCode).EnglishDetail,
                     null);
 
             case NotFoundException notFound:
                 return (
                     StatusCodes.Status404NotFound,
                     notFound.ErrorCode.Value,
-                    _catalogue.GetEnglishDetail(notFound.ErrorCode),
+                    ErrorCodes.GetRequired(notFound.ErrorCode).EnglishDetail,
                     null);
 
             case ConflictException conflict:
                 return (
                     StatusCodes.Status409Conflict,
                     conflict.ErrorCode.Value,
-                    _catalogue.GetEnglishDetail(conflict.ErrorCode),
+                    ErrorCodes.GetRequired(conflict.ErrorCode).EnglishDetail,
                     null);
 
             case MethodNotAllowedException methodNotAllowed:
                 return (
                     StatusCodes.Status405MethodNotAllowed,
                     methodNotAllowed.ErrorCode.Value,
-                    _catalogue.GetEnglishDetail(methodNotAllowed.ErrorCode),
+                    ErrorCodes.GetRequired(methodNotAllowed.ErrorCode).EnglishDetail,
                     null);
 
             case UnauthenticatedException unauthenticated:
                 return (
                     StatusCodes.Status401Unauthorized,
                     unauthenticated.ErrorCode.Value,
-                    _catalogue.GetEnglishDetail(unauthenticated.ErrorCode),
+                    ErrorCodes.GetRequired(unauthenticated.ErrorCode).EnglishDetail,
                     null);
 
             case BadHttpRequestException bad when bad.StatusCode == StatusCodes.Status413PayloadTooLarge:

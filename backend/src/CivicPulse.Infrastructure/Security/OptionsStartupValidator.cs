@@ -10,7 +10,7 @@ namespace CivicPulse.Infrastructure.Security;
 /// TRD §30.4 step 2: non-secret options (admin pair shape, maps, geocoder, demo, locations).
 /// Messages name settings only — never values.
 /// </summary>
-public static class RemainingOptionsStartupValidator
+public static class OptionsStartupValidator
 {
     private static readonly string[] _adminPasswordPlaceholders =
     [
@@ -26,7 +26,7 @@ public static class RemainingOptionsStartupValidator
     private static readonly Action<ILogger, string, Exception?> _logCritical =
         LoggerMessage.Define<string>(
             LogLevel.Critical,
-            new EventId(1, nameof(RemainingOptionsStartupValidator)),
+            new EventId(1, nameof(OptionsStartupValidator)),
             "Options start-up validation failed: {Problems}");
 
     public static void Validate(

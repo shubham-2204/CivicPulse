@@ -3,6 +3,7 @@ using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Seeding;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -11,7 +12,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 
-namespace CivicPulse.IntegrationTests.Security;
+namespace CivicPulse.IntegrationTests.Seeding;
 
 [Collection("civicpulse-db")]
 public sealed class BootstrapAdministratorTests

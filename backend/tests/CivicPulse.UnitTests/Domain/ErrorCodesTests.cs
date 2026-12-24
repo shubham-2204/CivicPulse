@@ -124,4 +124,36 @@ public sealed class ErrorCodesTests
     {
         Assert.Throws<ArgumentException>(() => ErrorCodes.GetRequired(new ErrorCode("NOT_A_REAL_CODE")));
     }
+
+    [Fact]
+    [Trait("Req", "NFR-MNT-05")]
+    public void GetRequired_ReturnsTheCatalogueEnglishDetail()
+    {
+        Assert.Equal(
+            ErrorCodes.InvalidCredentials.EnglishDetail,
+            ErrorCodes.GetRequired(ErrorCodes.InvalidCredentials).EnglishDetail);
+    }
+
+    [Fact]
+    [Trait("Req", "TRD-6.3")]
+    public void GetRequired_ReturnsTheCatalogueClass()
+    {
+        Assert.Equal(ErrorClass.TooLarge, ErrorCodes.GetRequired(ErrorCodes.PayloadTooLarge).Class);
+    }
+
+    [Fact]
+    [Trait("Req", "TRD-8.4")]
+    public void GetRequired_CoversEveryCatalogueCode()
+    {
+        Assert.All(
+            ErrorCodes.All,
+            entry => Assert.Equal(entry.EnglishDetail, ErrorCodes.GetRequired(entry.Code).EnglishDetail));
+    }
+
+    [Fact]
+    [Trait("Req", "TRD-8.4")]
+    public void GetRequired_UnknownCatalogueCode_Throws()
+    {
+        Assert.Throws<ArgumentException>(() => ErrorCodes.GetRequired(new ErrorCode("UNKNOWN")));
+    }
 }

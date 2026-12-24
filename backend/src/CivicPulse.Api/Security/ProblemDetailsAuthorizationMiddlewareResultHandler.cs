@@ -1,7 +1,6 @@
 using System.Text.Json;
 using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
@@ -14,12 +13,10 @@ namespace CivicPulse.Api.Security;
 public sealed class ProblemDetailsAuthorizationMiddlewareResultHandler : IAuthorizationMiddlewareResultHandler
 {
     private readonly AuthorizationMiddlewareResultHandler _default = new();
-    private readonly MessageCatalogue _catalogue;
     private readonly JsonSerializerOptions _json;
 
-    public ProblemDetailsAuthorizationMiddlewareResultHandler(MessageCatalogue catalogue)
+    public ProblemDetailsAuthorizationMiddlewareResultHandler()
     {
-        _catalogue = catalogue;
         _json = new JsonSerializerOptions();
         JsonConfiguration.Apply(_json);
     }
@@ -67,7 +64,7 @@ public sealed class ProblemDetailsAuthorizationMiddlewareResultHandler : IAuthor
             ["type"] = ProblemContract.TypeUri(entry.Code.Value),
             ["title"] = title,
             ["status"] = status,
-            ["detail"] = _catalogue.GetEnglishDetail(entry.Code),
+            ["detail"] = entry.EnglishDetail,
             ["instance"] = context.Request.Path.Value,
             ["code"] = entry.Code.Value,
             ["traceId"] = correlationId,

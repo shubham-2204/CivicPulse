@@ -50,11 +50,16 @@ public sealed partial class ArchitectureTests
 
     [Fact]
     [Trait("Req", "TD-45")]
-    public void Application_ReferencesNoPackageExceptEntityFrameworkCore()
+    public void Application_ReferencesOnlyEntityFrameworkCoreAndDiAbstractions()
     {
         var project = ProjectFile.Load(ApplicationProject);
 
-        Assert.Empty(project.PackageReferences.Except(["Microsoft.EntityFrameworkCore"]));
+        Assert.Empty(
+            project.PackageReferences.Except(
+            [
+                "Microsoft.EntityFrameworkCore",
+                "Microsoft.Extensions.DependencyInjection.Abstractions",
+            ]));
     }
 
     [Fact]

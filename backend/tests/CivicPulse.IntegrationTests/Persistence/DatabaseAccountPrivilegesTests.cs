@@ -1,6 +1,7 @@
 using CivicPulse.Application.Security;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

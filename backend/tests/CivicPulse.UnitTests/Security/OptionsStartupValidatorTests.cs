@@ -4,13 +4,13 @@ using Microsoft.Extensions.Configuration;
 
 namespace CivicPulse.UnitTests.Security;
 
-public sealed class RemainingOptionsStartupValidatorTests
+public sealed class OptionsStartupValidatorTests
 {
     [Fact]
     [Trait("Req", "IMP-082")]
     public void GoodDefaults_HaveNoProblems()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(BuildConfig(), "Development");
+        var problems = OptionsStartupValidator.CollectProblems(BuildConfig(), "Development");
         Assert.Empty(problems);
     }
 
@@ -19,7 +19,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-083")]
     public void Admin_OnlyEmail_Refuses()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(("Admin:Email", "admin@example.com")),
             "Development");
         Assert.Contains(problems, p => p.Contains("Admin:Password", StringComparison.Ordinal));
@@ -29,7 +29,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-082")]
     public void Admin_PlaceholderPassword_Refuses()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(
                 ("Admin:Email", "admin@example.com"),
                 ("Admin:Password", "changeme-please-now")),
@@ -42,7 +42,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-082")]
     public void Admin_DemoPassword_RefusesAsPlaceholder()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(
                 ("Admin:Email", "admin@example.com"),
                 ("Admin:Password", DemoCredentials.Password)),
@@ -55,7 +55,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-082")]
     public void Geocoder_HttpNonLoopback_Refuses()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(("Geocoder:BaseUrl", "http://example.com")),
             "Development");
         Assert.Contains(problems, p => p.Contains("Geocoder:BaseUrl", StringComparison.Ordinal));
@@ -65,7 +65,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-082")]
     public void Maps_MissingPlaceholders_Refuse()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(("Maps:Street:UrlTemplate", "https://tiles.example.com/map.png")),
             "Development");
         Assert.Contains(problems, p => p.Contains("Maps:Street:UrlTemplate", StringComparison.Ordinal));
@@ -75,7 +75,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-082")]
     public void Demo_NonLoopbackBinding_Refuses()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(("Demo:Enabled", "true")),
             "Development",
             ["https://192.168.1.10:7080"]);
@@ -86,7 +86,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-082")]
     public void Demo_LoopbackBinding_AllowedInDevelopment()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(("Demo:Enabled", "true")),
             "Development",
             ["https://127.0.0.1:7080"]);
@@ -102,7 +102,7 @@ public sealed class RemainingOptionsStartupValidatorTests
             """{"zones":[{"code":"Z1","nameEn":"Zone","nameHi":"क्षेत्र"}],"localities":[{"code":"L1","nameEn":"Place","nameHi":"स्थान","zoneCode":"Z1","lat":26.9,"lon":75.8}]}""");
         try
         {
-            var problems = RemainingOptionsStartupValidator.CollectProblems(
+            var problems = OptionsStartupValidator.CollectProblems(
                 BuildConfig(("Locations:FilePath", path)), "Development");
             Assert.Empty(problems);
         }
@@ -122,7 +122,7 @@ public sealed class RemainingOptionsStartupValidatorTests
         var path = WriteTempGazetteer(content);
         try
         {
-            var problems = RemainingOptionsStartupValidator.CollectProblems(
+            var problems = OptionsStartupValidator.CollectProblems(
                 BuildConfig(("Locations:FilePath", path)), "Development");
             Assert.Contains(problems, p => p.StartsWith("Configuration setting 'Locations:FilePath'", StringComparison.Ordinal));
         }
@@ -136,7 +136,7 @@ public sealed class RemainingOptionsStartupValidatorTests
     [Trait("Req", "IMP-082")]
     public void Missing_gazetteer_file_is_reported()
     {
-        var problems = RemainingOptionsStartupValidator.CollectProblems(
+        var problems = OptionsStartupValidator.CollectProblems(
             BuildConfig(("Locations:FilePath", "Config/does-not-exist.json")), "Development");
         Assert.Contains(problems, p => p.Contains("Locations:FilePath", StringComparison.Ordinal));
     }

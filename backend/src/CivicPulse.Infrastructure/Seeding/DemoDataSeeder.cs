@@ -9,16 +9,15 @@ using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Lifecycle;
-using CivicPulse.Infrastructure.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using SkiaSharp;
 
-namespace CivicPulse.Infrastructure.Security;
+namespace CivicPulse.Infrastructure.Seeding;
 
 /// <summary>TRD §30.5 / §30.4 step 5: optional fictional demo accounts and complaints.</summary>
-public static class SeedDemoData
+public static class DemoDataSeeder
 {
     public const string CitizenEmail = "citizen@demo.civicpulse.invalid";
     public const string OfficerEmail = "officer@demo.civicpulse.invalid";
@@ -30,13 +29,13 @@ public static class SeedDemoData
     private static readonly Action<ILogger, Exception?> _logCreated =
         LoggerMessage.Define(
             LogLevel.Information,
-            new EventId(1, nameof(SeedDemoData)),
+            new EventId(1, nameof(DemoDataSeeder)),
             "Demo accounts and fictional complaints created.");
 
     private static readonly Action<ILogger, Exception?> _logUnchanged =
         LoggerMessage.Define(
             LogLevel.Information,
-            new EventId(2, nameof(SeedDemoData)),
+            new EventId(2, nameof(DemoDataSeeder)),
             "Demo accounts already present; demo seed left unchanged.");
 
     public static async Task RunAsync(
@@ -48,7 +47,7 @@ public static class SeedDemoData
         await using var scope = services.CreateAsyncScope();
         var sp = scope.ServiceProvider;
         var db = sp.GetRequiredService<IApplicationDbContext>();
-        var logger = sp.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(SeedDemoData));
+        var logger = sp.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(DemoDataSeeder));
         await sp.GetRequiredService<EnsureAnonymousAccount>().ExecuteAsync(cancellationToken);
 
         if (await HasAnyDemoAccountAsync(db, cancellationToken))

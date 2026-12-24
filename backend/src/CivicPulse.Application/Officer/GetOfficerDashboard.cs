@@ -1,11 +1,12 @@
 using CivicPulse.Application.Complaints;
+using CivicPulse.Application.Insights;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
-namespace CivicPulse.Application.Administration;
+namespace CivicPulse.Application.Officer;
 
 /// <summary>API-40 officer dashboard (TRD §9.11, §17.4, §17.5).</summary>
 public sealed class GetOfficerDashboard

@@ -5,16 +5,10 @@ using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
 using CivicPulse.Api.Spa;
 using CivicPulse.Api.Startup;
-using CivicPulse.Application.Access;
-using CivicPulse.Application.Accounts;
-using CivicPulse.Application.Administration;
-using CivicPulse.Application.Catalogue;
-using CivicPulse.Application.Community;
-using CivicPulse.Application.Complaints;
-using CivicPulse.Application.Evidence;
-using CivicPulse.Application.Insights;
+using CivicPulse.Application;
 using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Geocoding;
+using CivicPulse.Infrastructure.Imaging;
 using CivicPulse.Infrastructure.Locations;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
@@ -75,7 +69,6 @@ builder.Services.AddOptions<LocationsOptions>()
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IRandomSource, CryptoRandomSource>();
-builder.Services.AddSingleton<MessageCatalogue>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CivicPulse.Application.Security.ICurrentUser, CurrentUser>();
 builder.Services.AddSingleton<CookieWriter>();
@@ -84,9 +77,11 @@ builder.Services.AddSingleton<AntiforgeryTokenIssuer>();
 builder.Services.AddTransient<CsrfValidationFilter>();
 builder.Services.AddTransient<JsonContentTypeFilter>();
 
+builder.Services.AddCivicPulseApplication();
 builder.Services.AddCivicPulsePersistence();
 builder.Services.AddCivicPulseSecurity();
 builder.Services.AddCivicPulseLocations();
+builder.Services.AddCivicPulseImaging();
 builder.Services.AddHttpClient(nameof(PhotonGeocoder), (sp, client) =>
     {
         var userAgent = sp.GetRequiredService<IConfiguration>()["Geocoder:UserAgent"];
@@ -102,50 +97,6 @@ builder.Services.AddHttpClient(nameof(PhotonGeocoder), (sp, client) =>
         ConnectTimeout = TimeSpan.FromSeconds(5),
         AutomaticDecompression = DecompressionMethods.All,
     });
-builder.Services.AddScoped<RegisterCitizen>();
-builder.Services.AddScoped<SignIn>();
-builder.Services.AddScoped<SignOutSession>();
-builder.Services.AddScoped<SetPreferences>();
-builder.Services.AddScoped<GetProfile>();
-builder.Services.AddScoped<UpdateProfile>();
-builder.Services.AddScoped<SupportComplaint>();
-builder.Services.AddScoped<CommunityQuery>();
-builder.Services.AddScoped<GetCommunityMap>();
-builder.Services.AddScoped<GetNearbyFeed>();
-builder.Services.AddScoped<GetCommunityIssueSummary>();
-builder.Services.AddScoped<GetInsights>();
-builder.Services.AddScoped<GetPublicStatistics>();
-builder.Services.AddScoped<GetPublicTracking>();
-builder.Services.AddScoped<ExportComplaintsCsv>();
-builder.Services.AddScoped<GetCatalogue>();
-builder.Services.AddScoped<ComplaintAccessPolicy>();
-builder.Services.AddScoped<ComplaintLockService>();
-builder.Services.AddScoped<FindSimilarComplaints>();
-builder.Services.AddScoped<SubmitComplaint>();
-builder.Services.AddScoped<RefuseComplaintEdit>();
-builder.Services.AddScoped<ListMyComplaints>();
-builder.Services.AddScoped<ListMyDeletedComplaints>();
-builder.Services.AddScoped<GetComplaintDetail>();
-builder.Services.AddScoped<GetEvidenceContent>();
-builder.Services.AddScoped<ConfirmComplaint>();
-builder.Services.AddScoped<ReopenComplaint>();
-builder.Services.AddScoped<SoftDeleteComplaint>();
-builder.Services.AddScoped<RestoreComplaint>();
-builder.Services.AddScoped<AssignComplaint>();
-builder.Services.AddScoped<RejectComplaint>();
-builder.Services.AddScoped<StartWorkComplaint>();
-builder.Services.AddScoped<PostProgressComplaint>();
-builder.Services.AddScoped<ResolveComplaint>();
-builder.Services.AddScoped<ListAllComplaints>();
-builder.Services.AddScoped<ListAssignedComplaints>();
-builder.Services.AddScoped<ListOfficers>();
-builder.Services.AddScoped<CreateOfficer>();
-builder.Services.AddScoped<SetOfficerEnabled>();
-builder.Services.AddScoped<GetAdminDashboard>();
-builder.Services.AddScoped<GetOfficerDashboard>();
-builder.Services.AddScoped<EnsureAnonymousAccount>();
-builder.Services.AddScoped<ReporterIdentity>();
-builder.Services.AddScoped<EvidenceService>();
 builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, ProblemDetailsAuthorizationMiddlewareResultHandler>();
 
 builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName)
