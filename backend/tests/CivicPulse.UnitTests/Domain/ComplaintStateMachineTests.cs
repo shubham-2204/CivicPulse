@@ -1,7 +1,7 @@
-using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Exceptions;
 using CivicPulse.Domain.Lifecycle;
+using CivicPulse.UnitTests.Builders;
 
 namespace CivicPulse.UnitTests.Domain;
 
@@ -83,7 +83,7 @@ public sealed class ComplaintStateMachineTests
     [Trait("Req", "BR-LIF-15")]
     public void Progress_does_not_touch_updated_at()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.InProgress);
+        var complaint = ComplaintBuilder.InProgress();
         var before = complaint.UpdatedAt;
         var transition = complaint.PostProgress();
         Assert.False(transition.TouchUpdatedAt);
@@ -95,7 +95,7 @@ public sealed class ComplaintStateMachineTests
     [Trait("Req", "IMP-102")]
     public void Assign_from_reported_sets_officer_and_status()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.Reported);
+        var complaint = ComplaintBuilder.Reported();
         var now = DateTime.UnixEpoch.AddHours(1);
         var transition = complaint.Assign(departmentId: 2, officerId: 99, now);
         Assert.Equal(ComplaintEventCode.Assigned, transition.EventCode);
@@ -109,7 +109,7 @@ public sealed class ComplaintStateMachineTests
     [Trait("Req", "IMP-102")]
     public void Reopen_clears_resolved_at()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.Resolved);
+        var complaint = ComplaintBuilder.Resolved();
         Assert.NotNull(complaint.ResolvedAt);
         complaint.Reopen(DateTime.UnixEpoch.AddDays(2));
         Assert.Equal(ComplaintStatus.InProgress, complaint.Status);
@@ -120,7 +120,7 @@ public sealed class ComplaintStateMachineTests
     [Trait("Req", "IMP-102")]
     public void SoftDelete_then_restore_round_trip()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.Reported);
+        var complaint = ComplaintBuilder.Reported();
         var deletedAt = DateTime.UnixEpoch.AddDays(1);
         complaint.SoftDelete(deletedAt);
         Assert.True(complaint.IsDeleted);
