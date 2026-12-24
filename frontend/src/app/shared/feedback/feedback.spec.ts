@@ -54,6 +54,27 @@ describe('feedback components (IMP-094)', () => {
     opener.remove();
   });
 
+  it('emits confirmed without closing so a busy caller can keep the dialog open', () => {
+    const fixture = TestBed.createComponent(CpDialogComponent);
+    fixture.componentRef.setInput('open', true);
+    fixture.componentRef.setInput('titleKey', 'dialogs.deleteTitle');
+    fixture.componentRef.setInput('bodyKey', 'dialogs.deleteBody');
+    let confirmed = false;
+    const openChanges: boolean[] = [];
+    fixture.componentInstance.confirmed.subscribe(() => (confirmed = true));
+    fixture.componentInstance.openChange.subscribe((open) => openChanges.push(open));
+    fixture.detectChanges();
+
+    const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll('button');
+    buttons[1]!.click();
+    fixture.componentRef.setInput('confirmBusy', true);
+    fixture.detectChanges();
+
+    expect(confirmed).toBe(true);
+    expect(openChanges).toEqual([]);
+    expect((fixture.nativeElement as HTMLElement).querySelector('.cp-dialog')).toBeTruthy();
+  });
+
   it('gives each open dialog unique title and body ids', () => {
     const first = TestBed.createComponent(CpDialogComponent);
     first.componentRef.setInput('open', true);

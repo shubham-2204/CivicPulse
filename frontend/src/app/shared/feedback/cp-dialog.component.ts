@@ -149,7 +149,6 @@ export class CpDialogComponent {
 
   confirm(): void {
     this.confirmed.emit();
-    this.close();
   }
 
   cancel(): void {

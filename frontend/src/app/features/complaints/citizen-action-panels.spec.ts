@@ -74,13 +74,20 @@ describe('CitizenActionPanelsComponent (IMP-128)', () => {
       'You can restore it later from Deleted reports.',
     );
 
-    const pending = fixture.componentInstance.deleteConfirmed();
+    const confirm = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.cp-dialog button'),
+    ).find((el) => el.textContent?.includes('Delete report')) as HTMLButtonElement;
+    confirm.click();
+    fixture.detectChanges();
     expect(deleted).not.toHaveBeenCalled();
+    expect(fixture.componentInstance.deleteOpen()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Delete this report?');
     const http = TestBed.inject(HttpTestingController);
     http
       .expectOne('/api/v1/complaints/3/delete')
       .flush({ id: 3, status: 'REPORTED', updatedAt: '2026-01-02T00:00:00Z' });
-    await pending;
+    await fixture.whenStable();
+    fixture.detectChanges();
     expect(deleted).toHaveBeenCalledTimes(1);
     expect(fixture.componentInstance.deleteOpen()).toBe(false);
     http.verify();
