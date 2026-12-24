@@ -53,30 +53,16 @@ public sealed class GetOfficerDashboard
         var verifiedClosed = counts.Closed;
         var averageHours = await AverageHoursToClosureAsync(officerId, cancellationToken);
 
-        var openIds = await assigned
-            .Where(c => _openStatuses.Contains(c.Status))
+        var boundedOpen = ComplaintOpenWork.Bounded(assigned, _openStatuses, OpenWorkMax);
+
+        var overdue = await boundedOpen.CountAsync(c => c.DueAt < now, cancellationToken);
+
+        var attentionRows = await boundedOpen
+            .Where(c => c.DueAt < now)
             .OrderBy(c => c.CreatedAt)
             .ThenBy(c => c.Id)
-            .Take(OpenWorkMax)
-            .Select(c => c.Id)
+            .Take(5)
             .ToListAsync(cancellationToken);
-
-        var boundedOpen = openIds.Count == 0
-            ? assigned.Where(_ => false)
-            : assigned.Where(c => openIds.Contains(c.Id));
-
-        var overdue = openIds.Count == 0
-            ? 0
-            : await boundedOpen.CountAsync(c => c.DueAt < now, cancellationToken);
-
-        var attentionRows = openIds.Count == 0
-            ? []
-            : await boundedOpen
-                .Where(c => c.DueAt < now)
-                .OrderBy(c => c.CreatedAt)
-                .ThenBy(c => c.Id)
-                .Take(5)
-                .ToListAsync(cancellationToken);
 
         var latestRows = await assigned
             .OrderByDescending(c => c.CreatedAt)

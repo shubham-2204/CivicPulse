@@ -57,21 +57,10 @@ public sealed class GetAdminDashboard
 
         var averageHours = await AverageHoursToClosureAsync(cancellationToken);
 
-        var openIds = await active
-            .Where(c => _openStatuses.Contains(c.Status))
-            .OrderBy(c => c.CreatedAt)
-            .ThenBy(c => c.Id)
-            .Take(OpenWorkMax)
-            .Select(c => c.Id)
-            .ToListAsync(cancellationToken);
+        var boundedOpen = ComplaintOpenWork.Bounded(active, _openStatuses, OpenWorkMax);
+        var hasOpenWork = await boundedOpen.AnyAsync(cancellationToken);
 
-        var boundedOpen = openIds.Count == 0
-            ? active.Where(_ => false)
-            : active.Where(c => openIds.Contains(c.Id));
-
-        var overdueTotal = openIds.Count == 0
-            ? 0
-            : await boundedOpen.CountAsync(c => c.DueAt < now, cancellationToken);
+        var overdueTotal = await boundedOpen.CountAsync(c => c.DueAt < now, cancellationToken);
 
         var awaitingRows = await active
             .Where(c => c.Status == ComplaintStatus.Reported)
@@ -80,14 +69,12 @@ public sealed class GetAdminDashboard
             .Take(6)
             .ToListAsync(cancellationToken);
 
-        var overdueRows = openIds.Count == 0
-            ? []
-            : await boundedOpen
-                .Where(c => c.DueAt < now)
-                .OrderBy(c => c.CreatedAt)
-                .ThenBy(c => c.Id)
-                .Take(6)
-                .ToListAsync(cancellationToken);
+        var overdueRows = await boundedOpen
+            .Where(c => c.DueAt < now)
+            .OrderBy(c => c.CreatedAt)
+            .ThenBy(c => c.Id)
+            .Take(6)
+            .ToListAsync(cancellationToken);
 
         var awaitingItems = await ComplaintListHydrator.MapAsync(
             _db, awaitingRows, now, cancellationToken);
@@ -95,7 +82,7 @@ public sealed class GetAdminDashboard
             _db, overdueRows, now, cancellationToken);
 
         var workload = await ComplaintWorkloadQueries.DepartmentWorkloadAsync(
-            _db, active, boundedOpen, openIds.Count > 0, now, cancellationToken);
+            _db, active, boundedOpen, hasOpenWork, now, cancellationToken);
         var byZone = await ComplaintWorkloadQueries.ByZoneAsync(active, cancellationToken);
         var topServices = await TopServicesAsync(active, cancellationToken);
 

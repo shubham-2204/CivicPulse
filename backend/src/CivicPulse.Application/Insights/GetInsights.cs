@@ -50,17 +50,8 @@ public sealed class GetInsights
 
         var counts = await ComplaintStatusCounter.CountAsync(active, cancellationToken);
 
-        var openIds = await active
-            .Where(c => _openStatuses.Contains(c.Status))
-            .OrderBy(c => c.CreatedAt)
-            .ThenBy(c => c.Id)
-            .Take(OpenWorkMax)
-            .Select(c => c.Id)
-            .ToListAsync(cancellationToken);
-        var overdueCount = openIds.Count == 0
-            ? 0
-            : await active.CountAsync(
-                c => openIds.Contains(c.Id) && c.DueAt < now, cancellationToken);
+        var boundedOpen = ComplaintOpenWork.Bounded(active, _openStatuses, OpenWorkMax);
+        var overdueCount = await boundedOpen.CountAsync(c => c.DueAt < now, cancellationToken);
 
         var zones = await active
             .Where(c => c.ZoneCode != ZoneResolver.OtherZoneCode)
@@ -73,11 +64,9 @@ public sealed class GetInsights
         IReadOnlyList<DepartmentWorkloadItem>? workload = null;
         if (role == UserRole.Administrator)
         {
-            var boundedOpen = openIds.Count == 0
-                ? active.Where(_ => false)
-                : active.Where(c => openIds.Contains(c.Id));
+            var hasOpenWork = await boundedOpen.AnyAsync(cancellationToken);
             workload = await ComplaintWorkloadQueries.DepartmentWorkloadAsync(
-                _db, active, boundedOpen, openIds.Count > 0, now, cancellationToken);
+                _db, active, boundedOpen, hasOpenWork, now, cancellationToken);
         }
 
         return new InsightsResult(
