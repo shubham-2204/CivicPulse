@@ -3,6 +3,8 @@ using CivicPulse.Api.Mapping;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Security;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Timeouts;
 using Microsoft.AspNetCore.Mvc;
@@ -103,10 +105,15 @@ public sealed class ComplaintsController : ControllerBase
     [RequestFormLimits(MultipartBodyLengthLimit = PhotoEndpointBodyLimitBytes, ValueCountLimit = 12)]
     [RequestTimeout(PhotoEndpointTimeoutMilliseconds)]
     public async Task<IActionResult> Submit(
-        [FromForm] SubmitComplaintForm form,
+        [FromForm] SubmitComplaintForm? form,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(form);
+        if (form is null && !ModelState.IsValid)
+        {
+            throw new ValidationException(ErrorCodes.MalformedRequest);
+        }
+
+        form ??= new SubmitComplaintForm();
 
         byte[]? photoBytes = null;
         if (form.Photo is { Length: > 0 })

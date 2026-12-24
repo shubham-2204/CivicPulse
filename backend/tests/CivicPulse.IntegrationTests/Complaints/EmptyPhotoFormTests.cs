@@ -5,8 +5,8 @@ using CivicPulse.IntegrationTests.Persistence;
 namespace CivicPulse.IntegrationTests.Complaints;
 
 /// <summary>
-/// Records the current answer to a multipart request with no fields on the photo endpoints:
-/// model binding yields no form object and the controller guard surfaces it as INTERNAL_ERROR.
+/// A multipart request with no fields on the photo endpoints is answered with 400
+/// instead of INTERNAL_ERROR.
 /// </summary>
 [Collection("civicpulse-db")]
 public sealed class EmptyPhotoFormTests
@@ -19,7 +19,7 @@ public sealed class EmptyPhotoFormTests
     }
 
     [Fact]
-    public async Task Submit_with_empty_form_is_answered_with_internal_error()
+    public async Task Submit_with_empty_form_is_answered_with_validation_error()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var factory = _fixture.CreateApiFactory();
@@ -29,11 +29,11 @@ public sealed class EmptyPhotoFormTests
         using var response = await PostEmptyFormAsync(citizen, "/api/v1/complaints");
 
         await OfficerTestSupport.AssertProblemAsync(
-            response, HttpStatusCode.InternalServerError, "INTERNAL_ERROR");
+            response, HttpStatusCode.BadRequest, "MALFORMED_REQUEST");
     }
 
     [Fact]
-    public async Task Resolve_with_empty_form_is_answered_with_internal_error()
+    public async Task Resolve_with_empty_form_is_answered_with_validation_error()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var factory = _fixture.CreateApiFactory();
@@ -56,7 +56,7 @@ public sealed class EmptyPhotoFormTests
         using var response = await PostEmptyFormAsync(officer, $"/api/v1/complaints/{complaintId}/resolve");
 
         await OfficerTestSupport.AssertProblemAsync(
-            response, HttpStatusCode.InternalServerError, "INTERNAL_ERROR");
+            response, HttpStatusCode.BadRequest, "MALFORMED_REQUEST");
     }
 
     private static async Task<HttpResponseMessage> PostEmptyFormAsync(HttpClient client, string path)
