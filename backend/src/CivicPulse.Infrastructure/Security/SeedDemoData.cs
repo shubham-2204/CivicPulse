@@ -223,16 +223,17 @@ public static class SeedDemoData
         var zone = context.Zones.Resolve(lat, lon);
         var complaint = Complaint.CreateReported(
             ReferenceNumber.Create(created.Year, context.Random),
-            $"Fictional civic report {created.Day:D2}-{lat:0.00}",
-            "Fictional demonstration description for CivicPulse demo data.",
-            "Demo street, Jaipur",
-            lat,
-            lon,
-            category.Id,
+            new NewComplaintDetails(
+                $"Fictional civic report {created.Day:D2}-{lat:0.00}",
+                "Fictional demonstration description for CivicPulse demo data.",
+                "Demo street, Jaipur",
+                lat,
+                lon,
+                category.Id,
+                plan.Anonymous),
             category.DepartmentId,
             reporterId,
             context.Fingerprint.ForAccount(reporter.Id),
-            plan.Anonymous,
             zone.ZoneCode,
             SlaCalculator.DueAt(created, category.TargetHours),
             created);
