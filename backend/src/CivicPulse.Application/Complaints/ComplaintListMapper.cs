@@ -14,20 +14,77 @@ internal static class ComplaintListMapper
         string? officerName,
         DateTime nowUtc)
     {
-        return new ComplaintListItem(
+        return ToListItem(
             complaint.Id,
             complaint.Reference,
             complaint.Title,
             complaint.Address,
-            ComplaintStatusLiteral.ToLiteral(complaint.Status),
-            SlaCalculator.IsOverdue(complaint.Status, complaint.DueAt, nowUtc),
+            complaint.Status,
             complaint.DueAt,
             complaint.CreatedAt,
             complaint.UpdatedAt,
-            new CategoryRef(category.Id, category.Code, category.Name),
-            new DepartmentRef(department.Id, department.Code, department.Name),
+            category,
+            department,
             complaint.ZoneCode,
             complaint.Anonymous,
+            officerName,
+            nowUtc);
+    }
+
+    public static ComplaintListItem ToListItem(
+        ComplaintListRow row,
+        Category category,
+        Department department,
+        string? officerName,
+        DateTime nowUtc)
+    {
+        return ToListItem(
+            row.Id,
+            row.Reference,
+            row.Title,
+            row.Address,
+            row.Status,
+            row.DueAt,
+            row.CreatedAt,
+            row.UpdatedAt,
+            category,
+            department,
+            row.ZoneCode,
+            row.Anonymous,
+            officerName,
+            nowUtc);
+    }
+
+    private static ComplaintListItem ToListItem(
+        long id,
+        string reference,
+        string title,
+        string address,
+        ComplaintStatus status,
+        DateTime dueAt,
+        DateTime createdAt,
+        DateTime updatedAt,
+        Category category,
+        Department department,
+        string zoneCode,
+        bool anonymous,
+        string? officerName,
+        DateTime nowUtc)
+    {
+        return new ComplaintListItem(
+            id,
+            reference,
+            title,
+            address,
+            ComplaintStatusLiteral.ToLiteral(status),
+            SlaCalculator.IsOverdue(status, dueAt, nowUtc),
+            dueAt,
+            createdAt,
+            updatedAt,
+            new CategoryRef(category.Id, category.Code, category.Name),
+            new DepartmentRef(department.Id, department.Code, department.Name),
+            zoneCode,
+            anonymous,
             officerName);
     }
 

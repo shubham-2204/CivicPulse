@@ -1,5 +1,4 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
@@ -9,7 +8,7 @@ internal static class ComplaintListHydrator
 {
     public static async Task<IReadOnlyList<ComplaintListItem>> MapAsync(
         IApplicationDbContext db,
-        IReadOnlyList<Complaint> rows,
+        IReadOnlyList<ComplaintListRow> rows,
         DateTime nowUtc,
         CancellationToken cancellationToken)
     {

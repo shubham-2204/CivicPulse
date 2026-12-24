@@ -67,6 +67,7 @@ public sealed class GetAdminDashboard
             .OrderByDescending(c => c.CreatedAt)
             .ThenByDescending(c => c.Id)
             .Take(6)
+            .Rows()
             .ToListAsync(cancellationToken);
 
         var overdueRows = await boundedOpen
@@ -74,6 +75,7 @@ public sealed class GetAdminDashboard
             .OrderBy(c => c.CreatedAt)
             .ThenBy(c => c.Id)
             .Take(6)
+            .Rows()
             .ToListAsync(cancellationToken);
 
         var awaitingItems = await ComplaintListHydrator.MapAsync(

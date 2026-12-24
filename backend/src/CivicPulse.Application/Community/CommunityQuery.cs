@@ -3,7 +3,6 @@ using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain.Complaints;
-using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
@@ -43,6 +42,21 @@ public sealed class CommunityQuery
             .OrderByDescending(c => c.CreatedAt)
             .ThenByDescending(c => c.Id)
             .Take(CommunityWindow.MostRecentComplaints)
+            .Select(c => new CommunityComplaintRow(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.Latitude,
+                c.Longitude,
+                c.CategoryId,
+                c.ReporterId,
+                c.ReporterFingerprint,
+                c.Status,
+                c.ZoneCode,
+                c.IssueRootId,
+                c.CreatedAt,
+                c.DeletedAt))
             .ToListAsync(cancellationToken);
 
         var fingerprint = _fingerprint.ForAccount(userId);
@@ -77,7 +91,23 @@ public sealed class CommunityQuery
         CancellationToken cancellationToken = default)
     {
         var complaint = await _db.Complaints.AsNoTracking()
-            .SingleOrDefaultAsync(c => c.Id == complaintId, cancellationToken);
+            .Where(c => c.Id == complaintId)
+            .Select(c => new CommunityComplaintRow(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.Latitude,
+                c.Longitude,
+                c.CategoryId,
+                c.ReporterId,
+                c.ReporterFingerprint,
+                c.Status,
+                c.ZoneCode,
+                c.IssueRootId,
+                c.CreatedAt,
+                c.DeletedAt))
+            .SingleOrDefaultAsync(cancellationToken);
         if (complaint is null
             || complaint.DeletedAt is not null
             || complaint.Status == ComplaintStatus.Rejected)
@@ -88,7 +118,7 @@ public sealed class CommunityQuery
         var fingerprint = _fingerprint.ForAccount(userId);
         var area = new CommunityArea(null, null, CommunityArea.RadiusKmDefault, CommunityArea.City);
         var cards = await BuildCardsAsync(
-            new List<Complaint> { complaint },
+            [complaint],
             userId,
             role,
             fingerprint,
@@ -130,7 +160,7 @@ public sealed class CommunityQuery
     }
 
     private async Task<IReadOnlyList<CommunityCard>> BuildCardsAsync(
-        List<Complaint> complaints,
+        IReadOnlyList<CommunityComplaintRow> complaints,
         long userId,
         UserRole role,
         string fingerprint,
@@ -163,7 +193,9 @@ public sealed class CommunityQuery
 
         var ranked = CommunityRanker.SelectRepresentatives(
             complaints,
-            c => c,
+            c => c.Id,
+            c => c.Status,
+            c => c.IssueRootId,
             c => reporterCounts.GetValueOrDefault(c.IssueRootId ?? c.Id),
             c => CommunitySupporterCount.ForComplaint(supporterCounts, c.Id));
 
@@ -209,13 +241,29 @@ public sealed class CommunityQuery
         }).ToArray();
     }
 
-    private bool IsOwn(long userId, UserRole role, string fingerprint, Complaint complaint)
+    private bool IsOwn(long userId, UserRole role, string fingerprint, CommunityComplaintRow complaint)
     {
-        if (_access.IsOwner(userId, role, complaint))
+        if (_access.IsOwner(userId, role, complaint.ReporterId, complaint.ReporterFingerprint))
         {
             return true;
         }
 
         return string.Equals(complaint.ReporterFingerprint, fingerprint, StringComparison.Ordinal);
     }
+
+    private sealed record CommunityComplaintRow(
+        long Id,
+        string Reference,
+        string Title,
+        string Address,
+        double Latitude,
+        double Longitude,
+        long CategoryId,
+        long ReporterId,
+        string ReporterFingerprint,
+        ComplaintStatus Status,
+        string ZoneCode,
+        long? IssueRootId,
+        DateTime CreatedAt,
+        DateTime? DeletedAt);
 }

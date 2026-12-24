@@ -51,6 +51,13 @@ public sealed class GetComplaintDetail
         var evidenceRows = await _db.ComplaintEvidence.AsNoTracking()
             .Where(e => e.ComplaintId == complaint.Id)
             .OrderBy(e => e.Id)
+            .Select(e => new EvidenceSourceRow(
+                e.Id,
+                e.Purpose,
+                e.ContentType,
+                e.Width,
+                e.Height,
+                e.CreatedAt))
             .ToListAsync(cancellationToken);
 
         var evidence = evidenceRows.Select(e => new EvidenceItem(
@@ -65,11 +72,21 @@ public sealed class GetComplaintDetail
             .Where(e => e.ComplaintId == complaint.Id)
             .OrderBy(e => e.CreatedAt)
             .ThenBy(e => e.Id)
+            .Select(e => new TimelineSourceRow(
+                e.Id,
+                e.EventCode,
+                e.ToStatus,
+                e.Note,
+                e.NoteKind,
+                e.SubjectName,
+                e.ActorUserId,
+                e.CreatedAt))
             .ToListAsync(cancellationToken);
 
         var actorIds = events.Select(e => e.ActorUserId).Distinct().ToArray();
         var actors = await _db.Users.AsNoTracking()
             .Where(u => actorIds.Contains(u.Id))
+            .Select(u => new ActorRow(u.Id, u.Email, u.DisplayName))
             .ToDictionaryAsync(u => u.Id, cancellationToken);
 
         var timeline = events.Select(e =>
@@ -126,4 +143,24 @@ public sealed class GetComplaintDetail
             timeline,
             actions);
     }
+
+    private sealed record EvidenceSourceRow(
+        long Id,
+        EvidencePurpose Purpose,
+        ImageContentType ContentType,
+        int Width,
+        int Height,
+        DateTime CreatedAt);
+
+    private sealed record TimelineSourceRow(
+        long Id,
+        ComplaintEventCode EventCode,
+        ComplaintStatus ToStatus,
+        string? Note,
+        NoteKind NoteKind,
+        string? SubjectName,
+        long ActorUserId,
+        DateTime CreatedAt);
+
+    private sealed record ActorRow(long Id, string Email, string DisplayName);
 }

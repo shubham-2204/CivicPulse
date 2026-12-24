@@ -62,12 +62,14 @@ public sealed class GetOfficerDashboard
             .OrderBy(c => c.CreatedAt)
             .ThenBy(c => c.Id)
             .Take(5)
+            .Rows()
             .ToListAsync(cancellationToken);
 
         var latestRows = await assigned
             .OrderByDescending(c => c.CreatedAt)
             .ThenByDescending(c => c.Id)
             .Take(6)
+            .Rows()
             .ToListAsync(cancellationToken);
 
         var needsAttention = await ComplaintListHydrator.MapAsync(
