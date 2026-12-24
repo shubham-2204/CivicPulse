@@ -1,12 +1,7 @@
 /** Uppercase wire values shared with the API contracts. */
 
 export type ComplaintStatus =
-  | 'REPORTED'
-  | 'ASSIGNED'
-  | 'IN_PROGRESS'
-  | 'RESOLVED'
-  | 'CLOSED'
-  | 'REJECTED';
+  'REPORTED' | 'ASSIGNED' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED' | 'REJECTED';
 
 export type ComplaintPriority = 'HIGH' | 'MEDIUM' | 'LOW';
 
