@@ -1,6 +1,6 @@
 using CivicPulse.Application.Complaints;
 
-namespace CivicPulse.Application.Administration;
+namespace CivicPulse.Application.Officer;
 
 public sealed record OfficerDashboardTiles(
     int NewAssignments,

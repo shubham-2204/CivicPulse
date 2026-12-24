@@ -1,6 +1,6 @@
 using System.Data;
 using System.Globalization;
-using CivicPulse.Application.Administration;
+using CivicPulse.Application.Insights;
 using CivicPulse.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 

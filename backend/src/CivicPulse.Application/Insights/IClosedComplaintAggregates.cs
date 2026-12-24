@@ -1,4 +1,4 @@
-namespace CivicPulse.Application.Administration;
+namespace CivicPulse.Application.Insights;
 
 /// <summary>SQL aggregates over Closed, non-deleted complaints (TRD §17.4).</summary>
 public interface IClosedComplaintAggregates

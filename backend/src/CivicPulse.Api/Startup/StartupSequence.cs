@@ -1,6 +1,7 @@
 using CivicPulse.Api.Spa;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Seeding;
 using Microsoft.Extensions.FileProviders;
 
 namespace CivicPulse.Api.Startup;
@@ -31,7 +32,7 @@ public static class StartupSequence
             : configuration["urls"]?.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .ToList();
 
-        RemainingOptionsStartupValidator.Validate(
+        OptionsStartupValidator.Validate(
             configuration,
             environment.EnvironmentName,
             logger,
@@ -50,7 +51,7 @@ public static class StartupSequence
             StringComparison.OrdinalIgnoreCase);
         if (demoEnabled)
         {
-            await SeedDemoData.RunAsync(app.Services, cancellationToken);
+            await DemoDataSeeder.RunAsync(app.Services, cancellationToken);
         }
 
         _logSummary(

@@ -7,7 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace CivicPulse.Infrastructure.Security;
+namespace CivicPulse.Infrastructure.Seeding;
 
 /// <summary>TRD §10.5 / §30.4 step 4: provision the initial administrator from configuration.</summary>
 public static class BootstrapAdministrator
@@ -49,7 +49,7 @@ public static class BootstrapAdministrator
             return;
         }
 
-        // Shape already validated in RemainingOptionsStartupValidator.
+        // Shape already validated in OptionsStartupValidator.
         var normalizedEmail = email!.Trim().ToLowerInvariant();
         var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger("CivicPulse.Startup");
 

@@ -1,5 +1,5 @@
 using CivicPulse.Api.Security;
-using CivicPulse.Application.Administration;
+using CivicPulse.Application.Officer;
 using CivicPulse.Application.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

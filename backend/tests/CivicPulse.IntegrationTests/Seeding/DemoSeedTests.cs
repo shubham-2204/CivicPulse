@@ -3,14 +3,13 @@ using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain;
 using CivicPulse.Domain.Enums;
-using CivicPulse.Infrastructure.Security;
 using CivicPulse.Infrastructure.Seeding;
 using CivicPulse.IntegrationTests.Officer;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace CivicPulse.IntegrationTests.Insights;
+namespace CivicPulse.IntegrationTests.Seeding;
 
 [Collection("civicpulse-db")]
 public sealed class DemoSeedTests
@@ -42,9 +41,9 @@ public sealed class DemoSeedTests
         var db = scope.ServiceProvider.GetRequiredService<IApplicationDbContext>();
         Assert.False(
             await db.Users.AnyAsync(
-                user => user.Email == SeedDemoData.CitizenEmail
-                    || user.Email == SeedDemoData.OfficerEmail
-                    || user.Email == SeedDemoData.AdministratorEmail,
+                user => user.Email == DemoDataSeeder.CitizenEmail
+                    || user.Email == DemoDataSeeder.OfficerEmail
+                    || user.Email == DemoDataSeeder.AdministratorEmail,
                 TestContext.Current.CancellationToken));
         Assert.Equal(0, await db.Complaints.CountAsync(TestContext.Current.CancellationToken));
     }
@@ -58,22 +57,22 @@ public sealed class DemoSeedTests
         await using var factory = _fixture.CreateApiFactory();
         using var citizen = factory.CreateClient(new() { HandleCookies = true });
 
-        await SeedDemoData.RunAsync(factory.Services, TestContext.Current.CancellationToken);
-        await SeedDemoData.RunAsync(factory.Services, TestContext.Current.CancellationToken);
+        await DemoDataSeeder.RunAsync(factory.Services, TestContext.Current.CancellationToken);
+        await DemoDataSeeder.RunAsync(factory.Services, TestContext.Current.CancellationToken);
 
         await using var scope = factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<IApplicationDbContext>();
         Assert.Equal(
             1,
             await db.Users.CountAsync(
-                user => user.Email == SeedDemoData.CitizenEmail,
+                user => user.Email == DemoDataSeeder.CitizenEmail,
                 TestContext.Current.CancellationToken));
         Assert.True(
             await db.Users.AnyAsync(
                 user => user.Email == AnonymousAccount.Email,
                 TestContext.Current.CancellationToken));
         Assert.Equal(
-            SeedDemoData.ComplaintCount,
+            DemoDataSeeder.ComplaintCount,
             await db.Complaints.CountAsync(TestContext.Current.CancellationToken));
 
         var statuses = await db.Complaints
@@ -101,7 +100,7 @@ public sealed class DemoSeedTests
             await db.ComplaintEvidence.AnyAsync(TestContext.Current.CancellationToken));
 
         await OfficerTestSupport.SignInAsync(
-            citizen, SeedDemoData.CitizenEmail, DemoCredentials.Password);
+            citizen, DemoDataSeeder.CitizenEmail, DemoCredentials.Password);
         using var mine = await citizen.GetAsync(
             "/api/v1/me/complaints", TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, mine.StatusCode);
