@@ -11,6 +11,8 @@ import { A11yModule } from '@angular/cdk/a11y';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CpButtonComponent } from '../actions/cp-button.component';
 
+let nextDialogId = 0;
+
 @Component({
   selector: 'cp-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -113,6 +115,7 @@ import { CpButtonComponent } from '../actions/cp-button.component';
 })
 export class CpDialogComponent {
   private opener: HTMLElement | null = null;
+  private readonly instanceId = ++nextDialogId;
 
   readonly open = input(false);
   readonly titleKey = input.required<string>();
@@ -126,8 +129,8 @@ export class CpDialogComponent {
   readonly cancelled = output<void>();
   readonly openChange = output<boolean>();
 
-  readonly titleId = 'cp-dialog-title';
-  readonly bodyId = 'cp-dialog-body';
+  readonly titleId = `cp-dialog-title-${this.instanceId}`;
+  readonly bodyId = `cp-dialog-body-${this.instanceId}`;
   private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
 
   constructor() {

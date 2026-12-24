@@ -15,10 +15,15 @@ export class PreferenceService {
   private mediaQuery: MediaQueryList | null = null;
   private mediaListener: ((event: MediaQueryListEvent) => void) | null = null;
 
-  readonly language = signal<AppLanguage>('en');
-  readonly theme = signal<AppTheme>('system');
-  readonly textSize = signal<TextSize>('normal');
-  readonly effectiveTheme = signal<'light' | 'dark'>('light');
+  private readonly languageState = signal<AppLanguage>('en');
+  private readonly themeState = signal<AppTheme>('system');
+  private readonly textSizeState = signal<TextSize>('normal');
+  private readonly effectiveThemeState = signal<'light' | 'dark'>('light');
+
+  readonly language = this.languageState.asReadonly();
+  readonly theme = this.themeState.asReadonly();
+  readonly textSize = this.textSizeState.asReadonly();
+  readonly effectiveTheme = this.effectiveThemeState.asReadonly();
 
   /** Apply cookies / localStorage / defaults to the document root. */
   bootstrap(): void {
@@ -35,7 +40,7 @@ export class PreferenceService {
   }
 
   setLanguage(language: AppLanguage, options: { persistCookie?: boolean } = {}): void {
-    this.language.set(language);
+    this.languageState.set(language);
     document.documentElement.lang = language;
     this.transloco?.setActiveLang(language);
     if (options.persistCookie) {
@@ -45,7 +50,7 @@ export class PreferenceService {
   }
 
   setTheme(theme: AppTheme, options: { persistCookie?: boolean } = {}): void {
-    this.theme.set(theme);
+    this.themeState.set(theme);
     this.detachMediaListener();
 
     if (theme === 'system') {
@@ -61,7 +66,7 @@ export class PreferenceService {
   }
 
   setTextSize(size: TextSize, options: { persist?: boolean } = {}): void {
-    this.textSize.set(size);
+    this.textSizeState.set(size);
     document.documentElement.setAttribute('data-text-size', size);
     if (options.persist !== false) {
       try {
@@ -73,7 +78,7 @@ export class PreferenceService {
   }
 
   private applyEffectiveTheme(theme: 'light' | 'dark'): void {
-    this.effectiveTheme.set(theme);
+    this.effectiveThemeState.set(theme);
     document.documentElement.setAttribute('data-theme', theme);
   }
 

@@ -64,4 +64,11 @@ describe('PreferenceService (IMP-086)', () => {
     expect(service.language()).toBe('hi');
     expect(document.documentElement.lang).toBe('hi');
   });
+
+  it('exposes preference signals as read-only', () => {
+    expect('set' in service.language).toBe(false);
+    expect('set' in service.theme).toBe(false);
+    expect('set' in service.textSize).toBe(false);
+    expect('set' in service.effectiveTheme).toBe(false);
+  });
 });

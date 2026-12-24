@@ -54,6 +54,34 @@ describe('feedback components (IMP-094)', () => {
     opener.remove();
   });
 
+  it('gives each open dialog unique title and body ids', () => {
+    const first = TestBed.createComponent(CpDialogComponent);
+    first.componentRef.setInput('open', true);
+    first.componentRef.setInput('titleKey', 'dialogs.deleteTitle');
+    first.componentRef.setInput('bodyKey', 'dialogs.deleteBody');
+    first.detectChanges();
+
+    const second = TestBed.createComponent(CpDialogComponent);
+    second.componentRef.setInput('open', true);
+    second.componentRef.setInput('titleKey', 'dialogs.deleteTitle');
+    second.componentRef.setInput('bodyKey', 'dialogs.deleteBody');
+    second.detectChanges();
+
+    const firstRoot = first.nativeElement as HTMLElement;
+    const secondRoot = second.nativeElement as HTMLElement;
+    const firstTitle = firstRoot.querySelector('.cp-dialog__title')?.id;
+    const secondTitle = secondRoot.querySelector('.cp-dialog__title')?.id;
+    const firstBody = firstRoot.querySelector('.cp-dialog__body')?.id;
+    const secondBody = secondRoot.querySelector('.cp-dialog__body')?.id;
+
+    expect(firstTitle).toBeTruthy();
+    expect(secondTitle).toBeTruthy();
+    expect(firstTitle).not.toBe(secondTitle);
+    expect(firstBody).not.toBe(secondBody);
+    expect(firstRoot.querySelector('.cp-dialog')?.getAttribute('aria-labelledby')).toBe(firstTitle);
+    expect(secondRoot.querySelector('.cp-dialog')?.getAttribute('aria-labelledby')).toBe(secondTitle);
+  });
+
   it('assigns alert role to error banners and status to success', () => {
     const error = TestBed.createComponent(CpMessageBannerComponent);
     error.componentRef.setInput('tone', 'error');
