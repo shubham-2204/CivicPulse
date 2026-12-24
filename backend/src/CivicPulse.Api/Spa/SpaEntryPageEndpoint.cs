@@ -1,4 +1,4 @@
-using CivicPulse.Api.Infrastructure;
+using CivicPulse.Api.Errors;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Security;
 using CivicPulse.Domain.Enums;

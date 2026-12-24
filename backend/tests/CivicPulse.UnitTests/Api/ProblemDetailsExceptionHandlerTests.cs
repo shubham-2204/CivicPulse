@@ -1,5 +1,5 @@
 using System.Text.Json;
-using CivicPulse.Api.Infrastructure;
+using CivicPulse.Api.Errors;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;

@@ -1,4 +1,4 @@
-namespace CivicPulse.Api.Infrastructure;
+namespace CivicPulse.Api.Errors;
 
 /// <summary>RFC 9457 type URIs and SCR-17 titles from the TRD 8.4 catalogue.</summary>
 internal static class ProblemContract
