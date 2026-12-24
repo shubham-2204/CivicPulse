@@ -1,4 +1,3 @@
-using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Application.Administration;
 using CivicPulse.Application.Community;
 using CivicPulse.Application.Complaints;
@@ -7,6 +6,7 @@ using CivicPulse.Application.Locations;
 using CivicPulse.Application.Officer;
 using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Imaging;
 
 namespace CivicPulse.UnitTests.Domain;

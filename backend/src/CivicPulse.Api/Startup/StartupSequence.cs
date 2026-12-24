@@ -3,8 +3,8 @@ using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
 using CivicPulse.Infrastructure.Seeding;
-using Microsoft.Extensions.Options;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Startup;
 
