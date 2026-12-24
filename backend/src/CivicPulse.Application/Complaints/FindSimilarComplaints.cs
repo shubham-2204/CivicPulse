@@ -1,4 +1,5 @@
 using CivicPulse.Application.Persistence;
+using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
 using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Enums;
@@ -38,7 +39,7 @@ public sealed class FindSimilarComplaints
             throw new ValidationException(ErrorCodes.CategoryInvalid);
         }
 
-        if (!IsValidCoordinate(latitude, longitude))
+        if (!CoordinateRules.IsValid(latitude, longitude))
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
@@ -115,14 +116,6 @@ public sealed class FindSimilarComplaints
 
         return new SimilarComplaintsResult(ordered);
     }
-
-    private static bool IsValidCoordinate(double? lat, double? lon) =>
-        lat is not null
-        && lon is not null
-        && double.IsFinite(lat.Value)
-        && double.IsFinite(lon.Value)
-        && lat.Value is >= -90 and <= 90
-        && lon.Value is >= -180 and <= 180;
 }
 
 public sealed record SimilarComplaintsResult(IReadOnlyList<SimilarComplaintItem> Items);
