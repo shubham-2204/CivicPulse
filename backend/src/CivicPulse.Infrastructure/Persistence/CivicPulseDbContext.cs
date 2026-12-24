@@ -1,5 +1,6 @@
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Infrastructure.Persistence.Conversions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Infrastructure.Persistence;
@@ -36,7 +37,7 @@ public sealed class CivicPulseDbContext : DbContext, IApplicationDbContext
     {
         configurationBuilder
             .Properties<DateTime>()
-            .HaveConversion<UtcDateTimeConverter>()
+            .HaveConversion<UtcDateTimeValueConverter>()
             .HaveColumnType("datetime(6)");
     }
 
