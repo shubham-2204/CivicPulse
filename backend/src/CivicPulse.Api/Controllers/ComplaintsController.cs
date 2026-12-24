@@ -26,11 +26,6 @@ public sealed class ComplaintsController : ControllerBase
     private readonly ReopenComplaint _reopen;
     private readonly SoftDeleteComplaint _softDelete;
     private readonly RestoreComplaint _restore;
-    private readonly AssignComplaint _assign;
-    private readonly RejectComplaint _reject;
-    private readonly StartWorkComplaint _startWork;
-    private readonly PostProgressComplaint _postProgress;
-    private readonly ResolveComplaint _resolve;
     private readonly ICurrentUser _currentUser;
 
     public ComplaintsController(
@@ -43,11 +38,6 @@ public sealed class ComplaintsController : ControllerBase
         ReopenComplaint reopen,
         SoftDeleteComplaint softDelete,
         RestoreComplaint restore,
-        AssignComplaint assign,
-        RejectComplaint reject,
-        StartWorkComplaint startWork,
-        PostProgressComplaint postProgress,
-        ResolveComplaint resolve,
         ICurrentUser currentUser)
     {
         _findSimilar = findSimilar;
@@ -59,11 +49,6 @@ public sealed class ComplaintsController : ControllerBase
         _reopen = reopen;
         _softDelete = softDelete;
         _restore = restore;
-        _assign = assign;
-        _reject = reject;
-        _startWork = startWork;
-        _postProgress = postProgress;
-        _resolve = resolve;
         _currentUser = currentUser;
     }
 
@@ -203,103 +188,6 @@ public sealed class ComplaintsController : ControllerBase
     public async Task<IActionResult> Restore(long id, CancellationToken cancellationToken)
     {
         var result = await _restore.ExecuteAsync(id, _currentUser.Id, _currentUser.Role, cancellationToken);
-        return Ok(result);
-    }
-
-    [HttpPost("{id:long}/assign")]
-    [Authorize(Policy = AuthPolicies.Administrator)]
-    public async Task<IActionResult> Assign(
-        long id,
-        [FromBody] AssignBody? body,
-        CancellationToken cancellationToken)
-    {
-        var result = await _assign.ExecuteAsync(
-            id,
-            _currentUser.Id,
-            _currentUser.Role,
-            body?.DepartmentId,
-            body?.OfficerId,
-            body?.Note,
-            cancellationToken);
-        return Ok(result);
-    }
-
-    [HttpPost("{id:long}/reject")]
-    [Authorize(Policy = AuthPolicies.Administrator)]
-    public async Task<IActionResult> Reject(
-        long id,
-        [FromBody] NoteBody? body,
-        CancellationToken cancellationToken)
-    {
-        var result = await _reject.ExecuteAsync(
-            id,
-            _currentUser.Id,
-            _currentUser.Role,
-            body?.Note,
-            cancellationToken);
-        return Ok(result);
-    }
-
-    [HttpPost("{id:long}/start")]
-    [Authorize(Policy = AuthPolicies.Officer)]
-    public async Task<IActionResult> Start(
-        long id,
-        [FromBody] NoteBody? body,
-        CancellationToken cancellationToken)
-    {
-        var result = await _startWork.ExecuteAsync(
-            id,
-            _currentUser.Id,
-            _currentUser.Role,
-            body?.Note,
-            cancellationToken);
-        return Ok(result);
-    }
-
-    [HttpPost("{id:long}/progress")]
-    [Authorize(Policy = AuthPolicies.Officer)]
-    public async Task<IActionResult> Progress(
-        long id,
-        [FromBody] NoteBody? body,
-        CancellationToken cancellationToken)
-    {
-        var result = await _postProgress.ExecuteAsync(
-            id,
-            _currentUser.Id,
-            _currentUser.Role,
-            body?.Note,
-            cancellationToken);
-        return Ok(result);
-    }
-
-    [HttpPost("{id:long}/resolve")]
-    [Authorize(Policy = AuthPolicies.Officer)]
-    [RequestSizeLimit(PhotoEndpointBodyLimitBytes)]
-    [RequestFormLimits(MultipartBodyLengthLimit = PhotoEndpointBodyLimitBytes, ValueCountLimit = 12)]
-    [RequestTimeout(PhotoEndpointTimeoutMilliseconds)]
-    public async Task<IActionResult> Resolve(
-        long id,
-        [FromForm] ResolveComplaintForm form,
-        CancellationToken cancellationToken)
-    {
-        ArgumentNullException.ThrowIfNull(form);
-
-        byte[] photoBytes = [];
-        if (form.Photo is { Length: > 0 })
-        {
-            await using var stream = form.Photo.OpenReadStream();
-            using var memory = new MemoryStream();
-            await stream.CopyToAsync(memory, cancellationToken);
-            photoBytes = memory.ToArray();
-        }
-
-        var result = await _resolve.ExecuteAsync(
-            id,
-            _currentUser.Id,
-            _currentUser.Role,
-            form.Note,
-            photoBytes,
-            cancellationToken);
         return Ok(result);
     }
 }
