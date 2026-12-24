@@ -1,5 +1,5 @@
-using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Api.Security;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;

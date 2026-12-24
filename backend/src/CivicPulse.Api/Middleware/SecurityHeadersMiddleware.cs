@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
-using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Api.Security;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Middleware;
