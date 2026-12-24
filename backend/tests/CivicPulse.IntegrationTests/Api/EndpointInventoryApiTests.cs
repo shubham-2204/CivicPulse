@@ -308,13 +308,13 @@ public sealed partial class EndpointInventoryApiTests
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var factory = _fixture.CreateApiFactory();
 
-        // Anonymous callers get the deny-by-default 401 for any unsafe request (fallback policy,
-        // TRD 10.3), so absence is proved as a signed-in citizen, whose request reaches routing.
+        // Unmapped /api paths answer PAGE_NOT_FOUND for anonymous callers as well, so absence is
+        // also proved as a signed-in citizen, whose request reaches routing.
         using var visitor = factory.CreateClient(new() { HandleCookies = true });
         using (var denied = await visitor.PostAsync(
                    "/api/v1/notifications", content: null, TestContext.Current.CancellationToken))
         {
-            Assert.Equal(HttpStatusCode.Unauthorized, denied.StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, denied.StatusCode);
         }
 
         using var client = factory.CreateClient(new() { HandleCookies = true });

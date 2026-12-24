@@ -189,6 +189,7 @@ if (wwwrootProvider is not null)
 }
 
 app.UseAuthentication();
+app.UseMiddleware<UnknownApiNotFoundMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
 SpaEntryPageEndpoint.Map(app, spaTemplate);

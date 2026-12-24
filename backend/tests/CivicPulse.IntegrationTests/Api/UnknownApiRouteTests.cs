@@ -7,9 +7,8 @@ using Microsoft.AspNetCore.Mvc.Testing;
 namespace CivicPulse.IntegrationTests.Api;
 
 /// <summary>
-/// Records how unmapped API paths and unsupported verbs are answered today, for anonymous and
-/// signed-in callers, with and without the SPA entry page, so routing, authorization and
-/// error-handling changes cannot alter them unnoticed.
+/// Unmapped API paths return PAGE_NOT_FOUND for every method, with or without the SPA entry page.
+/// A known path with an unsupported verb keeps its previous 401 or 405 answer.
 /// </summary>
 [Collection("civicpulse-db")]
 public sealed class UnknownApiRouteTests
@@ -38,13 +37,13 @@ public sealed class UnknownApiRouteTests
     {
         { true, "GET", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { true, "HEAD", UnknownPath, 404, Problem, PageNotFoundCodeJson },
-        { true, "POST", UnknownPath, 401, Problem, AuthRequiredCodeJson },
-        { true, "DELETE", UnknownPath, 401, Problem, AuthRequiredCodeJson },
+        { true, "POST", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { true, "DELETE", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { true, "DELETE", GetOnlyPath, 401, Problem, AuthRequiredCodeJson },
-        { false, "GET", UnknownPath, 401, Problem, AuthRequiredCodeJson },
-        { false, "HEAD", UnknownPath, 401, Problem, AuthRequiredCodeJson },
-        { false, "POST", UnknownPath, 401, Problem, AuthRequiredCodeJson },
-        { false, "DELETE", UnknownPath, 401, Problem, AuthRequiredCodeJson },
+        { false, "GET", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { false, "HEAD", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { false, "POST", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { false, "DELETE", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { false, "DELETE", GetOnlyPath, 401, Problem, AuthRequiredCodeJson },
     };
 
@@ -52,13 +51,13 @@ public sealed class UnknownApiRouteTests
     {
         { true, "GET", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { true, "HEAD", UnknownPath, 404, Problem, PageNotFoundCodeJson },
-        { true, "POST", UnknownPath, 405, null, null },
-        { true, "DELETE", UnknownPath, 405, null, null },
+        { true, "POST", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { true, "DELETE", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { true, "DELETE", GetOnlyPath, 405, null, null },
-        { false, "GET", UnknownPath, 404, null, null },
-        { false, "HEAD", UnknownPath, 404, null, null },
-        { false, "POST", UnknownPath, 404, null, null },
-        { false, "DELETE", UnknownPath, 404, null, null },
+        { false, "GET", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { false, "HEAD", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { false, "POST", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { false, "DELETE", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { false, "DELETE", GetOnlyPath, 405, null, null },
     };
 
