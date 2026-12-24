@@ -48,12 +48,7 @@ public sealed class GetInsights
         var (scope, active) = Scope(role, userId, fingerprint);
         var now = _timeProvider.GetUtcNow().UtcDateTime;
 
-        var reported = await active.CountAsync(c => c.Status == ComplaintStatus.Reported, cancellationToken);
-        var assigned = await active.CountAsync(c => c.Status == ComplaintStatus.Assigned, cancellationToken);
-        var inProgress = await active.CountAsync(c => c.Status == ComplaintStatus.InProgress, cancellationToken);
-        var resolved = await active.CountAsync(c => c.Status == ComplaintStatus.Resolved, cancellationToken);
-        var closed = await active.CountAsync(c => c.Status == ComplaintStatus.Closed, cancellationToken);
-        var rejected = await active.CountAsync(c => c.Status == ComplaintStatus.Rejected, cancellationToken);
+        var counts = await ComplaintStatusCounter.CountAsync(active, cancellationToken);
 
         var openIds = await active
             .Where(c => _openStatuses.Contains(c.Status))
@@ -87,7 +82,7 @@ public sealed class GetInsights
 
         return new InsightsResult(
             scope,
-            new StatusCounts(reported, assigned, inProgress, resolved, closed, rejected),
+            counts,
             overdueCount,
             zones,
             averageHours,

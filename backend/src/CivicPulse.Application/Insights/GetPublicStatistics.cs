@@ -29,14 +29,10 @@ public sealed class GetPublicStatistics
         var active = ComplaintScope.AllActive(_db.Complaints.AsNoTracking())
             .Where(c => c.Status != ComplaintStatus.Rejected);
 
-        var awaitingReview = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Reported, cancellationToken);
-        var beingWorkedOn = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Assigned || c.Status == ComplaintStatus.InProgress,
-            cancellationToken);
-        var resolved = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Resolved || c.Status == ComplaintStatus.Closed,
-            cancellationToken);
+        var counts = await ComplaintStatusCounter.CountAsync(active, cancellationToken);
+        var awaitingReview = counts.Reported;
+        var beingWorkedOn = counts.Assigned + counts.InProgress;
+        var resolved = counts.Resolved + counts.Closed;
         var total = awaitingReview + beingWorkedOn + resolved;
         var resolvedPercent = total == 0
             ? 0
