@@ -1,4 +1,3 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 using CivicPulse.Domain.Geography;
@@ -8,6 +7,13 @@ namespace CivicPulse.Application.Locations;
 /// <summary>API-14 local + external address search (TRD §16.3).</summary>
 public sealed class SearchAddresses
 {
+    /// <summary>API-14: fewer characters → empty list, no external call.</summary>
+    public const int MinLength = 3;
+
+    public const int LocalMax = 5;
+    public const int TotalMax = 8;
+    public const int DedupeMetres = 50;
+
     private readonly IGeocoder _geocoder;
     private readonly SearchLocalities _localities;
 
@@ -22,20 +28,20 @@ public sealed class SearchAddresses
         CancellationToken cancellationToken = default)
     {
         var trimmed = q?.Trim() ?? string.Empty;
-        if (trimmed.Length > Limits.LocationQueryMaxLength)
+        if (trimmed.Length > SearchLocalities.QueryMaxLength)
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
                 new Dictionary<string, string[]> { ["q"] = ["TOO_LONG"] });
         }
 
-        if (trimmed.Length < Limits.AddressSearchMinLength)
+        if (trimmed.Length < MinLength)
         {
             return new AddressSearchResult([], ExternalAvailable: true);
         }
 
         var local = _localities.Execute(trimmed).Items
-            .Take(Limits.AddressSearchLocalMax)
+            .Take(LocalMax)
             .Select(item => new AddressSearchItem(item.LabelEn, item.Lat, item.Lon, "LOCAL"))
             .ToList();
 
@@ -43,7 +49,7 @@ public sealed class SearchAddresses
         var items = new List<AddressSearchItem>(local);
         foreach (var hit in external.Hits)
         {
-            if (items.Count >= Limits.AddressSearchTotalMax)
+            if (items.Count >= TotalMax)
             {
                 break;
             }
@@ -69,7 +75,7 @@ public sealed class SearchAddresses
             }
 
             var metres = GeoDistance.MetresBetween(item.Lat, item.Lon, hit.Lat, hit.Lon);
-            if (metres <= Limits.AddressSearchDedupeMetres)
+            if (metres <= DedupeMetres)
             {
                 return true;
             }

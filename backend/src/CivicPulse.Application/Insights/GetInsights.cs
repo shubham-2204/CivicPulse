@@ -3,7 +3,6 @@ using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
@@ -15,6 +14,8 @@ namespace CivicPulse.Application.Insights;
 /// <summary>API-38 role-scoped insights (TRD §9.11, §17.4).</summary>
 public sealed class GetInsights
 {
+    public const int OpenWorkMax = 5000;
+
     private static readonly ComplaintStatus[] _openStatuses =
     [
         ComplaintStatus.Reported,
@@ -59,7 +60,7 @@ public sealed class GetInsights
             .Where(c => _openStatuses.Contains(c.Status))
             .OrderBy(c => c.CreatedAt)
             .ThenBy(c => c.Id)
-            .Take(Limits.OpenWorkMax)
+            .Take(OpenWorkMax)
             .Select(c => c.Id)
             .ToListAsync(cancellationToken);
         var overdueCount = openIds.Count == 0

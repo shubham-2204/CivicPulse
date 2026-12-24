@@ -1,5 +1,4 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
@@ -22,11 +21,14 @@ public sealed class ComplaintFilter
 /// <summary>One query pipeline for the four lists (TRD §17.1–§17.3).</summary>
 public static class ListQuery
 {
+    public const int PageSize = 10;
+    public const int PageMax = 10_000;
+
     public static void Validate(ComplaintFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        if (filter.Page < 0 || filter.Page > Limits.PageMax)
+        if (filter.Page < 0 || filter.Page > PageMax)
         {
             throw new ValidationException(ErrorCodes.PageInvalid);
         }
@@ -81,7 +83,7 @@ public static class ListQuery
     {
         var totalPages = totalItems == 0
             ? 0
-            : (int)Math.Ceiling(totalItems / (double)Limits.PageSize);
-        return new PageResult<T>(items, page, Limits.PageSize, totalItems, totalPages);
+            : (int)Math.Ceiling(totalItems / (double)PageSize);
+        return new PageResult<T>(items, page, PageSize, totalItems, totalPages);
     }
 }

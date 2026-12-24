@@ -2,9 +2,15 @@ using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Accounts;
+using CivicPulse.Application.Community;
+using CivicPulse.Application.Complaints;
+using CivicPulse.Application.Insights;
+using CivicPulse.Application.Locations;
 using CivicPulse.Application.Security;
+using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
 using CivicPulse.Domain.Enums;
+using CivicPulse.Infrastructure.Imaging;
 using CivicPulse.Infrastructure.Seeding;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -102,7 +108,7 @@ public sealed class SessionController : ControllerBase
             City: new SessionCityView(
                 CityDefaults.Name,
                 new SessionCentreView(CityDefaults.CentreLatitude, CityDefaults.CentreLongitude),
-                Limits.RadiusKmDefault),
+                CommunityArea.RadiusKmDefault),
             Maps: new SessionMapsView(
                 new SessionMapLayerView(maps.Street.UrlTemplate, maps.Street.Attribution, maps.Street.MaxZoom),
                 new SessionMapLayerView(maps.Satellite.UrlTemplate, maps.Satellite.Attribution, maps.Satellite.MaxZoom)),
@@ -124,33 +130,33 @@ public sealed class SessionController : ControllerBase
 
     private static SessionLimitsView BuildLimits(int sessionMinutes) =>
         new(
-            Limits.TitleMinLength,
-            Limits.TitleMaxLength,
-            Limits.DescriptionMinLength,
-            Limits.DescriptionMaxLength,
-            Limits.AddressMinLength,
-            Limits.AddressMaxLength,
-            Limits.NoteMinLength,
-            Limits.NoteMaxLength,
-            Limits.PageSize,
-            Limits.PageMax,
-            Limits.CsvMaxRows,
-            Limits.CommunityWindow,
-            Limits.CommunityIssuesMax,
-            Limits.OpenWorkMax,
-            Limits.PhotoMaxBytes,
-            Limits.PhotoMaxSidePixels,
-            Limits.PhotoMaxTotalPixels,
-            Limits.RadiusKmMin,
-            Limits.RadiusKmMax,
-            Limits.RadiusKmDefault,
-            Limits.DuplicateSuggestionRadiusMeters,
-            Limits.DuplicateLinkRadiusMeters,
+            DomainLimits.TitleMinLength,
+            DomainLimits.TitleMaxLength,
+            DomainLimits.DescriptionMinLength,
+            DomainLimits.DescriptionMaxLength,
+            DomainLimits.AddressMinLength,
+            DomainLimits.AddressMaxLength,
+            DomainLimits.NoteMinLength,
+            DomainLimits.NoteMaxLength,
+            ListQuery.PageSize,
+            ListQuery.PageMax,
+            ExportComplaintsCsv.MaxRows,
+            CommunityWindow.MostRecentComplaints,
+            CommunityWindow.MaxIssueCards,
+            GetInsights.OpenWorkMax,
+            SkiaImageSanitizer.PhotoMaxBytes,
+            SkiaImageSanitizer.PhotoMaxSidePixels,
+            SkiaImageSanitizer.PhotoMaxTotalPixels,
+            CommunityArea.RadiusKmMin,
+            CommunityArea.RadiusKmMax,
+            CommunityArea.RadiusKmDefault,
+            DomainLimits.DuplicateSuggestionRadiusMeters,
+            DomainLimits.DuplicateLinkRadiusMeters,
             sessionMinutes,
-            Limits.PasswordMinLength,
-            Limits.PasswordMaxLength,
-            Limits.PasswordMaxUtf8Bytes,
-            Limits.ZoneRadiusMeters,
-            Limits.ReverseFallbackRadiusMeters,
-            Limits.EarthRadiusMeters);
+            PasswordRule.MinLength,
+            PasswordRule.MaxLength,
+            PasswordRule.MaxUtf8Bytes,
+            ZoneResolver.ZoneRadiusMeters,
+            ReverseGeocode.FallbackRadiusMeters,
+            DomainLimits.EarthRadiusMeters);
 }

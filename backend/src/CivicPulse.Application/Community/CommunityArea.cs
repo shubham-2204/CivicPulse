@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text.Json.Serialization;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 
@@ -17,6 +16,10 @@ public sealed record CommunityArea(
     public const string Request = "REQUEST";
     public const string Home = "HOME";
     public const string City = "CITY";
+
+    public const int RadiusKmMin = 1;
+    public const int RadiusKmMax = 50;
+    public const int RadiusKmDefault = 5;
 
     [JsonIgnore]
     public bool HasCentre => Latitude is not null && Longitude is not null;
@@ -71,12 +74,12 @@ public static class CommunityAreaResolver
     {
         if (string.IsNullOrWhiteSpace(radiusText))
         {
-            return Limits.RadiusKmDefault;
+            return CommunityArea.RadiusKmDefault;
         }
 
         if (!int.TryParse(radiusText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var radius)
-            || radius < Limits.RadiusKmMin
-            || radius > Limits.RadiusKmMax)
+            || radius < CommunityArea.RadiusKmMin
+            || radius > CommunityArea.RadiusKmMax)
         {
             throw new ValidationException(ErrorCodes.AreaInvalid);
         }

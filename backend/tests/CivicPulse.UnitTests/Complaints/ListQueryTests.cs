@@ -1,5 +1,4 @@
 using CivicPulse.Application.Complaints;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 using CivicPulse.Domain.Lifecycle;
@@ -33,7 +32,7 @@ public sealed class ListQueryTests
     public void Validate_accepts_empty_status_and_boundary_pages()
     {
         ListQuery.Validate(new ComplaintFilter { Page = 0 });
-        ListQuery.Validate(new ComplaintFilter { Page = Limits.PageMax, Status = "REPORTED" });
+        ListQuery.Validate(new ComplaintFilter { Page = ListQuery.PageMax, Status = "REPORTED" });
     }
 
     [Fact]
@@ -43,7 +42,7 @@ public sealed class ListQueryTests
         var page = ListQuery.ToPage(Array.Empty<int>(), page: 50, totalItems: 0);
         Assert.Equal(0, page.TotalPages);
         Assert.Equal(50, page.Page);
-        Assert.Equal(Limits.PageSize, page.PageSize);
+        Assert.Equal(ListQuery.PageSize, page.PageSize);
     }
 
     [Fact]

@@ -1,5 +1,4 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
@@ -52,8 +51,8 @@ public sealed class ListAllComplaints
         var filtered = ListQuery.Apply(scope, filter, _textSearch, applyCategory: true);
         var totalItems = await filtered.CountAsync(cancellationToken);
         var rows = await filtered
-            .Skip(filter.Page * Limits.PageSize)
-            .Take(Limits.PageSize)
+            .Skip(filter.Page * ListQuery.PageSize)
+            .Take(ListQuery.PageSize)
             .ToListAsync(cancellationToken);
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;

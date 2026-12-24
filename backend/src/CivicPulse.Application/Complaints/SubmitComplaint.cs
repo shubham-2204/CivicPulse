@@ -212,7 +212,7 @@ public sealed class SubmitComplaint
         if (linked.CategoryId != categoryId
             || linked.Status is ComplaintStatus.Closed or ComplaintStatus.Rejected
             || GeoDistance.MetresBetween(latitude, longitude, linked.Latitude, linked.Longitude)
-                > Limits.DuplicateLinkRadiusMeters)
+                > DomainLimits.DuplicateLinkRadiusMeters)
         {
             throw new ValidationException(ErrorCodes.LinkInvalid);
         }
@@ -229,14 +229,14 @@ public sealed class SubmitComplaint
             errors["categoryId"] = ["REQUIRED"];
         }
 
-        ValidateText(errors, "title", command.Title, Limits.TitleMinLength, Limits.TitleMaxLength);
+        ValidateText(errors, "title", command.Title, DomainLimits.TitleMinLength, DomainLimits.TitleMaxLength);
         ValidateText(
             errors,
             "description",
             command.Description,
-            Limits.DescriptionMinLength,
-            Limits.DescriptionMaxLength);
-        ValidateText(errors, "address", command.Address, Limits.AddressMinLength, Limits.AddressMaxLength);
+            DomainLimits.DescriptionMinLength,
+            DomainLimits.DescriptionMaxLength);
+        ValidateText(errors, "address", command.Address, DomainLimits.AddressMinLength, DomainLimits.AddressMaxLength);
 
         if (!IsValidCoordinate(command.Latitude, command.Longitude))
         {

@@ -2,7 +2,6 @@ using CivicPulse.Application.Access;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
@@ -87,7 +86,7 @@ public sealed class CommunityQuery
         }
 
         var fingerprint = _fingerprint.ForAccount(userId);
-        var area = new CommunityArea(null, null, Limits.RadiusKmDefault, CommunityArea.City);
+        var area = new CommunityArea(null, null, CommunityArea.RadiusKmDefault, CommunityArea.City);
         var cards = await BuildCardsAsync(
             new List<Complaint> { complaint },
             userId,

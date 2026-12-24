@@ -7,6 +7,14 @@ namespace CivicPulse.Application.Locations;
 /// <summary>API-13 gazetteer locality search (TRD §16.2).</summary>
 public sealed class SearchLocalities
 {
+    /// <summary>API-13 / API-14 query upper bound (TA-06).</summary>
+    public const int QueryMaxLength = 150;
+
+    /// <summary>API-13: fewer folded characters → empty list (TA-06).</summary>
+    public const int MinFoldedLength = 2;
+
+    public const int MaxResults = 5;
+
     private readonly IGazetteer _gazetteer;
 
     public SearchLocalities(IGazetteer gazetteer)
@@ -17,7 +25,7 @@ public sealed class SearchLocalities
     public LocalitySearchResult Execute(string? q)
     {
         var trimmed = q?.Trim() ?? string.Empty;
-        if (trimmed.Length > Limits.LocationQueryMaxLength)
+        if (trimmed.Length > QueryMaxLength)
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
@@ -25,7 +33,7 @@ public sealed class SearchLocalities
         }
 
         var foldedQuery = SearchTextNormalizer.Normalize(trimmed);
-        if (foldedQuery.Length < Limits.LocalitySearchMinFoldedLength)
+        if (foldedQuery.Length < MinFoldedLength)
         {
             return new LocalitySearchResult([]);
         }
@@ -71,7 +79,7 @@ public sealed class SearchLocalities
             .Select(row => row!)
             .OrderBy(row => row.Rank)
             .ThenBy(row => row.SortName, StringComparer.OrdinalIgnoreCase)
-            .Take(Limits.LocalitySearchMaxResults)
+            .Take(MaxResults)
             .Select(row => row.Item)
             .ToArray();
 

@@ -1,6 +1,5 @@
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
@@ -12,6 +11,8 @@ namespace CivicPulse.Application.Administration;
 /// <summary>API-39 administrator dashboard (TRD §9.11, §17.4, §17.5).</summary>
 public sealed class GetAdminDashboard
 {
+    public const int OpenWorkMax = 5000;
+
     private static readonly ComplaintStatus[] _openStatuses =
     [
         ComplaintStatus.Reported,
@@ -62,7 +63,7 @@ public sealed class GetAdminDashboard
             .Where(c => _openStatuses.Contains(c.Status))
             .OrderBy(c => c.CreatedAt)
             .ThenBy(c => c.Id)
-            .Take(Limits.OpenWorkMax)
+            .Take(OpenWorkMax)
             .Select(c => c.Id)
             .ToListAsync(cancellationToken);
 

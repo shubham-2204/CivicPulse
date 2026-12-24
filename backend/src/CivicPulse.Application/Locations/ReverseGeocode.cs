@@ -1,4 +1,3 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 using CivicPulse.Domain.Geography;
@@ -8,6 +7,8 @@ namespace CivicPulse.Application.Locations;
 /// <summary>API-15 reverse lookup with gazetteer fallback (TRD §16.3).</summary>
 public sealed class ReverseGeocode
 {
+    public const int FallbackRadiusMeters = 2000;
+
     private readonly IGazetteer _gazetteer;
     private readonly IGeocoder _geocoder;
 
@@ -77,7 +78,7 @@ public sealed class ReverseGeocode
             }
         }
 
-        if (nearest is null || nearestMetres > Limits.ReverseFallbackRadiusMeters)
+        if (nearest is null || nearestMetres > FallbackRadiusMeters)
         {
             return null;
         }

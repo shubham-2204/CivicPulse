@@ -1,6 +1,5 @@
 using System.Text;
 using CivicPulse.Application.Validation;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 
@@ -33,7 +32,7 @@ public sealed class PasswordRuleTests
 
         // 25 × 3 = 75 bytes — invalid even though length is 25 (< 72 chars).
         var overBytes = new string('अ', 25);
-        Assert.True(overBytes.Length < Limits.PasswordMaxLength);
+        Assert.True(overBytes.Length < PasswordRule.MaxLength);
         Assert.False(PasswordRule.IsValid(overBytes));
     }
 

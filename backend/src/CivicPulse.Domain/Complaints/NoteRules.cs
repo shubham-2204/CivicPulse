@@ -15,14 +15,14 @@ public static class NoteRules
         }
 
         // Submitted upper bound is on the raw text (PRD 8.1 / BR-LIF-05).
-        if (submitted.Length > Limits.NoteMaxLength)
+        if (submitted.Length > DomainLimits.NoteMaxLength)
         {
             trimmed = string.Empty;
             return false;
         }
 
         trimmed = submitted.Trim();
-        if (trimmed.Length < Limits.NoteMinLength)
+        if (trimmed.Length < DomainLimits.NoteMinLength)
         {
             trimmed = string.Empty;
             return false;
