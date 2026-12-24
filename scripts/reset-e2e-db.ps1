@@ -1,5 +1,19 @@
-﻿# Resets the civicpulse_e2e schema for Playwright (TRD §27.6 / IMP-101 / DBO-06).
-# Uses the civicpulse_migrator identity (DDL rights); never prints secrets.
+﻿#Requires -Version 5.1
+<#
+.SYNOPSIS
+  Drops and recreates the end-to-end test schema (civicpulse_e2e by default) for Playwright.
+.DESCRIPTION
+  Uses the civicpulse_migrator identity, which has DDL rights, and never prints secrets. Credentials come
+  from the mysql_config_editor login path in CIVICPULSE_MYSQL_LOGIN_PATH when it is set, otherwise from
+  ConnectionStrings:Migration in the CivicPulse.Api user-secrets (see scripts/setup-db-accounts.ps1).
+  CIVICPULSE_E2E_SCHEMA overrides the schema name; only names ending in _e2e are accepted.
+.PARAMETER MySqlExe
+  Path of the MySQL command-line client. Defaults to the MySQL 8.4 install folder, or to 'mysql' on
+  the PATH when that folder does not exist.
+#>
+param(
+  [string]$MySqlExe
+)
 
 $ErrorActionPreference = 'Stop'
 
@@ -8,9 +22,11 @@ if ($schema -cnotmatch '^[A-Za-z0-9_]+_e2e$') {
   throw "Refusing to reset schema '$schema': only schemas named like 'name_e2e' (letters, digits, underscores) may be dropped."
 }
 
-$mysqlExe = 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe'
-if (-not (Test-Path $mysqlExe)) {
-  $mysqlExe = 'mysql'
+if ([string]::IsNullOrWhiteSpace($MySqlExe)) {
+  $MySqlExe = 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe'
+  if (-not (Test-Path $MySqlExe)) {
+    $MySqlExe = 'mysql'
+  }
 }
 
 $sql = @"
@@ -20,13 +36,20 @@ CREATE DATABASE ``$schema`` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_ci;
 
 if ($env:CIVICPULSE_MYSQL_LOGIN_PATH) {
   Write-Host "Dropping and recreating schema '$schema' via login-path '$($env:CIVICPULSE_MYSQL_LOGIN_PATH)'..."
-  $sql | & $mysqlExe --login-path=$($env:CIVICPULSE_MYSQL_LOGIN_PATH)
+  $sql | & $MySqlExe --login-path=$($env:CIVICPULSE_MYSQL_LOGIN_PATH)
   if ($LASTEXITCODE -ne 0) {
     throw "mysql reset failed with exit code $LASTEXITCODE"
   }
 }
 else {
-  $secretsPath = Join-Path $env:APPDATA 'Microsoft\UserSecrets\civicpulse-api-7f3c9e2a-4b1d-4e8f-9c6a-2d5e8f1a0b3c\secrets.json'
+  $apiProject = Join-Path (Split-Path -Parent $PSScriptRoot) 'backend\src\CivicPulse.Api\CivicPulse.Api.csproj'
+  $userSecretsId = ([xml](Get-Content -Raw -Path $apiProject)).Project.PropertyGroup.UserSecretsId |
+    Where-Object { $_ } | Select-Object -First 1
+  if ([string]::IsNullOrWhiteSpace($userSecretsId)) {
+    throw "UserSecretsId was not found in $apiProject."
+  }
+
+  $secretsPath = Join-Path $env:APPDATA "Microsoft\UserSecrets\$userSecretsId\secrets.json"
   if (-not (Test-Path $secretsPath)) {
     throw "Migration credentials not found. Run scripts/setup-db-accounts.ps1 or set CIVICPULSE_MYSQL_LOGIN_PATH."
   }
@@ -51,7 +74,7 @@ else {
   Write-Host "Dropping and recreating schema '$schema' via migration account '$dbUser'..."
   try {
     $env:MYSQL_PWD = $parts['password']
-    $sql | & $mysqlExe -u $dbUser -h $dbHost -P $dbPort --protocol=TCP
+    $sql | & $MySqlExe -u $dbUser -h $dbHost -P $dbPort --protocol=TCP
     if ($LASTEXITCODE -ne 0) {
       throw "mysql reset failed with exit code $LASTEXITCODE"
     }

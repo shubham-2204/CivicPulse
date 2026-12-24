@@ -3,7 +3,7 @@
 .SYNOPSIS
   Backend unit/integration tests, frontend unit tests, lint and format checks.
 .NOTES
-  TRD 30.3 / IMP-048. Playwright is run separately. Exits non-zero on first failure.
+  Playwright is run separately. Exits non-zero on the first failure.
 #>
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
