@@ -66,7 +66,8 @@ public sealed class SupportComplaint
                 }
 
                 var now = _timeProvider.GetUtcNow().UtcDateTime;
-                _db.ComplaintSupports.Add(ComplaintSupport.Create(complaint.Id, userId, now));
+                var support = ComplaintSupport.Create(complaint.Id, userId, now);
+                _db.ComplaintSupports.Add(support);
                 try
                 {
                     await _db.SaveChangesAsync(ct);
@@ -74,7 +75,8 @@ public sealed class SupportComplaint
                 catch (DbUpdateException exception)
                     when (_errorClassifier.IsUniqueConstraintViolation(exception, UniqueConstraints.ComplaintSupportKey))
                 {
-                    // Idempotent success (VC-22).
+                    // Idempotent success (VC-22); the failed insert must not be retried by a later save.
+                    _db.ComplaintSupports.Entry(support).State = EntityState.Detached;
                 }
 
                 var count = await _db.ComplaintSupports.AsNoTracking()
