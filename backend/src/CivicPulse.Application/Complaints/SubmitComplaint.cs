@@ -58,13 +58,14 @@ public sealed class SubmitComplaint
     }
 
     public async Task<SubmitComplaintResult> ExecuteAsync(
-        User caller,
+        long callerUserId,
         UserRole role,
         SubmitComplaintCommand command,
         CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(caller);
         ArgumentNullException.ThrowIfNull(command);
+
+        var caller = await _db.Users.SingleAsync(u => u.Id == callerUserId, cancellationToken);
 
         if (role != UserRole.Citizen)
         {
