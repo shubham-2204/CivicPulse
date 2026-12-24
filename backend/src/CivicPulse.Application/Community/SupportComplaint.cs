@@ -14,19 +14,22 @@ public sealed class SupportComplaint
     private readonly IComplaintRowLock _locks;
     private readonly ComplaintAccessPolicy _access;
     private readonly TimeProvider _timeProvider;
+    private readonly IDatabaseErrorClassifier _errorClassifier;
 
     public SupportComplaint(
         IApplicationDbContext db,
         ITransactionRunner transactions,
         IComplaintRowLock locks,
         ComplaintAccessPolicy access,
-        TimeProvider timeProvider)
+        TimeProvider timeProvider,
+        IDatabaseErrorClassifier errorClassifier)
     {
         _db = db;
         _transactions = transactions;
         _locks = locks;
         _access = access;
         _timeProvider = timeProvider;
+        _errorClassifier = errorClassifier;
     }
 
     public Task<SupportComplaintResult> ExecuteAsync(
@@ -68,7 +71,8 @@ public sealed class SupportComplaint
                 {
                     await _db.SaveChangesAsync(ct);
                 }
-                catch (DbUpdateException exception) when (LooksLikeDuplicateKey(exception))
+                catch (DbUpdateException exception)
+                    when (_errorClassifier.IsUniqueConstraintViolation(exception, UniqueConstraints.ComplaintSupportKey))
                 {
                     // Idempotent success (VC-22).
                 }
@@ -78,21 +82,6 @@ public sealed class SupportComplaint
                 return new SupportComplaintResult(true, count);
             },
             cancellationToken);
-    }
-
-    private static bool LooksLikeDuplicateKey(DbUpdateException exception)
-    {
-        for (var current = (Exception?)exception; current is not null; current = current.InnerException)
-        {
-            var text = current.Message;
-            if (text.Contains("1062", StringComparison.Ordinal)
-                || text.Contains("Duplicate", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 }
 

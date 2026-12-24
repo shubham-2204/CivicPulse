@@ -10,11 +10,16 @@ public sealed class EnsureAnonymousAccount
 {
     private readonly IApplicationDbContext _db;
     private readonly TimeProvider _timeProvider;
+    private readonly IDatabaseErrorClassifier _errorClassifier;
 
-    public EnsureAnonymousAccount(IApplicationDbContext db, TimeProvider timeProvider)
+    public EnsureAnonymousAccount(
+        IApplicationDbContext db,
+        TimeProvider timeProvider,
+        IDatabaseErrorClassifier errorClassifier)
     {
         _db = db;
         _timeProvider = timeProvider;
+        _errorClassifier = errorClassifier;
     }
 
     public async Task<User> ExecuteAsync(CancellationToken cancellationToken = default)
@@ -33,7 +38,8 @@ public sealed class EnsureAnonymousAccount
             await _db.SaveChangesAsync(cancellationToken);
             return created;
         }
-        catch (DbUpdateException exception) when (LooksLikeDuplicateKey(exception))
+        catch (DbUpdateException exception)
+            when (_errorClassifier.IsUniqueConstraintViolation(exception, UniqueConstraints.UserEmail))
         {
             _db.Users.Remove(created);
             var raced = await FindAsync(cancellationToken);
@@ -50,19 +56,4 @@ public sealed class EnsureAnonymousAccount
         _db.Users.SingleOrDefaultAsync(
             user => user.Email == AnonymousAccount.Email,
             cancellationToken);
-
-    private static bool LooksLikeDuplicateKey(DbUpdateException exception)
-    {
-        for (var current = (Exception?)exception; current is not null; current = current.InnerException)
-        {
-            var text = current.Message;
-            if (text.Contains("1062", StringComparison.Ordinal)
-                || text.Contains("Duplicate", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 }

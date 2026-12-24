@@ -14,17 +14,20 @@ public sealed class CreateOfficer
     private readonly ITransactionRunner _transactions;
     private readonly IPasswordHasher _passwordHasher;
     private readonly TimeProvider _timeProvider;
+    private readonly IDatabaseErrorClassifier _errorClassifier;
 
     public CreateOfficer(
         IApplicationDbContext db,
         ITransactionRunner transactions,
         IPasswordHasher passwordHasher,
-        TimeProvider timeProvider)
+        TimeProvider timeProvider,
+        IDatabaseErrorClassifier errorClassifier)
     {
         _db = db;
         _transactions = transactions;
         _passwordHasher = passwordHasher;
         _timeProvider = timeProvider;
+        _errorClassifier = errorClassifier;
     }
 
     public async Task<OfficerListItem> ExecuteAsync(
@@ -102,7 +105,8 @@ public sealed class CreateOfficer
                 },
                 cancellationToken);
         }
-        catch (DbUpdateException exception) when (LooksLikeDuplicateKey(exception))
+        catch (DbUpdateException exception)
+            when (_errorClassifier.IsUniqueConstraintViolation(exception, UniqueConstraints.UserEmail))
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
@@ -111,20 +115,5 @@ public sealed class CreateOfficer
                     ["email"] = [CreateOfficerValidator.EmailAlreadyRegistered],
                 });
         }
-    }
-
-    private static bool LooksLikeDuplicateKey(DbUpdateException exception)
-    {
-        for (var current = (Exception?)exception; current is not null; current = current.InnerException)
-        {
-            var text = current.Message;
-            if (text.Contains("1062", StringComparison.Ordinal)
-                || text.Contains("Duplicate", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 }
