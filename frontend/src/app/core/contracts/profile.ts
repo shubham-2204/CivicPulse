@@ -1,7 +1,9 @@
+import type { AppLanguage, ThemeChoice, UserRole } from './domain';
+
 export interface ProfileView {
   displayName: string;
   email: string;
-  role: string;
+  role: UserRole;
   memberSince: string;
   dateOfBirth: string | null;
   phone: string | null;
@@ -11,8 +13,8 @@ export interface ProfileView {
   neighbourhood: string | null;
   homeLatitude: number | null;
   homeLongitude: number | null;
-  language: string;
-  theme: string;
+  language: AppLanguage;
+  theme: ThemeChoice;
 }
 
 export interface UpdateProfileBody {
@@ -23,8 +25,8 @@ export interface UpdateProfileBody {
   city?: string | null;
   postalCode?: string | null;
   neighbourhood?: string | null;
-  language: string;
-  theme: string;
+  language: AppLanguage;
+  theme: ThemeChoice;
   homeLatitude?: number | null;
   homeLongitude?: number | null;
 }

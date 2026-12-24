@@ -26,14 +26,8 @@ import {
 } from '../../shared/display/cp-detail-list.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
-import {
-  CpPriorityChipComponent,
-  type ComplaintPriority,
-} from '../../shared/labels/cp-priority-chip.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpPriorityChipComponent } from '../../shared/labels/cp-priority-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import {
   CpProgressMeterComponent,
   type ProgressPercent,
@@ -74,13 +68,13 @@ import { CivicMapComponent } from '../../shared/map/civic-map.component';
       } @else if (issue(); as item) {
         <h1 tabindex="-1">{{ item.title }} · {{ item.reference }}</h1>
         <div class="cp-issue__chips">
-          <cp-status-chip [status]="asStatus(item.status)" size="lg" />
-          <cp-priority-chip [priority]="asPriority(item.priority)" />
+          <cp-status-chip [status]="item.status" size="lg" />
+          <cp-priority-chip [priority]="item.priority" />
         </div>
-        <cp-stepper [status]="asStatus(item.status)" />
+        <cp-stepper [status]="item.status" />
         <cp-progress-meter
           [percent]="asProgress(item.progressPercent)"
-          [status]="asStatus(item.status)"
+          [status]="item.status"
           [showExplanation]="true"
         />
 
@@ -228,21 +222,13 @@ export class CommunityIssuePageComponent implements OnInit {
     }
     return item.publicTimeline.map((event) => ({
       code: event.eventCode,
-      status: (event.status as ComplaintStatus | null) ?? null,
+      status: event.status,
       occurredAt: event.at,
     }));
   });
 
   ngOnInit(): void {
     void this.load();
-  }
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
-  }
-
-  asPriority(priority: string): ComplaintPriority {
-    return (priority === 'HIGH' || priority === 'MEDIUM' ? priority : 'LOW') as ComplaintPriority;
   }
 
   asProgress(value: number): ProgressPercent {

@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import type { ComplaintPriority } from '../../core/contracts/domain';
 import { CpIconComponent } from '../icons/cp-icon.component';
 import type { CpIconName } from '../icons/icon-registry';
 
-export type ComplaintPriority = 'HIGH' | 'MEDIUM' | 'LOW';
+export type { ComplaintPriority };
 
 const PRIORITY_ICONS: Record<ComplaintPriority, CpIconName> = {
   HIGH: 'priority-high',

@@ -2,14 +2,8 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { SimilarComplaintItem } from '../../core/contracts/complaints';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
-import {
-  CpPriorityChipComponent,
-  type ComplaintPriority,
-} from '../../shared/labels/cp-priority-chip.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpPriorityChipComponent } from '../../shared/labels/cp-priority-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 
 /** C-48 duplicate suggestion cards (IMP-124). */
 @Component({
@@ -29,8 +23,8 @@ import {
               </div>
               <p class="cp-dup__address">{{ item.address }}</p>
               <div class="cp-dup__meta">
-                <cp-status-chip [status]="asStatus(item.status)" />
-                <cp-priority-chip [priority]="asPriority(item.priority)" />
+                <cp-status-chip [status]="item.status" />
+                <cp-priority-chip [priority]="item.priority" />
                 <span>{{
                   'report.distanceMeters' | transloco: { meters: wholeMetres(item.distanceMeters) }
                 }}</span>
@@ -118,13 +112,5 @@ export class DuplicateSuggestionsComponent {
   /** Display only: the API keeps full precision and decides canLink from the raw distance. */
   wholeMetres(value: number): number {
     return Math.round(value);
-  }
-
-  asStatus(value: string): ComplaintStatus {
-    return value as ComplaintStatus;
-  }
-
-  asPriority(value: string): ComplaintPriority {
-    return value as ComplaintPriority;
   }
 }

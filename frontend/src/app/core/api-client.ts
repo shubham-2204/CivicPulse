@@ -29,10 +29,11 @@ import type {
   SimilarComplaintsView,
   SubmitComplaintResult,
 } from './contracts/complaints';
+import type { AppLanguage, ThemeChoice } from './contracts/domain';
 import type { InsightsView } from './contracts/insights';
 import type { ProfileView, UpdateProfileBody } from './contracts/profile';
 import type { PublicStatisticsView, PublicTrackingView } from './contracts/public';
-import type { SessionView } from './contracts/session';
+import type { LoginResponse, SessionView } from './contracts/session';
 
 const API_V1 = '/api/v1';
 
@@ -72,8 +73,8 @@ export class ApiClient {
     return this.http.post<{ next: string }>(`${API_V1}/auth/register`, body);
   }
 
-  login(body: { email: string; password: string }): Observable<{ user: unknown }> {
-    return this.http.post<{ user: unknown }>(`${API_V1}/auth/login`, body);
+  login(body: { email: string; password: string }): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${API_V1}/auth/login`, body);
   }
 
   logout(): Observable<void> {
@@ -81,11 +82,11 @@ export class ApiClient {
   }
 
   setPreferences(body: {
-    language?: string | null;
-    theme?: string | null;
+    language?: AppLanguage | null;
+    theme?: ThemeChoice | null;
     next?: string | null;
-  }): Observable<{ language: string; theme: string; returnPath: string }> {
-    return this.http.put<{ language: string; theme: string; returnPath: string }>(
+  }): Observable<{ language: AppLanguage; theme: ThemeChoice; returnPath: string }> {
+    return this.http.put<{ language: AppLanguage; theme: ThemeChoice; returnPath: string }>(
       `${API_V1}/preferences`,
       body,
     );

@@ -1,4 +1,5 @@
 import type { CategoryRef } from './complaints';
+import type { ComplaintPriority, ComplaintStatus } from './domain';
 
 export type CommunityAreaSource = 'REQUEST' | 'HOME' | 'CITY';
 
@@ -16,11 +17,11 @@ export interface CommunityCardView {
   category: CategoryRef;
   address: string;
   zoneCode: string;
-  status: string;
+  status: ComplaintStatus;
   progressPercent: number;
   reporterCount: number;
   supporterCount: number;
-  priority: string;
+  priority: ComplaintPriority;
   distanceMeters: number | null;
   latitude: number;
   longitude: number;
@@ -35,7 +36,7 @@ export interface CommunityListView {
 
 export interface PublicTimelineItemView {
   eventCode: string;
-  status: string | null;
+  status: ComplaintStatus | null;
   at: string;
 }
 

@@ -31,10 +31,7 @@ import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-in
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpStepperComponent } from '../../shared/lifecycle/cp-stepper.component';
 import {
   CpTimelineComponent,
@@ -97,12 +94,12 @@ import {
             {{ categoryLabel(item) }} · {{ departmentLabel(item) }}
           </p>
           <div class="cp-track-page__chips">
-            <cp-status-chip [status]="asStatus(item.status)" size="lg" />
+            <cp-status-chip [status]="item.status" size="lg" />
             @if (item.overdue && item.status !== 'REJECTED') {
               <cp-overdue-badge />
             }
           </div>
-          <cp-stepper [status]="asStatus(item.status)" />
+          <cp-stepper [status]="item.status" />
           <cp-detail-list [items]="factItems()" />
           <section>
             <h3>{{ 'track.timeline' | transloco }}</h3>
@@ -273,7 +270,7 @@ export class TrackPageComponent {
     }
     return item.timeline.map((event) => ({
       code: event.eventCode,
-      status: (event.status as ComplaintStatus | null) ?? null,
+      status: event.status,
       occurredAt: event.at,
     }));
   });
@@ -284,10 +281,6 @@ export class TrackPageComponent {
       this.routeReference = reference;
       void this.onRouteReference(reference);
     });
-  }
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
   }
 
   categoryLabel(item: PublicTrackingView): string {

@@ -1,3 +1,5 @@
+import type { ComplaintStatus } from './domain';
+
 export interface PublicStatisticsView {
   total: number;
   awaitingReview: number;
@@ -15,7 +17,7 @@ export interface PublicNamedItem {
 
 export interface PublicTimelineItem {
   eventCode: string;
-  status: string | null;
+  status: ComplaintStatus | null;
   at: string;
 }
 
@@ -25,7 +27,7 @@ export interface PublicTrackingView {
   title: string;
   category: PublicNamedItem;
   department: PublicNamedItem;
-  status: string;
+  status: ComplaintStatus;
   zoneCode: string;
   address: string;
   createdAt: string;
