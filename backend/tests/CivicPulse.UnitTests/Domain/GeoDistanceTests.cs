@@ -9,7 +9,7 @@ public sealed class GeoDistanceTests
     private const double OriginLon = 75.7873;
 
     private static double PointNorth(double metres) =>
-        OriginLat + ((metres / Limits.EarthRadiusMeters) * (180.0 / Math.PI));
+        OriginLat + ((metres / DomainLimits.EarthRadiusMeters) * (180.0 / Math.PI));
 
     [Theory]
     [InlineData(149)]

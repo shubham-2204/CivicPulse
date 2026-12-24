@@ -1,4 +1,3 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
@@ -52,7 +51,7 @@ public sealed class SkiaImageSanitizerTests
         Assert.Equal(
             ErrorCodes.PhotoTooLarge.Code,
             Assert.Throws<ValidationException>(() =>
-                _sanitizer.Sanitize(new byte[Limits.PhotoMaxBytes + 1], TestContext.Current.CancellationToken)).ErrorCode);
+                _sanitizer.Sanitize(new byte[SkiaImageSanitizer.PhotoMaxBytes + 1], TestContext.Current.CancellationToken)).ErrorCode);
         Assert.Equal(
             ErrorCodes.PhotoNotAnImage.Code,
             Assert.Throws<ValidationException>(() =>

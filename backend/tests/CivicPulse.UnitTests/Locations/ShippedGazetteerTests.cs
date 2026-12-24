@@ -187,7 +187,7 @@ public sealed class ShippedGazetteerTests
     public void Search_returns_at_most_five_and_nothing_for_unknown_or_short_queries()
     {
         var search = new SearchLocalities(Load());
-        Assert.InRange(search.Execute("Nagar").Items.Count, 1, Limits.LocalitySearchMaxResults);
+        Assert.InRange(search.Execute("Nagar").Items.Count, 1, SearchLocalities.MaxResults);
         Assert.Empty(search.Execute("Zzqx Unknown").Items);
         Assert.Empty(search.Execute("M").Items);
         Assert.Empty(search.Execute("  ").Items);

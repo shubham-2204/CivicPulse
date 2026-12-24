@@ -1,6 +1,5 @@
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
@@ -42,8 +41,8 @@ public sealed class ListMyDeletedComplaints
 
         var totalItems = await ordered.CountAsync(cancellationToken);
         var rows = await ordered
-            .Skip(page * Limits.PageSize)
-            .Take(Limits.PageSize)
+            .Skip(page * ListQuery.PageSize)
+            .Take(ListQuery.PageSize)
             .ToListAsync(cancellationToken);
 
         var items = rows.Select(c => new DeletedComplaintListItem(

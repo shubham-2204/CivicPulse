@@ -2,7 +2,7 @@ namespace CivicPulse.Domain.Geography;
 
 /// <summary>
 /// Single haversine implementation and longitude-aware bounding box (TRD 18.2, BR-DUP-07, EC-23).
-/// Earth radius is <see cref="Limits.EarthRadiusMeters"/>.
+/// Earth radius is <see cref="DomainLimits.EarthRadiusMeters"/>.
 /// </summary>
 public static class GeoDistance
 {
@@ -23,7 +23,7 @@ public static class GeoDistance
         var a = (sinHalfLat * sinHalfLat)
             + (Math.Cos(lat1) * Math.Cos(lat2) * sinHalfLon * sinHalfLon);
         var c = 2.0 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1.0 - a));
-        return Limits.EarthRadiusMeters * c;
+        return DomainLimits.EarthRadiusMeters * c;
     }
 
     /// <summary>
@@ -32,7 +32,7 @@ public static class GeoDistance
     /// </summary>
     public static GeoBoundingBox BoundingBox(double latDegrees, double lonDegrees, double radiusMetres)
     {
-        var deltaLat = (radiusMetres / Limits.EarthRadiusMeters) * RadiansToDegrees;
+        var deltaLat = (radiusMetres / DomainLimits.EarthRadiusMeters) * RadiansToDegrees;
         var minLat = Math.Max(-90.0, latDegrees - deltaLat);
         var maxLat = Math.Min(90.0, latDegrees + deltaLat);
 

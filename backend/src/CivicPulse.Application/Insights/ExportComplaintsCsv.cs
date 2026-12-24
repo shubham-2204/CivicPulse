@@ -2,7 +2,6 @@ using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
@@ -15,6 +14,8 @@ namespace CivicPulse.Application.Insights;
 /// <summary>API-41 role-scoped CSV export (TRD §9.11, §17.1, §17.6).</summary>
 public sealed class ExportComplaintsCsv
 {
+    public const int MaxRows = 1000;
+
     private readonly IApplicationDbContext _db;
     private readonly IReporterFingerprint _fingerprint;
     private readonly IComplaintTextSearch _textSearch;
@@ -58,7 +59,7 @@ public sealed class ExportComplaintsCsv
         var scope = Scope(role, userId);
         var filtered = ListQuery.Apply(scope, filter, _textSearch, applyCategory);
         var rows = await filtered
-            .Take(Limits.CsvMaxRows)
+            .Take(MaxRows)
             .ToListAsync(cancellationToken);
 
         var csvRows = await MapAsync(rows, cancellationToken);

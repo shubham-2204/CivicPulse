@@ -1,5 +1,4 @@
 using CivicPulse.Application.Locations;
-using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Locations;
 
 namespace CivicPulse.UnitTests.Locations;
@@ -17,7 +16,7 @@ public sealed class ZoneResolverTests
         var result = resolver.Resolve(26.91, 75.78);
         Assert.Equal("Z1", result.ZoneCode);
         Assert.Equal("L1", result.LocalityCode);
-        Assert.True(result.DistanceMetres < Limits.ZoneRadiusMeters);
+        Assert.True(result.DistanceMetres < ZoneResolver.ZoneRadiusMeters);
     }
 
     [Fact]
@@ -30,7 +29,7 @@ public sealed class ZoneResolverTests
         var result = resolver.Resolve(0, 0);
         Assert.Equal(ZoneResolver.OtherZoneCode, result.ZoneCode);
         Assert.Null(result.LocalityCode);
-        Assert.True(result.DistanceMetres > Limits.ZoneRadiusMeters);
+        Assert.True(result.DistanceMetres > ZoneResolver.ZoneRadiusMeters);
     }
 
     [Fact]

@@ -71,8 +71,8 @@ public sealed class JsonGazetteer : IGazetteer
             document.City?.Name ?? CityDefaults.Name,
             document.City?.Centre?.Lat ?? CityDefaults.CentreLatitude,
             document.City?.Centre?.Lon ?? CityDefaults.CentreLongitude,
-            document.City?.ZoneRadiusMeters ?? Limits.ZoneRadiusMeters,
-            document.City?.LocalityRadiusMeters ?? Limits.ReverseFallbackRadiusMeters,
+            document.City?.ZoneRadiusMeters ?? ZoneResolver.ZoneRadiusMeters,
+            document.City?.LocalityRadiusMeters ?? ReverseGeocode.FallbackRadiusMeters,
             document.City?.NameHi ?? CityDefaults.NameHi);
 
         var zones = document.Zones
@@ -105,8 +105,8 @@ public sealed class JsonGazetteer : IGazetteer
             CityDefaults.Name,
             CityDefaults.CentreLatitude,
             CityDefaults.CentreLongitude,
-            Limits.ZoneRadiusMeters,
-            Limits.ReverseFallbackRadiusMeters,
+            ZoneResolver.ZoneRadiusMeters,
+            ReverseGeocode.FallbackRadiusMeters,
             CityDefaults.NameHi);
 
     public GazetteerCity City { get; }

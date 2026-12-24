@@ -1,14 +1,15 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Geography;
 
 namespace CivicPulse.Application.Locations;
 
 /// <summary>
 /// Nearest-locality zone assignment (PRD BR-LOC-01 to 03; TRD §16.1).
-/// Within <see cref="Limits.ZoneRadiusMeters"/> → locality zone; otherwise OTHER.
+/// Within <see cref="ZoneRadiusMeters"/> → locality zone; otherwise OTHER.
 /// </summary>
 public sealed class ZoneResolver
 {
+    public const int ZoneRadiusMeters = 4500;
+
     public const string OtherZoneCode = "OTHER";
     public const string OtherNameEn = "Other areas";
     public const string OtherNameHi = "अन्य क्षेत्र";
@@ -39,7 +40,7 @@ public sealed class ZoneResolver
             }
         }
 
-        if (nearest is null || nearestMetres > Limits.ZoneRadiusMeters)
+        if (nearest is null || nearestMetres > ZoneRadiusMeters)
         {
             return new ZoneResolution(OtherZoneCode, OtherNameEn, OtherNameHi, null, nearestMetres);
         }

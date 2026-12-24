@@ -1,5 +1,4 @@
 using CivicPulse.Application.Community;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 
@@ -26,7 +25,7 @@ public sealed class CommunityAreaResolverTests
         var area = CommunityAreaResolver.Resolve(null, null, null, 26.85, 75.81);
         Assert.Equal(CommunityArea.Home, area.Source);
         Assert.Equal(26.85, area.Latitude);
-        Assert.Equal(Limits.RadiusKmDefault, area.RadiusKm);
+        Assert.Equal(CommunityArea.RadiusKmDefault, area.RadiusKm);
     }
 
     [Fact]

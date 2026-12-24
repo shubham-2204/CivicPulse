@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Text;
 using System.Text.Json;
-using CivicPulse.Domain;
+using CivicPulse.Application.Insights;
 using CivicPulse.IntegrationTests.Officer;
 using CivicPulse.IntegrationTests.Persistence;
 using MySql.Data.MySqlClient;
@@ -140,7 +140,7 @@ public sealed class CsvExportTests
         }
 
         var capped = await ReadExportAsync(citizen, string.Empty);
-        Assert.Equal(Limits.CsvMaxRows, capped.Count - 1);
+        Assert.Equal(ExportComplaintsCsv.MaxRows, capped.Count - 1);
         Assert.DoesNotContain(capped, row => row[0] == "CP-CAP-DELETED");
     }
 

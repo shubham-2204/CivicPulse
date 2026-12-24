@@ -58,7 +58,7 @@ public sealed class FindSimilarComplaints
 
         var lat = latitude!.Value;
         var lon = longitude!.Value;
-        var box = GeoDistance.BoundingBox(lat, lon, Limits.DuplicateSuggestionRadiusMeters);
+        var box = GeoDistance.BoundingBox(lat, lon, DomainLimits.DuplicateSuggestionRadiusMeters);
 
         var candidates = await _db.Complaints.AsNoTracking()
             .Where(c => c.DeletedAt == null)
@@ -82,7 +82,7 @@ public sealed class FindSimilarComplaints
         foreach (var complaint in inBox)
         {
             var metres = GeoDistance.MetresBetween(lat, lon, complaint.Latitude, complaint.Longitude);
-            if (metres > Limits.DuplicateSuggestionRadiusMeters)
+            if (metres > DomainLimits.DuplicateSuggestionRadiusMeters)
             {
                 continue;
             }
@@ -104,7 +104,7 @@ public sealed class FindSimilarComplaints
                 metres,
                 supporters,
                 PriorityLiteral.ToLiteral(PriorityCalculator.For(reporterCount, complaint.Status)),
-                metres <= Limits.DuplicateLinkRadiusMeters));
+                metres <= DomainLimits.DuplicateLinkRadiusMeters));
         }
 
         var ordered = items

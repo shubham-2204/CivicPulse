@@ -1,5 +1,3 @@
-using CivicPulse.Domain;
-
 namespace CivicPulse.Application.Community;
 
 /// <summary>
@@ -7,7 +5,7 @@ namespace CivicPulse.Application.Community;
 /// </summary>
 public static class CommunityWindow
 {
-    public const int MostRecentComplaints = Limits.CommunityWindow;
+    public const int MostRecentComplaints = 1000;
 
-    public const int MaxIssueCards = Limits.CommunityIssuesMax;
+    public const int MaxIssueCards = 200;
 }
