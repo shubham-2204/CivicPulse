@@ -1,6 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { httpParams } from './http-params';
 import type {
   AdminComplaintsPage,
   AdminDashboardView,
@@ -36,24 +37,6 @@ import type { PublicStatisticsView, PublicTrackingView } from '../contracts/publ
 import type { LoginResponse, SessionView } from '../contracts/session';
 
 const API_V1 = '/api/v1';
-
-function communityParams(query: {
-  lat?: string | null;
-  lon?: string | null;
-  radiusKm?: string | null;
-}): HttpParams {
-  let params = new HttpParams();
-  if (query.lat) {
-    params = params.set('lat', query.lat);
-  }
-  if (query.lon) {
-    params = params.set('lon', query.lon);
-  }
-  if (query.radiusKm) {
-    params = params.set('radiusKm', query.radiusKm);
-  }
-  return params;
-}
 
 /** Sole owner of API URL prefixes (TRD §7.3). */
 @Injectable({ providedIn: 'root' })
@@ -115,16 +98,11 @@ export class ApiClient {
     q?: string | null;
     categoryId?: string | number | null;
   }): Observable<Blob> {
-    let params = new HttpParams();
-    if (query?.status) {
-      params = params.set('status', query.status);
-    }
-    if (query?.q) {
-      params = params.set('q', query.q);
-    }
-    if (query?.categoryId !== undefined && query.categoryId !== null && query.categoryId !== '') {
-      params = params.set('categoryId', String(query.categoryId));
-    }
+    const params = httpParams({
+      status: query?.status,
+      q: query?.q,
+      categoryId: query?.categoryId,
+    });
     return this.http.get(`${API_V1}/exports/complaints.csv`, { params, responseType: 'blob' });
   }
 
@@ -137,10 +115,7 @@ export class ApiClient {
   }
 
   findSimilar(categoryId: number, lat: number, lon: number): Observable<SimilarComplaintsView> {
-    const params = new HttpParams()
-      .set('categoryId', String(categoryId))
-      .set('lat', String(lat))
-      .set('lon', String(lon));
+    const params = httpParams({ categoryId, lat, lon });
     return this.http.get<SimilarComplaintsView>(`${API_V1}/complaints/similar`, { params });
   }
 
@@ -153,21 +128,12 @@ export class ApiClient {
     q?: string | null;
     page?: number;
   }): Observable<MyComplaintsView> {
-    let params = new HttpParams();
-    if (query.status) {
-      params = params.set('status', query.status);
-    }
-    if (query.q) {
-      params = params.set('q', query.q);
-    }
-    if (query.page !== undefined && query.page !== null) {
-      params = params.set('page', String(query.page));
-    }
+    const params = httpParams({ status: query.status, q: query.q, page: query.page });
     return this.http.get<MyComplaintsView>(`${API_V1}/me/complaints`, { params });
   }
 
   listMyDeletedComplaints(page = 0): Observable<PageResult<DeletedComplaintListItem>> {
-    const params = new HttpParams().set('page', String(page));
+    const params = httpParams({ page });
     return this.http.get<PageResult<DeletedComplaintListItem>>(`${API_V1}/me/complaints/deleted`, {
       params,
     });
@@ -227,16 +193,7 @@ export class ApiClient {
     q?: string | null;
     page?: number;
   }): Observable<OfficerComplaintsPage> {
-    let params = new HttpParams();
-    if (query.status) {
-      params = params.set('status', query.status);
-    }
-    if (query.q) {
-      params = params.set('q', query.q);
-    }
-    if (query.page !== undefined && query.page !== null) {
-      params = params.set('page', String(query.page));
-    }
+    const params = httpParams({ status: query.status, q: query.q, page: query.page });
     return this.http.get<OfficerComplaintsPage>(`${API_V1}/officer/complaints`, { params });
   }
 
@@ -250,19 +207,12 @@ export class ApiClient {
     categoryId?: number | null;
     page?: number;
   }): Observable<AdminComplaintsPage> {
-    let params = new HttpParams();
-    if (query.status) {
-      params = params.set('status', query.status);
-    }
-    if (query.q) {
-      params = params.set('q', query.q);
-    }
-    if (query.categoryId) {
-      params = params.set('categoryId', String(query.categoryId));
-    }
-    if (query.page !== undefined && query.page !== null) {
-      params = params.set('page', String(query.page));
-    }
+    const params = httpParams({
+      status: query.status,
+      q: query.q,
+      categoryId: query.categoryId || undefined,
+      page: query.page,
+    });
     return this.http.get<AdminComplaintsPage>(`${API_V1}/admin/complaints`, { params });
   }
 
@@ -270,13 +220,10 @@ export class ApiClient {
     departmentId?: number | null;
     enabled?: boolean | null;
   }): Observable<OfficerListResult> {
-    let params = new HttpParams();
-    if (query?.departmentId) {
-      params = params.set('departmentId', String(query.departmentId));
-    }
-    if (query?.enabled !== undefined && query?.enabled !== null) {
-      params = params.set('enabled', String(query.enabled));
-    }
+    const params = httpParams({
+      departmentId: query?.departmentId || undefined,
+      enabled: query?.enabled,
+    });
     return this.http.get<OfficerListResult>(`${API_V1}/admin/officers`, { params });
   }
 
@@ -298,17 +245,17 @@ export class ApiClient {
   }
 
   searchAddresses(q: string): Observable<AddressSearchView> {
-    const params = new HttpParams().set('q', q);
+    const params = httpParams({ q });
     return this.http.get<AddressSearchView>(`${API_V1}/locations/search`, { params });
   }
 
   searchLocalities(q: string): Observable<LocalitySearchView> {
-    const params = new HttpParams().set('q', q);
+    const params = httpParams({ q });
     return this.http.get<LocalitySearchView>(`${API_V1}/locations/localities`, { params });
   }
 
   reverseGeocode(lat: number, lon: number): Observable<ReverseGeocodeView> {
-    const params = new HttpParams().set('lat', String(lat)).set('lon', String(lon));
+    const params = httpParams({ lat, lon });
     return this.http.get<ReverseGeocodeView>(`${API_V1}/locations/reverse`, { params });
   }
 
@@ -322,7 +269,7 @@ export class ApiClient {
     radiusKm?: string | null;
   }): Observable<CommunityListView> {
     return this.http.get<CommunityListView>(`${API_V1}/community/map`, {
-      params: communityParams(query),
+      params: httpParams({ lat: query.lat, lon: query.lon, radiusKm: query.radiusKm }),
     });
   }
 
@@ -332,7 +279,7 @@ export class ApiClient {
     radiusKm?: string | null;
   }): Observable<CommunityListView> {
     return this.http.get<CommunityListView>(`${API_V1}/community/feed`, {
-      params: communityParams(query),
+      params: httpParams({ lat: query.lat, lon: query.lon, radiusKm: query.radiusKm }),
     });
   }
 
