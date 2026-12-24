@@ -103,6 +103,17 @@ public sealed partial class ArchitectureTests
     }
 
     [Fact]
+    [Trait("Req", "TD-45")]
+    public void ProductionAssemblies_ContainNoFakeTypes()
+    {
+        var offenders = SourceFiles.InAllProductionProjects()
+            .Where(file => FakeTypeDeclaration().IsMatch(file.Code))
+            .Select(file => file.RelativePath);
+
+        Assert.Empty(offenders);
+    }
+
+    [Fact]
     public void SourceScan_SeesTheApiEntryPoint()
     {
         var apiFiles = SourceFiles.In(ApiProject).Select(file => Path.GetFileName(file.RelativePath));
@@ -122,4 +133,7 @@ public sealed partial class ArchitectureTests
 
     [GeneratedRegex(@"\b(DateTime|DateTimeOffset)\s*\.\s*(UtcNow|Now|Today)\b")]
     private static partial Regex DirectClockRead();
+
+    [GeneratedRegex(@"\b(class|record|struct|interface)\s+Fake\w*")]
+    private static partial Regex FakeTypeDeclaration();
 }
