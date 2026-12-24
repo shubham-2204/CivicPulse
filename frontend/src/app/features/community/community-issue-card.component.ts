@@ -7,14 +7,8 @@ import { CpCardComponent } from '../../shared/display/cp-card.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { resolveCategoryIconName } from '../../shared/icons/category-icons';
 import { CpIconComponent } from '../../shared/icons/cp-icon.component';
-import {
-  CpPriorityChipComponent,
-  type ComplaintPriority,
-} from '../../shared/labels/cp-priority-chip.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpPriorityChipComponent } from '../../shared/labels/cp-priority-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import {
   CpProgressMeterComponent,
@@ -57,15 +51,15 @@ import {
           · {{ item().address }} · {{ zoneLabel() || item().zoneCode }}
         </p>
         <div class="cp-community-card__chips">
-          <cp-status-chip [status]="asStatus(item().status)" />
-          <cp-priority-chip [priority]="asPriority(item().priority)" />
+          <cp-status-chip [status]="item().status" />
+          <cp-priority-chip [priority]="item().priority" />
           @if (showYours()) {
             <cp-tag labelKey="tags.yours" />
           }
         </div>
         <cp-progress-meter
           [percent]="asProgress(item().progressPercent)"
-          [status]="asStatus(item().status)"
+          [status]="item().status"
         />
         <dl class="cp-community-card__counts">
           <div>
@@ -186,14 +180,6 @@ export class CommunityIssueCardComponent {
   readonly categoryIcon = computed(() => resolveCategoryIconName(this.item().category.code));
 
   readonly supportName = computed(() => this.item().title);
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
-  }
-
-  asPriority(priority: string): ComplaintPriority {
-    return (priority === 'HIGH' || priority === 'MEDIUM' ? priority : 'LOW') as ComplaintPriority;
-  }
 
   asProgress(value: number): ProgressPercent {
     return (

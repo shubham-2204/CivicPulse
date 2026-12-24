@@ -29,10 +29,7 @@ import {
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import { CpStepperComponent } from '../../shared/lifecycle/cp-stepper.component';
 import {
@@ -107,7 +104,7 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
           </div>
           <h2 class="cp-complaint-detail__title">{{ d.title }}</h2>
           <div class="cp-complaint-detail__badges">
-            <cp-status-chip [status]="asStatus(d.status)" size="lg" />
+            <cp-status-chip [status]="d.status" size="lg" />
             @if (d.overdue) {
               <cp-overdue-badge />
             }
@@ -125,7 +122,7 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
           />
         }
 
-        <cp-stepper [status]="asStatus(d.status)" />
+        <cp-stepper [status]="d.status" />
 
         <section class="cp-complaint-detail__block">
           <h3>{{ 'detail.facts' | transloco }}</h3>
@@ -303,7 +300,7 @@ export class ComplaintDetailPageComponent implements OnInit {
     }
     return d.timeline.map((event) => ({
       code: event.eventCode,
-      status: (event.toStatus as ComplaintStatus) || null,
+      status: event.toStatus,
       note: this.resolveTimelineNote(event, d.anonymous, lang),
       actorDisplayName: event.actorName,
       occurredAt: event.createdAt,
@@ -351,10 +348,6 @@ export class ComplaintDetailPageComponent implements OnInit {
       }
       void this.load(id);
     });
-  }
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
   }
 
   categoryLabel(detail: ComplaintDetailView): string {

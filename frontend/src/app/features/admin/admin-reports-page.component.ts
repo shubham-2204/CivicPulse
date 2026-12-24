@@ -25,10 +25,7 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
 import { CpFilterBarComponent } from '../../shared/filters/cp-filter-bar.component';
 import type { CpSelectOption } from '../../shared/forms/cp-select.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import { adminReportsQueryParams, parseAdminReportsQuery } from './pd01-admin-reports-query';
 
@@ -126,7 +123,7 @@ const STATUS_KEYS = [
                   <td>{{ 'catalogue.categories.' + item.category.code | transloco }}</td>
                   <td>{{ 'catalogue.departments.' + item.department.code | transloco }}</td>
                   <td>
-                    <cp-status-chip [status]="asStatus(item.status)" />
+                    <cp-status-chip [status]="item.status" />
                     @if (item.overdue) {
                       <cp-overdue-badge />
                     }
@@ -148,7 +145,7 @@ const STATUS_KEYS = [
                 <p>{{ 'catalogue.categories.' + item.category.code | transloco }}</p>
                 <p>{{ 'catalogue.departments.' + item.department.code | transloco }}</p>
                 <p>{{ item.assignedOfficerName ?? ('common.notAvailable' | transloco) }}</p>
-                <cp-status-chip [status]="asStatus(item.status)" />
+                <cp-status-chip [status]="item.status" />
                 @if (item.overdue) {
                   <cp-overdue-badge />
                 }
@@ -269,10 +266,6 @@ export class AdminReportsPageComponent implements OnInit {
       this.page.set(parsed.page);
       void this.load();
     });
-  }
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
   }
 
   onStatus(status: string): void {

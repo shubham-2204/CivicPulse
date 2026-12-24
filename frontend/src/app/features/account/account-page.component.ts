@@ -3,10 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api-client';
+import type { AppLanguage, ThemeChoice } from '../../core/contracts/domain';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { ErrorMapper } from '../../core/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { PreferenceService, type AppLanguage, type AppTheme } from '../../core/preference.service';
+import { PreferenceService } from '../../core/preference.service';
 import { SessionService } from '../../core/session.service';
 import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -276,8 +277,8 @@ export class AccountPageComponent implements OnInit {
   readonly form = this.fb.nonNullable.group({
     displayName: ['', [Validators.required, Validators.maxLength(80)]],
     email: [{ value: '', disabled: true }],
-    language: ['en', Validators.required],
-    theme: ['system', Validators.required],
+    language: this.fb.nonNullable.control<AppLanguage>('en', Validators.required),
+    theme: this.fb.nonNullable.control<ThemeChoice>('system', Validators.required),
     dateOfBirth: [''],
     phone: [''],
     address: [''],
@@ -287,7 +288,9 @@ export class AccountPageComponent implements OnInit {
   });
 
   readonly onTheme = (value: string): void => {
-    this.form.controls.theme.setValue(value);
+    if (value === 'light' || value === 'dark' || value === 'system') {
+      this.form.controls.theme.setValue(value);
+    }
   };
 
   ngOnInit(): void {
@@ -358,8 +361,8 @@ export class AccountPageComponent implements OnInit {
         }),
       );
       // DO-04: apply language/theme only after successful Save (no draft preview).
-      this.preferences.setLanguage(updated.language as AppLanguage, { persistCookie: false });
-      this.preferences.setTheme(updated.theme as AppTheme, { persistCookie: false });
+      this.preferences.setLanguage(updated.language, { persistCookie: false });
+      this.preferences.setTheme(updated.theme, { persistCookie: false });
       await this.session.refresh();
       this.saved.set(true);
     } catch (error) {

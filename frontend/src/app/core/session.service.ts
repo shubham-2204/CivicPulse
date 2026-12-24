@@ -3,7 +3,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiClient } from './api-client';
 import { CookieProbe } from './cookie-probe';
 import type { SessionLimitsView, SessionUserView, SessionView } from './contracts/session';
-import { PreferenceService, type AppLanguage, type AppTheme } from './preference.service';
+import { PreferenceService } from './preference.service';
 
 @Injectable({ providedIn: 'root' })
 export class SessionService {
@@ -44,11 +44,7 @@ export class SessionService {
   private applyPreferences(view: SessionView): void {
     const language = view.preferences.language;
     const theme = view.preferences.theme;
-    if (language === 'en' || language === 'hi') {
-      this.preferences.setLanguage(language as AppLanguage);
-    }
-    if (theme === 'light' || theme === 'dark' || theme === 'system') {
-      this.preferences.setTheme(theme as AppTheme);
-    }
+    this.preferences.setLanguage(language);
+    this.preferences.setTheme(theme);
   }
 }

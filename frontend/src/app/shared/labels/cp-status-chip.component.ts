@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import type { ComplaintStatus } from '../../core/contracts/domain';
 import { CpIconComponent } from '../icons/cp-icon.component';
 import type { CpIconName } from '../icons/icon-registry';
 
-export type ComplaintStatus =
-  'REPORTED' | 'ASSIGNED' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED' | 'REJECTED';
+export type { ComplaintStatus };
 
 const STATUS_ICONS: Record<ComplaintStatus, CpIconName> = {
   REPORTED: 'status-reported',

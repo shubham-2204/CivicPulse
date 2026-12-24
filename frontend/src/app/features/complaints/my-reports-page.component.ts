@@ -31,10 +31,7 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
 import { CpFilterBarComponent } from '../../shared/filters/cp-filter-bar.component';
 import type { CpSelectOption } from '../../shared/forms/cp-select.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import { parseReportsQuery, reportsQueryParams, type ReportsTab } from './pd01-reports-query';
 
@@ -142,7 +139,7 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
                         </p>
                       </div>
                       <div class="cp-reports__badges">
-                        <cp-status-chip [status]="asStatus(item.status)" />
+                        <cp-status-chip [status]="item.status" />
                         @if (item.overdue) {
                           <cp-overdue-badge />
                         }
@@ -341,10 +338,6 @@ export class MyReportsPageComponent implements OnInit {
 
   countFor(key: keyof StatusCounts): number {
     return this.counts()?.[key] ?? 0;
-  }
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
   }
 
   async exportCsv(): Promise<void> {
