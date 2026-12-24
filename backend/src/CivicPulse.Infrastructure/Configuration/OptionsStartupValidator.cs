@@ -3,15 +3,26 @@ using CivicPulse.Infrastructure.Locations;
 using CivicPulse.Infrastructure.Seeding;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
-namespace CivicPulse.Infrastructure.Security;
+namespace CivicPulse.Infrastructure.Configuration;
 
 /// <summary>
 /// TRD §30.4 step 2: non-secret options (admin pair shape, maps, geocoder, demo, locations).
 /// Messages name settings only — never values.
 /// </summary>
-public static class OptionsStartupValidator
+public sealed class OptionsStartupValidator :
+    IValidateOptions<SecurityOptions>,
+    IValidateOptions<DemoOptions>
 {
+    private readonly string _environmentName;
+
+    public OptionsStartupValidator(string environmentName)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(environmentName);
+        _environmentName = environmentName;
+    }
+
     private static readonly string[] _adminPasswordPlaceholders =
     [
         "changeme",
@@ -28,6 +39,44 @@ public static class OptionsStartupValidator
             LogLevel.Critical,
             new EventId(1, nameof(OptionsStartupValidator)),
             "Options start-up validation failed: {Problems}");
+
+    public ValidateOptionsResult Validate(string? name, SecurityOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        if (options.SessionMinutes is < 1 or > 480)
+        {
+            return ValidateOptionsResult.Fail("Security:SessionMinutes must be between 1 and 480.");
+        }
+
+        var isDevOrTest = IsDevelopment(_environmentName) || IsTesting(_environmentName);
+
+        if (options.SessionMinutes != 30 && !isDevOrTest)
+        {
+            return ValidateOptionsResult.Fail(
+                "Security:SessionMinutes may differ from 30 only in Development or Testing.");
+        }
+
+        if (!options.CookieSecure && !isDevOrTest)
+        {
+            return ValidateOptionsResult.Fail(
+                "Security:CookieSecure may be false only in Development or Testing.");
+        }
+
+        return ValidateOptionsResult.Success;
+    }
+
+    public ValidateOptionsResult Validate(string? name, DemoOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        if (options.Enabled && !IsDevelopment(_environmentName))
+        {
+            return ValidateOptionsResult.Fail("Demo:Enabled may be true only in Development.");
+        }
+
+        return ValidateOptionsResult.Success;
+    }
 
     public static void Validate(
         IConfiguration configuration,
