@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Errors;
 
 /// <summary>
 /// Single source for every TRD 8.4 catalogue row: code, default English detail, and error class (TRD 6.3).

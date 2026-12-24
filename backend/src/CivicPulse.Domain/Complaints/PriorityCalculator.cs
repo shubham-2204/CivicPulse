@@ -1,4 +1,6 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+
+namespace CivicPulse.Domain.Complaints;
 
 /// <summary>Derived issue priority at read time (TRD 18.3, BR-PRI-01 to 04). Never stored.</summary>
 public static class PriorityCalculator

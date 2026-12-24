@@ -1,3 +1,5 @@
+using CivicPulse.Domain.Enums;
+
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>Officer admin audit row (DATABASE_SCHEMA §8.9, §18.2.1 DBO-02).</summary>

@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Errors;
 
 /// <summary>One row of the TRD 8.4 error catalogue: stable code, English detail, and error class.</summary>
 public sealed class ErrorEntry

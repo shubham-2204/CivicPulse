@@ -1,4 +1,7 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+
+namespace CivicPulse.Domain.Lifecycle;
 
 /// <summary>One allowed row of the TRD §14.4 transition table.</summary>
 public sealed class ComplaintTransition

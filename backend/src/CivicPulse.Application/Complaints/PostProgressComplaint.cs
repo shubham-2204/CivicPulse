@@ -1,6 +1,10 @@
 using CivicPulse.Application.Access;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.Application.Complaints;
 

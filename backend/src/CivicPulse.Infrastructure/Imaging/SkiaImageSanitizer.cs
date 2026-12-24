@@ -1,5 +1,8 @@
 using CivicPulse.Application.Imaging;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using SkiaSharp;
 
 namespace CivicPulse.Infrastructure.Imaging;

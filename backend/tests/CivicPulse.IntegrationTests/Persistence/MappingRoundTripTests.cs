@@ -1,5 +1,5 @@
 using System.Globalization;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

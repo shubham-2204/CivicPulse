@@ -1,6 +1,7 @@
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
 
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Lifecycle;
 
 /// <summary>
 /// Builds the single complaint_events row for a transition (DATABASE_SCHEMA §8.8; TRD §13.6).

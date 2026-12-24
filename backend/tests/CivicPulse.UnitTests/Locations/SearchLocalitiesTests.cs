@@ -1,5 +1,6 @@
 using CivicPulse.Application.Locations;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using CivicPulse.Infrastructure.Locations;
 
 namespace CivicPulse.UnitTests.Locations;

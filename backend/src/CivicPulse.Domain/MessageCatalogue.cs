@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using CivicPulse.Domain.Errors;
 
 namespace CivicPulse.Domain;
 

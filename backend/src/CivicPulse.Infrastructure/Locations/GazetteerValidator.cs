@@ -153,7 +153,7 @@ public static class GazetteerValidator
 
         foreach (var name in aliases.Prepend(locality.NameEn))
         {
-            var folded = Fold.Apply(name);
+            var folded = SearchTextNormalizer.Normalize(name);
             if (folded.Length == 0)
             {
                 continue;

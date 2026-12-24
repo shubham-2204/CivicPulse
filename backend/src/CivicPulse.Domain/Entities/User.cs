@@ -1,3 +1,5 @@
+using CivicPulse.Domain.Enums;
+
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>Account row (DATABASE_SCHEMA §8.3). Private setters; behaviour methods arrive later.</summary>

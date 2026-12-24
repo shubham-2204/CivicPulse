@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Enums;
 
 /// <summary>Maps a closed value set to the exact strings stored in MySQL CHECK constraints (DB 14.4).</summary>
 internal sealed class StoredLiteralMap<TEnum>

@@ -1,7 +1,7 @@
 using System.Data;
 using System.Globalization;
 using CivicPulse.Application.Administration;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Infrastructure.Persistence;

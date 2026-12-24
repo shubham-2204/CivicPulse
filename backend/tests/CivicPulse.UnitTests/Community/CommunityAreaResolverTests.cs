@@ -1,5 +1,7 @@
 using CivicPulse.Application.Community;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.UnitTests.Community;
 

@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Complaints;
 
 /// <summary>
 /// Complaint reference format and public-tracking parser (BR-RPT-03, BR-PUB-01).

@@ -1,5 +1,7 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.UnitTests.Domain;
 

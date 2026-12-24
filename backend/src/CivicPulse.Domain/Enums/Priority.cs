@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Enums;
 
 /// <summary>Derived priority of an issue (BR-PRI-04). Never stored in the database.</summary>
 public enum Priority

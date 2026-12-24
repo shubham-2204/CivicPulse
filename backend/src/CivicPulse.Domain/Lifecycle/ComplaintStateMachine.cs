@@ -1,4 +1,8 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+
+namespace CivicPulse.Domain.Lifecycle;
 
 /// <summary>
 /// Single source for allowed status transitions (TRD §14.4; PRD §8.3–§8.4).

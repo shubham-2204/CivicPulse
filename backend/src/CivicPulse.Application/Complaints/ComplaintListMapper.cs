@@ -1,5 +1,7 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.Application.Complaints;
 
