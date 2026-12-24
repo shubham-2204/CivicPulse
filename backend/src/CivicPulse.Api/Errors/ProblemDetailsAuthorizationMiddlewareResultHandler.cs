@@ -1,6 +1,3 @@
-using System.Text.Json;
-using CivicPulse.Api.Json;
-using CivicPulse.Api.Middleware;
 using CivicPulse.Domain.Errors;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
@@ -13,13 +10,6 @@ namespace CivicPulse.Api.Errors;
 public sealed class ProblemDetailsAuthorizationMiddlewareResultHandler : IAuthorizationMiddlewareResultHandler
 {
     private readonly AuthorizationMiddlewareResultHandler _default = new();
-    private readonly JsonSerializerOptions _json;
-
-    public ProblemDetailsAuthorizationMiddlewareResultHandler()
-    {
-        _json = new JsonSerializerOptions();
-        JsonConfiguration.Apply(_json);
-    }
 
     public async Task HandleAsync(
         RequestDelegate next,
@@ -29,49 +19,24 @@ public sealed class ProblemDetailsAuthorizationMiddlewareResultHandler : IAuthor
     {
         if (authorizeResult.Challenged)
         {
-            await WriteProblemAsync(
+            await ProblemDetailsWriter.WriteAsync(
                 context,
                 StatusCodes.Status401Unauthorized,
                 ErrorCodes.AuthRequired,
-                "Sign in required");
+                context.RequestAborted);
             return;
         }
 
         if (authorizeResult.Forbidden)
         {
-            await WriteProblemAsync(
+            await ProblemDetailsWriter.WriteAsync(
                 context,
                 StatusCodes.Status403Forbidden,
                 ErrorCodes.RoleNotAllowed,
-                "This page needs a different permission");
+                context.RequestAborted);
             return;
         }
 
         await _default.HandleAsync(next, context, policy, authorizeResult);
-    }
-
-    private async Task WriteProblemAsync(
-        HttpContext context,
-        int status,
-        ErrorEntry entry,
-        string title)
-    {
-        var correlationId = context.Items[CorrelationIdMiddleware.ItemKey] as string
-            ?? context.TraceIdentifier;
-
-        var problem = new Dictionary<string, object?>
-        {
-            ["type"] = ProblemContract.TypeUri(entry.Code.Value),
-            ["title"] = title,
-            ["status"] = status,
-            ["detail"] = entry.EnglishDetail,
-            ["instance"] = context.Request.Path.Value,
-            ["code"] = entry.Code.Value,
-            ["traceId"] = correlationId,
-        };
-
-        context.Response.StatusCode = status;
-        context.Response.ContentType = "application/problem+json";
-        await JsonSerializer.SerializeAsync(context.Response.Body, problem, _json, context.RequestAborted);
     }
 }
