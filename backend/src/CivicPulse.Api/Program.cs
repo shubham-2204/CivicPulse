@@ -170,9 +170,9 @@ if (!app.Environment.IsEnvironment("Testing"))
 }
 
 app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseExceptionHandler();
 app.UseRequestTimeouts();
-app.UseMiddleware<SecurityHeadersMiddleware>();
 
 if (wwwrootProvider is not null)
 {
