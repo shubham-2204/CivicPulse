@@ -1,3 +1,5 @@
+using CivicPulse.Domain.Enums;
+
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>Complaint timeline row (DATABASE_SCHEMA §8.8). Append-only.</summary>

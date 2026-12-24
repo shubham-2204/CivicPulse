@@ -1,6 +1,8 @@
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Access;
 

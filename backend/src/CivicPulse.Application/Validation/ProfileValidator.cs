@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Validation;
 

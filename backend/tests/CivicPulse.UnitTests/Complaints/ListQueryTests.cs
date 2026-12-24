@@ -1,5 +1,8 @@
 using CivicPulse.Application.Complaints;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.UnitTests.Complaints;
 

@@ -1,4 +1,7 @@
 using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Geography;
 
 namespace CivicPulse.Application.Locations;
 

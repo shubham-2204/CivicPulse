@@ -1,4 +1,5 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.UnitTests.Domain;
 

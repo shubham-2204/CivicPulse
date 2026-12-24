@@ -1,6 +1,8 @@
 using System.Text.Json;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;

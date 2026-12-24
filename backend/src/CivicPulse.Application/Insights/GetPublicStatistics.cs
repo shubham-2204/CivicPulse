@@ -2,7 +2,7 @@ using CivicPulse.Application.Administration;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;

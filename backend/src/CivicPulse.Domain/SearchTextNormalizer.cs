@@ -6,9 +6,9 @@ namespace CivicPulse.Domain;
 /// <summary>
 /// Locality/search normalisation (TRD §16.2, TA-18): letters and digits only, invariant lower-case.
 /// </summary>
-public static class Fold
+public static class SearchTextNormalizer
 {
-    public static string Apply(string? text)
+    public static string Normalize(string? text)
     {
         if (string.IsNullOrEmpty(text))
         {

@@ -1,4 +1,5 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace CivicPulse.Api.Security;

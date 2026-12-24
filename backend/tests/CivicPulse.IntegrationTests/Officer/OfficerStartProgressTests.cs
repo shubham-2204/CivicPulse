@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.EntityFrameworkCore;

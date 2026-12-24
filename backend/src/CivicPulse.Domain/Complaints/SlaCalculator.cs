@@ -1,4 +1,6 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+
+namespace CivicPulse.Domain.Complaints;
 
 /// <summary>Due date and overdue checks (TRD 19, BR-SLA-02, 03, 07).</summary>
 public static class SlaCalculator

@@ -1,4 +1,5 @@
 using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
 
 namespace CivicPulse.UnitTests.Domain;
 

@@ -3,7 +3,12 @@ using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Geography;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Community;

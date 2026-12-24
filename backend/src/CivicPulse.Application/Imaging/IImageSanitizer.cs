@@ -1,4 +1,4 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Imaging;
 

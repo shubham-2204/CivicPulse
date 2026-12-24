@@ -4,6 +4,7 @@ using CivicPulse.Api.Security;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Seeding;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

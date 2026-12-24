@@ -1,3 +1,5 @@
+using CivicPulse.Domain.Enums;
+
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>Photograph metadata (DATABASE_SCHEMA §8.6). Append-only.</summary>

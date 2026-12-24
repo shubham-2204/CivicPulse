@@ -1,4 +1,6 @@
 using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Locations;
 
@@ -22,7 +24,7 @@ public sealed class SearchLocalities
                 new Dictionary<string, string[]> { ["q"] = ["TOO_LONG"] });
         }
 
-        var foldedQuery = Fold.Apply(trimmed);
+        var foldedQuery = SearchTextNormalizer.Normalize(trimmed);
         if (foldedQuery.Length < Limits.LocalitySearchMinFoldedLength)
         {
             return new LocalitySearchResult([]);
@@ -36,12 +38,12 @@ public sealed class SearchLocalities
             {
                 zoneByCode.TryGetValue(locality.ZoneCode, out var zone);
                 var foldedNames = locality.Aliases
-                    .Select(Fold.Apply)
-                    .Prepend(Fold.Apply(locality.NameHi))
-                    .Prepend(Fold.Apply(locality.NameEn))
+                    .Select(SearchTextNormalizer.Normalize)
+                    .Prepend(SearchTextNormalizer.Normalize(locality.NameHi))
+                    .Prepend(SearchTextNormalizer.Normalize(locality.NameEn))
                     .ToArray();
-                var foldedZoneEn = Fold.Apply(zone?.NameEn);
-                var foldedZoneHi = Fold.Apply(zone?.NameHi);
+                var foldedZoneEn = SearchTextNormalizer.Normalize(zone?.NameEn);
+                var foldedZoneHi = SearchTextNormalizer.Normalize(zone?.NameHi);
                 var rank = Rank(foldedQuery, foldedNames, foldedZoneEn, foldedZoneHi);
                 if (rank is null)
                 {

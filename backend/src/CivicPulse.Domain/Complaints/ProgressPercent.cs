@@ -1,4 +1,6 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+
+namespace CivicPulse.Domain.Complaints;
 
 /// <summary>Stage progress for community cards (BR-COM-08). Not a time estimate.</summary>
 public static class ProgressPercent

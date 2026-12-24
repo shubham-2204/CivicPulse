@@ -1,6 +1,7 @@
 using System.Text.Json;
 using CivicPulse.Application.Locations;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Geography;
 using CivicPulse.Infrastructure.Locations;
 
 namespace CivicPulse.UnitTests.Locations;
@@ -112,7 +113,7 @@ public sealed class ShippedGazetteerTests
             }
         }
 
-        var names = localities.SelectMany(l => l.Aliases.Append(l.NameEn).Select(n => (Fold.Apply(n), l.Code)))
+        var names = localities.SelectMany(l => l.Aliases.Append(l.NameEn).Select(n => (SearchTextNormalizer.Normalize(n), l.Code)))
             .Distinct()
             .GroupBy(pair => pair.Item1, StringComparer.Ordinal)
             .Where(group => group.Count() > 1)

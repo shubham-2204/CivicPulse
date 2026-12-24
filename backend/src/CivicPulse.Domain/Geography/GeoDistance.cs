@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Geography;
 
 /// <summary>
 /// Single haversine implementation and longitude-aware bounding box (TRD 18.2, BR-DUP-07, EC-23).
@@ -71,40 +71,5 @@ public static class GeoDistance
         }
 
         return lon;
-    }
-}
-
-/// <summary>Latitude band plus one or two longitude ranges (TRD 18.2 wrap-around).</summary>
-public sealed class GeoBoundingBox
-{
-    public GeoBoundingBox(double minLatitude, double maxLatitude, IReadOnlyList<(double MinLon, double MaxLon)> longitudeRanges)
-    {
-        MinLatitude = minLatitude;
-        MaxLatitude = maxLatitude;
-        LongitudeRanges = longitudeRanges;
-    }
-
-    public double MinLatitude { get; }
-
-    public double MaxLatitude { get; }
-
-    public IReadOnlyList<(double MinLon, double MaxLon)> LongitudeRanges { get; }
-
-    public bool Contains(double latDegrees, double lonDegrees)
-    {
-        if (latDegrees < MinLatitude || latDegrees > MaxLatitude)
-        {
-            return false;
-        }
-
-        foreach (var (minLon, maxLon) in LongitudeRanges)
-        {
-            if (lonDegrees >= minLon && lonDegrees <= maxLon)
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

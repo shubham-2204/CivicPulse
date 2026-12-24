@@ -1,7 +1,9 @@
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Administration;
 using CivicPulse.Application.Validation;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.EntityFrameworkCore;

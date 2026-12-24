@@ -1,5 +1,5 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.UnitTests.Domain;
 

@@ -4,7 +4,13 @@ using CivicPulse.Application.Imaging;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Geography;
+using CivicPulse.Domain.Lifecycle;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;

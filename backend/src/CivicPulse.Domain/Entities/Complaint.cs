@@ -1,3 +1,8 @@
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
+
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>

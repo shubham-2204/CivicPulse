@@ -1,4 +1,5 @@
 using CivicPulse.Domain;
+using CivicPulse.Domain.Geography;
 
 namespace CivicPulse.UnitTests.Complaints;
 

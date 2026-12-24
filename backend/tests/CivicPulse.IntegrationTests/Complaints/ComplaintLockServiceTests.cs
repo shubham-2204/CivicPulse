@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 using CivicPulse.Application.Complaints;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Exceptions;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.EntityFrameworkCore;

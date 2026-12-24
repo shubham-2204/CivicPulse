@@ -1,7 +1,8 @@
 using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Spa;

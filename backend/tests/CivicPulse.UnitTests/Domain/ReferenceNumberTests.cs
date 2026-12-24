@@ -1,4 +1,4 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
 using CivicPulse.Infrastructure.Security;
 using CivicPulse.UnitTests.TestDoubles;
 

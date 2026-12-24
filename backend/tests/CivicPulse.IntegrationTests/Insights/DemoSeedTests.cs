@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Security;
 using CivicPulse.Infrastructure.Seeding;
 using CivicPulse.IntegrationTests.Officer;

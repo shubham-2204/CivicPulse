@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Complaints;
 
 /// <summary>
 /// Note validation (BR-LIF-05, TA-02). Trimmed length ≥ 5; submitted length ≤ 1,000;
