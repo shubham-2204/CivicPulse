@@ -100,7 +100,9 @@ describe('feedback components (IMP-094)', () => {
     expect(firstTitle).not.toBe(secondTitle);
     expect(firstBody).not.toBe(secondBody);
     expect(firstRoot.querySelector('.cp-dialog')?.getAttribute('aria-labelledby')).toBe(firstTitle);
-    expect(secondRoot.querySelector('.cp-dialog')?.getAttribute('aria-labelledby')).toBe(secondTitle);
+    expect(secondRoot.querySelector('.cp-dialog')?.getAttribute('aria-labelledby')).toBe(
+      secondTitle,
+    );
   });
 
   it('assigns alert role to error banners and status to success', () => {

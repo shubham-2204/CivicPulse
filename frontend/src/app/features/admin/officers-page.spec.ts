@@ -97,18 +97,20 @@ describe('OfficersPageComponent (IMP-136)', () => {
     const fixture = TestBed.createComponent(OfficersPageComponent);
     const http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
-    http.expectOne((r) => r.url.includes('/api/v1/admin/officers')).flush({
-      items: [
-        {
-          id: 9,
-          displayName: 'Officer Nine',
-          email: 'nine@example.com',
-          department: { id: 1, name: 'Roads' },
-          enabled: false,
-          createdAt: '2026-01-01T00:00:00Z',
-        },
-      ],
-    });
+    http
+      .expectOne((r) => r.url.includes('/api/v1/admin/officers'))
+      .flush({
+        items: [
+          {
+            id: 9,
+            displayName: 'Officer Nine',
+            email: 'nine@example.com',
+            department: { id: 1, name: 'Roads' },
+            enabled: false,
+            createdAt: '2026-01-01T00:00:00Z',
+          },
+        ],
+      });
     http.expectOne('/api/v1/catalogue').flush({
       departments: [{ id: 1, code: 'ROADS', name: 'Roads', enabled: true }],
       categories: [],
