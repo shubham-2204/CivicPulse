@@ -63,7 +63,10 @@ public sealed class SetOfficerEnabled
         return _transactions.RunAsync(
             async ct =>
             {
-                await _rowLocks.LockUserForUpdateAsync(officerId, ct);
+                if (!await _rowLocks.TryLockUserForUpdateAsync(officerId, ct))
+                {
+                    throw new ValidationException(ErrorCodes.OfficerUnknown);
+                }
 
                 var officer = await _db.Users.SingleOrDefaultAsync(u => u.Id == officerId, ct);
                 if (officer is null || officer.Role != UserRole.Officer)
