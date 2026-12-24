@@ -15,10 +15,10 @@ public sealed class SkiaImageSanitizerTests
     [Trait("Req", "IMP-108")]
     [InlineData(SKEncodedImageFormat.Png)]
     [InlineData(SKEncodedImageFormat.Jpeg)]
-    public void Valid_png_and_jpeg_reencode(SKEncodedImageFormat format)
+    public async Task Valid_png_and_jpeg_reencode(SKEncodedImageFormat format)
     {
         var input = Draw(320, 240, format);
-        var result = _sanitizer.Sanitize(input, TestContext.Current.CancellationToken);
+        var result = await _sanitizer.SanitizeAsync(input, TestContext.Current.CancellationToken);
         Assert.True(result.Bytes.Length > 0);
         Assert.Equal(320, result.Width);
         Assert.Equal(240, result.Height);
@@ -30,11 +30,11 @@ public sealed class SkiaImageSanitizerTests
     [Fact]
     [Trait("Req", "IMP-108")]
     [Trait("Req", "BR-EVD-02")]
-    public void Jpeg_hostile_markers_are_removed()
+    public async Task Jpeg_hostile_markers_are_removed()
     {
         var raw = Draw(64, 64, SKEncodedImageFormat.Jpeg);
         var hostile = InjectJpegJunk(raw);
-        var result = _sanitizer.Sanitize(hostile, TestContext.Current.CancellationToken);
+        var result = await _sanitizer.SanitizeAsync(hostile, TestContext.Current.CancellationToken);
         Assert.False(ContainsBytes(result.Bytes, _jpegExifToken));
         Assert.False(ContainsMarker(result.Bytes, 0xFE));
         Assert.False(HasTrailingAfterJpeg(result.Bytes));
@@ -42,26 +42,26 @@ public sealed class SkiaImageSanitizerTests
 
     [Fact]
     [Trait("Req", "IMP-108")]
-    public void Empty_and_unsupported_and_dimensions_map_to_photo_errors()
+    public async Task Empty_and_unsupported_and_dimensions_map_to_photo_errors()
     {
         Assert.Equal(
             ErrorCodes.PhotoMissing.Code,
-            Assert.Throws<ValidationException>(() =>
-                _sanitizer.Sanitize([], TestContext.Current.CancellationToken)).ErrorCode);
+            (await Assert.ThrowsAsync<ValidationException>(() =>
+                _sanitizer.SanitizeAsync(ReadOnlyMemory<byte>.Empty, TestContext.Current.CancellationToken))).ErrorCode);
         Assert.Equal(
             ErrorCodes.PhotoTooLarge.Code,
-            Assert.Throws<ValidationException>(() =>
-                _sanitizer.Sanitize(new byte[SkiaImageSanitizer.PhotoMaxBytes + 1], TestContext.Current.CancellationToken)).ErrorCode);
+            (await Assert.ThrowsAsync<ValidationException>(() =>
+                _sanitizer.SanitizeAsync(new byte[SkiaImageSanitizer.PhotoMaxBytes + 1], TestContext.Current.CancellationToken))).ErrorCode);
         Assert.Equal(
             ErrorCodes.PhotoNotAnImage.Code,
-            Assert.Throws<ValidationException>(() =>
-                _sanitizer.Sanitize("not-an-image"u8.ToArray(), TestContext.Current.CancellationToken)).ErrorCode);
+            (await Assert.ThrowsAsync<ValidationException>(() =>
+                _sanitizer.SanitizeAsync("not-an-image"u8.ToArray(), TestContext.Current.CancellationToken))).ErrorCode);
 
         var wide = Draw(5001, 10, SKEncodedImageFormat.Png);
         Assert.Equal(
             ErrorCodes.PhotoDimensionsExceeded.Code,
-            Assert.Throws<ValidationException>(() =>
-                _sanitizer.Sanitize(wide, TestContext.Current.CancellationToken)).ErrorCode);
+            (await Assert.ThrowsAsync<ValidationException>(() =>
+                _sanitizer.SanitizeAsync(wide, TestContext.Current.CancellationToken))).ErrorCode);
     }
 
     [Theory]
@@ -69,13 +69,13 @@ public sealed class SkiaImageSanitizerTests
     [Trait("Req", "BR-EVD-01")]
     [InlineData(SKEncodedImageFormat.Jpeg)]
     [InlineData(SKEncodedImageFormat.Png)]
-    public void Truncated_image_is_unreadable(SKEncodedImageFormat format)
+    public async Task Truncated_image_is_unreadable(SKEncodedImageFormat format)
     {
         var input = Draw(320, 240, format);
         Assert.True(input.Length > 64);
         var truncated = input.AsSpan(0, input.Length - 32).ToArray();
-        var error = Assert.Throws<ValidationException>(() =>
-            _sanitizer.Sanitize(truncated, TestContext.Current.CancellationToken)).ErrorCode;
+        var error = (await Assert.ThrowsAsync<ValidationException>(() =>
+            _sanitizer.SanitizeAsync(truncated, TestContext.Current.CancellationToken))).ErrorCode;
         Assert.True(
             error == ErrorCodes.PhotoUnreadable.Code || error == ErrorCodes.PhotoNotAnImage.Code,
             $"Unexpected code {error.Value}");

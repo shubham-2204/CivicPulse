@@ -26,14 +26,14 @@ public class EvidenceService
         _timeProvider = timeProvider;
     }
 
-    public Task<ComplaintEvidence> AddAsync(
+    public async Task<ComplaintEvidence> AddAsync(
         long complaintId,
         EvidencePurpose purpose,
         ReadOnlyMemory<byte> bytes,
         CancellationToken cancellationToken = default)
     {
-        var sanitized = _sanitizer.Sanitize(bytes.Span, cancellationToken);
-        return AddSanitizedAsync(complaintId, purpose, sanitized, cancellationToken);
+        var sanitized = await _sanitizer.SanitizeAsync(bytes, cancellationToken);
+        return await AddSanitizedAsync(complaintId, purpose, sanitized, cancellationToken);
     }
 
     /// <summary>Stores already-sanitised bytes (photo work done before the DB transaction opens).</summary>

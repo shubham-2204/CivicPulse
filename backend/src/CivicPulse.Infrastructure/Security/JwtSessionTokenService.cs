@@ -13,6 +13,8 @@ public sealed class JwtSessionTokenService : ISessionTokenService
     private const string SubClaim = "sub";
     private const string JtiClaim = "jti";
 
+    private static readonly JsonWebTokenHandler _handler = new() { MapInboundClaims = false };
+
     private readonly SymmetricSecurityKey _signingKey;
     private readonly TimeProvider _timeProvider;
     private readonly TokenValidationParameters _validationParameters;
@@ -56,18 +58,20 @@ public sealed class JwtSessionTokenService : ISessionTokenService
             SigningCredentials = new SigningCredentials(_signingKey, SecurityAlgorithms.HmacSha256),
         };
 
-        return CreateHandler().CreateToken(descriptor);
+        return _handler.CreateToken(descriptor);
     }
 
-    public SessionTokenValidationResult Validate(string token)
+    public async Task<SessionTokenValidationResult> ValidateAsync(
+        string token,
+        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(token))
         {
             return Invalid();
         }
 
-        var result = CreateHandler().ValidateTokenAsync(token, _validationParameters)
-            .ConfigureAwait(false).GetAwaiter().GetResult();
+        cancellationToken.ThrowIfCancellationRequested();
+        var result = await _handler.ValidateTokenAsync(token, _validationParameters);
         if (!result.IsValid || result.SecurityToken is not JsonWebToken jwt)
         {
             return Invalid();
@@ -107,9 +111,6 @@ public sealed class JwtSessionTokenService : ISessionTokenService
 
     private static SessionTokenValidationResult Invalid() =>
         new(IsValid: false, UserId: 0, SessionId: Guid.Empty, ExpiresAt: DateTimeOffset.MinValue);
-
-    private static JsonWebTokenHandler CreateHandler() =>
-        new() { MapInboundClaims = false };
 
     private static byte[] DecodeSigningKey(IOptions<SecurityOptions> security)
     {

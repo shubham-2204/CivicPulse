@@ -393,6 +393,37 @@ public sealed partial class PhotonGeocoder : IGeocoder
             return n;
         }
 
+        public override Task<int> ReadAsync(
+            byte[] buffer,
+            int offset,
+            int count,
+            CancellationToken cancellationToken) =>
+            ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
+
+        public override async ValueTask<int> ReadAsync(
+            Memory<byte> buffer,
+            CancellationToken cancellationToken = default)
+        {
+            if (_read >= _maxBytes)
+            {
+                throw new InvalidOperationException("Geocoder response exceeded size cap.");
+            }
+
+            var allowed = Math.Min(buffer.Length, _maxBytes - _read);
+            var n = await _inner.ReadAsync(buffer[..allowed], cancellationToken);
+            _read += n;
+            if (_read >= _maxBytes)
+            {
+                var extra = new byte[1];
+                if (await _inner.ReadAsync(extra, cancellationToken) > 0)
+                {
+                    throw new InvalidOperationException("Geocoder response exceeded size cap.");
+                }
+            }
+
+            return n;
+        }
+
         public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
         public override void SetLength(long value) => throw new NotSupportedException();
         public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();

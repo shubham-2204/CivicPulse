@@ -63,7 +63,7 @@ public sealed class ResolveComplaint
                 }
 
                 // Photograph after lock, assignment, status and note (TRD §14.2).
-                var sanitized = _sanitizer.Sanitize(photoBytes.Span, ct);
+                var sanitized = await _sanitizer.SanitizeAsync(photoBytes, ct);
                 await _evidence.AddSanitizedAsync(
                     complaint.Id,
                     EvidencePurpose.Repair,

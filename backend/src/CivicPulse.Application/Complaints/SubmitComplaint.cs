@@ -90,7 +90,7 @@ public sealed class SubmitComplaint
 
         // Photograph before the transaction (TRD §14.6).
         var photoBytes = command.PhotoBytes ?? ReadOnlyMemory<byte>.Empty;
-        var sanitized = _sanitizer.Sanitize(photoBytes.Span, cancellationToken);
+        var sanitized = await _sanitizer.SanitizeAsync(photoBytes, cancellationToken);
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;
         var zone = _zoneResolver.Resolve(command.Latitude!.Value, command.Longitude!.Value);

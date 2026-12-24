@@ -56,7 +56,7 @@ public static class DemoDataSeeder
             return;
         }
 
-        var photos = DrawPhotos(sp.GetRequiredService<IImageSanitizer>(), cancellationToken);
+        var photos = await DrawPhotosAsync(sp.GetRequiredService<IImageSanitizer>(), cancellationToken);
         var context = new SeedContext(
             db,
             sp.GetRequiredService<IReporterFingerprint>(),
@@ -79,12 +79,12 @@ public static class DemoDataSeeder
         CancellationToken cancellationToken) =>
         db.Users.AnyAsync(user => _demoEmails.Contains(user.Email), cancellationToken);
 
-    private static (SanitizedImage Original, SanitizedImage Repair) DrawPhotos(
+    private static async Task<(SanitizedImage Original, SanitizedImage Repair)> DrawPhotosAsync(
         IImageSanitizer sanitizer,
         CancellationToken cancellationToken) =>
         (
-            sanitizer.Sanitize(DrawJpeg(SKColors.SteelBlue), cancellationToken),
-            sanitizer.Sanitize(DrawJpeg(SKColors.SeaGreen), cancellationToken));
+            await sanitizer.SanitizeAsync(DrawJpeg(SKColors.SteelBlue), cancellationToken),
+            await sanitizer.SanitizeAsync(DrawJpeg(SKColors.SeaGreen), cancellationToken));
 
     private static async Task SeedAsync(
         SeedContext context,
