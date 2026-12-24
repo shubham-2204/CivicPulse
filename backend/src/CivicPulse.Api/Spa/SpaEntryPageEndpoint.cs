@@ -1,9 +1,7 @@
 using CivicPulse.Api.Errors;
-using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Security;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
-using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Spa;
 
@@ -57,26 +55,12 @@ public static class SpaEntryPageEndpoint
         await WriteEntryPage(context, template);
     }
 
-    private static async Task WriteApiNotFoundAsync(HttpContext context)
-    {
-        var correlationId = context.Items[CorrelationIdMiddleware.ItemKey] as string
-            ?? context.TraceIdentifier;
-        var entry = ErrorCodes.PageNotFound;
-        var problem = new ProblemDetails
-        {
-            Type = ProblemContract.TypeUri(entry.Code.Value),
-            Title = ProblemContract.TitleFor(entry.Code.Value),
-            Status = StatusCodes.Status404NotFound,
-            Detail = entry.EnglishDetail,
-            Instance = context.Request.Path,
-        };
-        problem.Extensions["code"] = entry.Code;
-        problem.Extensions["traceId"] = correlationId;
-
-        context.Response.StatusCode = StatusCodes.Status404NotFound;
-        context.Response.ContentType = "application/problem+json";
-        await context.Response.WriteAsJsonAsync(problem, context.RequestAborted);
-    }
+    private static Task WriteApiNotFoundAsync(HttpContext context) =>
+        ProblemDetailsWriter.WriteAsync(
+            context,
+            StatusCodes.Status404NotFound,
+            ErrorCodes.PageNotFound,
+            context.RequestAborted);
 
     private static async Task WriteEntryPage(HttpContext context, SpaEntryTemplate template)
     {

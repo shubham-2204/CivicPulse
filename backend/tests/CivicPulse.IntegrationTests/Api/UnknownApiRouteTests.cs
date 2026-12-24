@@ -24,11 +24,8 @@ public sealed class UnknownApiRouteTests
     private const string UnknownPath = "/api/v1/no-such-endpoint";
     private const string GetOnlyPath = "/api/v1/health";
     private const string Problem = "application/problem+json";
-    private const string Json = "application/json";
     private const string AuthRequiredCodeJson = "\"AUTH_REQUIRED\"";
-
-    // The entry-page endpoint serialises the error-code object, so its "code" member is nested.
-    private const string PageNotFoundCodeJson = "{\"value\":\"PAGE_NOT_FOUND\"}";
+    private const string PageNotFoundCodeJson = "\"PAGE_NOT_FOUND\"";
 
     private readonly DatabaseFixture _fixture;
 
@@ -39,8 +36,8 @@ public sealed class UnknownApiRouteTests
 
     public static TheoryData<bool, string, string, int, string?, string?> AnonymousCases => new()
     {
-        { true, "GET", UnknownPath, 404, Json, PageNotFoundCodeJson },
-        { true, "HEAD", UnknownPath, 404, Json, PageNotFoundCodeJson },
+        { true, "GET", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { true, "HEAD", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { true, "POST", UnknownPath, 401, Problem, AuthRequiredCodeJson },
         { true, "DELETE", UnknownPath, 401, Problem, AuthRequiredCodeJson },
         { true, "DELETE", GetOnlyPath, 401, Problem, AuthRequiredCodeJson },
@@ -53,8 +50,8 @@ public sealed class UnknownApiRouteTests
 
     public static TheoryData<bool, string, string, int, string?, string?> SignedInCases => new()
     {
-        { true, "GET", UnknownPath, 404, Json, PageNotFoundCodeJson },
-        { true, "HEAD", UnknownPath, 404, Json, PageNotFoundCodeJson },
+        { true, "GET", UnknownPath, 404, Problem, PageNotFoundCodeJson },
+        { true, "HEAD", UnknownPath, 404, Problem, PageNotFoundCodeJson },
         { true, "POST", UnknownPath, 405, null, null },
         { true, "DELETE", UnknownPath, 405, null, null },
         { true, "DELETE", GetOnlyPath, 405, null, null },
