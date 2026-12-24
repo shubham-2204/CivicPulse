@@ -78,7 +78,9 @@ public sealed partial class ArchitectureTests
     {
         var offenders = SourceFiles.In(ApiProject)
             .Where(file => IsController(file))
-            .Where(file => ContainsWord(file.Code, "CivicPulseDbContext"))
+            .Where(file => ContainsWord(file.Code, "CivicPulseDbContext")
+                || ContainsWord(file.Code, "IApplicationDbContext")
+                || ContainsWord(file.Code, "CivicPulse.Application.Persistence"))
             .Select(file => file.RelativePath);
 
         Assert.Empty(offenders);

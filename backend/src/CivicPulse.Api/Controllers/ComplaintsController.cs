@@ -1,11 +1,9 @@
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Complaints;
-using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Timeouts;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
 
 namespace CivicPulse.Api.Controllers;
@@ -33,7 +31,6 @@ public sealed class ComplaintsController : ControllerBase
     private readonly PostProgressComplaint _postProgress;
     private readonly ResolveComplaint _resolve;
     private readonly ICurrentUser _currentUser;
-    private readonly IApplicationDbContext _db;
 
     public ComplaintsController(
         FindSimilarComplaints findSimilar,
@@ -50,8 +47,7 @@ public sealed class ComplaintsController : ControllerBase
         StartWorkComplaint startWork,
         PostProgressComplaint postProgress,
         ResolveComplaint resolve,
-        ICurrentUser currentUser,
-        IApplicationDbContext db)
+        ICurrentUser currentUser)
     {
         _findSimilar = findSimilar;
         _submit = submit;
@@ -68,7 +64,6 @@ public sealed class ComplaintsController : ControllerBase
         _postProgress = postProgress;
         _resolve = resolve;
         _currentUser = currentUser;
-        _db = db;
     }
 
     [HttpGet("similar")]
@@ -135,9 +130,8 @@ public sealed class ComplaintsController : ControllerBase
             photoBytes = memory.ToArray();
         }
 
-        var caller = await _db.Users.SingleAsync(u => u.Id == _currentUser.Id, cancellationToken);
         var result = await _submit.ExecuteAsync(
-            caller,
+            _currentUser.Id,
             _currentUser.Role,
             new SubmitComplaintCommand
             {
