@@ -92,4 +92,63 @@ describe('OfficersPageComponent (IMP-136)', () => {
     expect(root.textContent).toContain('Disabled');
     http.verify();
   });
+
+  it('keeps the enable dialog open until the officer toggle finishes', async () => {
+    const fixture = TestBed.createComponent(OfficersPageComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http.expectOne((r) => r.url.includes('/api/v1/admin/officers')).flush({
+      items: [
+        {
+          id: 9,
+          displayName: 'Officer Nine',
+          email: 'nine@example.com',
+          department: { id: 1, name: 'Roads' },
+          enabled: false,
+          createdAt: '2026-01-01T00:00:00Z',
+        },
+      ],
+    });
+    http.expectOne('/api/v1/catalogue').flush({
+      departments: [{ id: 1, code: 'ROADS', name: 'Roads', enabled: true }],
+      categories: [],
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    fixture.componentInstance.askEnable({
+      id: 9,
+      displayName: 'Officer Nine',
+      email: 'nine@example.com',
+      department: { id: 1, name: 'Roads' },
+      enabled: false,
+      createdAt: '2026-01-01T00:00:00Z',
+    });
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Enable?');
+
+    const confirm = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.cp-dialog button'),
+    ).find((el) => el.textContent?.includes('Enable')) as HTMLButtonElement;
+    confirm.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.pending()).not.toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.cp-dialog')).toBeTruthy();
+
+    http.expectOne('/api/v1/admin/officers/9/enable').flush({
+      id: 9,
+      displayName: 'Officer Nine',
+      email: 'nine@example.com',
+      department: { id: 1, name: 'Roads' },
+      enabled: true,
+      createdAt: '2026-01-01T00:00:00Z',
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.pending()).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.cp-dialog')).toBeNull();
+    http.verify();
+  });
 });
