@@ -41,7 +41,7 @@ public sealed class SessionAuthenticationHandler : AuthenticationHandler<Authent
             return AuthenticateResult.NoResult();
         }
 
-        var token = _tokens.Validate(cookie);
+        var token = await _tokens.ValidateAsync(cookie, Context.RequestAborted);
         if (!token.IsValid)
         {
             Context.Items[SessionItems.SessionRejected] = true;

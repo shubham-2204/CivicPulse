@@ -5,7 +5,9 @@ public interface ISessionTokenService
 {
     string Issue(long userId, Guid sessionId, DateTimeOffset expiresAt);
 
-    SessionTokenValidationResult Validate(string token);
+    Task<SessionTokenValidationResult> ValidateAsync(
+        string token,
+        CancellationToken cancellationToken = default);
 }
 
 public sealed record SessionTokenValidationResult(

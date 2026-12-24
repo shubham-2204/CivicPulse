@@ -19,7 +19,9 @@ public sealed class SkiaImageSanitizer : IImageSanitizer
     private static readonly SemaphoreSlim _concurrency = new(2, 2);
     private static readonly SKSamplingOptions _sampling = new(SKFilterMode.Nearest, SKMipmapMode.None);
 
-    public SanitizedImage Sanitize(ReadOnlySpan<byte> bytes, CancellationToken cancellationToken = default)
+    public async Task<SanitizedImage> SanitizeAsync(
+        ReadOnlyMemory<byte> bytes,
+        CancellationToken cancellationToken = default)
     {
         if (bytes.IsEmpty)
         {
@@ -31,7 +33,7 @@ public sealed class SkiaImageSanitizer : IImageSanitizer
             throw new ValidationException(ErrorCodes.PhotoTooLarge);
         }
 
-        _concurrency.Wait(cancellationToken);
+        await _concurrency.WaitAsync(cancellationToken);
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
