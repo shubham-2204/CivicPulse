@@ -269,7 +269,7 @@ public sealed class OptionsStartupValidator :
         IReadOnlyList<string>? applicationUrls,
         List<string> problems)
     {
-        if (!ReadBoolean(configuration["Demo:Enabled"]))
+        if (!ReadBoolean(configuration["Demo:Enabled"], "Demo:Enabled", problems))
         {
             return;
         }
@@ -353,7 +353,7 @@ public sealed class OptionsStartupValidator :
         string environmentName,
         List<string> problems)
     {
-        var sessionMinutes = ReadInt(configuration["Security:SessionMinutes"], 30);
+        var sessionMinutes = ReadInt(configuration["Security:SessionMinutes"], "Security:SessionMinutes", problems, 30);
         if (sessionMinutes is < 1 or > 480)
         {
             problems.Add("Configuration setting 'Security:SessionMinutes' must be between 1 and 480.");
@@ -367,7 +367,11 @@ public sealed class OptionsStartupValidator :
                 "Configuration setting 'Security:SessionMinutes' may differ from 30 only in Development or Testing.");
         }
 
-        var cookieSecure = ReadBoolean(configuration["Security:CookieSecure"], defaultValue: true);
+        var cookieSecure = ReadBoolean(
+            configuration["Security:CookieSecure"],
+            "Security:CookieSecure",
+            problems,
+            defaultValue: true);
         if (!cookieSecure && !isDevOrTest)
         {
             problems.Add(
@@ -375,26 +379,44 @@ public sealed class OptionsStartupValidator :
         }
     }
 
-    private static bool ReadBoolean(string? raw, bool defaultValue = false)
+    private static bool ReadBoolean(
+        string? raw,
+        string settingName,
+        List<string> problems,
+        bool defaultValue = false)
     {
         if (string.IsNullOrWhiteSpace(raw))
         {
             return defaultValue;
         }
 
-        return bool.TryParse(raw, out var value) ? value : defaultValue;
+        if (bool.TryParse(raw, out var value))
+        {
+            return value;
+        }
+
+        problems.Add($"Configuration setting '{settingName}' is missing or invalid.");
+        return defaultValue;
     }
 
-    private static int ReadInt(string? raw, int defaultValue)
+    private static int ReadInt(string? raw, string settingName, List<string> problems, int defaultValue)
     {
         if (string.IsNullOrWhiteSpace(raw))
         {
             return defaultValue;
         }
 
-        return int.TryParse(raw, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var value)
-            ? value
-            : defaultValue;
+        if (int.TryParse(
+                raw,
+                System.Globalization.NumberStyles.Integer,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out var value))
+        {
+            return value;
+        }
+
+        problems.Add($"Configuration setting '{settingName}' is missing or invalid.");
+        return defaultValue;
     }
 
     private static bool IsDevelopment(string environmentName) =>

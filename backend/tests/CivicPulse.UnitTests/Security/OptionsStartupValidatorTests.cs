@@ -141,6 +141,19 @@ public sealed class OptionsStartupValidatorTests
         Assert.Contains(problems, p => p.Contains("Locations:FilePath", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [Trait("Req", "IMP-082")]
+    [InlineData("Security:SessionMinutes", "eight-hours")]
+    [InlineData("Security:CookieSecure", "maybe")]
+    [InlineData("Demo:Enabled", "yes")]
+    public void Malformed_integer_or_boolean_is_reported_by_setting_name(string key, string value)
+    {
+        var problems = OptionsStartupValidator.CollectProblems(
+            BuildConfig((key, value)), "Development");
+        Assert.Contains(problems, p => p.Contains(key, StringComparison.Ordinal));
+        Assert.DoesNotContain(problems, p => p.Contains(value, StringComparison.Ordinal));
+    }
+
     private static string WriteTempGazetteer(string content)
     {
         var path = Path.Combine(Path.GetTempPath(), $"civicpulse-gazetteer-{Guid.NewGuid():N}.json");
