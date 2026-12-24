@@ -146,7 +146,7 @@ public sealed class CommunityQuery
             .Select(c => c.IssueRootId ?? c.Id)
             .Distinct()
             .ToArray();
-        var reporterCounts = await ReporterCountsAsync(roots, cancellationToken);
+        var reporterCounts = await IssueReporterCounts.ForRootsAsync(_db, roots, cancellationToken);
 
         var ids = complaints.Select(c => c.Id).ToArray();
         var supporterCounts = await _db.ComplaintSupports.AsNoTracking()
@@ -207,25 +207,6 @@ public sealed class CommunityQuery
                 IsOwn(userId, role, fingerprint, complaint),
                 supportedSet.Contains(complaint.Id));
         }).ToArray();
-    }
-
-    private async Task<Dictionary<long, int>> ReporterCountsAsync(
-        long[] roots,
-        CancellationToken cancellationToken)
-    {
-        var rows = await _db.Complaints.AsNoTracking()
-            .Where(c => c.DeletedAt == null && c.Status != ComplaintStatus.Rejected)
-            .Where(c =>
-                (c.IssueRootId != null && roots.Contains(c.IssueRootId.Value))
-                || (c.IssueRootId == null && roots.Contains(c.Id)))
-            .Select(c => new { Root = c.IssueRootId ?? c.Id, c.ReporterFingerprint })
-            .ToListAsync(cancellationToken);
-
-        return rows
-            .GroupBy(x => x.Root)
-            .ToDictionary(
-                g => g.Key,
-                g => g.Select(x => x.ReporterFingerprint).Distinct(StringComparer.Ordinal).Count());
     }
 
     private bool IsOwn(long userId, UserRole role, string fingerprint, Complaint complaint)
