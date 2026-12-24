@@ -200,6 +200,68 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
+    public async Task Resolve_reports_the_earliest_failure_when_several_inputs_are_wrong()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        await using var factory = _fixture.CreateApiFactory();
+        using var admin = factory.CreateClient(new() { HandleCookies = true });
+        using var citizen = factory.CreateClient(new() { HandleCookies = true });
+        using var officerA = factory.CreateClient(new() { HandleCookies = true });
+        using var officerB = factory.CreateClient(new() { HandleCookies = true });
+
+        await OfficerTestSupport.SeedAdministratorAsync(factory);
+        await OfficerTestSupport.SignInAsync(admin, OfficerTestSupport.AdminEmail, OfficerTestSupport.AdminPassword);
+        var officerAId = await OfficerTestSupport.CreateOfficerAsync(
+            admin, "Combined A", "combined-a@example.com");
+        _ = await OfficerTestSupport.CreateOfficerAsync(admin, "Combined B", "combined-b@example.com");
+        await OfficerTestSupport.RegisterAndSignInCitizenAsync(citizen, "combined-citizen@example.com");
+        await OfficerTestSupport.SignInAsync(officerA, "combined-a@example.com", OfficerTestSupport.OfficerPassword);
+        await OfficerTestSupport.SignInAsync(officerB, "combined-b@example.com", OfficerTestSupport.OfficerPassword);
+
+        var assignedId = await OfficerTestSupport.SubmitAsync(citizen, "Combined failure order");
+        await OfficerTestSupport.AssignAsync(admin, assignedId, officerAId);
+        var notImage = "not-an-image"u8.ToArray();
+
+        await OfficerTestSupport.RefreshCsrfAsync(citizen);
+        using (var response = await PostResolveAsync(citizen, 999999, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.Forbidden, "ROLE_NOT_ALLOWED");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, 999999, "ab", photo: null))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.NotFound, "REPORT_NOT_FOUND");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerB);
+        using (var response = await PostResolveAsync(officerB, assignedId, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.Forbidden, "REPORT_NOT_AVAILABLE");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, assignedId, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.Conflict, "STATUS_CONFLICT");
+        }
+
+        await OfficerTestSupport.StartAsync(officerA, assignedId);
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, assignedId, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.BadRequest, "NOTE_REQUIRED_UPDATE");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, assignedId, note: null, notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.BadRequest, "NOTE_REQUIRED_UPDATE");
+        }
+    }
+
+    [Fact]
     [Trait("Req", "IMP-142")]
     [Trait("Req", "VC-26")]
     public async Task Fault_after_evidence_insert_rolls_back_resolve()

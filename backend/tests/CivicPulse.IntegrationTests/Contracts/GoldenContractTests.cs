@@ -183,6 +183,25 @@ public sealed class GoldenContractTests
             "application/problem+json");
     }
 
+    [Fact]
+    public async Task Session_for_visitor_matches_golden()
+    {
+        await using var factory = await ResetAndCreateFactoryAsync();
+        using var visitor = factory.CreateClient(new() { HandleCookies = true });
+
+        await AssertGoldenAsync(visitor, "/api/v1/session", "session.visitor.get");
+    }
+
+    [Fact]
+    public async Task Session_for_citizen_matches_golden()
+    {
+        await using var factory = await ResetAndCreateFactoryAsync();
+        using var citizen = factory.CreateClient(new() { HandleCookies = true });
+        await RegisterAndSignInAsync(citizen, "Golden Citizen", CitizenEmail);
+
+        await AssertGoldenAsync(citizen, "/api/v1/session", "session.citizen.get");
+    }
+
     private static async Task AssertGoldenAsync(
         HttpClient client,
         string url,

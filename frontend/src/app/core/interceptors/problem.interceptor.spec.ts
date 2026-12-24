@@ -97,4 +97,89 @@ describe('problemInterceptor (IMP-088)', () => {
     await flushMicrotasks();
     expect(router.navigate).not.toHaveBeenCalledWith(['/error', 'wrong-role']);
   });
+
+  const SIGN_IN = 'sign-in';
+
+  // [status, body, error kind | SIGN_IN | null]
+  const outcomes: [number, string | object, string | null][] = [
+    [400, { status: 400, code: 'VALIDATION_FAILED' }, null],
+    [400, { status: 400 }, null],
+    [401, { status: 401, code: 'AUTH_REQUIRED' }, SIGN_IN],
+    [401, { status: 401, code: 'INVALID_CREDENTIALS' }, null],
+    [401, { status: 401 }, SIGN_IN],
+    [403, { status: 403, code: 'ROLE_NOT_ALLOWED' }, 'wrong-role'],
+    [403, { status: 403, code: 'REPORT_NOT_AVAILABLE' }, 'report-not-available'],
+    [403, { status: 403, code: 'CSRF_INVALID' }, 'request-not-verified'],
+    [403, { status: 403 }, null],
+    [404, { status: 404, code: 'PAGE_NOT_FOUND' }, 'page-not-found'],
+    [404, { status: 404, code: { value: 'PAGE_NOT_FOUND' } }, 'page-not-found'],
+    [404, { status: 404, code: 'REPORT_NOT_FOUND' }, 'report-missing'],
+    [404, { status: 404, code: 'TRACKING_NOT_FOUND' }, 'report-missing'],
+    [404, { status: 404 }, 'page-not-found'],
+    [405, { status: 405, code: 'EDIT_NOT_ALLOWED' }, null],
+    [409, { status: 409, code: 'STATUS_CONFLICT' }, 'status-conflict'],
+    [409, { status: 409, code: 'ASSIGN_STATUS_CONFLICT' }, 'status-conflict'],
+    [409, { status: 409, code: 'REJECT_STATUS_CONFLICT' }, 'status-conflict'],
+    [409, { status: 409, code: 'SUPPORT_INACTIVE' }, 'status-conflict'],
+    [413, { status: 413, code: 'PAYLOAD_TOO_LARGE' }, 'upload-too-large'],
+    [413, { status: 413, code: 'PHOTO_TOO_LARGE' }, 'upload-too-large'],
+    [413, { status: 413 }, 'upload-too-large'],
+    [422, { status: 422 }, null],
+    [429, { status: 429 }, null],
+    [500, { status: 500, code: 'INTERNAL_ERROR' }, 'other-failure'],
+    [500, 'plain text failure', 'other-failure'],
+    [503, { status: 503, code: 'SERVICE_UNAVAILABLE' }, 'service-unavailable'],
+    [503, { status: 503 }, 'service-unavailable'],
+  ];
+
+  async function respond(
+    status: number,
+    body: string | object,
+    handled: boolean,
+  ): Promise<unknown> {
+    const pending = firstValueFrom(http.get('/api/v1/x')).catch((error: unknown) => {
+      if (handled) {
+        markProblemHandled(error);
+      }
+      return error;
+    });
+    httpMock.expectOne('/api/v1/x').flush(body, { status, statusText: 'Status' });
+    const error = await pending;
+    await flushMicrotasks();
+    return error;
+  }
+
+  it.each(outcomes)('maps unhandled %i %j to %s', async (status, body, outcome) => {
+    const session = TestBed.inject(SessionService);
+    const error = await respond(status, body, false);
+
+    expect(error).toBeInstanceOf(ApiProblemError);
+    if (outcome === SIGN_IN) {
+      expect(session.clear).toHaveBeenCalledTimes(1);
+      expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/sign-in'], {
+        queryParams: { expired: '1' },
+      });
+    } else if (outcome === null) {
+      expect(session.clear).not.toHaveBeenCalled();
+      expect(router.navigate).not.toHaveBeenCalled();
+    } else {
+      expect(session.clear).not.toHaveBeenCalled();
+      expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/error', outcome]);
+    }
+  });
+
+  it.each(outcomes)('maps handled %i %j to %s only for sign-in', async (status, body, outcome) => {
+    const session = TestBed.inject(SessionService);
+    await respond(status, body, true);
+
+    if (outcome === SIGN_IN) {
+      expect(session.clear).toHaveBeenCalledTimes(1);
+      expect(router.navigate).toHaveBeenCalledExactlyOnceWith(['/sign-in'], {
+        queryParams: { expired: '1' },
+      });
+    } else {
+      expect(session.clear).not.toHaveBeenCalled();
+      expect(router.navigate).not.toHaveBeenCalled();
+    }
+  });
 });
