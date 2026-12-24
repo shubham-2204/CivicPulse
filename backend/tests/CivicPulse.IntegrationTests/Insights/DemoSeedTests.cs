@@ -3,6 +3,7 @@ using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Seeding;
 using CivicPulse.IntegrationTests.Officer;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.EntityFrameworkCore;

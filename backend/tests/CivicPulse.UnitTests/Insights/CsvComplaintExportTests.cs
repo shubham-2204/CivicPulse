@@ -1,6 +1,5 @@
 using System.Text;
 using CivicPulse.Application.Insights;
-using CivicPulse.Domain;
 
 namespace CivicPulse.UnitTests.Insights;
 

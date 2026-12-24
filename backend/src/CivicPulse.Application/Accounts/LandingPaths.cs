@@ -1,4 +1,6 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain;
+
+namespace CivicPulse.Application.Accounts;
 
 /// <summary>Post-sign-in landing paths by role (TRD §9.3 API-04).</summary>
 public static class LandingPaths
