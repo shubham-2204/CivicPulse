@@ -46,7 +46,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 await locks.LockComplaintForUpdateAsync(complaintId, ct);
@@ -64,7 +64,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 order.Enqueue("b-waiting");
@@ -115,7 +115,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 Interlocked.Increment(ref attemptsA);
@@ -131,7 +131,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 Interlocked.Increment(ref attemptsB);
@@ -167,7 +167,7 @@ public sealed class TransactionLockTests
         await using var holderProvider = _fixture.CreateProvider();
         await using var holderScope = holderProvider.CreateAsyncScope();
         var holderRunner = holderScope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-        var holderLocks = holderScope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+        var holderLocks = holderScope.ServiceProvider.GetRequiredService<IRowLock>();
         var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
         using var holdCts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
@@ -193,7 +193,7 @@ public sealed class TransactionLockTests
             await setTimeout.ExecuteNonQueryAsync(TestContext.Current.CancellationToken);
         }
 
-        var waiterLocks = waiterScope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+        var waiterLocks = waiterScope.ServiceProvider.GetRequiredService<IRowLock>();
         var exception = await Assert.ThrowsAnyAsync<Exception>(() =>
             waiterLocks.LockComplaintForUpdateAsync(complaintId, TestContext.Current.CancellationToken));
 
@@ -241,7 +241,7 @@ public sealed class TransactionLockTests
         await using var provider = _fixture.CreateProvider();
         await using var scope = provider.CreateAsyncScope();
         var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-        var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+        var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
 
         var exception = await Assert.ThrowsAsync<NotFoundException>(() =>
             runner.RunAsync(ct => locks.LockComplaintForUpdateAsync(9_999_999, ct), TestContext.Current.CancellationToken));

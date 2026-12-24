@@ -24,7 +24,7 @@ public sealed class SubmitComplaint
 
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _locks;
+    private readonly IRowLock _locks;
     private readonly IDatabaseErrorClassifier _errorClassifier;
     private readonly IImageSanitizer _sanitizer;
     private readonly EvidenceService _evidence;
@@ -36,7 +36,7 @@ public sealed class SubmitComplaint
     public SubmitComplaint(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock locks,
+        IRowLock locks,
         IDatabaseErrorClassifier errorClassifier,
         IImageSanitizer sanitizer,
         EvidenceService evidence,

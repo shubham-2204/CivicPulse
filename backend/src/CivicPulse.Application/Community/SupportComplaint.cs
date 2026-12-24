@@ -13,7 +13,7 @@ public sealed class SupportComplaint
 {
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _locks;
+    private readonly IRowLock _locks;
     private readonly ComplaintAccessPolicy _access;
     private readonly TimeProvider _timeProvider;
     private readonly IDatabaseErrorClassifier _errorClassifier;
@@ -21,7 +21,7 @@ public sealed class SupportComplaint
     public SupportComplaint(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock locks,
+        IRowLock locks,
         ComplaintAccessPolicy access,
         TimeProvider timeProvider,
         IDatabaseErrorClassifier errorClassifier)

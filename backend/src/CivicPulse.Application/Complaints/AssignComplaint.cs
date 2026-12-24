@@ -12,13 +12,13 @@ namespace CivicPulse.Application.Complaints;
 public sealed class AssignComplaint
 {
     private readonly ComplaintLockService _locks;
-    private readonly IComplaintRowLock _rowLocks;
+    private readonly IRowLock _rowLocks;
     private readonly IApplicationDbContext _db;
     private readonly TimeProvider _timeProvider;
 
     public AssignComplaint(
         ComplaintLockService locks,
-        IComplaintRowLock rowLocks,
+        IRowLock rowLocks,
         IApplicationDbContext db,
         TimeProvider timeProvider)
     {
