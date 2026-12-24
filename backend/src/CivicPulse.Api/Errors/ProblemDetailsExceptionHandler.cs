@@ -4,7 +4,6 @@ using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Api.Errors;
@@ -30,32 +29,13 @@ public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
         var (status, code, detail, errors) = Map(exception);
         Log(exception, status, code, correlationId);
 
-        var problem = new ProblemDetails
-        {
-            Type = ProblemContract.TypeUri(code),
-            Title = ProblemContract.TitleFor(code),
-            Status = status,
-            Detail = detail,
-            Instance = httpContext.Request.Path,
-        };
-        problem.Extensions["code"] = code;
-        problem.Extensions["traceId"] = correlationId;
-        if (errors is not null)
-        {
-            problem.Extensions["errors"] = errors;
-        }
-
-        httpContext.Response.StatusCode = status;
-        httpContext.Response.ContentType = "application/problem+json";
-        if (status == StatusCodes.Status405MethodNotAllowed)
-        {
-            httpContext.Response.Headers["Allow"] = "GET";
-        }
-
-        await JsonSerializer.SerializeAsync(
-            httpContext.Response.Body,
-            problem,
-            cancellationToken: cancellationToken);
+        await ProblemDetailsWriter.WriteAsync(
+            httpContext,
+            status,
+            code,
+            detail,
+            errors,
+            cancellationToken);
         return true;
     }
 
