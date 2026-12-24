@@ -2,6 +2,7 @@ using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
 using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
@@ -61,11 +62,14 @@ public sealed class FindSimilarComplaints
         var lon = longitude!.Value;
         var box = GeoDistance.BoundingBox(lat, lon, DomainLimits.DuplicateSuggestionRadiusMeters);
 
-        var candidates = await _db.Complaints.AsNoTracking()
+        var nearby = _db.Complaints.AsNoTracking()
             .Where(c => c.DeletedAt == null)
             .Where(c => c.CategoryId == categoryId.Value)
             .Where(c => _eligibleStatuses.Contains(c.Status))
-            .Where(c => c.Latitude >= box.MinLatitude && c.Latitude <= box.MaxLatitude)
+            .Where(c => c.Latitude >= box.MinLatitude && c.Latitude <= box.MaxLatitude);
+        nearby = FilterLongitude(nearby, box);
+
+        var candidates = await nearby
             .Select(c => new SimilarCandidateRow(
                 c.Id,
                 c.Reference,
@@ -124,6 +128,28 @@ public sealed class FindSimilarComplaints
             .ToArray();
 
         return new SimilarComplaintsResult(ordered);
+    }
+
+    private static IQueryable<Complaint> FilterLongitude(
+        IQueryable<Complaint> query,
+        GeoBoundingBox box)
+    {
+        if (box.LongitudeRanges.Count == 1)
+        {
+            var (minLon, maxLon) = box.LongitudeRanges[0];
+            if (minLon <= -180.0 && maxLon >= 180.0)
+            {
+                return query;
+            }
+
+            return query.Where(c => c.Longitude >= minLon && c.Longitude <= maxLon);
+        }
+
+        var west = box.LongitudeRanges[0];
+        var east = box.LongitudeRanges[1];
+        return query.Where(c =>
+            (c.Longitude >= west.MinLon && c.Longitude <= west.MaxLon)
+            || (c.Longitude >= east.MinLon && c.Longitude <= east.MaxLon));
     }
 
     private sealed record SimilarCandidateRow(
