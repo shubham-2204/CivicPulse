@@ -2,6 +2,8 @@ using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Security;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Timeouts;
 using Microsoft.AspNetCore.Mvc;
@@ -72,10 +74,15 @@ public sealed class OfficerComplaintActionsController : ControllerBase
     [RequestTimeout(PhotoEndpointTimeoutMilliseconds)]
     public async Task<IActionResult> Resolve(
         long id,
-        [FromForm] ResolveComplaintForm form,
+        [FromForm] ResolveComplaintForm? form,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(form);
+        if (form is null && !ModelState.IsValid)
+        {
+            throw new ValidationException(ErrorCodes.MalformedRequest);
+        }
+
+        form ??= new ResolveComplaintForm();
 
         byte[] photoBytes = [];
         if (form.Photo is { Length: > 0 })
