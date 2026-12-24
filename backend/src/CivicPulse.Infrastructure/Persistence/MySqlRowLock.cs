@@ -9,6 +9,11 @@ namespace CivicPulse.Infrastructure.Persistence;
 /// <summary>Parameterised row locks on the current EF transaction (TRD §14.2).</summary>
 public sealed class MySqlRowLock : IRowLock
 {
+    private const string ComplaintForUpdateSql = "SELECT id FROM `complaints` WHERE id = @id FOR UPDATE";
+    private const string ComplaintForShareSql = "SELECT id FROM `complaints` WHERE id = @id FOR SHARE";
+    private const string UserForUpdateSql = "SELECT id FROM `users` WHERE id = @id FOR UPDATE";
+    private const string UserForShareSql = "SELECT id FROM `users` WHERE id = @id FOR SHARE";
+
     private readonly CivicPulseDbContext _db;
 
     public MySqlRowLock(CivicPulseDbContext db)
@@ -16,23 +21,31 @@ public sealed class MySqlRowLock : IRowLock
         _db = db;
     }
 
-    public Task LockComplaintForUpdateAsync(long complaintId, CancellationToken cancellationToken = default)
-        => LockAsync("complaints", complaintId, forUpdate: true, asComplaint: true, cancellationToken);
+    public async Task LockComplaintForUpdateAsync(long complaintId, CancellationToken cancellationToken = default)
+    {
+        if (!await TryLockAsync(ComplaintForUpdateSql, complaintId, cancellationToken))
+        {
+            throw new NotFoundException(ErrorCodes.ReportNotFound);
+        }
+    }
 
-    public Task LockComplaintForShareAsync(long complaintId, CancellationToken cancellationToken = default)
-        => LockAsync("complaints", complaintId, forUpdate: false, asComplaint: true, cancellationToken);
+    public async Task LockComplaintForShareAsync(long complaintId, CancellationToken cancellationToken = default)
+    {
+        if (!await TryLockAsync(ComplaintForShareSql, complaintId, cancellationToken))
+        {
+            throw new NotFoundException(ErrorCodes.ReportNotFound);
+        }
+    }
 
-    public Task LockUserForUpdateAsync(long userId, CancellationToken cancellationToken = default)
-        => LockAsync("users", userId, forUpdate: true, asComplaint: false, cancellationToken);
+    public Task<bool> TryLockUserForUpdateAsync(long userId, CancellationToken cancellationToken = default) =>
+        TryLockAsync(UserForUpdateSql, userId, cancellationToken);
 
-    public Task LockUserForShareAsync(long userId, CancellationToken cancellationToken = default)
-        => LockAsync("users", userId, forUpdate: false, asComplaint: false, cancellationToken);
+    public Task<bool> TryLockUserForShareAsync(long userId, CancellationToken cancellationToken = default) =>
+        TryLockAsync(UserForShareSql, userId, cancellationToken);
 
-    private async Task LockAsync(
-        string table,
+    private async Task<bool> TryLockAsync(
+        string sql,
         long id,
-        bool forUpdate,
-        bool asComplaint,
         CancellationToken cancellationToken)
     {
         if (_db.Database.CurrentTransaction is null)
@@ -49,10 +62,8 @@ public sealed class MySqlRowLock : IRowLock
 
         await using var command = connection.CreateCommand();
         command.Transaction = _db.Database.CurrentTransaction.GetDbTransaction();
-        // Table names are fixed literals from this method; id is always parameterised (EF1002 / NFR-SEC-04).
-        command.CommandText = forUpdate
-            ? $"SELECT id FROM `{table}` WHERE id = @id FOR UPDATE"
-            : $"SELECT id FROM `{table}` WHERE id = @id FOR SHARE";
+        // SQL text is a fixed literal from this class; id is always parameterised (EF1002 / NFR-SEC-04).
+        command.CommandText = sql;
 
         var parameter = command.CreateParameter();
         parameter.ParameterName = "@id";
@@ -60,14 +71,6 @@ public sealed class MySqlRowLock : IRowLock
         command.Parameters.Add(parameter);
 
         var value = await command.ExecuteScalarAsync(cancellationToken);
-        if (value is null or DBNull)
-        {
-            if (asComplaint)
-            {
-                throw new NotFoundException(ErrorCodes.ReportNotFound);
-            }
-
-            throw new ValidationException(ErrorCodes.OfficerUnknown);
-        }
+        return value is not null and not DBNull;
     }
 }

@@ -69,7 +69,10 @@ public sealed class AssignComplaint
                     throw new ValidationException(ErrorCodes.OfficerUnknown);
                 }
 
-                await _rowLocks.LockUserForShareAsync(oid, ct);
+                if (!await _rowLocks.TryLockUserForShareAsync(oid, ct))
+                {
+                    throw new ValidationException(ErrorCodes.OfficerUnknown);
+                }
 
                 var officer = await _db.Users.SingleOrDefaultAsync(u => u.Id == oid, ct);
                 if (officer is null || officer.Role != UserRole.Officer)

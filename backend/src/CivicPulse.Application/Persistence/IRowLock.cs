@@ -10,7 +10,7 @@ public interface IRowLock
 
     Task LockComplaintForShareAsync(long complaintId, CancellationToken cancellationToken = default);
 
-    Task LockUserForUpdateAsync(long userId, CancellationToken cancellationToken = default);
+    Task<bool> TryLockUserForUpdateAsync(long userId, CancellationToken cancellationToken = default);
 
-    Task LockUserForShareAsync(long userId, CancellationToken cancellationToken = default);
+    Task<bool> TryLockUserForShareAsync(long userId, CancellationToken cancellationToken = default);
 }
