@@ -149,16 +149,17 @@ public sealed class SubmitComplaint
 
                 var complaint = Complaint.CreateReported(
                     reference,
-                    command.Title!,
-                    command.Description!,
-                    command.Address!,
-                    command.Latitude!.Value,
-                    command.Longitude!.Value,
-                    category.Id,
+                    new NewComplaintDetails(
+                        command.Title!,
+                        command.Description!,
+                        command.Address!,
+                        command.Latitude!.Value,
+                        command.Longitude!.Value,
+                        category.Id,
+                        identity.Anonymous),
                     category.DepartmentId,
                     identity.ReporterId,
                     identity.Fingerprint,
-                    identity.Anonymous,
                     zoneCode,
                     dueAt,
                     now);

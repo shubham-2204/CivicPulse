@@ -64,27 +64,22 @@ public sealed class Complaint
     /// <summary>T-01 create path (TRD §14.6).</summary>
     public static Complaint CreateReported(
         string reference,
-        string title,
-        string description,
-        string address,
-        double latitude,
-        double longitude,
-        long categoryId,
+        NewComplaintDetails details,
         long departmentId,
         long reporterId,
         string reporterFingerprint,
-        bool anonymous,
         string zoneCode,
         DateTime dueAtUtc,
         DateTime createdAtUtc)
     {
+        ArgumentNullException.ThrowIfNull(details);
         ArgumentException.ThrowIfNullOrWhiteSpace(reference);
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
-        ArgumentException.ThrowIfNullOrWhiteSpace(description);
-        ArgumentException.ThrowIfNullOrWhiteSpace(address);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Title);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Description);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Address);
         ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
         ArgumentException.ThrowIfNullOrWhiteSpace(zoneCode);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(categoryId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(details.CategoryId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(departmentId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(reporterId);
 
@@ -92,16 +87,16 @@ public sealed class Complaint
         return new Complaint
         {
             Reference = reference.Trim(),
-            Title = title.Trim(),
-            Description = description.Trim(),
-            Address = address.Trim(),
-            Latitude = latitude,
-            Longitude = longitude,
-            CategoryId = categoryId,
+            Title = details.Title.Trim(),
+            Description = details.Description.Trim(),
+            Address = details.Address.Trim(),
+            Latitude = details.Latitude,
+            Longitude = details.Longitude,
+            CategoryId = details.CategoryId,
             DepartmentId = departmentId,
             ReporterId = reporterId,
             ReporterFingerprint = reporterFingerprint,
-            Anonymous = anonymous,
+            Anonymous = details.Anonymous,
             Status = ComplaintStatus.Reported,
             AssignedOfficerId = null,
             ZoneCode = zoneCode.Trim(),
