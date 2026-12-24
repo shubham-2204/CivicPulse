@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('responsive layout utilities (IMP-100)', () => {
-  const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8');
+  const css = readFileSync(join(process.cwd(), 'src/styles/layout.css'), 'utf8');
 
   it('defines container width classes from DESIGN §15', () => {
     expect(css).toContain('.cp-container');

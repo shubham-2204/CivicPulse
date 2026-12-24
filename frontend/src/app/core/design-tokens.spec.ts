@@ -3,8 +3,9 @@ import { resolve } from 'node:path';
 import { CP_COLOR_TOKENS } from './design-tokens.colors';
 
 describe('design tokens (IMP-085)', () => {
-  const cssPath = resolve(import.meta.dirname, '../../styles.css');
-  const css = readFileSync(cssPath, 'utf8');
+  const stylesDir = resolve(import.meta.dirname, '../../styles');
+  const css = readFileSync(resolve(stylesDir, 'tokens.css'), 'utf8');
+  const baseCss = readFileSync(resolve(stylesDir, 'base.css'), 'utf8');
 
   function themeBlock(theme: 'light' | 'dark'): string {
     const double = `[data-theme="${theme}"]`;
@@ -17,6 +18,20 @@ describe('design tokens (IMP-085)', () => {
     const close = css.indexOf('\n}', open);
     return css.slice(open, close);
   }
+
+  it('imports the style partials with the tokens first', () => {
+    const entry = readFileSync(resolve(import.meta.dirname, '../../styles.css'), 'utf8');
+    const imports = [...entry.matchAll(/@import '\.\/styles\/([a-z-]+\.css)';/g)].map(
+      (match) => match[1],
+    );
+    expect(imports).toEqual([
+      'tokens.css',
+      'base.css',
+      'layout.css',
+      'map-markers.css',
+      'print.css',
+    ]);
+  });
 
   it('defines every colour token for light theme', () => {
     const block = themeBlock('light');
@@ -33,11 +48,11 @@ describe('design tokens (IMP-085)', () => {
   });
 
   it('activates Hindi line-height tokens under :root:lang(hi)', () => {
-    const start = css.indexOf(':root:lang(hi)');
+    const start = baseCss.indexOf(':root:lang(hi)');
     expect(start).toBeGreaterThanOrEqual(0);
-    const open = css.indexOf('{', start);
-    const close = css.indexOf('\n}', open);
-    const block = css.slice(open, close);
+    const open = baseCss.indexOf('{', start);
+    const close = baseCss.indexOf('\n}', open);
+    const block = baseCss.slice(open, close);
     for (const role of [
       'kpi',
       'h1',
