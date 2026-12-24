@@ -1,7 +1,5 @@
-using CivicPulse.Api.Errors;
 using CivicPulse.Api.Security;
 using CivicPulse.Domain.Enums;
-using CivicPulse.Domain.Errors;
 
 namespace CivicPulse.Api.Spa;
 
@@ -16,7 +14,8 @@ public static class SpaEntryPageEndpoint
             return;
         }
 
-        // Catch-all after MapControllers: extensionless SPA routes, extension 404s, unknown /api JSON 404.
+        // Catch-all after MapControllers: extensionless SPA routes and extension 404s.
+        // Unknown /api paths are answered by UnknownApiNotFoundMiddleware.
         // AllowAnonymous so the fallback auth policy never blocks missing static assets (TRD §11.5).
         app.MapMethods(
                 "/",
@@ -40,12 +39,6 @@ public static class SpaEntryPageEndpoint
     {
         var requestPath = string.IsNullOrEmpty(path) ? "/" : "/" + path.TrimStart('/');
 
-        if (requestPath.StartsWith("/api", StringComparison.OrdinalIgnoreCase))
-        {
-            await WriteApiNotFoundAsync(context);
-            return;
-        }
-
         if (HasFileExtension(requestPath))
         {
             context.Response.StatusCode = StatusCodes.Status404NotFound;
@@ -54,13 +47,6 @@ public static class SpaEntryPageEndpoint
 
         await WriteEntryPage(context, template);
     }
-
-    private static Task WriteApiNotFoundAsync(HttpContext context) =>
-        ProblemDetailsWriter.WriteAsync(
-            context,
-            StatusCodes.Status404NotFound,
-            ErrorCodes.PageNotFound,
-            context.RequestAborted);
 
     private static async Task WriteEntryPage(HttpContext context, SpaEntryTemplate template)
     {
