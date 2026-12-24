@@ -1,12 +1,11 @@
 using System.Text.Json;
-using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Json;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Domain.Errors;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
 
-namespace CivicPulse.Api.Security;
+namespace CivicPulse.Api.Errors;
 
 /// <summary>
 /// Maps challenge/forbid to AUTH_REQUIRED / ROLE_NOT_ALLOWED problem details (TRD §10.2–10.3).

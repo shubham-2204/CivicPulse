@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace CivicPulse.Api.Infrastructure;
+namespace CivicPulse.Api.Errors;
 
 /// <summary>Maps exceptions to RFC 9457 problem details with a stable code (TRD 22.3, 8.4).</summary>
 public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
