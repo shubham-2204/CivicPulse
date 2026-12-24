@@ -1,5 +1,3 @@
-using System.Net.Mail;
-using System.Text;
 using CivicPulse.Application.Validation;
 using CivicPulse.Infrastructure.Locations;
 using CivicPulse.Infrastructure.Seeding;
@@ -102,17 +100,7 @@ public static class RemainingOptionsStartupValidator
             return false;
         }
 
-        try
-        {
-            var normalized = email.Trim();
-            var parsed = new MailAddress(normalized);
-            return string.Equals(parsed.Address, normalized, StringComparison.OrdinalIgnoreCase)
-                && Encoding.UTF8.GetByteCount(normalized) <= 190;
-        }
-        catch (FormatException)
-        {
-            return false;
-        }
+        return EmailFormat.IsValid(email.Trim());
     }
 
     private static void CollectAdminProblems(IConfiguration configuration, List<string> problems)

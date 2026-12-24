@@ -1,3 +1,4 @@
+using CivicPulse.Application.Validation;
 using CivicPulse.Domain.Errors;
 using CivicPulse.Domain.Exceptions;
 using CivicPulse.Domain.Geography;
@@ -23,7 +24,7 @@ public sealed class ReverseGeocode
         double? longitude,
         CancellationToken cancellationToken = default)
     {
-        if (!IsValidCoordinate(latitude, longitude))
+        if (!CoordinateRules.IsValid(latitude, longitude))
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
@@ -93,14 +94,6 @@ public sealed class ReverseGeocode
             LocalityLabel.Format(nearest.NameEn, zoneNameEn, city.Name),
             LocalityLabel.Format(nearest.NameHi, zoneNameHi, city.NameHi));
     }
-
-    private static bool IsValidCoordinate(double? lat, double? lon) =>
-        lat is not null
-        && lon is not null
-        && double.IsFinite(lat.Value)
-        && double.IsFinite(lon.Value)
-        && lat.Value is >= -90 and <= 90
-        && lon.Value is >= -180 and <= 180;
 }
 
 public sealed record ReverseGeocodeResult(

@@ -3,6 +3,7 @@ using CivicPulse.Application.Evidence;
 using CivicPulse.Application.Imaging;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
+using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
 using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
@@ -239,7 +240,7 @@ public sealed class SubmitComplaint
             DomainLimits.DescriptionMaxLength);
         ValidateText(errors, "address", command.Address, DomainLimits.AddressMinLength, DomainLimits.AddressMaxLength);
 
-        if (!IsValidCoordinate(command.Latitude, command.Longitude))
+        if (!CoordinateRules.IsValid(command.Latitude, command.Longitude))
         {
             errors["latitude"] = ["INVALID_COORDINATE"];
             errors["longitude"] = ["INVALID_COORDINATE"];
@@ -273,14 +274,6 @@ public sealed class SubmitComplaint
             errors[field] = ["TOO_SHORT"];
         }
     }
-
-    private static bool IsValidCoordinate(double? lat, double? lon) =>
-        lat is not null
-        && lon is not null
-        && double.IsFinite(lat.Value)
-        && double.IsFinite(lon.Value)
-        && lat.Value is >= -90 and <= 90
-        && lon.Value is >= -180 and <= 180;
 }
 
 public sealed class SubmitComplaintCommand
