@@ -282,6 +282,31 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     http.verify();
   });
 
+  it('shows Copied after the reference is written to the clipboard', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    flushDetail(http, detail);
+    await waitForDetail(fixture);
+
+    const copy = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('button')).find(
+      (el) => el.textContent?.includes('Copy reference'),
+    ) as HTMLButtonElement;
+    copy.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(writeText).toHaveBeenCalledWith('CP-FIXED-REF');
+    expect(fixture.nativeElement.textContent).toContain('Copied');
+    http.verify();
+  });
+
   async function confirmDeleteFromDetail(respond: (req: TestRequest) => void) {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();

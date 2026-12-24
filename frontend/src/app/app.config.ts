@@ -1,7 +1,8 @@
 import {
   ApplicationConfig,
-  APP_INITIALIZER,
+  inject,
   isDevMode,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
@@ -15,7 +16,7 @@ import { problemInterceptor } from './core/interceptors/problem.interceptor';
 import { PreferenceService } from './core/preferences/preference.service';
 import { SessionService } from './core/session/session.service';
 
-function bootstrapPreferencesAndSession(
+export function bootstrapPreferencesAndSession(
   preferences: PreferenceService,
   session: SessionService,
 ): () => Promise<void> {
@@ -60,11 +61,8 @@ export const appConfig: ApplicationConfig = {
       },
       loader: CivicPulseTranslocoLoader,
     }),
-    {
-      provide: APP_INITIALIZER,
-      multi: true,
-      useFactory: bootstrapPreferencesAndSession,
-      deps: [PreferenceService, SessionService],
-    },
+    provideAppInitializer(() =>
+      bootstrapPreferencesAndSession(inject(PreferenceService), inject(SessionService))(),
+    ),
   ],
 };
