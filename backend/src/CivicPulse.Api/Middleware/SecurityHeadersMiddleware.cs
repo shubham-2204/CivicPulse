@@ -1,5 +1,5 @@
 using System.Security.Cryptography;
-using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Api.Security;
 using Microsoft.Extensions.Options;
 

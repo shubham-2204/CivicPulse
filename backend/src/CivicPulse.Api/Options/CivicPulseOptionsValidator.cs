@@ -1,3 +1,4 @@
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Options;

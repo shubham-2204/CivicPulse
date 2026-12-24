@@ -1,4 +1,4 @@
-using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Security;

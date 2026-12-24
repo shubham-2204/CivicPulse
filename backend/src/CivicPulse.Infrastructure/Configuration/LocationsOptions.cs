@@ -1,4 +1,4 @@
-namespace CivicPulse.Api.Options;
+namespace CivicPulse.Infrastructure.Configuration;
 
 public sealed class LocationsOptions
 {

@@ -1,4 +1,4 @@
-using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Api.Security;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
