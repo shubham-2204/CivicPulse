@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Locations;
 using Microsoft.AspNetCore.Authorization;
@@ -53,17 +54,4 @@ public sealed class LocationsController : ControllerBase
             result.Lat,
             result.Lon));
     }
-
-    public sealed record LocalitySearchResponse(IReadOnlyList<LocalitySearchItem> Items);
-
-    public sealed record AddressSearchResponse(
-        IReadOnlyList<AddressSearchItem> Items,
-        bool ExternalAvailable);
-
-    public sealed record ReverseGeocodeResponse(
-        string Source,
-        string? Address,
-        NearestLocalityItem? NearestLocality,
-        double Lat,
-        double Lon);
 }

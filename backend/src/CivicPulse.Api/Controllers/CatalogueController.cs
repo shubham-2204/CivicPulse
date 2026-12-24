@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Application.Catalogue;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -24,8 +25,4 @@ public sealed class CatalogueController : ControllerBase
         Response.Headers.CacheControl = "public, max-age=300";
         return Ok(new CatalogueResponse(result.Departments, result.Categories));
     }
-
-    public sealed record CatalogueResponse(
-        IReadOnlyList<CatalogueDepartment> Departments,
-        IReadOnlyList<CatalogueCategory> Categories);
 }

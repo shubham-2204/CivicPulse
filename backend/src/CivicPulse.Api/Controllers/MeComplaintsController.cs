@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Security;
@@ -38,7 +39,7 @@ public sealed class MeComplaintsController : ControllerBase
             _currentUser.Role,
             new ComplaintFilter { Page = page, Status = status, Q = q },
             cancellationToken);
-        return Ok(new { page = result.Page, counts = result.Counts });
+        return Ok(new MyComplaintsResponse(result.Page, result.Counts));
     }
 
     [HttpGet("deleted")]
