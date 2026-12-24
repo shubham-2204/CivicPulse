@@ -92,12 +92,5 @@ public sealed class ProfileController : ControllerBase
         public double? HomeLatitude { get; set; }
 
         public double? HomeLongitude { get; set; }
-
-        // Mass-assignment decoys — ignored if clients send them.
-        public string? Email { get; set; }
-
-        public string? Role { get; set; }
-
-        public long? Id { get; set; }
     }
 }
