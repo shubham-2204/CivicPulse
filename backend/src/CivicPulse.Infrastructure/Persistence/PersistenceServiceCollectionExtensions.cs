@@ -2,6 +2,7 @@ using CivicPulse.Application.Insights;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Infrastructure.Configuration;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -38,6 +39,7 @@ public static class PersistenceServiceCollectionExtensions
 
             options.UseMySQL(normalized);
             options.AddInterceptors(provider.GetRequiredService<SessionTimeZoneInterceptor>());
+            options.AddInterceptors(provider.GetServices<SaveChangesInterceptor>().ToArray());
         });
 
         services.AddScoped<IApplicationDbContext>(static provider =>
