@@ -1,26 +1,44 @@
-# CivicPulse - Phase 2 DBO-06 database identity separation (run by the OWNER in PowerShell).
-# - Prompts ONCE (hidden) for the local MySQL root password; never prints or logs any password or secret.
-# - Preserves the live `civicpulse` schema, all 3 live user accounts, 0 complaints, and existing user-secrets
-#   (Security:FingerprintKey, Security:SessionSigningKey, ConnectionStrings:Default, Admin:*, LocalDemo:Password).
-# - Step 1: Creates/updates 'civicpulse_migrator'@'localhost' with schema-scoped DDL+DML privileges only
-#           (no ALL PRIVILEGES, no global privileges, no GRANT OPTION).
-# - Step 2: Stores ConnectionStrings:Migration (CivicPulse.Api) and Tests:MigrationConnectionString
-#           (CivicPulse.IntegrationTests) in local dotnet user-secrets.
-# - Step 3: Verifies 'civicpulse_migrator'@'localhost' connectivity and DDL capability BEFORE modifying
-#           'civicpulse_app'@'localhost'.
-# - Step 4: Replaces ALL PRIVILEGES on 'civicpulse_app'@'localhost' with SELECT, INSERT, UPDATE, DELETE only
-#           (no DDL, no global privileges, no GRANT OPTION, password unchanged).
-# - Step 5: Verifies 'civicpulse_app'@'localhost' connectivity, prints non-sensitive SHOW GRANTS, and confirms
-#           the 3 live accounts and 0 complaints remain intact.
+#Requires -Version 5.1
+<#
+.SYNOPSIS
+  Separates the CivicPulse database identities: a schema-scoped migration account and a DML-only
+  runtime account.
+.DESCRIPTION
+  Run once per developer machine, in PowerShell, by someone who knows the local MySQL root password.
+  The root password is prompted for once (hidden). No password or secret is printed or logged.
+
+  Step 1: Creates or updates 'civicpulse_migrator'@'localhost' with DDL and DML privileges on the
+          civicpulse, civicpulse_test and civicpulse_e2e schemas only (no global privileges, no GRANT OPTION).
+  Step 2: Stores ConnectionStrings:Migration (CivicPulse.Api) and Tests:MigrationConnectionString
+          (CivicPulse.IntegrationTests) in local dotnet user-secrets.
+  Step 3: Verifies that the migration account can connect and run DDL BEFORE the runtime account is changed.
+  Step 4: Replaces the privileges of 'civicpulse_app'@'localhost' with SELECT, INSERT, UPDATE and DELETE
+          (no DDL, no global privileges, no GRANT OPTION; the password is not changed).
+  Step 5: Prints the grants of both accounts and checks that the runtime account can still read the
+          civicpulse schema.
+
+  Existing data and the other user-secrets are left untouched.
+.PARAMETER MySqlExe
+  Path of the MySQL command-line client. Defaults to the MySQL 8.4 install folder, or to 'mysql' on
+  the PATH when that folder does not exist.
+.PARAMETER RuntimeLoginPath
+  mysql_config_editor login path of the runtime account, used for the final read check.
+#>
+param(
+    [string]$MySqlExe,
+    [string]$RuntimeLoginPath = 'civicpulse_app'
+)
 
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $apiProject = Join-Path $repoRoot 'backend\src\CivicPulse.Api\CivicPulse.Api.csproj'
 $testProject = Join-Path $repoRoot 'backend\tests\CivicPulse.IntegrationTests\CivicPulse.IntegrationTests.csproj'
-$mysqlExe = 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe'
-if (-not (Test-Path $mysqlExe)) {
-    $mysqlExe = 'mysql'
+if ([string]::IsNullOrWhiteSpace($MySqlExe)) {
+    $MySqlExe = 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe'
+    if (-not (Test-Path $MySqlExe)) {
+        $MySqlExe = 'mysql'
+    }
 }
 
 $secureRoot = Read-Host 'Enter MySQL root@localhost password (hidden)' -AsSecureString
@@ -50,7 +68,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON 
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON ``civicpulse_e2e``.* TO 'civicpulse_migrator'@'localhost';
 FLUSH PRIVILEGES;
 "@
-    $provisionMigratorSql | & $mysqlExe -u root -h 127.0.0.1 -P 3306 --protocol=TCP
+    $provisionMigratorSql | & $MySqlExe -u root -h 127.0.0.1 -P 3306 --protocol=TCP
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to provision civicpulse_migrator@localhost (exit code $LASTEXITCODE)."
     }
@@ -74,10 +92,10 @@ FLUSH PRIVILEGES;
     $migratorProbeSql = @"
 SELECT COUNT(*) AS migration_history_rows FROM ``civicpulse``.``__EFMigrationsHistory``;
 USE ``civicpulse_test``;
-CREATE TABLE IF NOT EXISTS ``_dbo06_setup_probe`` (id INT NOT NULL PRIMARY KEY);
-DROP TABLE ``_dbo06_setup_probe``;
+CREATE TABLE IF NOT EXISTS ``_setup_probe`` (id INT NOT NULL PRIMARY KEY);
+DROP TABLE ``_setup_probe``;
 "@
-    $migratorProbeSql | & $mysqlExe -u civicpulse_migrator -h 127.0.0.1 -P 3306 --protocol=TCP
+    $migratorProbeSql | & $MySqlExe -u civicpulse_migrator -h 127.0.0.1 -P 3306 --protocol=TCP
     if ($LASTEXITCODE -ne 0) {
         throw 'civicpulse_migrator verification failed; civicpulse_app@localhost was NOT modified.'
     }
@@ -93,24 +111,24 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON ``civicpulse_test``.* TO 'civicpulse_app
 GRANT SELECT, INSERT, UPDATE, DELETE ON ``civicpulse_e2e``.* TO 'civicpulse_app'@'localhost';
 FLUSH PRIVILEGES;
 "@
-    $narrowRuntimeSql | & $mysqlExe -u root -h 127.0.0.1 -P 3306 --protocol=TCP
+    $narrowRuntimeSql | & $MySqlExe -u root -h 127.0.0.1 -P 3306 --protocol=TCP
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to narrow grants for civicpulse_app@localhost (exit code $LASTEXITCODE)."
     }
 
-    Write-Host 'Step 5/5: Verifying SHOW GRANTS and live civicpulse baseline integrity...'
-    & $mysqlExe -u root -h 127.0.0.1 -P 3306 --protocol=TCP -e "SHOW GRANTS FOR 'civicpulse_migrator'@'localhost'; SHOW GRANTS FOR 'civicpulse_app'@'localhost';"
+    Write-Host 'Step 5/5: Verifying SHOW GRANTS and runtime read access...'
+    & $MySqlExe -u root -h 127.0.0.1 -P 3306 --protocol=TCP -e "SHOW GRANTS FOR 'civicpulse_migrator'@'localhost'; SHOW GRANTS FOR 'civicpulse_app'@'localhost';"
     if ($LASTEXITCODE -ne 0) {
         throw 'Failed to read SHOW GRANTS.'
     }
 
     Remove-Item Env:\MYSQL_PWD -ErrorAction SilentlyContinue
-    & $mysqlExe --login-path=civicpulse_app --protocol=TCP civicpulse -e "SELECT CURRENT_USER() AS runtime_user, (SELECT COUNT(*) FROM users) AS user_count, (SELECT COUNT(*) FROM complaints) AS complaint_count;"
+    & $MySqlExe --login-path=$RuntimeLoginPath --protocol=TCP civicpulse -e "SELECT CURRENT_USER() AS runtime_user, (SELECT COUNT(*) FROM users) AS user_count, (SELECT COUNT(*) FROM complaints) AS complaint_count;"
     if ($LASTEXITCODE -ne 0) {
         throw 'Runtime login-path verification failed.'
     }
 
-    Write-Host 'DBO-06 database account separation completed and verified. Tell the assistant in chat that setup-db-accounts.ps1 succeeded.'
+    Write-Host 'Database account separation completed and verified.'
 }
 finally {
     Remove-Item Env:\MYSQL_PWD -ErrorAction SilentlyContinue
