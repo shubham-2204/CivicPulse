@@ -1,4 +1,4 @@
-using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Application.Administration;
 using CivicPulse.Application.Community;
 using CivicPulse.Application.Complaints;

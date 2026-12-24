@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Security.Claims;
 using CivicPulse.Api.Contracts;
-using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Security;

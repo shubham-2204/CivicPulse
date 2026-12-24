@@ -1,4 +1,5 @@
 using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 

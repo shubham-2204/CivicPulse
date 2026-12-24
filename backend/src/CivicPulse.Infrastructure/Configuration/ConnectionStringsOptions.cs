@@ -1,4 +1,4 @@
-namespace CivicPulse.Api.Options;
+namespace CivicPulse.Infrastructure.Configuration;
 
 /// <summary>Database connection settings (TRD 24.2). Password never appears in ToString.</summary>
 public sealed class ConnectionStringsOptions

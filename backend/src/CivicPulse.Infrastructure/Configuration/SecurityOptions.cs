@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace CivicPulse.Api.Options;
+namespace CivicPulse.Infrastructure.Configuration;
 
 /// <summary>Security settings (TRD 24.2). Secret values never appear in ToString.</summary>
 public sealed class SecurityOptions

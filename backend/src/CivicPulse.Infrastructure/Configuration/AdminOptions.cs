@@ -1,4 +1,4 @@
-namespace CivicPulse.Api.Options;
+namespace CivicPulse.Infrastructure.Configuration;
 
 /// <summary>Bootstrap administrator settings (TRD 24.2). Password never appears in ToString.</summary>
 public sealed class AdminOptions

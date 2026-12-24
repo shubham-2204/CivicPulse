@@ -2,6 +2,7 @@ using System.Net;
 using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Api.Security;
 using CivicPulse.Api.Spa;
 using CivicPulse.Api.Startup;
