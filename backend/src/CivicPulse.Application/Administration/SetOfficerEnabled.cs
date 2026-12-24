@@ -19,13 +19,13 @@ public sealed class SetOfficerEnabled
 
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _rowLocks;
+    private readonly IRowLock _rowLocks;
     private readonly TimeProvider _timeProvider;
 
     public SetOfficerEnabled(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock rowLocks,
+        IRowLock rowLocks,
         TimeProvider timeProvider)
     {
         _db = db;

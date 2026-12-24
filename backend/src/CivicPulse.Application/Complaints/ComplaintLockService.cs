@@ -14,12 +14,12 @@ public sealed class ComplaintLockService
 {
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _locks;
+    private readonly IRowLock _locks;
 
     public ComplaintLockService(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock locks)
+        IRowLock locks)
     {
         _db = db;
         _transactions = transactions;

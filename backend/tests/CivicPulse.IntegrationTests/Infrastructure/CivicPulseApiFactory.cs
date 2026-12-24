@@ -84,7 +84,7 @@ public sealed class CivicPulseApiFactory : WebApplicationFactory<Program>
             services.RemoveAll<DbContextOptions<CivicPulseDbContext>>();
             services.RemoveAll<IApplicationDbContext>();
             services.RemoveAll<ITransactionRunner>();
-            services.RemoveAll<IComplaintRowLock>();
+            services.RemoveAll<IRowLock>();
             services.AddCivicPulsePersistence(_connectionString);
         });
     }

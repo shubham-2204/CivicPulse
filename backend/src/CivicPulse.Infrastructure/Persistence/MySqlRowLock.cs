@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>Parameterised row locks on the current EF transaction (TRD §14.2).</summary>
-public sealed class MySqlRowLock : IComplaintRowLock
+public sealed class MySqlRowLock : IRowLock
 {
     private readonly CivicPulseDbContext _db;
 
