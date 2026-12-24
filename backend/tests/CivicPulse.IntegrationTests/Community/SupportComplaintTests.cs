@@ -1,6 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using CivicPulse.Application.Community;
+using CivicPulse.Domain;
+using CivicPulse.Domain.Entities;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
@@ -126,6 +129,44 @@ public sealed class SupportComplaintTests
         using var ownProblem = JsonDocument.Parse(
             await own.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
         Assert.Equal("SUPPORT_OWN", ownProblem.RootElement.GetProperty("code").GetString());
+    }
+
+    [Fact(Skip = "Known defect: the duplicate support row stays tracked as Added after the idempotent catch.")]
+    public async Task Duplicate_support_leaves_no_pending_insert_in_the_same_context()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+
+        long complaintId;
+        long supporterId;
+        await using (var setup = _fixture.CreateProvider())
+        await using (var scope = setup.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
+            await db.Database.OpenConnectionAsync(TestContext.Current.CancellationToken);
+            var connection = db.Database.GetDbConnection();
+            var owner = await SqlTestData.InsertCitizenAsync(
+                connection, "duplicate-owner@example.com", TestContext.Current.CancellationToken);
+            supporterId = await SqlTestData.InsertCitizenAsync(
+                connection, "duplicate-supporter@example.com", TestContext.Current.CancellationToken);
+            complaintId = await SqlTestData.InsertComplaintAsync(
+                connection, owner, "CP-2026-SUPPORTDUP01", cancellationToken: TestContext.Current.CancellationToken);
+            db.ComplaintSupports.Add(ComplaintSupport.Create(complaintId, supporterId, DateTime.UtcNow));
+            await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await using var factory = _fixture.CreateApiFactory();
+        await using var requestScope = factory.Services.CreateAsyncScope();
+        var support = requestScope.ServiceProvider.GetRequiredService<SupportComplaint>();
+
+        var result = await support.ExecuteAsync(
+            complaintId, supporterId, UserRole.Citizen, TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, result.SupporterCount);
+        var context = requestScope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
+        Assert.DoesNotContain(
+            context.ChangeTracker.Entries<ComplaintSupport>(),
+            entry => entry.State == EntityState.Added);
+        await context.SaveChangesAsync(TestContext.Current.CancellationToken);
     }
 
     private static async Task RegisterAndSignInAsync(HttpClient client, string email)

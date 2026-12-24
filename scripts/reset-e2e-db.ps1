@@ -4,6 +4,10 @@
 $ErrorActionPreference = 'Stop'
 
 $schema = if ($env:CIVICPULSE_E2E_SCHEMA) { $env:CIVICPULSE_E2E_SCHEMA } else { 'civicpulse_e2e' }
+if ($schema -cnotmatch '^[A-Za-z0-9_]+_e2e$') {
+  throw "Refusing to reset schema '$schema': only schemas named like 'name_e2e' (letters, digits, underscores) may be dropped."
+}
+
 $mysqlExe = 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe'
 if (-not (Test-Path $mysqlExe)) {
   $mysqlExe = 'mysql'
