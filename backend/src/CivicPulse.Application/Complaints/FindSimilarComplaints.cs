@@ -76,7 +76,7 @@ public sealed class FindSimilarComplaints
             .ToDictionaryAsync(x => x.ComplaintId, x => x.Count, cancellationToken);
 
         var roots = inBox.Select(c => c.IssueRootId ?? c.Id).Distinct().ToArray();
-        var reporterCounts = await ReporterCountsAsync(roots, cancellationToken);
+        var reporterCounts = await IssueReporterCounts.ForRootsAsync(_db, roots, cancellationToken);
 
         var items = new List<SimilarComplaintItem>();
         foreach (var complaint in inBox)
@@ -114,30 +114,6 @@ public sealed class FindSimilarComplaints
             .ToArray();
 
         return new SimilarComplaintsResult(ordered);
-    }
-
-    private async Task<Dictionary<long, int>> ReporterCountsAsync(
-        long[] roots,
-        CancellationToken cancellationToken)
-    {
-        if (roots.Length == 0)
-        {
-            return [];
-        }
-
-        var rows = await _db.Complaints.AsNoTracking()
-            .Where(c => c.DeletedAt == null && c.Status != ComplaintStatus.Rejected)
-            .Where(c =>
-                (c.IssueRootId != null && roots.Contains(c.IssueRootId.Value))
-                || (c.IssueRootId == null && roots.Contains(c.Id)))
-            .Select(c => new { Root = c.IssueRootId ?? c.Id, c.ReporterFingerprint })
-            .ToListAsync(cancellationToken);
-
-        return rows
-            .GroupBy(x => x.Root)
-            .ToDictionary(
-                g => g.Key,
-                g => g.Select(x => x.ReporterFingerprint).Distinct(StringComparer.Ordinal).Count());
     }
 
     private static bool IsValidCoordinate(double? lat, double? lon) =>
