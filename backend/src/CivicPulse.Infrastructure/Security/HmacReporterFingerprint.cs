@@ -2,7 +2,8 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using CivicPulse.Application.Security;
-using Microsoft.Extensions.Configuration;
+using CivicPulse.Infrastructure.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Infrastructure.Security;
 
@@ -14,10 +15,10 @@ public sealed class HmacReporterFingerprint : IReporterFingerprint
 {
     private readonly byte[] _key;
 
-    public HmacReporterFingerprint(IConfiguration configuration)
+    public HmacReporterFingerprint(IOptions<SecurityOptions> security)
     {
-        ArgumentNullException.ThrowIfNull(configuration);
-        var encoded = configuration["Security:FingerprintKey"];
+        ArgumentNullException.ThrowIfNull(security);
+        var encoded = security.Value.FingerprintKey;
         if (string.IsNullOrWhiteSpace(encoded))
         {
             throw new InvalidOperationException(

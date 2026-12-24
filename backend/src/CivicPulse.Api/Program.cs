@@ -85,7 +85,7 @@ builder.Services.AddCivicPulseLocations();
 builder.Services.AddCivicPulseImaging();
 builder.Services.AddHttpClient(nameof(PhotonGeocoder), (sp, client) =>
     {
-        var userAgent = sp.GetRequiredService<IConfiguration>()["Geocoder:UserAgent"];
+        var userAgent = sp.GetRequiredService<IOptions<GeocoderOptions>>().Value.UserAgent;
         client.Timeout = TimeSpan.FromSeconds(7);
         client.DefaultRequestHeaders.UserAgent.ParseAdd(
             string.IsNullOrWhiteSpace(userAgent)

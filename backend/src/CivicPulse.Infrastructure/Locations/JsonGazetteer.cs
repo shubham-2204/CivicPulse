@@ -1,7 +1,8 @@
 using System.Text.Json;
 using CivicPulse.Application.Locations;
 using CivicPulse.Domain;
-using Microsoft.Extensions.Configuration;
+using CivicPulse.Infrastructure.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Infrastructure.Locations;
 
@@ -15,10 +16,10 @@ public sealed class JsonGazetteer : IGazetteer
         PropertyNameCaseInsensitive = true,
     };
 
-    public JsonGazetteer(IConfiguration configuration)
+    public JsonGazetteer(IOptions<LocationsOptions> locations)
     {
-        ArgumentNullException.ThrowIfNull(configuration);
-        var configured = configuration["Locations:FilePath"];
+        ArgumentNullException.ThrowIfNull(locations);
+        var configured = locations.Value.FilePath;
         if (string.IsNullOrWhiteSpace(configured))
         {
             City = EmptyCity();

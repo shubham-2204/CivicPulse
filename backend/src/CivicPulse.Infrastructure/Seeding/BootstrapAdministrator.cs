@@ -1,9 +1,9 @@
 using CivicPulse.Application.Security;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -32,17 +32,17 @@ public static class BootstrapAdministrator
 
     public static async Task RunAsync(
         IServiceProvider services,
-        IConfiguration configuration,
+        AdminOptions admin,
         TimeProvider timeProvider,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(services);
-        ArgumentNullException.ThrowIfNull(configuration);
+        ArgumentNullException.ThrowIfNull(admin);
         ArgumentNullException.ThrowIfNull(timeProvider);
 
-        var email = configuration["Admin:Email"];
-        var password = configuration["Admin:Password"];
-        var displayName = configuration["Admin:DisplayName"];
+        var email = admin.Email;
+        var password = admin.Password;
+        var displayName = admin.DisplayName;
 
         if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(password))
         {
