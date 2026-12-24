@@ -44,3 +44,37 @@ public sealed record SubmitComplaintResponse(
     DateTime DueAt);
 
 public sealed record MyComplaintsResponse(PageResult<ComplaintListItem> Page, StatusCounts Counts);
+
+public sealed record EvidenceView(
+    long Id,
+    string Purpose,
+    string ContentType,
+    int Width,
+    int Height,
+    DateTime CreatedAt,
+    string Url);
+
+public sealed record ComplaintDetailView(
+    long Id,
+    string Reference,
+    string Title,
+    string Address,
+    string Status,
+    bool Overdue,
+    DateTime DueAt,
+    DateTime CreatedAt,
+    DateTime UpdatedAt,
+    CategoryRef Category,
+    DepartmentRef Department,
+    string ZoneCode,
+    bool Anonymous,
+    string? AssignedOfficerName,
+    string Description,
+    double Latitude,
+    double Longitude,
+    string ReportedBy,
+    DateTime? ResolvedAt,
+    DateTime? ClosedAt,
+    IReadOnlyList<EvidenceView> Evidence,
+    IReadOnlyList<TimelineEventItem> Timeline,
+    IReadOnlyList<string> Actions);

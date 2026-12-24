@@ -59,8 +59,7 @@ public sealed class GetComplaintDetail
             ImageContentTypeLiteral.ToLiteral(e.ContentType),
             e.Width,
             e.Height,
-            e.CreatedAt,
-            $"/api/v1/complaints/{complaint.Id}/evidence/{e.Id}")).ToArray();
+            e.CreatedAt)).ToArray();
 
         var events = await _db.ComplaintEvents.AsNoTracking()
             .Where(e => e.ComplaintId == complaint.Id)

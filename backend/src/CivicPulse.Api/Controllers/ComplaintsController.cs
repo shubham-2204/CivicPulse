@@ -1,4 +1,5 @@
 using CivicPulse.Api.Contracts;
+using CivicPulse.Api.Mapping;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Security;
@@ -73,7 +74,7 @@ public sealed class ComplaintsController : ControllerBase
             _currentUser.Id,
             _currentUser.Role,
             cancellationToken);
-        return Ok(result);
+        return Ok(ComplaintDetailMapper.ToView(result));
     }
 
     [HttpGet("{id:long}/evidence/{evidenceId:long}")]
