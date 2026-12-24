@@ -3,9 +3,9 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { PreferenceService } from '../../core/preference.service';
-import { SessionService } from '../../core/session.service';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { SessionService } from '../../core/session/session.service';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { HomePageComponent } from './home-page.component';
 
 const i18n = {

@@ -5,7 +5,7 @@ import { CanActivateFn, provideRouter, Router } from '@angular/router';
 import { authGuard } from './auth.guard';
 import { roleGuard } from './role.guard';
 import { visitorOnlyGuard } from './visitor-only.guard';
-import { SessionService } from '../session.service';
+import { SessionService } from '../session/session.service';
 
 interface SessionStub {
   authenticated: ReturnType<typeof signal<boolean>>;

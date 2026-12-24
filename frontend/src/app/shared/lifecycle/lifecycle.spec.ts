@@ -1,8 +1,8 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
-import { PreferenceService } from '../../core/preference.service';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
+import { PreferenceService } from '../../core/preferences/preference.service';
 import { CpActionPanelComponent } from './cp-action-panel.component';
 import { CpProgressMeterComponent } from './cp-progress-meter.component';
 import { CpStepperComponent } from './cp-stepper.component';

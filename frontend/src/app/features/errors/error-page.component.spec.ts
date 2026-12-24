@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { convertToParamMap, provideRouter, ActivatedRoute } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { of } from 'rxjs';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { ErrorPageComponent } from './error-page.component';
 import { ERROR_PAGE_KINDS, errorPageSpec } from './error-page.kinds';
 

@@ -3,10 +3,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { PreferenceService } from '../../core/preference.service';
-import { SessionService } from '../../core/session.service';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { SessionService } from '../../core/session/session.service';
 import { setLeafletLoaderForTests, type LeafletModule } from '../../shared/map/leaflet-loader';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { CommunityIssuePageComponent } from './community-issue-page.component';
 
 const i18n = {

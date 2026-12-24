@@ -1,8 +1,8 @@
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { SessionService } from '../../core/session.service';
-import { provideTestTransloco } from '../../testing/transloco-testing';
-import { CivicMapComponent } from './civic-map.component';
+import { SessionService } from '../../core/session/session.service';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
+import { CivicMapComponent } from './cp-civic-map.component';
 import { setLeafletLoaderForTests, type LeafletModule } from './leaflet-loader';
 
 describe('CivicMapComponent (IMP-120)', () => {

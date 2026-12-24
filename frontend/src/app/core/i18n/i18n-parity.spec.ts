@@ -4,9 +4,9 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideTransloco, TRANSLOCO_LOADER, TranslocoService } from '@jsverse/transloco';
 import { of } from 'rxjs';
-import en from '../../assets/i18n/en.json';
-import hi from '../../assets/i18n/hi.json';
-import { CATALOGUE_ERROR_CODES, CATEGORY_CODES, DEPARTMENT_CODES } from './i18n-catalogue-codes';
+import en from '../../../assets/i18n/en.json';
+import hi from '../../../assets/i18n/hi.json';
+import { CATALOGUE_ERROR_CODES, CATEGORY_CODES, DEPARTMENT_CODES } from './catalogue-codes';
 
 function flatten(obj: unknown, prefix = ''): Record<string, string> {
   if (obj === null || typeof obj !== 'object') {
@@ -69,7 +69,7 @@ describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () =>
       expect(value.includes('[hi]'), `hi ${key} has [hi]`).toBe(false);
     }
 
-    const appDir = resolve(import.meta.dirname, '..');
+    const appDir = resolve(import.meta.dirname, '../..');
     const sourceFiles = walkAppSourceFiles(appDir);
     expect(sourceFiles.length).toBeGreaterThan(50);
     for (const file of sourceFiles) {

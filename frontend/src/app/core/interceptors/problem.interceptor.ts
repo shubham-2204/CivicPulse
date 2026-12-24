@@ -3,7 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { ApiProblemError, type ApiProblem } from '../contracts/problem';
-import { SessionService } from '../session.service';
+import { SessionService } from '../session/session.service';
 
 const HANDLED = Symbol('cp.problemHandled');
 

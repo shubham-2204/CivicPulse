@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { SessionService } from '../session.service';
+import { SessionService } from '../session/session.service';
 
 /** Usability-only; server enforces every rule (TRD §7.2). */
 export const authGuard: CanActivateFn = () => {

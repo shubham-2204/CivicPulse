@@ -9,13 +9,13 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { OfficerListItem } from '../../core/contracts/admin';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { ErrorMapper } from '../../core/error-mapper';
+import { ErrorMapper } from '../../core/errors/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpCardComponent } from '../../shared/display/cp-card.component';
 import { CpDialogComponent } from '../../shared/feedback/cp-dialog.component';
@@ -24,9 +24,9 @@ import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-in
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import { CpSelectComponent, type CpSelectOption } from '../../shared/forms/cp-select.component';
+import { emailValidator, passwordRuleValidator } from '../../shared/forms/form-validators';
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
-import { emailValidator, firstFieldMessage, passwordRuleValidator } from '../auth/auth-validators';
 
 function officerNameValidator() {
   return (control: { value: unknown }) => {
@@ -326,7 +326,7 @@ export class OfficersPageComponent implements OnInit {
   }
 
   serverError(field: string): string | null {
-    const raw = firstFieldMessage(this.serverErrors(), field);
+    const raw = this.serverErrors()?.[field]?.[0];
     if (!raw) {
       return null;
     }
@@ -340,7 +340,7 @@ export class OfficersPageComponent implements OnInit {
   }
 
   serverErrorKey(field: string): string | null {
-    const raw = firstFieldMessage(this.serverErrors(), field);
+    const raw = this.serverErrors()?.[field]?.[0];
     if (raw === 'EMAIL_ALREADY_REGISTERED') {
       return 'errors.EMAIL_ALREADY_REGISTERED';
     }

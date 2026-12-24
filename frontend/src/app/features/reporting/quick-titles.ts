@@ -1,4 +1,4 @@
-import { CATEGORY_CODES, type CatalogueCategoryCode } from '../../core/i18n-catalogue-codes';
+import { CATEGORY_CODES, type CatalogueCategoryCode } from '../../core/i18n/catalogue-codes';
 
 export const QUICK_TITLE_INDICES = ['0', '1', '2'] as const;
 export type QuickTitleIndex = (typeof QUICK_TITLE_INDICES)[number];

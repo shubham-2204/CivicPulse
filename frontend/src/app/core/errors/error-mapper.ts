@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import type { ApiProblem } from './contracts/problem';
+import type { ApiProblem } from '../contracts/problem';
 
 @Injectable({ providedIn: 'root' })
 export class ErrorMapper {

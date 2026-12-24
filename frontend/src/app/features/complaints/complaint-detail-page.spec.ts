@@ -10,9 +10,9 @@ import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { of } from 'rxjs';
-import { PreferenceService } from '../../core/preference.service';
-import { SessionService } from '../../core/session.service';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { SessionService } from '../../core/session/session.service';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { CitizenActionPanelsComponent } from './citizen-action-panels.component';
 import { ComplaintDetailPageComponent } from './complaint-detail-page.component';
 

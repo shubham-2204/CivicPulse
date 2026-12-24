@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { CpOverdueBadgeComponent } from './cp-overdue-badge.component';
 import { CpPriorityChipComponent } from './cp-priority-chip.component';
 import { CpStatusChipComponent, type ComplaintStatus } from './cp-status-chip.component';

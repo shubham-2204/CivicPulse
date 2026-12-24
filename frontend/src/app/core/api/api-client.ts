@@ -6,20 +6,20 @@ import type {
   AdminDashboardView,
   OfficerListItem,
   OfficerListResult,
-} from './contracts/admin';
-import type { OfficerComplaintsPage, OfficerDashboardView } from './contracts/officer';
-import type { CatalogueView } from './contracts/catalogue';
+} from '../contracts/admin';
+import type { OfficerComplaintsPage, OfficerDashboardView } from '../contracts/officer';
+import type { CatalogueView } from '../contracts/catalogue';
 import type {
   CommunityIssueSummaryView,
   CommunityListView,
   CommunitySupportResult,
-} from './contracts/community';
+} from '../contracts/community';
 import type {
   AddressSearchView,
   LocalitySearchView,
   ReverseGeocodeView,
   ZonesView,
-} from './contracts/locations';
+} from '../contracts/locations';
 import type {
   ComplaintActionResult,
   ComplaintDetailView,
@@ -28,12 +28,12 @@ import type {
   PageResult,
   SimilarComplaintsView,
   SubmitComplaintResult,
-} from './contracts/complaints';
-import type { AppLanguage, ThemeChoice } from './contracts/domain';
-import type { InsightsView } from './contracts/insights';
-import type { ProfileView, UpdateProfileBody } from './contracts/profile';
-import type { PublicStatisticsView, PublicTrackingView } from './contracts/public';
-import type { LoginResponse, SessionView } from './contracts/session';
+} from '../contracts/complaints';
+import type { AppLanguage, ThemeChoice } from '../contracts/domain';
+import type { InsightsView } from '../contracts/insights';
+import type { ProfileView, UpdateProfileBody } from '../contracts/profile';
+import type { PublicStatisticsView, PublicTrackingView } from '../contracts/public';
+import type { LoginResponse, SessionView } from '../contracts/session';
 
 const API_V1 = '/api/v1';
 

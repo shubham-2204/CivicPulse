@@ -1,7 +1,7 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { CpDialogComponent } from './cp-dialog.component';
 import { CpEmptyStateComponent } from './cp-empty-state.component';
 import { CpLoadingIndicatorComponent } from './cp-loading-indicator.component';

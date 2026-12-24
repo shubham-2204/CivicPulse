@@ -56,11 +56,3 @@ export function passwordMatchValidator(passwordKey: string, confirmationKey: str
     return null;
   };
 }
-
-export function firstFieldMessage(
-  errors: Record<string, string[]> | undefined,
-  field: string,
-): string | null {
-  const messages = errors?.[field];
-  return messages?.[0] ?? null;
-}

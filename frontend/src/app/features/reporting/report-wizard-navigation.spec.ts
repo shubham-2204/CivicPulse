@@ -6,10 +6,10 @@ import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/route
 import { TranslocoService } from '@jsverse/transloco';
 import en from '../../../assets/i18n/en.json';
 import hi from '../../../assets/i18n/hi.json';
-import { PreferenceService } from '../../core/preference.service';
-import { SessionService } from '../../core/session.service';
-import { ImageUploaderComponent } from '../../shared/media/image-uploader.component';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { SessionService } from '../../core/session/session.service';
+import { ImageUploaderComponent } from '../../shared/media/cp-image-uploader.component';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { ReportPageComponent } from './report-page.component';
 
 const catalogue = {

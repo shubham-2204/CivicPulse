@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { AppLanguage, ThemeChoice } from '../../core/contracts/domain';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { ErrorMapper } from '../../core/error-mapper';
+import { ErrorMapper } from '../../core/errors/error-mapper';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { PreferenceService } from '../../core/preference.service';
-import { SessionService } from '../../core/session.service';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { SessionService } from '../../core/session/session.service';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpRadioComponent } from '../../shared/forms/cp-choice.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
@@ -17,7 +17,7 @@ import { CpSelectComponent, type CpSelectOption } from '../../shared/forms/cp-se
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
-import { MapPickerComponent } from '../../shared/map/map-picker.component';
+import { MapPickerComponent } from '../../shared/map/cp-map-picker.component';
 import type { MapCoordinates } from '../../shared/map/map-types';
 import { profileClientErrors } from './profile-client-errors';
 

@@ -3,6 +3,34 @@ const eslint = require('@eslint/js');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 
+const FEATURES = [
+  'account',
+  'admin',
+  'auth',
+  'community',
+  'complaints',
+  'errors',
+  'insights',
+  'officer',
+  'public',
+  'reporting',
+];
+
+const featureBoundaryConfigs = FEATURES.map((feature) => ({
+  files: [`src/app/features/${feature}/**/*.ts`],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: FEATURES.filter((other) => other !== feature).map((other) => ({
+          group: [`../${other}`, `../${other}/*`, `../${other}/**`],
+          message: 'Feature modules must not import other features.',
+        })),
+      },
+    ],
+  },
+}));
+
 module.exports = tseslint.config(
   {
     files: ['**/*.ts'],
@@ -67,4 +95,21 @@ module.exports = tseslint.config(
       ],
     },
   },
+  {
+    files: ['src/app/shared/**/*.ts', 'src/app/core/**/*.ts', 'src/app/layout/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/features/**', '../features/**', '../../features/**'],
+              message: 'Shared, core, and layout modules must not import features.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  ...featureBoundaryConfigs,
 );

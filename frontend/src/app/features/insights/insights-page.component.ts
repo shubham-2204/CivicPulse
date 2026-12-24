@@ -9,13 +9,13 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { InsightsView } from '../../core/contracts/insights';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { downloadComplaintsCsv } from '../../core/csv-download';
-import { PreferenceService } from '../../core/preference.service';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { downloadComplaintsCsv } from '../../core/api/csv-download';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { formatAverageHours, hasAverageHours } from '../../shared/display/average-hours';
 import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
@@ -25,10 +25,10 @@ import {
   CpBarListComponent,
   type CpBarListItem,
   type CpWorkloadItem,
-} from '../../shared/filters/cp-bar-list.component';
+} from '../../shared/display/cp-bar-list.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import type { ZonesView } from '../../core/contracts/locations';
-import { zoneDisplayName } from '../../core/zone-label';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
 
 const STATUS_TILES = [
   { key: 'REPORTED' as const, labelKey: 'status.chip.REPORTED' },

@@ -10,18 +10,18 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type {
   ComplaintDetailView,
   SubmissionAcknowledgement,
   TimelineEventItem,
 } from '../../core/contracts/complaints';
 import type { ZonesView } from '../../core/contracts/locations';
-import { zoneDisplayName } from '../../core/zone-label';
-import { PreferenceService } from '../../core/preference.service';
-import { TimeFormat } from '../../core/time-format';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { TimeFormat } from '../../core/formatting/time-format';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import {
   CpDetailListComponent,
   type CpDetailListItem,
@@ -36,11 +36,11 @@ import {
   CpTimelineComponent,
   type CpTimelineEvent,
 } from '../../shared/lifecycle/cp-timeline.component';
-import { CivicMapComponent } from '../../shared/map/civic-map.component';
+import { CivicMapComponent } from '../../shared/map/cp-civic-map.component';
 import {
   ImageThumbnailsComponent,
   type ImageThumbItem,
-} from '../../shared/media/image-thumbnails.component';
+} from '../../shared/media/cp-image-thumbnails.component';
 import { navigateAfterSuccessfulDelete } from './af01-post-delete-destination';
 import { BeforeAfterSliderComponent } from './before-after-slider.component';
 import { AdminActionPanelsComponent } from './admin-action-panels.component';

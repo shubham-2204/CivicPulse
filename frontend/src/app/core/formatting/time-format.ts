@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { PreferenceService } from './preference.service';
+import { PreferenceService } from '../preferences/preference.service';
 
 /** Display-only UTC → local formatting (NFR-LOC-03). Never used for calculations. */
 @Injectable({ providedIn: 'root' })

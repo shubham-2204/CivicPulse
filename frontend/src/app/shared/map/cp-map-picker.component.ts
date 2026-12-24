@@ -11,15 +11,15 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { AddressSearchItem, ZonesView } from '../../core/contracts/locations';
-import { zoneDisplayName } from '../../core/zone-label';
-import { PreferenceService } from '../../core/preference.service';
-import { SessionService } from '../../core/session.service';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { SessionService } from '../../core/session/session.service';
 import { CpButtonComponent } from '../actions/cp-button.component';
 import { CpFormFieldComponent } from '../forms/cp-form-field.component';
 import { CpTextInputComponent } from '../forms/cp-text-input.component';
-import { CivicMapComponent } from './civic-map.component';
+import { CivicMapComponent } from './cp-civic-map.component';
 import { DeviceLocationError, DeviceLocationService } from './device-location.service';
 import type { MapCoordinates } from './map-types';
 

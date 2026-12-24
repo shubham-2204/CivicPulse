@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { CpFormFieldComponent } from './cp-form-field.component';
 import { CpTextInputComponent } from './cp-text-input.component';
 import { CpTextareaComponent } from './cp-textarea.component';

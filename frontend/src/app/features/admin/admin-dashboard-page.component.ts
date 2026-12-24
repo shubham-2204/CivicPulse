@@ -9,13 +9,13 @@ import {
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { AdminDashboardView } from '../../core/contracts/admin';
 import type { ZonesView } from '../../core/contracts/locations';
-import { PreferenceService } from '../../core/preference.service';
-import { TimeFormat } from '../../core/time-format';
-import { zoneDisplayName } from '../../core/zone-label';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { TimeFormat } from '../../core/formatting/time-format';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { formatAverageHours } from '../../shared/display/average-hours';
 import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
 import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';
@@ -25,7 +25,7 @@ import {
   CpBarListComponent,
   type CpBarListItem,
   type CpWorkloadItem,
-} from '../../shared/filters/cp-bar-list.component';
+} from '../../shared/display/cp-bar-list.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 
 /** SCR-11 Administrator dashboard (IMP-137). Tile destinations follow OD-3 (TRD §33.7). */
