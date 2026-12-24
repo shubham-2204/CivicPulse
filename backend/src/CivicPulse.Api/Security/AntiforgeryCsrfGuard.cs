@@ -16,11 +16,11 @@ public sealed class AntiforgeryCsrfGuard : ICsrfGuard
     public async Task EnsureValidAsync(HttpContext httpContext, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(httpContext);
-        _ = cancellationToken;
+        cancellationToken.ThrowIfCancellationRequested();
 
         try
         {
-            await _antiforgery.ValidateRequestAsync(httpContext);
+            await _antiforgery.ValidateRequestAsync(httpContext).WaitAsync(cancellationToken);
         }
         catch (AntiforgeryValidationException)
         {
