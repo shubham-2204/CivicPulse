@@ -1,4 +1,3 @@
-using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Community;
@@ -8,27 +7,31 @@ public static class CommunityRanker
 {
     public static IReadOnlyList<T> SelectRepresentatives<T>(
         IEnumerable<T> complaints,
-        Func<T, Complaint> complaint,
+        Func<T, long> id,
+        Func<T, ComplaintStatus> status,
+        Func<T, long?> issueRootId,
         Func<T, int> reporterCount,
         Func<T, int> supporterCount)
     {
         ArgumentNullException.ThrowIfNull(complaints);
-        ArgumentNullException.ThrowIfNull(complaint);
+        ArgumentNullException.ThrowIfNull(id);
+        ArgumentNullException.ThrowIfNull(status);
+        ArgumentNullException.ThrowIfNull(issueRootId);
         ArgumentNullException.ThrowIfNull(reporterCount);
         ArgumentNullException.ThrowIfNull(supporterCount);
 
         var ranked = complaints
-            .OrderBy(item => complaint(item).Status == ComplaintStatus.Closed ? 1 : 0)
+            .OrderBy(item => status(item) == ComplaintStatus.Closed ? 1 : 0)
             .ThenByDescending(reporterCount)
             .ThenByDescending(supporterCount)
-            .ThenByDescending(item => complaint(item).Id)
+            .ThenByDescending(id)
             .ToList();
 
         var seen = new HashSet<long>();
         var representatives = new List<T>();
         foreach (var item in ranked)
         {
-            var root = complaint(item).IssueRootId ?? complaint(item).Id;
+            var root = issueRootId(item) ?? id(item);
             if (!seen.Add(root))
             {
                 continue;

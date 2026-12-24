@@ -24,19 +24,25 @@ public sealed class ComplaintAccessPolicy
     public bool IsOwner(long userId, UserRole role, Complaint complaint)
     {
         ArgumentNullException.ThrowIfNull(complaint);
+        return IsOwner(userId, role, complaint.ReporterId, complaint.ReporterFingerprint);
+    }
+
+    public bool IsOwner(long userId, UserRole role, long reporterId, string reporterFingerprint)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
 
         if (role != UserRole.Citizen)
         {
             return false;
         }
 
-        if (complaint.ReporterId == userId)
+        if (reporterId == userId)
         {
             return true;
         }
 
         return string.Equals(
-            complaint.ReporterFingerprint,
+            reporterFingerprint,
             _fingerprint.ForAccount(userId),
             StringComparison.Ordinal);
     }

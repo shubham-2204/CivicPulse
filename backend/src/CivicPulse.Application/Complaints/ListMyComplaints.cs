@@ -51,6 +51,7 @@ public sealed class ListMyComplaints
         var rows = await filtered
             .Skip(filter.Page * ListQuery.PageSize)
             .Take(ListQuery.PageSize)
+            .Rows()
             .ToListAsync(cancellationToken);
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;

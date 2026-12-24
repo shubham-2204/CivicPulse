@@ -66,6 +66,15 @@ public sealed class FindSimilarComplaints
             .Where(c => c.CategoryId == categoryId.Value)
             .Where(c => _eligibleStatuses.Contains(c.Status))
             .Where(c => c.Latitude >= box.MinLatitude && c.Latitude <= box.MaxLatitude)
+            .Select(c => new SimilarCandidateRow(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.Status,
+                c.Latitude,
+                c.Longitude,
+                c.IssueRootId))
             .ToListAsync(cancellationToken);
 
         var inBox = candidates.Where(c => box.Contains(c.Latitude, c.Longitude)).ToList();
@@ -116,6 +125,16 @@ public sealed class FindSimilarComplaints
 
         return new SimilarComplaintsResult(ordered);
     }
+
+    private sealed record SimilarCandidateRow(
+        long Id,
+        string Reference,
+        string Title,
+        string Address,
+        ComplaintStatus Status,
+        double Latitude,
+        double Longitude,
+        long? IssueRootId);
 }
 
 public sealed record SimilarComplaintsResult(IReadOnlyList<SimilarComplaintItem> Items);

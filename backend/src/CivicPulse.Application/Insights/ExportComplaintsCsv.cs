@@ -60,6 +60,20 @@ public sealed class ExportComplaintsCsv
         var filtered = ListQuery.Apply(scope, filter, _textSearch, applyCategory);
         var rows = await filtered
             .Take(MaxRows)
+            .Select(c => new CsvSourceRow(
+                c.Reference,
+                c.Title,
+                c.CategoryId,
+                c.DepartmentId,
+                c.Status,
+                c.ZoneCode,
+                c.Address,
+                c.Latitude,
+                c.Longitude,
+                c.CreatedAt,
+                c.UpdatedAt,
+                c.DueAt,
+                c.Anonymous))
             .ToListAsync(cancellationToken);
 
         var csvRows = await MapAsync(rows, cancellationToken);
@@ -80,7 +94,7 @@ public sealed class ExportComplaintsCsv
     }
 
     private async Task<IReadOnlyList<CsvComplaintRow>> MapAsync(
-        List<Complaint> rows,
+        List<CsvSourceRow> rows,
         CancellationToken cancellationToken)
     {
         if (rows.Count == 0)
@@ -114,4 +128,19 @@ public sealed class ExportComplaintsCsv
             SlaCalculator.IsOverdue(row.Status, row.DueAt, now),
             row.Anonymous)).ToArray();
     }
+
+    private sealed record CsvSourceRow(
+        string Reference,
+        string Title,
+        long CategoryId,
+        long DepartmentId,
+        ComplaintStatus Status,
+        string ZoneCode,
+        string Address,
+        double Latitude,
+        double Longitude,
+        DateTime CreatedAt,
+        DateTime UpdatedAt,
+        DateTime DueAt,
+        bool Anonymous);
 }

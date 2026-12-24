@@ -43,14 +43,15 @@ public sealed class ListMyDeletedComplaints
         var rows = await ordered
             .Skip(page * ListQuery.PageSize)
             .Take(ListQuery.PageSize)
+            .Select(c => new DeletedComplaintListItem(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.DeletedAt!.Value))
             .ToListAsync(cancellationToken);
 
-        var items = rows.Select(c => new DeletedComplaintListItem(
-            c.Id,
-            c.Reference,
-            c.Title,
-            c.Address,
-            c.DeletedAt!.Value)).ToArray();
+        var items = rows;
 
         return ListQuery.ToPage(items, page, totalItems);
     }
