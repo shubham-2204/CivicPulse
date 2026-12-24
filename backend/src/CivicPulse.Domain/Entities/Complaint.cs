@@ -152,12 +152,11 @@ public sealed class Complaint
         return transition;
     }
 
-    public ComplaintTransition PostProgress(DateTime utcNow)
+    public ComplaintTransition PostProgress()
     {
         EnsureNotDeleted();
         var transition = ComplaintStateMachine.Require(ComplaintAction.PostProgress, Status);
         // Progress does not change status or updated_at (TRD §14.4 T-06).
-        _ = utcNow;
         return transition;
     }
 
