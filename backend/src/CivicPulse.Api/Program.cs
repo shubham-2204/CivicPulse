@@ -192,7 +192,7 @@ app.UseAuthentication();
 app.UseMiddleware<UnknownApiNotFoundMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
-SpaEntryPageEndpoint.Map(app, spaTemplate);
+SpaEntryPageEndpoint.Map(app, spaTemplate, wwwrootProvider);
 
 // Testing-only probe for session-handler integration (IMP-070). Not mapped outside Testing.
 if (app.Environment.IsEnvironment("Testing"))

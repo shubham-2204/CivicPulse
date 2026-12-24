@@ -66,6 +66,38 @@ public sealed class SpaEntryPageTests
 
     [Fact]
     [Trait("Req", "IMP-081")]
+    public async Task ExistingWwwrootAsset_IsServed()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        var root = CreateContentRootWithTemplate(
+            """
+            <html lang="__CP_LANG__" data-theme="__CP_THEME__">
+            <app-root ngCspNonce="__CP_NONCE__"></app-root>
+            </html>
+            """);
+        await File.WriteAllTextAsync(
+            Path.Combine(root, "wwwroot", "app.js"),
+            "window.civicPulseAsset = true;",
+            TestContext.Current.CancellationToken);
+
+        try
+        {
+            await using var factory = new ContentRootApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
+            using var client = factory.CreateClient();
+            using var response = await client.GetAsync("/app.js", TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            Assert.Equal("window.civicPulseAsset = true;", body);
+            Assert.DoesNotContain("<html", body, StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    [Trait("Req", "IMP-081")]
     public async Task MissingAssetWithExtension_ReturnsEmpty404_NotHtml()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
