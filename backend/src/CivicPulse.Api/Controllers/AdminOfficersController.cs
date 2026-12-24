@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Administration;
 using CivicPulse.Application.Security;
@@ -45,7 +46,7 @@ public sealed class AdminOfficersController : ControllerBase
 
     [HttpPost]
     public async Task<IActionResult> Create(
-        [FromBody] CreateOfficerBody? body,
+        [FromBody] CreateOfficerRequest? body,
         CancellationToken cancellationToken = default)
     {
         var result = await _create.ExecuteAsync(
@@ -79,16 +80,5 @@ public sealed class AdminOfficersController : ControllerBase
             _currentUser.Role,
             cancellationToken);
         return Ok(result);
-    }
-
-    public sealed class CreateOfficerBody
-    {
-        public string? DisplayName { get; set; }
-
-        public string? Email { get; set; }
-
-        public string? Password { get; set; }
-
-        public long? DepartmentId { get; set; }
     }
 }

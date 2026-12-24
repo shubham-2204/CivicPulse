@@ -56,15 +56,3 @@ public sealed record SessionLimitsView(
 public sealed record SessionDemoView(string Password, IReadOnlyList<SessionDemoAccountView> Accounts);
 
 public sealed record SessionDemoAccountView(string Role, string Email);
-
-public sealed record RegisterRequest(string? DisplayName, string? Email, string? Password, string? PasswordConfirmation);
-
-public sealed record RegisterResponse(string Next);
-
-public sealed record LoginRequest(string? Email, string? Password);
-
-public sealed record LoginResponse(SessionUserView User);
-
-public sealed record PreferencesRequest(string? Language, string? Theme, string? Next);
-
-public sealed record PreferencesResponse(string Language, string Theme, string ReturnPath);

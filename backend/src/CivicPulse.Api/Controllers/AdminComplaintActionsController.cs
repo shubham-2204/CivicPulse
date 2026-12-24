@@ -30,7 +30,7 @@ public sealed class AdminComplaintActionsController : ControllerBase
     [Authorize(Policy = AuthPolicies.Administrator)]
     public async Task<IActionResult> Assign(
         long id,
-        [FromBody] AssignBody? body,
+        [FromBody] AssignComplaintRequest? body,
         CancellationToken cancellationToken)
     {
         var result = await _assign.ExecuteAsync(
@@ -48,7 +48,7 @@ public sealed class AdminComplaintActionsController : ControllerBase
     [Authorize(Policy = AuthPolicies.Administrator)]
     public async Task<IActionResult> Reject(
         long id,
-        [FromBody] NoteBody? body,
+        [FromBody] ComplaintNoteRequest? body,
         CancellationToken cancellationToken)
     {
         var result = await _reject.ExecuteAsync(

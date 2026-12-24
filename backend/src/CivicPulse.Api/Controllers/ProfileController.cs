@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Security;
@@ -67,30 +68,5 @@ public sealed class ProfileController : ControllerBase
         _cookies.SetLanguage(Response, result.Language, _timeProvider);
         _cookies.SetTheme(Response, result.Theme, _timeProvider);
         return Ok(result);
-    }
-
-    public sealed class UpdateProfileRequest
-    {
-        public string? DisplayName { get; set; }
-
-        public DateOnly? DateOfBirth { get; set; }
-
-        public string? Phone { get; set; }
-
-        public string? Address { get; set; }
-
-        public string? City { get; set; }
-
-        public string? PostalCode { get; set; }
-
-        public string? Neighbourhood { get; set; }
-
-        public string? Language { get; set; }
-
-        public string? Theme { get; set; }
-
-        public double? HomeLatitude { get; set; }
-
-        public double? HomeLongitude { get; set; }
     }
 }

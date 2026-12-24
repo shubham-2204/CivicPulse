@@ -2,53 +2,45 @@ using CivicPulse.Application.Complaints;
 
 namespace CivicPulse.Api.Contracts;
 
-public sealed class AssignBody
+public sealed record AssignComplaintRequest(long? DepartmentId, long? OfficerId, string? Note);
+
+public sealed record SubmitComplaintForm
 {
-    public long? DepartmentId { get; set; }
+    public long? CategoryId { get; init; }
 
-    public long? OfficerId { get; set; }
+    public string? Title { get; init; }
 
-    public string? Note { get; set; }
+    public string? Description { get; init; }
+
+    public string? Address { get; init; }
+
+    public double? Latitude { get; init; }
+
+    public double? Longitude { get; init; }
+
+    public bool? Anonymous { get; init; }
+
+    public long? LinkedComplaintId { get; init; }
+
+    public IFormFile? Photo { get; init; }
 }
 
-public sealed class SubmitComplaintForm
+public sealed record ComplaintNoteRequest(string? Note);
+
+public sealed record ResolveComplaintForm
 {
-    public long? CategoryId { get; set; }
+    public string? Note { get; init; }
 
-    public string? Title { get; set; }
-
-    public string? Description { get; set; }
-
-    public string? Address { get; set; }
-
-    public double? Latitude { get; set; }
-
-    public double? Longitude { get; set; }
-
-    public bool? Anonymous { get; set; }
-
-    public long? LinkedComplaintId { get; set; }
-
-    public IFormFile? Photo { get; set; }
+    public IFormFile? Photo { get; init; }
 }
 
-public sealed class NoteBody
-{
-    public string? Note { get; set; }
-}
+public sealed record SimilarComplaintsResponse(IReadOnlyList<SimilarComplaintItem> Items);
 
-public sealed class ResolveComplaintForm
-{
-    public string? Note { get; set; }
-
-    public IFormFile? Photo { get; set; }
-}
-
-public sealed record SimilarResponse(IReadOnlyList<SimilarComplaintItem> Items);
-
-public sealed record SubmitResponse(
+public sealed record SubmitComplaintResponse(
     long Id,
     string Reference,
     string Status,
     SubmitDepartment Department,
     DateTime DueAt);
+
+public sealed record MyComplaintsResponse(PageResult<ComplaintListItem> Page, StatusCounts Counts);

@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Application.Locations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -24,8 +25,4 @@ public sealed class ZonesController : ControllerBase
         Response.Headers.CacheControl = "public, max-age=300";
         return Ok(new ZonesResponse(result.Zones, result.Other));
     }
-
-    public sealed record ZonesResponse(
-        IReadOnlyList<ZoneItem> Zones,
-        OtherZoneItem Other);
 }

@@ -37,7 +37,7 @@ public sealed class OfficerComplaintActionsController : ControllerBase
     [Authorize(Policy = AuthPolicies.Officer)]
     public async Task<IActionResult> Start(
         long id,
-        [FromBody] NoteBody? body,
+        [FromBody] ComplaintNoteRequest? body,
         CancellationToken cancellationToken)
     {
         var result = await _startWork.ExecuteAsync(
@@ -53,7 +53,7 @@ public sealed class OfficerComplaintActionsController : ControllerBase
     [Authorize(Policy = AuthPolicies.Officer)]
     public async Task<IActionResult> Progress(
         long id,
-        [FromBody] NoteBody? body,
+        [FromBody] ComplaintNoteRequest? body,
         CancellationToken cancellationToken)
     {
         var result = await _postProgress.ExecuteAsync(

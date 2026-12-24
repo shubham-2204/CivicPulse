@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,6 +17,4 @@ public sealed class HealthController : ControllerBase
         Response.Headers.CacheControl = "no-store";
         return Ok(new HealthResponse("UP"));
     }
-
-    public sealed record HealthResponse(string Status);
 }

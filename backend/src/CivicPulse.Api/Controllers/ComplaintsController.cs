@@ -61,7 +61,7 @@ public sealed class ComplaintsController : ControllerBase
         CancellationToken cancellationToken)
     {
         var result = await _findSimilar.ExecuteAsync(categoryId, lat, lon, cancellationToken);
-        return Ok(new SimilarResponse(result.Items));
+        return Ok(new SimilarComplaintsResponse(result.Items));
     }
 
     [HttpGet("{id:long}")]
@@ -134,7 +134,7 @@ public sealed class ComplaintsController : ControllerBase
             cancellationToken);
 
         Response.Headers.Location = $"/api/v1/complaints/{result.Id}";
-        return StatusCode(StatusCodes.Status201Created, new SubmitResponse(
+        return StatusCode(StatusCodes.Status201Created, new SubmitComplaintResponse(
             result.Id,
             result.Reference,
             result.Status,
@@ -163,7 +163,7 @@ public sealed class ComplaintsController : ControllerBase
     [Authorize(Policy = AuthPolicies.Citizen)]
     public async Task<IActionResult> Reopen(
         long id,
-        [FromBody] NoteBody? body,
+        [FromBody] ComplaintNoteRequest? body,
         CancellationToken cancellationToken)
     {
         var result = await _reopen.ExecuteAsync(
