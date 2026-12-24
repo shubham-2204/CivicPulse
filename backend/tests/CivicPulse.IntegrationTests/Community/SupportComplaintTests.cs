@@ -131,7 +131,7 @@ public sealed class SupportComplaintTests
         Assert.Equal("SUPPORT_OWN", ownProblem.RootElement.GetProperty("code").GetString());
     }
 
-    [Fact(Skip = "Known defect: the duplicate support row stays tracked as Added after the idempotent catch.")]
+    [Fact]
     public async Task Duplicate_support_leaves_no_pending_insert_in_the_same_context()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
