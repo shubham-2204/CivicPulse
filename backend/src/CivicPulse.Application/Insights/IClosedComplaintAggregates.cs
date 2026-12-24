@@ -4,7 +4,7 @@ namespace CivicPulse.Application.Insights;
 public interface IClosedComplaintAggregates
 {
     /// <summary>
-    /// <c>AVG(TIMESTAMPDIFF(SECOND, created_at, closed_at))</c>, or <c>null</c> when none.
+    /// Sub-second average of <c>closed_at - created_at</c> in seconds, or <c>null</c> when none.
     /// </summary>
     Task<double?> AverageClosureSecondsAsync(CancellationToken cancellationToken = default);
 
