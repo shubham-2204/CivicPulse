@@ -1,9 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using CivicPulse.Application.Evidence;
-using CivicPulse.Application.Imaging;
-using CivicPulse.Application.Persistence;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
@@ -11,8 +8,8 @@ using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using SkiaSharp;
 
 namespace CivicPulse.IntegrationTests.Officer;
@@ -272,8 +269,7 @@ public sealed class OfficerResolveTests
         {
             builder.ConfigureTestServices(services =>
             {
-                services.RemoveAll<EvidenceService>();
-                services.AddScoped<EvidenceService, FaultAfterEvidenceInsert>();
+                services.AddSingleton<SaveChangesInterceptor, ThrowAfterRepairEvidenceSaveInterceptor>();
             });
         });
 
@@ -464,30 +460,35 @@ public sealed class OfficerResolveTests
         HttpClient Officer,
         long ComplaintId);
 
-    private sealed class FaultAfterEvidenceInsert : EvidenceService
+    private sealed class ThrowAfterRepairEvidenceSaveInterceptor : SaveChangesInterceptor
     {
-        public FaultAfterEvidenceInsert(
-            IApplicationDbContext db,
-            IImageSanitizer sanitizer,
-            TimeProvider timeProvider)
-            : base(db, sanitizer, timeProvider)
+        public override int SavedChanges(SaveChangesCompletedEventData eventData, int result)
         {
+            ThrowIfRepairSaved(eventData.Context);
+            return result;
         }
 
-        public override async Task<ComplaintEvidence> AddSanitizedAsync(
-            long complaintId,
-            EvidencePurpose purpose,
-            SanitizedImage sanitized,
+        public override ValueTask<int> SavedChangesAsync(
+            SaveChangesCompletedEventData eventData,
+            int result,
             CancellationToken cancellationToken = default)
         {
-            var stored = await base.AddSanitizedAsync(
-                complaintId, purpose, sanitized, cancellationToken);
-            if (purpose == EvidencePurpose.Repair)
+            ThrowIfRepairSaved(eventData.Context);
+            return ValueTask.FromResult(result);
+        }
+
+        private static void ThrowIfRepairSaved(DbContext? context)
+        {
+            if (context is null)
+            {
+                return;
+            }
+
+            if (context.ChangeTracker.Entries<ComplaintEvidence>()
+                .Any(entry => entry.Entity.Purpose == EvidencePurpose.Repair))
             {
                 throw new InvalidOperationException("injected after evidence insert");
             }
-
-            return stored;
         }
     }
 }

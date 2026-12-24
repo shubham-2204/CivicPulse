@@ -10,7 +10,7 @@ namespace CivicPulse.Application.Evidence;
 /// <summary>
 /// Validates purpose rules and stores sanitised evidence metadata + bytes (TRD §15.5).
 /// </summary>
-public class EvidenceService
+public sealed class EvidenceService
 {
     private readonly IApplicationDbContext _db;
     private readonly IImageSanitizer _sanitizer;
@@ -37,7 +37,7 @@ public class EvidenceService
     }
 
     /// <summary>Stores already-sanitised bytes (photo work done before the DB transaction opens).</summary>
-    public virtual async Task<ComplaintEvidence> AddSanitizedAsync(
+    public async Task<ComplaintEvidence> AddSanitizedAsync(
         long complaintId,
         EvidencePurpose purpose,
         SanitizedImage sanitized,
@@ -60,9 +60,7 @@ public class EvidenceService
             _timeProvider.GetUtcNow().UtcDateTime);
 
         _db.ComplaintEvidence.Add(meta);
-        await _db.SaveChangesAsync(cancellationToken);
-
-        _db.EvidenceContents.Add(EvidenceContent.Create(meta.Id, sanitized.Bytes));
+        _db.EvidenceContents.Add(EvidenceContent.CreateFor(meta, sanitized.Bytes));
         await _db.SaveChangesAsync(cancellationToken);
         return meta;
     }

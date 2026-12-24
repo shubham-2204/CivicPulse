@@ -59,6 +59,12 @@ public sealed class EntityColumnCountTests
             return true;
         }
 
+        // EF navigations are not schema columns.
+        if (type.IsClass)
+        {
+            return false;
+        }
+
         return !typeof(IEnumerable).IsAssignableFrom(type);
     }
 }
