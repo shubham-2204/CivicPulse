@@ -1,5 +1,6 @@
 using System.Text.Json;
 using CivicPulse.Api.Infrastructure;
+using CivicPulse.Api.Json;
 using CivicPulse.Api.Middleware;
 using CivicPulse.Domain.Errors;
 using Microsoft.AspNetCore.Authorization;
