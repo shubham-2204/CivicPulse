@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Application.Insights;
 
 /// <summary>
 /// CSV cell formula protection and quoting (TRD 17.6, BR-INS-06, TD-26).

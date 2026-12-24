@@ -1,4 +1,6 @@
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Security;
+using CivicPulse.UnitTests.TestDoubles;
 
 namespace CivicPulse.UnitTests.Domain;
 

@@ -1,4 +1,6 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain;
+
+namespace CivicPulse.UnitTests.TestDoubles;
 
 /// <summary>Deterministic <see cref="IRandomSource"/> for tests (TRD 27.1).</summary>
 public sealed class FakeRandomSource : IRandomSource

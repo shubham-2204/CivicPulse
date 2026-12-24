@@ -1,4 +1,4 @@
-namespace CivicPulse.Domain;
+namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
 /// Builds a MySQL LIKE pattern with ESCAPE '!' (TRD 17.3, BR-LST-03, TD-18).

@@ -1,8 +1,10 @@
 using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
+using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Seeding;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;

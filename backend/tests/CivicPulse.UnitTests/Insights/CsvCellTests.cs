@@ -1,6 +1,6 @@
-using CivicPulse.Domain;
+using CivicPulse.Application.Insights;
 
-namespace CivicPulse.UnitTests.Domain;
+namespace CivicPulse.UnitTests.Insights;
 
 public sealed class CsvCellTests
 {

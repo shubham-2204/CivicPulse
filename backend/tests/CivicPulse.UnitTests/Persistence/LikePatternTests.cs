@@ -1,6 +1,6 @@
-using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Persistence;
 
-namespace CivicPulse.UnitTests.Domain;
+namespace CivicPulse.UnitTests.Persistence;
 
 public sealed class LikePatternTests
 {

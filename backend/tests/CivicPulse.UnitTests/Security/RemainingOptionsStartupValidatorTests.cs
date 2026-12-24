@@ -1,5 +1,5 @@
-using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Seeding;
 using Microsoft.Extensions.Configuration;
 
 namespace CivicPulse.UnitTests.Security;

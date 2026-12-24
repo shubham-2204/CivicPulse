@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 using CivicPulse.Application.Locations;
-using CivicPulse.Domain;
 
 namespace CivicPulse.Application.Insights;
 

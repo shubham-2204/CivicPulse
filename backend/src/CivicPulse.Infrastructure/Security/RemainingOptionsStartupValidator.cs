@@ -1,8 +1,8 @@
 using System.Net.Mail;
 using System.Text;
 using CivicPulse.Application.Validation;
-using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Locations;
+using CivicPulse.Infrastructure.Seeding;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
