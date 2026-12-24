@@ -46,14 +46,11 @@ public sealed class GetOfficerDashboard
         var now = _timeProvider.GetUtcNow().UtcDateTime;
         var assigned = ComplaintScope.AssignedTo(_db.Complaints.AsNoTracking(), officerId);
 
-        var newAssignments = await assigned.CountAsync(
-            c => c.Status == ComplaintStatus.Assigned, cancellationToken);
-        var inProgress = await assigned.CountAsync(
-            c => c.Status == ComplaintStatus.InProgress, cancellationToken);
-        var awaitingCitizenCheck = await assigned.CountAsync(
-            c => c.Status == ComplaintStatus.Resolved, cancellationToken);
-        var verifiedClosed = await assigned.CountAsync(
-            c => c.Status == ComplaintStatus.Closed, cancellationToken);
+        var counts = await ComplaintStatusCounter.CountAsync(assigned, cancellationToken);
+        var newAssignments = counts.Assigned;
+        var inProgress = counts.InProgress;
+        var awaitingCitizenCheck = counts.Resolved;
+        var verifiedClosed = counts.Closed;
         var averageHours = await AverageHoursToClosureAsync(officerId, cancellationToken);
 
         var openIds = await assigned

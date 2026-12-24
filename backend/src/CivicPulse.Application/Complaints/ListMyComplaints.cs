@@ -44,18 +44,7 @@ public sealed class ListMyComplaints
         var fingerprint = _fingerprint.ForAccount(userId);
         var scope = ComplaintScope.OwnActive(_db.Complaints.AsNoTracking(), userId, fingerprint);
 
-        var countRows = await scope
-            .GroupBy(c => c.Status)
-            .Select(g => new StatusCountRow(g.Key, g.Count()))
-            .ToListAsync(cancellationToken);
-
-        var counts = new StatusCounts(
-            CountOf(countRows, ComplaintStatus.Reported),
-            CountOf(countRows, ComplaintStatus.Assigned),
-            CountOf(countRows, ComplaintStatus.InProgress),
-            CountOf(countRows, ComplaintStatus.Resolved),
-            CountOf(countRows, ComplaintStatus.Closed),
-            CountOf(countRows, ComplaintStatus.Rejected));
+        var counts = await ComplaintStatusCounter.CountAsync(scope, cancellationToken);
 
         var filtered = ListQuery.Apply(scope, filter, _textSearch);
         var totalItems = await filtered.CountAsync(cancellationToken);
@@ -68,19 +57,4 @@ public sealed class ListMyComplaints
         var items = await ComplaintListHydrator.MapAsync(_db, rows, now, cancellationToken);
         return new MyComplaintsResult(ListQuery.ToPage(items, filter.Page, totalItems), counts);
     }
-
-    private static int CountOf(IReadOnlyList<StatusCountRow> rows, ComplaintStatus status)
-    {
-        foreach (var row in rows)
-        {
-            if (row.Status == status)
-            {
-                return row.Count;
-            }
-        }
-
-        return 0;
-    }
-
-    private sealed record StatusCountRow(ComplaintStatus Status, int Count);
 }

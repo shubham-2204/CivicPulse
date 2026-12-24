@@ -47,14 +47,11 @@ public sealed class GetAdminDashboard
         var now = _timeProvider.GetUtcNow().UtcDateTime;
         var active = ComplaintScope.AllActive(_db.Complaints.AsNoTracking());
 
-        var all = await active.CountAsync(cancellationToken);
-        var awaitingCount = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Reported, cancellationToken);
-        var assignedOrInProgress = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Assigned || c.Status == ComplaintStatus.InProgress,
-            cancellationToken);
-        var verifiedClosed = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Closed, cancellationToken);
+        var counts = await ComplaintStatusCounter.CountAsync(active, cancellationToken);
+        var all = ComplaintStatusCounter.Total(counts);
+        var awaitingCount = counts.Reported;
+        var assignedOrInProgress = counts.Assigned + counts.InProgress;
+        var verifiedClosed = counts.Closed;
         var activeOfficers = await _db.Users.AsNoTracking()
             .CountAsync(u => u.Role == UserRole.Officer && u.Enabled, cancellationToken);
 
