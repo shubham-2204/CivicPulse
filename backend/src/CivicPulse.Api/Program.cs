@@ -1,7 +1,6 @@
 using System.Net;
 using CivicPulse.Api.Infrastructure;
 using CivicPulse.Api.Middleware;
-using CivicPulse.Api.Options;
 using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Api.Security;
 using CivicPulse.Api.Spa;
@@ -48,25 +47,34 @@ builder.Services.AddHttpsRedirection(options =>
     options.HttpsPort = 7080;
 });
 
-builder.Services.AddSingleton<IValidateOptions<SecurityOptions>, CivicPulseOptionsValidator>();
-builder.Services.AddSingleton<IValidateOptions<DemoOptions>, CivicPulseOptionsValidator>();
+builder.Services.AddSingleton(sp =>
+    new OptionsStartupValidator(sp.GetRequiredService<IHostEnvironment>().EnvironmentName));
+builder.Services.AddSingleton<IValidateOptions<SecurityOptions>>(static sp =>
+    sp.GetRequiredService<OptionsStartupValidator>());
+builder.Services.AddSingleton<IValidateOptions<DemoOptions>>(static sp =>
+    sp.GetRequiredService<OptionsStartupValidator>());
 
 builder.Services.AddOptions<ConnectionStringsOptions>()
-    .Bind(builder.Configuration.GetSection(ConnectionStringsOptions.SectionName));
+    .BindConfiguration(ConnectionStringsOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<SecurityOptions>()
-    .Bind(builder.Configuration.GetSection(SecurityOptions.SectionName))
+    .BindConfiguration(SecurityOptions.SectionName)
     .ValidateOnStart();
 builder.Services.AddOptions<AdminOptions>()
-    .Bind(builder.Configuration.GetSection(AdminOptions.SectionName));
+    .BindConfiguration(AdminOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<DemoOptions>()
-    .Bind(builder.Configuration.GetSection(DemoOptions.SectionName))
+    .BindConfiguration(DemoOptions.SectionName)
     .ValidateOnStart();
 builder.Services.AddOptions<GeocoderOptions>()
-    .Bind(builder.Configuration.GetSection(GeocoderOptions.SectionName));
+    .BindConfiguration(GeocoderOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<MapsOptions>()
-    .Bind(builder.Configuration.GetSection(MapsOptions.SectionName));
+    .BindConfiguration(MapsOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<LocationsOptions>()
-    .Bind(builder.Configuration.GetSection(LocationsOptions.SectionName));
+    .BindConfiguration(LocationsOptions.SectionName)
+    .ValidateOnStart();
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IRandomSource, CryptoRandomSource>();

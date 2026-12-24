@@ -1,4 +1,4 @@
-using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Seeding;
 using Microsoft.Extensions.Configuration;
 
