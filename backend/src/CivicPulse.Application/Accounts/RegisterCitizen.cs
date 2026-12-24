@@ -12,15 +12,18 @@ public sealed class RegisterCitizen
     private readonly IApplicationDbContext _db;
     private readonly IPasswordHasher _passwordHasher;
     private readonly TimeProvider _timeProvider;
+    private readonly IDatabaseErrorClassifier _errorClassifier;
 
     public RegisterCitizen(
         IApplicationDbContext db,
         IPasswordHasher passwordHasher,
-        TimeProvider timeProvider)
+        TimeProvider timeProvider,
+        IDatabaseErrorClassifier errorClassifier)
     {
         _db = db;
         _passwordHasher = passwordHasher;
         _timeProvider = timeProvider;
+        _errorClassifier = errorClassifier;
     }
 
     public async Task ExecuteAsync(
@@ -67,7 +70,8 @@ public sealed class RegisterCitizen
         {
             await _db.SaveChangesAsync(cancellationToken);
         }
-        catch (DbUpdateException exception) when (LooksLikeDuplicateKey(exception))
+        catch (DbUpdateException exception)
+            when (_errorClassifier.IsUniqueConstraintViolation(exception, UniqueConstraints.UserEmail))
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
@@ -76,20 +80,5 @@ public sealed class RegisterCitizen
                     ["email"] = [RegisterCitizenValidator.EmailAlreadyRegistered],
                 });
         }
-    }
-
-    private static bool LooksLikeDuplicateKey(DbUpdateException exception)
-    {
-        for (var current = (Exception?)exception; current is not null; current = current.InnerException)
-        {
-            var text = current.Message;
-            if (text.Contains("1062", StringComparison.Ordinal)
-                || text.Contains("Duplicate", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 }
