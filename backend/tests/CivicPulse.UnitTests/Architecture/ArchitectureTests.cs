@@ -73,6 +73,16 @@ public sealed partial class ArchitectureTests
     }
 
     [Fact]
+    public void Application_DoesNotEmbedApiRouteLiterals()
+    {
+        var offenders = SourceFiles.In(ApplicationProject)
+            .Where(file => file.Code.Contains("/api/", StringComparison.Ordinal))
+            .Select(file => file.RelativePath);
+
+        Assert.Empty(offenders);
+    }
+
+    [Fact]
     [Trait("Req", "TD-06")]
     public void Controllers_DoNotReferenceTheDatabaseContext()
     {
