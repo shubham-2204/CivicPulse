@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { SessionService } from '../../core/session/session.service';
 import { provideTestTransloco } from '../../../testing/transloco-testing';
@@ -179,6 +179,69 @@ describe('AdminReportsPageComponent (IMP-135)', () => {
     expect(csv.request.params.get('q')).toBe('queue');
     csv.flush(new Blob(['reference'], { type: 'text/csv' }));
     await pending;
+    http.verify();
+  });
+
+  it('keeps the newest admin queue when an earlier response arrives last', async () => {
+    const queryParamMap = new Subject<ReturnType<typeof convertToParamMap>>();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [AdminReportsPageComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideTestTransloco(i18n),
+        { provide: ActivatedRoute, useValue: { queryParamMap } },
+        {
+          provide: SessionService,
+          useValue: { user: signal({ role: 'ADMINISTRATOR' }), limits: signal({ pageSize: 10 }) },
+        },
+        {
+          provide: PreferenceService,
+          useValue: { language: signal('en'), theme: signal('system') },
+        },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(AdminReportsPageComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/catalogue').flush({ departments: [], categories: [] });
+    queryParamMap.next(convertToParamMap({ q: 'first' }));
+    const first = http.expectOne((r) => r.url.includes('/api/v1/admin/complaints'));
+    queryParamMap.next(convertToParamMap({ q: 'second' }));
+    expect(first.cancelled).toBe(true);
+    http
+      .expectOne((r) => r.url.includes('/api/v1/admin/complaints'))
+      .flush({
+        items: [
+          {
+            id: 4,
+            reference: 'CP-ADM-2',
+            title: 'Newest queue item',
+            address: 'Street',
+            status: 'REPORTED',
+            overdue: false,
+            dueAt: '2026-01-01T00:00:00Z',
+            createdAt: '2026-01-01T00:00:00Z',
+            updatedAt: '2026-01-01T00:00:00Z',
+            category: { id: 1, code: 'ROADS', name: 'Roads' },
+            department: { id: 1, code: 'ROADS', name: 'Roads' },
+            zoneCode: 'ZONE_A',
+            anonymous: false,
+            assignedOfficerName: null,
+          },
+        ],
+        page: 0,
+        pageSize: 10,
+        totalItems: 1,
+        totalPages: 1,
+      });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.items()[0]?.title).toBe('Newest queue item');
     http.verify();
   });
 });
