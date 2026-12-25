@@ -1,0 +1,44 @@
+<nav class="cp-wizard-stepper" [attr.aria-label]="'report.stepperLabel' | transloco">
+  <p class="cp-wizard-stepper__narrow">
+    {{
+      'report.stepStatus'
+        | transloco
+          : {
+              step: currentIndex() + 1,
+              total: 4,
+              name: (STEPS[currentIndex()].labelKey | transloco),
+            }
+    }}
+  </p>
+  <ol class="cp-wizard-stepper__list">
+    @for (step of STEPS; track step.id; let i = $index) {
+      <li
+        class="cp-wizard-stepper__item"
+        [attr.aria-current]="i === currentIndex() ? 'step' : null"
+        [class.cp-wizard-stepper__item--current]="i === currentIndex()"
+        [class.cp-wizard-stepper__item--done]="i < currentIndex()"
+        [class.cp-wizard-stepper__item--error]="errorSteps().includes(step.id)"
+      >
+        <span class="cp-wizard-stepper__marker" aria-hidden="true">
+          @if (i < currentIndex()) {
+            ✓
+          } @else {
+            {{ i + 1 }}
+          }
+        </span>
+        <span class="cp-wizard-stepper__label">{{ step.labelKey | transloco }}</span>
+        @if (errorSteps().includes(step.id)) {
+          <span class="cp-wizard-stepper__error">{{ 'report.needsAttention' | transloco }}</span>
+        }
+      </li>
+    }
+  </ol>
+  <div class="cp-wizard-stepper__bar" aria-hidden="true">
+    @for (step of STEPS; track step.id; let i = $index) {
+      <span
+        class="cp-wizard-stepper__seg"
+        [class.cp-wizard-stepper__seg--active]="i <= currentIndex()"
+      ></span>
+    }
+  </div>
+</nav>
