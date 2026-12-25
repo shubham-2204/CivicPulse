@@ -10,7 +10,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
+import { catchError, finalize, firstValueFrom, map, of, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type {
   ComplaintListItem,
@@ -320,24 +320,30 @@ export class MyReportsPageComponent implements OnInit {
   readonly displayPage = computed(() => this.page() + 1);
 
   private readonly destroyRef = inject(DestroyRef);
+  private loadSeq = 0;
 
   ngOnInit(): void {
-    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
-      const parsed = parseReportsQuery(params);
-      this.tab.set(parsed.tab);
-      this.status.set(parsed.status);
-      this.query.set(parsed.q);
-      this.page.set(parsed.page);
-      const notice = params.get('notice');
-      if (notice === 'deleted') {
-        this.noticeKey.set('reports.noticeDeleted');
-      } else if (notice === 'restored') {
-        this.noticeKey.set('reports.noticeRestored');
-      } else {
-        this.noticeKey.set(null);
-      }
-      void this.load();
-    });
+    this.route.queryParamMap
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        switchMap((params) => {
+          const parsed = parseReportsQuery(params);
+          this.tab.set(parsed.tab);
+          this.status.set(parsed.status);
+          this.query.set(parsed.q);
+          this.page.set(parsed.page);
+          const notice = params.get('notice');
+          if (notice === 'deleted') {
+            this.noticeKey.set('reports.noticeDeleted');
+          } else if (notice === 'restored') {
+            this.noticeKey.set('reports.noticeRestored');
+          } else {
+            this.noticeKey.set(null);
+          }
+          return this.loadReports();
+        }),
+      )
+      .subscribe();
   }
 
   countFor(key: keyof StatusCounts): number {
@@ -451,50 +457,64 @@ export class MyReportsPageComponent implements OnInit {
     });
   }
 
-  private async load(): Promise<void> {
+  private loadReports() {
+    const seq = ++this.loadSeq;
     this.loading.set(true);
     this.errorKey.set(null);
-    try {
-      if (this.tab() === 'deleted') {
-        const page = await firstValueFrom(this.api.listMyDeletedComplaints(this.page()));
-        this.deletedItems.set([...page.items]);
-        this.totalPages.set(Math.max(1, page.totalPages));
+    const request =
+      this.tab() === 'deleted'
+        ? this.api.listMyDeletedComplaints(this.page()).pipe(
+            map((page) => {
+              this.deletedItems.set([...page.items]);
+              this.totalPages.set(Math.max(1, page.totalPages));
+              this.activeItems.set([]);
+              return null;
+            }),
+          )
+        : this.api
+            .listMyComplaints({
+              status: this.status() || null,
+              q: this.query() || null,
+              page: this.page(),
+            })
+            .pipe(
+              map((result) => {
+                this.activeItems.set([...result.page.items]);
+                this.counts.set(result.counts);
+                this.totalPages.set(Math.max(1, result.page.totalPages));
+                this.deletedItems.set([]);
+                return null;
+              }),
+            );
+
+    return request.pipe(
+      catchError((error: unknown) => {
         this.activeItems.set([]);
-      } else {
-        const result = await firstValueFrom(
-          this.api.listMyComplaints({
-            status: this.status() || null,
-            q: this.query() || null,
-            page: this.page(),
-          }),
-        );
-        this.activeItems.set([...result.page.items]);
-        this.counts.set(result.counts);
-        this.totalPages.set(Math.max(1, result.page.totalPages));
         this.deletedItems.set([]);
-      }
-    } catch (error) {
-      this.activeItems.set([]);
-      this.deletedItems.set([]);
-      if (error instanceof ApiProblemError) {
-        const code = error.problem.code;
-        if (code === 'PAGE_INVALID' || code === 'STATUS_FILTER_INVALID') {
+        if (error instanceof ApiProblemError) {
+          const code = error.problem.code;
+          if (code === 'PAGE_INVALID' || code === 'STATUS_FILTER_INVALID') {
+            markProblemHandled(error);
+            this.errorKey.set(`errors.${code}`);
+            return of(null);
+          }
+          if (
+            error.problem.status === 413 ||
+            error.problem.status === 503 ||
+            error.problem.status === 500
+          ) {
+            return of(null);
+          }
           markProblemHandled(error);
-          this.errorKey.set(`errors.${code}`);
-          return;
         }
-        if (
-          error.problem.status === 413 ||
-          error.problem.status === 503 ||
-          error.problem.status === 500
-        ) {
-          return;
+        this.errorKey.set('reports.loadFailed');
+        return of(null);
+      }),
+      finalize(() => {
+        if (seq === this.loadSeq) {
+          this.loading.set(false);
         }
-        markProblemHandled(error);
-      }
-      this.errorKey.set('reports.loadFailed');
-    } finally {
-      this.loading.set(false);
-    }
+      }),
+    );
   }
 }
