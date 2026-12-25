@@ -8,13 +8,11 @@ export const COMPLAINTS_ROUTES: Routes = [
     canActivate: [roleGuard('CITIZEN')],
     loadComponent: () =>
       import('./my-reports-page.component').then((m) => m.MyReportsPageComponent),
-    data: { title: 'My reports' },
   },
   {
     path: 'complaints/:id',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./complaint-detail-page.component').then((m) => m.ComplaintDetailPageComponent),
-    data: { title: 'Complaint detail' },
   },
 ];
