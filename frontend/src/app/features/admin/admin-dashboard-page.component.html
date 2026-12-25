@@ -1,0 +1,135 @@
+<section class="cp-admin-dashboard">
+  <cp-page-header titleKey="adminDashboard.title" descriptionKey="adminDashboard.description" />
+
+  @if (loading()) {
+    <cp-loading-indicator />
+  } @else if (errorKey(); as err) {
+    <cp-message-banner tone="error" [bodyKey]="err" />
+  } @else if (dashboard(); as data) {
+    <div class="cp-admin-dashboard__tiles">
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="adminDashboard.tileAll"
+        [value]="data.tiles.all"
+        routerLink="/admin/reports"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="adminDashboard.tileAwaiting"
+        [value]="data.tiles.awaitingReview"
+        routerLink="/admin/reports"
+        [queryParams]="{ status: 'REPORTED' }"
+        statusBorder="REPORTED"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="adminDashboard.tileAssigned"
+        [value]="data.tiles.assignedOrInProgress"
+        routerLink="/admin/reports"
+        statusBorder="ASSIGNED"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="adminDashboard.tileOverdue"
+        [value]="data.tiles.overdue"
+        routerLink="/admin/dashboard"
+        fragment="overdue-heading"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="adminDashboard.tileClosed"
+        [value]="data.tiles.verifiedClosed"
+        routerLink="/admin/reports"
+        [queryParams]="{ status: 'CLOSED' }"
+        statusBorder="CLOSED"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="adminDashboard.tileAverage"
+        [value]="averageLabel(data.tiles.averageHoursToClosure)"
+        unitKey="adminDashboard.hoursUnit"
+        routerLink="/insights"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="adminDashboard.tileOfficers"
+        [value]="data.tiles.activeOfficers"
+        routerLink="/admin/officers"
+      />
+    </div>
+
+    <div class="cp-admin-dashboard__attention">
+      <section class="cp-admin-dashboard__card" aria-labelledby="awaiting-heading">
+        <div class="cp-admin-dashboard__card-head">
+          <h2 id="awaiting-heading">{{ 'adminDashboard.awaitingTitle' | transloco }}</h2>
+          <a routerLink="/admin/reports" [queryParams]="{ status: 'REPORTED' }">{{
+            'adminDashboard.viewAll' | transloco
+          }}</a>
+        </div>
+        @if (data.awaitingReview.length === 0) {
+          <cp-empty-state messageKey="adminDashboard.emptyAwaiting" />
+        } @else {
+          <ul class="cp-admin-dashboard__rows">
+            @for (item of data.awaitingReview; track item.id) {
+              <li>
+                <a [routerLink]="['/complaints', item.id]">
+                  <span class="cp-admin-dashboard__ref">{{ item.reference }}</span>
+                  <span>{{ item.title }}</span>
+                  <span>{{ categoryLabel(item.category.code) }}</span>
+                  <span>{{ format.formatDateTime(item.dueAt) }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section class="cp-admin-dashboard__card" aria-labelledby="overdue-heading">
+        <div class="cp-admin-dashboard__card-head">
+          <h2 id="overdue-heading" tabindex="-1">
+            {{ 'adminDashboard.overdueTitle' | transloco }}
+          </h2>
+          <p class="cp-admin-dashboard__count">
+            {{
+              'adminDashboard.overdueOf'
+                | transloco: { shown: data.overdue.length, total: data.overdueTotal }
+            }}
+          </p>
+        </div>
+        @if (data.overdue.length === 0) {
+          <cp-empty-state messageKey="adminDashboard.emptyOverdue" />
+        } @else {
+          <ul class="cp-admin-dashboard__rows">
+            @for (item of data.overdue; track item.id) {
+              <li>
+                <a [routerLink]="['/complaints', item.id]">
+                  <span class="cp-admin-dashboard__ref">{{ item.reference }}</span>
+                  <span>{{ item.title }}</span>
+                  <span>{{ categoryLabel(item.category.code) }}</span>
+                  <span>{{ format.formatDateTime(item.dueAt) }}</span>
+                  <cp-overdue-badge />
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    <cp-bar-list
+      titleKey="adminDashboard.workloadTitle"
+      descriptionKey="adminDashboard.workloadDesc"
+      [workloadItems]="workloadItems()"
+    />
+
+    <div class="cp-admin-dashboard__charts">
+      <cp-bar-list titleKey="adminDashboard.byZoneTitle" [items]="zoneItems()" />
+      <section>
+        <cp-bar-list titleKey="adminDashboard.topServicesTitle" [items]="serviceItems()" />
+        <a class="cp-admin-dashboard__insights" routerLink="/insights">{{
+          'adminDashboard.insightsLink' | transloco
+        }}</a>
+      </section>
+    </div>
+  }
+</section>
