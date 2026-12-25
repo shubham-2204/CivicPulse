@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { SessionService } from '../../core/session/session.service';
 import {
@@ -310,6 +310,72 @@ describe('CommunityPageComponent (IMP-157)', () => {
       'Choose a valid location and area.',
     );
     http.expectNone((req) => req.url.includes('/api/v1/community/'));
+    http.verify();
+  });
+
+  it('keeps the newest community list when an earlier response arrives last', async () => {
+    const queryParamMap = new Subject<ReturnType<typeof convertToParamMap>>();
+    TestBed.resetTestingModule();
+    stubMap();
+    TestBed.configureTestingModule({
+      imports: [CommunityPageComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideTestTransloco(i18n),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            queryParamMap,
+            snapshot: { queryParamMap: convertToParamMap({}), routeConfig: { path: '' } },
+          },
+        },
+        {
+          provide: SessionService,
+          useValue: {
+            user: signal({ role: 'CITIZEN' }),
+            maps: signal(null),
+            city: signal({ name: 'Jaipur', centre: { lat: 26.9, lon: 75.8 }, defaultRadiusKm: 5 }),
+          },
+        },
+        {
+          provide: PreferenceService,
+          useValue: { language: signal('en'), theme: signal('system') },
+        },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(CommunityPageComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/profile').flush({
+      displayName: 'Citizen',
+      email: 'c@example.com',
+      role: 'CITIZEN',
+      memberSince: '2026-01-01T00:00:00Z',
+      homeLatitude: null,
+      homeLongitude: null,
+      language: 'en',
+      theme: 'system',
+    });
+    http
+      .expectOne('/api/v1/zones')
+      .flush({ zones: [], other: { code: 'OTHER', nameEn: 'Other', nameHi: 'Other' } });
+    queryParamMap.next(convertToParamMap({ radiusKm: '5' }));
+    const first = http.expectOne((req) => req.url.includes('/api/v1/community/feed'));
+    queryParamMap.next(convertToParamMap({ radiusKm: '8' }));
+    expect(first.cancelled).toBe(true);
+    http
+      .expectOne((req) => req.url.includes('/api/v1/community/feed'))
+      .flush({
+        area: { lat: 26.9, lon: 75.8, radiusKm: 8, source: 'REQUEST' },
+        items: [{ ...card, title: 'Newest nearby pothole' }],
+      });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.items()[0]?.title).toBe('Newest nearby pothole');
     http.verify();
   });
 });

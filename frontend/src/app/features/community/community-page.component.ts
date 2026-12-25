@@ -11,7 +11,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
+import { catchError, finalize, firstValueFrom, map, of, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type { CommunityCardView, CommunityListView } from '../../core/contracts/community';
 import type { ZoneItemView, ZonesView } from '../../core/contracts/locations';
@@ -274,14 +274,20 @@ export class CommunityPageComponent implements OnInit {
   });
 
   private readonly destroyRef = inject(DestroyRef);
+  private loadSeq = 0;
 
   ngOnInit(): void {
     void this.bootstrap();
-    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
-      const parsed = parseCommunityQuery(params);
-      this.query.set(parsed);
-      void this.load();
-    });
+    this.route.queryParamMap
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        switchMap((params) => {
+          const parsed = parseCommunityQuery(params);
+          this.query.set(parsed);
+          return this.loadList();
+        }),
+      )
+      .subscribe();
   }
 
   isCitizen(): boolean {
@@ -404,46 +410,55 @@ export class CommunityPageComponent implements OnInit {
     }
   }
 
-  private async load(): Promise<void> {
+  private loadList() {
+    const seq = ++this.loadSeq;
     const query = this.query();
     if (query.invalid) {
       this.loading.set(false);
       this.areaError.set('errors.AREA_INVALID');
       this.items.set([]);
-      return;
+      return of(null);
     }
     this.areaError.set(null);
     this.loadError.set(null);
     this.loading.set(true);
-    try {
-      const result: CommunityListView = this.isMapEntry()
-        ? await firstValueFrom(this.api.getCommunityMap(query))
-        : await firstValueFrom(this.api.getNearbyFeed(query));
-      this.items.set(result.items);
-      this.radiusKm.set(result.area.radiusKm);
-      this.areaHasCentre.set(result.area.lat != null && result.area.lon != null);
-      this.areaSet.set(result.area.source !== 'CITY');
-      this.areaLabel.set(this.labelFor(result));
-      if (result.area.lat != null && result.area.lon != null) {
-        this.mapCentre.set({ lat: result.area.lat, lon: result.area.lon });
-      } else {
-        this.mapCentre.set(this.session.city()?.centre ?? null);
-      }
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-        if (error.problem.code === 'AREA_INVALID') {
-          this.areaError.set('errors.AREA_INVALID');
+    const request = this.isMapEntry()
+      ? this.api.getCommunityMap(query)
+      : this.api.getNearbyFeed(query);
+    return request.pipe(
+      map((result: CommunityListView) => {
+        this.items.set(result.items);
+        this.radiusKm.set(result.area.radiusKm);
+        this.areaHasCentre.set(result.area.lat != null && result.area.lon != null);
+        this.areaSet.set(result.area.source !== 'CITY');
+        this.areaLabel.set(this.labelFor(result));
+        if (result.area.lat != null && result.area.lon != null) {
+          this.mapCentre.set({ lat: result.area.lat, lon: result.area.lon });
+        } else {
+          this.mapCentre.set(this.session.city()?.centre ?? null);
+        }
+        return null;
+      }),
+      catchError((error: unknown) => {
+        if (error instanceof ApiProblemError) {
+          markProblemHandled(error);
+          if (error.problem.code === 'AREA_INVALID') {
+            this.areaError.set('errors.AREA_INVALID');
+          } else {
+            this.loadError.set('community.loadFailed');
+          }
         } else {
           this.loadError.set('community.loadFailed');
         }
-      } else {
-        this.loadError.set('community.loadFailed');
-      }
-      this.items.set([]);
-    } finally {
-      this.loading.set(false);
-    }
+        this.items.set([]);
+        return of(null);
+      }),
+      finalize(() => {
+        if (seq === this.loadSeq) {
+          this.loading.set(false);
+        }
+      }),
+    );
   }
 
   private labelFor(result: CommunityListView): string {
