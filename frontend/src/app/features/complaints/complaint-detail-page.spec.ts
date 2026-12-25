@@ -9,7 +9,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { SessionService } from '../../core/session/session.service';
 import { provideTestTransloco } from '../../../testing/transloco-testing';
@@ -554,6 +554,64 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     fixture.detectChanges();
     expect(namedRoot.textContent).toContain('नागरिक ने मरम्मत की पुष्टि कर शिकायत बंद की।');
     expect(namedRoot.textContent).toContain('Citizen user note stays untouched.');
+    http.verify();
+  });
+
+  it('keeps the newest complaint detail when an earlier response arrives last', async () => {
+    const paramMap = new Subject<ReturnType<typeof convertToParamMap>>();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [ComplaintDetailPageComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideTestTransloco({ en: i18n, hi: hiI18n }),
+        { provide: ActivatedRoute, useValue: { paramMap } },
+        {
+          provide: SessionService,
+          useValue: {
+            user: signal({ role: 'CITIZEN' }),
+            limits: signal({}),
+            maps: signal({
+              street: {
+                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                attribution: '© OSM',
+                maxZoom: 19,
+              },
+              satellite: {
+                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                attribution: '© OSM',
+                maxZoom: 19,
+              },
+            }),
+            city: signal({ name: 'Jaipur', centre: { lat: 26.9, lon: 75.7 }, defaultRadiusKm: 5 }),
+          },
+        },
+        {
+          provide: PreferenceService,
+          useValue: { language: signal('en'), theme: signal('system') },
+        },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    paramMap.next(convertToParamMap({ id: '1' }));
+    const firstDetail = http.expectOne('/api/v1/complaints/1');
+    const firstZones = http.expectOne('/api/v1/zones');
+    paramMap.next(convertToParamMap({ id: '2' }));
+    expect(firstDetail.cancelled).toBe(true);
+    expect(firstZones.cancelled).toBe(true);
+    http.expectOne('/api/v1/complaints/2').flush({ ...detail, id: 2, title: 'Newest title' });
+    http.expectOne('/api/v1/zones').flush({
+      zones: [],
+      other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'अन्य क्षेत्र' },
+    });
+    await waitForDetail(fixture);
+    expect(fixture.componentInstance.detail()?.title).toBe('Newest title');
     http.verify();
   });
 });
