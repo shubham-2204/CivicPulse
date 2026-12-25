@@ -6,68 +6,8 @@ export type CpIconSize = 'sm' | 'md' | 'lg' | 'xl' | 'tile';
 @Component({
   selector: 'cp-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <svg
-      class="cp-icon"
-      [attr.width]="pixelSize()"
-      [attr.height]="pixelSize()"
-      [style.width]="remSize()"
-      [style.height]="remSize()"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      @for (node of nodes(); track $index) {
-        @switch (node.tag) {
-          @case ('path') {
-            <path
-              [attr.d]="node.attrs['d']"
-              [attr.fill]="node.attrs['fill']"
-              [attr.stroke]="node.attrs['stroke']"
-              [attr.stroke-width]="node.attrs['stroke-width']"
-              [attr.stroke-linecap]="node.attrs['stroke-linecap']"
-              [attr.stroke-linejoin]="node.attrs['stroke-linejoin']"
-              [attr.opacity]="node.attrs['opacity']"
-            />
-          }
-          @case ('circle') {
-            <circle
-              [attr.cx]="node.attrs['cx']"
-              [attr.cy]="node.attrs['cy']"
-              [attr.r]="node.attrs['r']"
-              [attr.fill]="node.attrs['fill']"
-              [attr.stroke]="node.attrs['stroke']"
-              [attr.stroke-width]="node.attrs['stroke-width']"
-              [attr.opacity]="node.attrs['opacity']"
-            />
-          }
-          @case ('rect') {
-            <rect
-              [attr.x]="node.attrs['x']"
-              [attr.y]="node.attrs['y']"
-              [attr.width]="node.attrs['width']"
-              [attr.height]="node.attrs['height']"
-              [attr.rx]="node.attrs['rx']"
-              [attr.fill]="node.attrs['fill']"
-              [attr.stroke]="node.attrs['stroke']"
-              [attr.stroke-width]="node.attrs['stroke-width']"
-            />
-          }
-        }
-      }
-    </svg>
-  `,
-  styles: `
-    :host {
-      display: inline-flex;
-      line-height: 0;
-      color: inherit;
-      flex-shrink: 0;
-    }
-    .cp-icon {
-      display: block;
-    }
-  `,
+  templateUrl: './cp-icon.component.html',
+  styleUrl: './cp-icon.component.css',
 })
 export class CpIconComponent {
   readonly name = input.required<CpIconName>();
