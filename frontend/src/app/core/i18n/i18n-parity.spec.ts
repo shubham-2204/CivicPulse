@@ -6,7 +6,7 @@ import { provideTransloco, TRANSLOCO_LOADER, TranslocoService } from '@jsverse/t
 import { of } from 'rxjs';
 import en from '../../../assets/i18n/en.json';
 import hi from '../../../assets/i18n/hi.json';
-import { CATALOGUE_ERROR_CODES, CATEGORY_CODES, DEPARTMENT_CODES } from './catalogue-codes';
+import { API_ERROR_CODES, CATEGORY_CODES, DEPARTMENT_CODES } from './catalogue-codes';
 
 function flatten(obj: unknown, prefix = ''): Record<string, string> {
   if (obj === null || typeof obj !== 'object') {
@@ -94,7 +94,7 @@ describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () =>
   });
 
   it('covers every catalogue error code, department, and category', () => {
-    for (const code of CATALOGUE_ERROR_CODES) {
+    for (const code of API_ERROR_CODES) {
       expect(enFlat[`errors.${code}`], `en errors.${code}`).toBeTruthy();
       expect(hiFlat[`errors.${code}`], `hi errors.${code}`).toBeTruthy();
     }

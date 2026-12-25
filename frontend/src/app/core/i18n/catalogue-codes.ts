@@ -1,5 +1,5 @@
 /** Backend ErrorCodes.All stable codes for translation parity (IMP-087). */
-export const CATALOGUE_ERROR_CODES = [
+export const API_ERROR_CODES = [
   'AUTH_REQUIRED',
   'INVALID_CREDENTIALS',
   'ROLE_NOT_ALLOWED',
