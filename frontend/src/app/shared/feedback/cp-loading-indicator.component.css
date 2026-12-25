@@ -1,0 +1,21 @@
+.cp-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-space-3);
+  min-height: 8rem;
+  color: var(--cp-color-text-secondary);
+}
+.cp-loading__spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cp-loading__spinner {
+    animation: cp-spin 0.9s linear infinite;
+  }
+}
+@keyframes cp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
