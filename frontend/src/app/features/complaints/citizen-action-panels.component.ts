@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
+import { SessionService } from '../../core/session/session.service';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpDialogComponent } from '../../shared/feedback/cp-dialog.component';
@@ -36,6 +37,7 @@ import { utf16Length } from '../../shared/forms/utf16-length';
 export class CitizenActionPanelsComponent {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
+  private readonly session = inject(SessionService);
 
   readonly complaintId = input.required<number>();
   readonly actions = input<string[]>([]);
@@ -72,7 +74,10 @@ export class CitizenActionPanelsComponent {
     this.inlineErrorKey.set(null);
     const note = this.reopenForm.controls.note.value.trim();
     const length = utf16Length(note);
-    if (length < 5 || length > 1000) {
+    const limits = this.session.limits();
+    const min = limits?.noteMinLength ?? 5;
+    const max = limits?.noteMaxLength ?? 1000;
+    if (length < min || length > max) {
       this.reopenError.set('actions.reopenReasonInvalid');
       return;
     }

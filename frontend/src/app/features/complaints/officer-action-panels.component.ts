@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
+import { SessionService } from '../../core/session/session.service';
 import { ApiProblemError } from '../../core/contracts/problem';
 import {
   inlineErrorContext,
@@ -38,6 +39,7 @@ export class OfficerActionPanelsComponent {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
+  private readonly session = inject(SessionService);
 
   readonly complaintId = input.required<number>();
   readonly actions = input<string[]>([]);
@@ -141,7 +143,10 @@ export class OfficerActionPanelsComponent {
 
   private noteValid(note: string): boolean {
     const length = utf16Length(note);
-    return length >= 5 && length <= 1000;
+    const limits = this.session.limits();
+    const min = limits?.noteMinLength ?? 5;
+    const max = limits?.noteMaxLength ?? 1000;
+    return length >= min && length <= max;
   }
 
   private handleActionError(error: unknown): void {
