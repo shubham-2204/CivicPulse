@@ -10,7 +10,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
+import { catchError, finalize, firstValueFrom, map, of, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import type { ComplaintListItem } from '../../core/contracts/complaints';
@@ -259,17 +259,23 @@ export class AdminReportsPageComponent implements OnInit {
   );
 
   private readonly destroyRef = inject(DestroyRef);
+  private loadSeq = 0;
 
   ngOnInit(): void {
     void this.loadCatalogue();
-    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
-      const parsed = parseAdminReportsQuery(params);
-      this.status.set(parsed.status);
-      this.categoryId.set(parsed.categoryId);
-      this.query.set(parsed.q);
-      this.page.set(parsed.page);
-      void this.load();
-    });
+    this.route.queryParamMap
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        switchMap((params) => {
+          const parsed = parseAdminReportsQuery(params);
+          this.status.set(parsed.status);
+          this.categoryId.set(parsed.categoryId);
+          this.query.set(parsed.q);
+          this.page.set(parsed.page);
+          return this.loadReports();
+        }),
+      )
+      .subscribe();
   }
 
   onStatus(status: string): void {
@@ -357,46 +363,54 @@ export class AdminReportsPageComponent implements OnInit {
     });
   }
 
-  private async load(): Promise<void> {
+  private loadReports() {
+    const seq = ++this.loadSeq;
     this.loading.set(true);
     this.errorKey.set(null);
-    try {
-      const category = Number(this.categoryId());
-      const result = await firstValueFrom(
-        this.api.listAdminComplaints({
-          status: this.status() || null,
-          q: this.query() || null,
-          categoryId: Number.isFinite(category) && category > 0 ? category : null,
-          page: this.page(),
+    const category = Number(this.categoryId());
+    return this.api
+      .listAdminComplaints({
+        status: this.status() || null,
+        q: this.query() || null,
+        categoryId: Number.isFinite(category) && category > 0 ? category : null,
+        page: this.page(),
+      })
+      .pipe(
+        map((result) => {
+          this.items.set([...result.items]);
+          this.totalPages.set(Math.max(1, result.totalPages));
+          return null;
+        }),
+        catchError((error: unknown) => {
+          this.items.set([]);
+          if (error instanceof ApiProblemError) {
+            const code = error.problem.code;
+            if (
+              code === 'PAGE_INVALID' ||
+              code === 'STATUS_FILTER_INVALID' ||
+              code === 'CATEGORY_INVALID'
+            ) {
+              markProblemHandled(error);
+              this.errorKey.set(`errors.${code}`);
+              return of(null);
+            }
+            if (
+              error.problem.status === 413 ||
+              error.problem.status === 503 ||
+              error.problem.status === 500
+            ) {
+              return of(null);
+            }
+            markProblemHandled(error);
+          }
+          this.errorKey.set('adminReports.loadFailed');
+          return of(null);
+        }),
+        finalize(() => {
+          if (seq === this.loadSeq) {
+            this.loading.set(false);
+          }
         }),
       );
-      this.items.set([...result.items]);
-      this.totalPages.set(Math.max(1, result.totalPages));
-    } catch (error) {
-      this.items.set([]);
-      if (error instanceof ApiProblemError) {
-        const code = error.problem.code;
-        if (
-          code === 'PAGE_INVALID' ||
-          code === 'STATUS_FILTER_INVALID' ||
-          code === 'CATEGORY_INVALID'
-        ) {
-          markProblemHandled(error);
-          this.errorKey.set(`errors.${code}`);
-          return;
-        }
-        if (
-          error.problem.status === 413 ||
-          error.problem.status === 503 ||
-          error.problem.status === 500
-        ) {
-          return;
-        }
-        markProblemHandled(error);
-      }
-      this.errorKey.set('adminReports.loadFailed');
-    } finally {
-      this.loading.set(false);
-    }
   }
 }
