@@ -1,0 +1,54 @@
+.cp-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-inline-start: 2px solid var(--cp-color-border-subtle);
+}
+.cp-timeline__item {
+  position: relative;
+  padding-inline-start: var(--cp-space-5);
+  padding-bottom: var(--cp-space-5);
+}
+.cp-timeline__marker {
+  position: absolute;
+  inset-inline-start: -0.55rem;
+  top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--cp-color-border-control);
+  border: 2px solid var(--cp-color-bg-surface);
+}
+.cp-timeline__item[data-status='REPORTED'] .cp-timeline__marker {
+  background: var(--cp-color-status-reported-border);
+}
+.cp-timeline__item[data-status='ASSIGNED'] .cp-timeline__marker {
+  background: var(--cp-color-status-assigned-border);
+}
+.cp-timeline__item[data-status='IN_PROGRESS'] .cp-timeline__marker {
+  background: var(--cp-color-status-in-progress-border);
+}
+.cp-timeline__item[data-status='RESOLVED'] .cp-timeline__marker {
+  background: var(--cp-color-status-resolved-border);
+}
+.cp-timeline__item[data-status='CLOSED'] .cp-timeline__marker {
+  background: var(--cp-color-status-closed-border);
+}
+.cp-timeline__item[data-status='REJECTED'] .cp-timeline__marker {
+  background: var(--cp-color-status-rejected-border);
+}
+.cp-timeline__label {
+  margin: 0 0 var(--cp-space-2);
+  font-size: var(--cp-font-size-h4);
+}
+.cp-timeline__note {
+  margin: var(--cp-space-2) 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cp-timeline__actor,
+.cp-timeline__time {
+  margin: var(--cp-space-1) 0 0;
+  color: var(--cp-color-text-muted);
+  font-size: var(--cp-font-size-caption);
+}

@@ -1,0 +1,17 @@
+<div class="cp-progress">
+  <div
+    class="cp-progress__bar"
+    role="progressbar"
+    [attr.aria-valuemin]="0"
+    [attr.aria-valuemax]="100"
+    [attr.aria-valuenow]="percent()"
+    [attr.aria-valuetext]="valueText()"
+    [attr.data-status]="status()"
+  >
+    <span class="cp-progress__fill" aria-hidden="true" [style.width.%]="percent()"></span>
+  </div>
+  <span class="cp-progress__value">{{ percent() }}%</span>
+</div>
+@if (showExplanation()) {
+  <p class="cp-progress__explain">{{ 'progress.explanation' | transloco }}</p>
+}

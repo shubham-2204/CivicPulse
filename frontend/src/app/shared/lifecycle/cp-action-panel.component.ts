@@ -17,44 +17,8 @@ export type CpServerActionId =
   selector: 'cp-action-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslocoPipe],
-  template: `
-    @if (allowed()) {
-      <section class="cp-action-panel" [attr.aria-labelledby]="headingId">
-        <h3 class="cp-action-panel__title" [id]="headingId">{{ titleKey() | transloco }}</h3>
-        @if (explanationKey()) {
-          <p class="cp-action-panel__explain">{{ explanationKey()! | transloco }}</p>
-        }
-        <div class="cp-action-panel__fields"><ng-content /></div>
-        <div class="cp-action-panel__actions"><ng-content select="[panelActions]" /></div>
-      </section>
-    }
-  `,
-  styles: `
-    .cp-action-panel {
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-3);
-      padding: var(--cp-space-4);
-      border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
-      border-radius: var(--cp-radius-md);
-      background: var(--cp-color-bg-surface);
-    }
-    .cp-action-panel__title {
-      margin: 0;
-      font-size: var(--cp-font-size-h3);
-    }
-    .cp-action-panel__explain {
-      margin: 0;
-      color: var(--cp-color-text-secondary);
-      font-size: var(--cp-font-size-body-sm);
-    }
-    .cp-action-panel__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--cp-space-3);
-      justify-content: flex-end;
-    }
-  `,
+  templateUrl: './cp-action-panel.component.html',
+  styleUrl: './cp-action-panel.component.css',
 })
 export class CpActionPanelComponent {
   readonly actionId = input.required<CpServerActionId>();
