@@ -19,7 +19,16 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import { MapPickerComponent } from '../../shared/map/cp-map-picker.component';
 import type { MapCoordinates } from '../../shared/map/map-types';
-import { profileClientErrors } from './profile-client-errors';
+import {
+  profileAddressValidator,
+  profileCityValidator,
+  profileDateOfBirthValidator,
+  profileDisplayNameValidator,
+  profileFieldCodes,
+  profileNeighbourhoodValidator,
+  profilePhoneValidator,
+  profilePostalCodeValidator,
+} from './profile-client-errors';
 
 /** SCR-16 Account (IMP-121). Language/theme apply on Save only (DO-04 provisional). */
 @Component({
@@ -63,16 +72,16 @@ export class AccountPageComponent implements OnInit {
   ];
 
   readonly form = this.fb.nonNullable.group({
-    displayName: ['', [Validators.required, Validators.maxLength(80)]],
+    displayName: ['', profileDisplayNameValidator()],
     email: [{ value: '', disabled: true }],
     language: this.fb.nonNullable.control<AppLanguage>('en', Validators.required),
     theme: this.fb.nonNullable.control<ThemeChoice>('system', Validators.required),
-    dateOfBirth: [''],
-    phone: [''],
-    address: [''],
-    city: [''],
-    postalCode: [''],
-    neighbourhood: [''],
+    dateOfBirth: ['', profileDateOfBirthValidator()],
+    phone: ['', profilePhoneValidator()],
+    address: ['', profileAddressValidator()],
+    city: ['', profileCityValidator()],
+    postalCode: ['', profilePostalCodeValidator()],
+    neighbourhood: ['', profileNeighbourhoodValidator()],
   });
 
   readonly onTheme = (value: string): void => {
@@ -109,24 +118,13 @@ export class AccountPageComponent implements OnInit {
     this.formErrorKey.set(null);
     this.fieldErrors.set(null);
     const raw = this.form.getRawValue();
-    const client = profileClientErrors(
-      {
-        displayName: raw.displayName,
-        dateOfBirth: raw.dateOfBirth,
-        phone: raw.phone,
-        address: raw.address,
-        city: raw.city,
-        postalCode: raw.postalCode,
-        neighbourhood: raw.neighbourhood,
-      },
-      new Date().toISOString().slice(0, 10),
-    );
+    const client = this.profileFieldErrors();
     if (Object.keys(client).length > 0) {
       this.fieldErrors.set(client);
       this.formErrorKey.set('account.errors.generic');
       return;
     }
-    if (this.form.invalid || this.busy()) {
+    if (this.form.controls.displayName.invalid || this.busy()) {
       return;
     }
 
@@ -166,6 +164,26 @@ export class AccountPageComponent implements OnInit {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  private profileFieldErrors(): Record<string, string[]> {
+    const fields = [
+      'displayName',
+      'dateOfBirth',
+      'phone',
+      'address',
+      'city',
+      'postalCode',
+      'neighbourhood',
+    ] as const;
+    const errors: Record<string, string[]> = {};
+    for (const field of fields) {
+      const codes = profileFieldCodes(this.form.controls[field]);
+      if (codes.length) {
+        errors[field] = codes;
+      }
+    }
+    return errors;
   }
 
   private async load(): Promise<void> {

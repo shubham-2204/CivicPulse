@@ -81,7 +81,7 @@ export class RegisterPageComponent {
       if (
         field === 'passwordConfirmation' &&
         this.form.hasError('passwordMatch') &&
-        control?.touched
+        (control?.touched || control?.dirty)
       ) {
         return 'auth.errors.passwordMatch';
       }
@@ -97,7 +97,7 @@ export class RegisterPageComponent {
       return 'auth.errors.passwordRule';
     }
     if (
-      control.errors['passwordMatch'] ||
+      (field === 'passwordConfirmation' && this.form.hasError('passwordMatch')) ||
       (field === 'passwordConfirmation' && control.errors['required'])
     ) {
       return 'auth.errors.passwordMatch';
