@@ -1,0 +1,34 @@
+@if (open()) {
+  <div class="cp-dialog-root">
+    <div class="cp-dialog__scrim" aria-hidden="true"></div>
+    <div
+      #dialog
+      class="cp-dialog"
+      cdkTrapFocus
+      cdkTrapFocusAutoCapture
+      tabindex="-1"
+      [attr.role]="destructive() ? 'alertdialog' : 'dialog'"
+      aria-modal="true"
+      [attr.aria-labelledby]="titleId"
+      [attr.aria-describedby]="bodyId"
+      (keydown.escape)="cancel()"
+    >
+      <h2 class="cp-dialog__title" [id]="titleId" tabindex="-1">
+        {{ titleKey() | transloco }}
+      </h2>
+      <p class="cp-dialog__body" [id]="bodyId">{{ bodyKey() | transloco }}</p>
+      <div class="cp-dialog__actions">
+        <cp-button variant="secondary" (click)="cancel()">
+          {{ cancelLabelKey() | transloco }}
+        </cp-button>
+        <cp-button
+          [variant]="destructive() ? 'danger' : 'primary'"
+          [busy]="confirmBusy()"
+          (click)="confirm()"
+        >
+          {{ confirmLabelKey() | transloco }}
+        </cp-button>
+      </div>
+    </div>
+  </div>
+}
