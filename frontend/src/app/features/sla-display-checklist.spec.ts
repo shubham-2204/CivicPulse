@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import en from '../../assets/i18n/en.json';
@@ -7,7 +7,12 @@ import hi from '../../assets/i18n/hi.json';
 const here = dirname(fileURLToPath(import.meta.url));
 
 function source(relative: string): string {
-  return readFileSync(join(here, relative), 'utf8');
+  const ts = readFileSync(join(here, relative), 'utf8');
+  const htmlPath = join(here, relative.replace(/\.ts$/, '.html'));
+  if (!existsSync(htmlPath)) {
+    return ts;
+  }
+  return `${ts}\n${readFileSync(htmlPath, 'utf8')}`;
 }
 
 describe('SLA, overdue and priority display checklist (IMP-163)', () => {
