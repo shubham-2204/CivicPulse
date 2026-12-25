@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Citizen support association (DATABASE_SCHEMA §8.10).</summary>
+/// <summary>Citizen support association.</summary>
 public sealed class ComplaintSupport
 {
     private ComplaintSupport()

@@ -20,7 +20,6 @@ public sealed class ProblemDetailsExceptionHandlerTests
     [InlineData(typeof(ConflictException), StatusCodes.Status409Conflict, "STATUS_CONFLICT")]
     [InlineData(typeof(MethodNotAllowedException), StatusCodes.Status405MethodNotAllowed, "EDIT_NOT_ALLOWED")]
     [InlineData(typeof(UnauthenticatedException), StatusCodes.Status401Unauthorized, "AUTH_REQUIRED")]
-    [Trait("Req", "TRD-22.3")]
     public async Task TryHandle_MapsAppExceptionClasses(Type exceptionType, int status, string code)
     {
         var exception = Create(exceptionType, code);
@@ -45,7 +44,6 @@ public sealed class ProblemDetailsExceptionHandlerTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-22.3")]
     public async Task TryHandle_PayloadTooLarge_Maps413()
     {
         var context = CreateContext();
@@ -62,7 +60,6 @@ public sealed class ProblemDetailsExceptionHandlerTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-8.4")]
     public async Task TryHandle_ReportNotFound_UsesActionTitleNotPageNotFound()
     {
         var context = CreateContext();

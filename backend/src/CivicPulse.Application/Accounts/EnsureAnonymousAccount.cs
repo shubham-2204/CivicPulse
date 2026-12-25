@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Accounts;
 
-/// <summary>Finds or inserts the fixed anonymous system account (TRD §12.5, TD-25).</summary>
+/// <summary>Finds or inserts the fixed anonymous system account.</summary>
 public sealed class EnsureAnonymousAccount
 {
     private readonly IApplicationDbContext _db;

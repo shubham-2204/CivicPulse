@@ -12,7 +12,6 @@ public sealed class SkiaImageSanitizerTests
     private readonly SkiaImageSanitizer _sanitizer = new();
 
     [Theory]
-    [Trait("Req", "IMP-108")]
     [InlineData(SKEncodedImageFormat.Png)]
     [InlineData(SKEncodedImageFormat.Jpeg)]
     public async Task Valid_png_and_jpeg_reencode(SKEncodedImageFormat format)
@@ -28,8 +27,6 @@ public sealed class SkiaImageSanitizerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-108")]
-    [Trait("Req", "BR-EVD-02")]
     public async Task Jpeg_hostile_markers_are_removed()
     {
         var raw = Draw(64, 64, SKEncodedImageFormat.Jpeg);
@@ -41,7 +38,6 @@ public sealed class SkiaImageSanitizerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-108")]
     public async Task Empty_and_unsupported_and_dimensions_map_to_photo_errors()
     {
         Assert.Equal(
@@ -65,8 +61,6 @@ public sealed class SkiaImageSanitizerTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-108")]
-    [Trait("Req", "BR-EVD-01")]
     [InlineData(SKEncodedImageFormat.Jpeg)]
     [InlineData(SKEncodedImageFormat.Png)]
     public async Task Truncated_image_is_unreadable(SKEncodedImageFormat format)

@@ -16,7 +16,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-17 complaint submission T-01 (TRD §9.6, §14.6, §33.7 DBO-01).</summary>
+/// <summary>Citizen complaint submission, including reference-number collision retry.</summary>
 public sealed class SubmitComplaint
 {
     public const int MaxReferenceAttempts = 3;
@@ -88,7 +88,7 @@ public sealed class SubmitComplaint
         var department = await _db.Departments.AsNoTracking()
             .SingleAsync(d => d.Id == category.DepartmentId, cancellationToken);
 
-        // Photograph before the transaction (TRD §14.6).
+        // Sanitise the photograph before the transaction so CPU work does not hold the write.
         var photoBytes = command.PhotoBytes ?? ReadOnlyMemory<byte>.Empty;
         var sanitized = await _sanitizer.SanitizeAsync(photoBytes, cancellationToken);
 
@@ -117,7 +117,7 @@ public sealed class SubmitComplaint
                 attempt < MaxReferenceAttempts
                 && _errorClassifier.IsUniqueConstraintViolation(exception, ReferenceUniqueConstraint))
             {
-                // Rollback already occurred in ITransactionRunner; retry with a fresh reference (DBO-01).
+                // Rollback already occurred in ITransactionRunner; retry with a fresh reference.
             }
         }
     }

@@ -25,9 +25,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "API-29")]
-    [Trait("Req", "T-07")]
     public async Task Resolve_stores_repair_evidence_and_event()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -71,9 +68,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "T-07")]
-    [Trait("Req", "EC-41")]
     public async Task Resolve_follows_failure_order_and_allows_one_repair_per_cycle()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -259,8 +253,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "VC-26")]
     public async Task Fault_after_evidence_insert_rolls_back_resolve()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -299,8 +291,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "EC-35")]
     public async Task Delete_racing_resolve_leaves_a_consistent_outcome()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -359,8 +349,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "EC-40")]
     public async Task Reopened_complaint_can_be_resolved_again_with_latest_repair()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

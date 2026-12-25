@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// TRD §30.4 step 3 &amp; §33.7 DBO-06: verify runtime connection (<c>ConnectionStrings:Default</c>),
+/// Verify the runtime connection (<c>ConnectionStrings:Default</c>),
 /// apply migrations exclusively via <c>ConnectionStrings:Migration</c> when configured, never execute DDL
 /// under the runtime account, and warn when <c>max_allowed_packet</c> &lt; 64 MiB.
 /// </summary>

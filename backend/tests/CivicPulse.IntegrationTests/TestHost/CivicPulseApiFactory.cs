@@ -14,7 +14,7 @@ using Microsoft.Extensions.Time.Testing;
 namespace CivicPulse.IntegrationTests.TestHost;
 
 /// <summary>
-/// WebApplicationFactory for civicpulse_test (IMP-063): Testing env, random keys, FakeTimeProvider.
+/// WebApplicationFactory for civicpulse_test: Testing env, random keys, FakeTimeProvider.
 /// </summary>
 public sealed class CivicPulseApiFactory : WebApplicationFactory<Program>
 {

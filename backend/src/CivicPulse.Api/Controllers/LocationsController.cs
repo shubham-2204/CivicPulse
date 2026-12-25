@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-13, API-14, API-15 location search (TRD §9.5).</summary>
+/// <summary>Locality search, address search, and reverse geocoding.</summary>
 [ApiController]
 [Route("api/v1/locations")]
 [Authorize(Policy = AuthPolicies.AnyUser)]

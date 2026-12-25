@@ -22,8 +22,6 @@ public sealed class DemoSeedTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-164")]
-    [Trait("Req", "F-OPS-01")]
     public async Task Disabled_demo_mode_creates_no_demo_accounts_and_hides_the_session_block()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -49,8 +47,6 @@ public sealed class DemoSeedTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-164")]
-    [Trait("Req", "FR-OPS-01")]
     public async Task Seed_creates_every_status_overdue_anonymity_and_is_idempotent()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

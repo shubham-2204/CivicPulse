@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Antiforgery;
 namespace CivicPulse.Api.Security;
 
 /// <summary>
-/// Issues cp_af (framework) and the readable XSRF-TOKEN cookie (TRD §11.3).
+/// Issues cp_af (framework) and the readable XSRF-TOKEN cookie.
 /// </summary>
 public sealed class AntiforgeryTokenIssuer
 {

@@ -4,7 +4,7 @@ using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-27 start work (T-05; TRD §9.9, §14.2).</summary>
+/// <summary>Officer start work on an assigned complaint.</summary>
 public sealed class StartWorkComplaint
 {
     private readonly ComplaintLockService _locks;

@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-38 role-scoped insights (TRD §9.11, §17.4).</summary>
+/// <summary>Role-scoped insights.</summary>
 public sealed class GetInsights
 {
     public const int OpenWorkMax = 5000;

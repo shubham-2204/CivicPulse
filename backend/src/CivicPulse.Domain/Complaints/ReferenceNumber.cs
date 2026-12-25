@@ -1,7 +1,7 @@
 namespace CivicPulse.Domain.Complaints;
 
 /// <summary>
-/// Complaint reference format and public-tracking parser (BR-RPT-03, BR-PUB-01).
+/// Complaint reference format and public-tracking parser.
 /// Generated form: CP-&lt;UTC year&gt;-&lt;12 upper-case hex&gt;.
 /// Lookup: trim, 1–40 of [A-Za-z0-9-], case-insensitive → upper-case.
 /// </summary>

@@ -1,6 +1,6 @@
 namespace CivicPulse.Application.Security;
 
-/// <summary>Issue and validate the signed session JWT (TRD §10.2, TD-07).</summary>
+/// <summary>Issue and validate the signed session JWT.</summary>
 public interface ISessionTokenService
 {
     string Issue(long userId, Guid sessionId, DateTimeOffset expiresAt);

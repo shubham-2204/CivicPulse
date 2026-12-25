@@ -3,7 +3,7 @@ using CivicPulse.Domain.Errors;
 
 namespace CivicPulse.Domain.Lifecycle;
 
-/// <summary>One allowed row of the TRD §14.4 transition table.</summary>
+/// <summary>One allowed row of the complaint transition table.</summary>
 public sealed class ComplaintTransition
 {
     public ComplaintTransition(

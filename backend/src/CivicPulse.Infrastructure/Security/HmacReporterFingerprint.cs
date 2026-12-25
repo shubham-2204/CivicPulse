@@ -8,8 +8,8 @@ using Microsoft.Extensions.Options;
 namespace CivicPulse.Infrastructure.Security;
 
 /// <summary>
-/// HMAC-SHA-256 of <c>reporter:{accountId}</c> as 64 lower-case hex (TRD §12.1–12.4).
-/// Only this type and <c>SecretsStartupValidator</c> may read FingerprintKey (TD-14).
+/// HMAC-SHA-256 of <c>reporter:{accountId}</c> as 64 lower-case hex.
+/// Only this type and <c>SecretsStartupValidator</c> may read FingerprintKey.
 /// </summary>
 public sealed class HmacReporterFingerprint : IReporterFingerprint
 {

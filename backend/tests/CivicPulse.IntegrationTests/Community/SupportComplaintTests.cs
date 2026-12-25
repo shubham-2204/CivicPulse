@@ -23,8 +23,6 @@ public sealed class SupportComplaintTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-117")]
-    [Trait("Req", "API-37")]
     public async Task Support_is_idempotent_and_rejects_own_closed()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

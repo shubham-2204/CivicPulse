@@ -6,7 +6,7 @@ using CivicPulse.Domain.Lifecycle;
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>
-/// Complaint aggregate root (DATABASE_SCHEMA §8.5) with guarded lifecycle methods (TRD §14.4; PRD §8.6).
+/// Complaint aggregate root with guarded lifecycle methods.
 /// </summary>
 public sealed class Complaint
 {
@@ -34,7 +34,7 @@ public sealed class Complaint
 
     public long ReporterId { get; private set; }
 
-    /// <summary>HMAC fingerprint; never projected into DTOs or logs (NFR-SEC-15).</summary>
+    /// <summary>HMAC fingerprint; never projected into DTOs or logs.</summary>
     public string ReporterFingerprint { get; private set; } = null!;
 
     public bool Anonymous { get; private set; }
@@ -61,7 +61,7 @@ public sealed class Complaint
 
     public bool IsDeleted => DeletedAt is not null;
 
-    /// <summary>T-01 create path (TRD §14.6).</summary>
+    /// <summary>Create a newly reported complaint.</summary>
     public static Complaint CreateReported(
         string reference,
         NewComplaintDetails details,
@@ -110,14 +110,14 @@ public sealed class Complaint
         };
     }
 
-    /// <summary>TD-42: set after insert (self id or linked issue root).</summary>
+    /// <summary>Set after insert: the complaint's own id, or the linked issue root.</summary>
     public void SetIssueRootId(long issueRootId)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(issueRootId);
         IssueRootId = issueRootId;
     }
 
-    /// <summary>T-02 / T-03 — assign or reassign (event code follows current status).</summary>
+    /// <summary>Assign or reassign (event code follows current status).</summary>
     public ComplaintTransition Assign(long departmentId, long officerId, DateTime utcNow)
     {
         EnsureNotDeleted();
@@ -156,7 +156,7 @@ public sealed class Complaint
     {
         EnsureNotDeleted();
         var transition = ComplaintStateMachine.Require(ComplaintAction.PostProgress, Status);
-        // Progress does not change status or updated_at (TRD §14.4 T-06).
+        // Progress does not change status or updated_at.
         return transition;
     }
 

@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain;
 
-/// <summary>Domain invariants for complaint text, duplicate radii and earth radius (TRD 6.3, PRD 9.18).</summary>
+/// <summary>Domain invariants for complaint text, duplicate radii and earth radius.</summary>
 public static class DomainLimits
 {
     public const int TitleMinLength = 5;

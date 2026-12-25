@@ -2,11 +2,10 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.UnitTests.Domain;
 
-// The stored literal list of each value set equals DATABASE_SCHEMA 14.4 (and 8.8 for events).
+// The stored literal list of each value set equals the MySQL CHECK literals, including event codes.
 public sealed class EnumLiteralTests
 {
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void UserRole_LiteralsMatchDatabase()
     {
         Assert.Equal(
@@ -15,7 +14,6 @@ public sealed class EnumLiteralTests
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void ComplaintStatus_LiteralsMatchDatabase()
     {
         Assert.Equal(
@@ -24,14 +22,12 @@ public sealed class EnumLiteralTests
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void EvidencePurpose_LiteralsMatchDatabase()
     {
         Assert.Equal(["ORIGINAL", "REPAIR"], EvidencePurposeLiteral.All);
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void ComplaintEventCode_LiteralsMatchDatabase()
     {
         Assert.Equal(
@@ -52,28 +48,24 @@ public sealed class EnumLiteralTests
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void Language_LiteralsMatchDatabase()
     {
         Assert.Equal(["en", "hi"], LanguageLiteral.All);
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void ThemePreference_LiteralsMatchDatabase()
     {
         Assert.Equal(["light", "dark", "system"], ThemePreferenceLiteral.All);
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void NoteKind_LiteralsMatchDatabase()
     {
         Assert.Equal(["USER", "SYSTEM"], NoteKindLiteral.All);
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void AdministrationEventCode_LiteralsMatchDatabase()
     {
         Assert.Equal(
@@ -82,21 +74,18 @@ public sealed class EnumLiteralTests
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void ImageContentType_LiteralsMatchDatabase()
     {
         Assert.Equal(["image/png", "image/jpeg"], ImageContentTypeLiteral.All);
     }
 
     [Fact]
-    [Trait("Req", "BR-PRI-04")]
     public void Priority_HasTheThreeDerivedValues()
     {
         Assert.Equal(["LOW", "MEDIUM", "HIGH"], PriorityLiteral.All);
     }
 
     [Theory]
-    [Trait("Req", "DB-14.4")]
     [InlineData(ComplaintStatus.Reported, "REPORTED")]
     [InlineData(ComplaintStatus.Assigned, "ASSIGNED")]
     [InlineData(ComplaintStatus.InProgress, "IN_PROGRESS")]
@@ -110,7 +99,6 @@ public sealed class EnumLiteralTests
     }
 
     [Theory]
-    [Trait("Req", "DB-14.4")]
     [InlineData(UserRole.Citizen, "CITIZEN")]
     [InlineData(UserRole.Officer, "OFFICER")]
     [InlineData(UserRole.Administrator, "ADMINISTRATOR")]
@@ -121,7 +109,6 @@ public sealed class EnumLiteralTests
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void FromLiteral_RejectsUnknownValues()
     {
         Assert.Throws<ArgumentException>(() => ComplaintStatusLiteral.FromLiteral("UNKNOWN"));
@@ -130,7 +117,6 @@ public sealed class EnumLiteralTests
     }
 
     [Fact]
-    [Trait("Req", "DB-14.4")]
     public void EveryEnumMember_HasALiteral()
     {
         Assert.Equal(Enum.GetValues<ComplaintStatus>().Length, ComplaintStatusLiteral.All.Count);

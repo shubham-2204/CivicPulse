@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-20 own deleted complaints (TRD §9.7, TA-14).</summary>
+/// <summary>Own deleted complaints.</summary>
 public sealed class ListMyDeletedComplaints
 {
     private readonly IApplicationDbContext _db;

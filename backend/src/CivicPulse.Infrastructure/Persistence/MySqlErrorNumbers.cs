@@ -4,7 +4,7 @@ using MySql.Data.MySqlClient;
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// Recognises MySQL driver error numbers used by concurrency and unique-key handling (TRD §14.3, §22.3).
+/// Recognises MySQL driver error numbers used by concurrency and unique-key handling.
 /// </summary>
 public static class MySqlErrorNumbers
 {

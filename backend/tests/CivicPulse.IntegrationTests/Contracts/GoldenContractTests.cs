@@ -17,8 +17,8 @@ using SkiaSharp;
 namespace CivicPulse.IntegrationTests.Contracts;
 
 /// <summary>
-/// Golden JSON snapshots of the principal responses of TRD 9.15 and the problem-details
-/// contract of TRD 8.4 (TRD 27.5, TD-43, IMP-166). The frontend loads the same files as fixtures.
+/// Golden JSON snapshots of the principal API responses and the problem-details
+/// contract. The frontend loads the same files as fixtures.
 /// </summary>
 [Collection("civicpulse-db")]
 public sealed class GoldenContractTests
@@ -38,8 +38,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-19")]
     public async Task Me_complaints_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -47,8 +45,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-22")]
     public async Task Admin_complaints_page_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -56,8 +52,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-23")]
     public async Task Closed_complaint_detail_for_administrator_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -68,8 +62,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-34")]
     public async Task Community_map_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -80,8 +72,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-36")]
     public async Task Community_issue_summary_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -92,8 +82,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-38")]
     public async Task Citizen_insights_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -101,8 +89,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-38")]
     public async Task Administrator_insights_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -110,8 +96,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-39")]
     public async Task Admin_dashboard_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -119,8 +103,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-40")]
     public async Task Officer_dashboard_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -128,8 +110,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-09")]
     public async Task Public_statistics_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -137,8 +117,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-10")]
     public async Task Public_tracking_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -149,8 +127,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-23")]
     public async Task Not_found_problem_matches_golden()
     {
         await using var scenario = await SeedAsync();
@@ -163,8 +139,6 @@ public sealed class GoldenContractTests
     }
 
     [Fact]
-    [Trait("Req", "TD-43")]
-    [Trait("Req", "API-03")]
     public async Task Validation_problem_matches_golden()
     {
         await using var factory = await ResetAndCreateFactoryAsync();

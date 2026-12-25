@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-34 to API-37 community reads and support (TRD §9.10).</summary>
+/// <summary>Community map, nearby feed, issue summary, and support.</summary>
 [ApiController]
 [Route("api/v1/community")]
 public sealed class CommunityController : ControllerBase

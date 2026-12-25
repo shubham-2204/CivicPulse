@@ -8,7 +8,7 @@ using CivicPulse.Domain.Exceptions;
 namespace CivicPulse.Application.Evidence;
 
 /// <summary>
-/// Validates purpose rules and stores sanitised evidence metadata + bytes (TRD §15.5).
+/// Validates purpose rules and stores sanitised evidence metadata + bytes.
 /// </summary>
 public sealed class EvidenceService
 {

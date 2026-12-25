@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CivicPulse.IntegrationTests.Persistence;
 
-/// <summary>IMP-064: every CHECK, unique key and foreign key rejects a violating SQL write.</summary>
+/// <summary>Every CHECK, unique key and foreign key rejects a violating SQL write.</summary>
 [Collection("civicpulse-db")]
 public sealed class ConstraintViolationTests
 {
@@ -18,8 +18,6 @@ public sealed class ConstraintViolationTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-064")]
-    [Trait("Req", "VC-04")]
     [MemberData(nameof(CheckCases))]
     public async Task Check_constraint_rejects_violating_row(string name, Func<DbConnection, Task> violate)
     {
@@ -37,8 +35,6 @@ public sealed class ConstraintViolationTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-064")]
-    [Trait("Req", "VC-03")]
     [InlineData("FK_categories_departments", "INSERT INTO categories (id, code, name, department_id, icon_code, target_hours) VALUES (9001, 'X', 'X', 99999, 'x', 1)")]
     [InlineData("FK_users_departments", "INSERT INTO users (email, password_hash, display_name, role, enabled, department_id, language, theme, created_at, updated_at) VALUES ('fk-u@ex.com', '!', 'N', 'OFFICER', 1, 99999, 'en', 'system', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))")]
     public async Task Foreign_key_rejects_missing_parent(string name, string sql)
@@ -55,7 +51,6 @@ public sealed class ConstraintViolationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-064")]
     public async Task Unique_and_remaining_foreign_keys_reject()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -115,7 +110,7 @@ public sealed class ConstraintViolationTests
             connection,
             "INSERT INTO evidence_content (evidence_id, content) VALUES (99999, x'00')");
 
-        // Valid counterpart (acceptance side of IMP-064): a legal citizen insert succeeds.
+        // Valid counterpart: a legal citizen insert succeeds.
         // Do not insert into departments/categories — Respawn keeps those tables.
         var okUser = await SqlTestData.InsertCitizenAsync(
             connection, "ok-citizen@example.com", TestContext.Current.CancellationToken);

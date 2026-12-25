@@ -20,9 +20,6 @@ public sealed class OfficerStartProgressTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-141")]
-    [Trait("Req", "API-27")]
-    [Trait("Req", "API-28")]
     public async Task Start_then_progress_writes_events_and_leaves_updated_at()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -95,11 +92,6 @@ public sealed class OfficerStartProgressTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-141")]
-    [Trait("Req", "T-05")]
-    [Trait("Req", "T-06")]
-    [Trait("Req", "EC-34")]
-    [Trait("Req", "EC-44")]
     public async Task Start_and_progress_follow_failure_order()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

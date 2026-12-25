@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// Design-time factory for <c>dotnet ef</c> (local tool 10.0.16; TRD §33.7 DBO-06).
+/// Design-time factory for <c>dotnet ef</c> (local tool 10.0.16).
 /// Uses the dedicated migration identity (<c>ConnectionStrings:Migration</c>) and never falls back
 /// to the runtime <c>ConnectionStrings:Default</c> account.
 /// </summary>

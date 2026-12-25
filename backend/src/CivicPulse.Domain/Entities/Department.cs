@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Municipal department (DATABASE_SCHEMA §8.1). Seed-only; private setters.</summary>
+/// <summary>Municipal department. Seed-only; private setters.</summary>
 public sealed class Department
 {
     private Department()

@@ -5,8 +5,6 @@ namespace CivicPulse.UnitTests.Validation;
 public sealed class RegisterAndOfficerValidatorTests
 {
     [Fact]
-    [Trait("Req", "TRD-8.4")]
-    [Trait("Req", "API-03")]
     public void Register_emits_field_error_codes()
     {
         var errors = RegisterCitizenValidator.Validate("", "not-an-email", "short", "other");
@@ -17,8 +15,6 @@ public sealed class RegisterAndOfficerValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-8.4")]
-    [Trait("Req", "API-43")]
     public void Officer_create_emits_field_error_codes()
     {
         var empty = CreateOfficerValidator.Validate("", "bad", "short");

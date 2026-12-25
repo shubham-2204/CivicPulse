@@ -1,6 +1,6 @@
 namespace CivicPulse.Api.Errors;
 
-/// <summary>RFC 9457 type URIs and SCR-17 titles from the TRD 8.4 catalogue.</summary>
+/// <summary>RFC 9457 type URIs and error-page titles from the error catalogue.</summary>
 internal static class ProblemContract
 {
     public static string TypeUri(string code) => $"urn:civicpulse:error:{code}";

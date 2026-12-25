@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Administration;
 
-/// <summary>API-39 administrator dashboard (TRD §9.11, §17.4, §17.5).</summary>
+/// <summary>Administrator dashboard figures.</summary>
 public sealed class GetAdminDashboard
 {
     public const int OpenWorkMax = 5000;

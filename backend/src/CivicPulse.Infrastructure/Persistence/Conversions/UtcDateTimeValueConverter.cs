@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CivicPulse.Infrastructure.Persistence.Conversions;
 
 /// <summary>
-/// Stores and restores <see cref="DateTime"/> values as UTC (TRD 13.4, TD-17).
+/// Stores and restores <see cref="DateTime"/> values as UTC.
 /// MySQL <c>DATETIME(6)</c> has no zone; the converter forces <see cref="DateTimeKind.Utc"/> on read.
 /// </summary>
 public sealed class UtcDateTimeValueConverter : ValueConverter<DateTime, DateTime>

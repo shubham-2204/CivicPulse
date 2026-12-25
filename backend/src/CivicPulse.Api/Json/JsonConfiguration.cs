@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace CivicPulse.Api.Json;
 
-/// <summary>System.Text.Json conventions of TRD 6.6 / 8.2.</summary>
+/// <summary>System.Text.Json conventions for API request and response bodies.</summary>
 public static class JsonConfiguration
 {
     public static void Apply(JsonSerializerOptions options)

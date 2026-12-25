@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>Public timeline item: event code, resulting status and time only (TRD §18.1).</summary>
+/// <summary>Public timeline item: event code, resulting status and time only.</summary>
 public sealed record PublicTimelineItem(string EventCode, string Status, DateTime At);
 
 /// <summary>
-/// Public timeline projection shared by API-10 and API-36 (BR-AUD-04, TRD §18.1).
+/// Public timeline projection shared by public tracking and the community issue summary.
 /// </summary>
 public static class PublicTimeline
 {

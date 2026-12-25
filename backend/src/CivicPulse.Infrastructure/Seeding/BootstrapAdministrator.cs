@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 
 namespace CivicPulse.Infrastructure.Seeding;
 
-/// <summary>TRD §10.5 / §30.4 step 4: provision the initial administrator from configuration.</summary>
+/// <summary>Provision the initial administrator from configuration.</summary>
 public static class BootstrapAdministrator
 {
     private static readonly Action<ILogger, string, Exception?> _logCritical =

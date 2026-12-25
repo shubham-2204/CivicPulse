@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
-/// <summary>MySQL sub-second average for verified closure (TRD §17.4).</summary>
+/// <summary>MySQL sub-second average for verified closure.</summary>
 public sealed class EfClosedComplaintAggregates : IClosedComplaintAggregates
 {
     private const string AverageSql =

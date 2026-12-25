@@ -1,7 +1,7 @@
 namespace CivicPulse.Infrastructure.Persistence.Seed;
 
 /// <summary>
-/// Fixed catalogue rows for the initial migration (DATABASE_SCHEMA §13.1–13.2, IMP-058).
+/// Fixed catalogue rows for the initial migration.
 /// Anonymous / admin / demo accounts are created at run time, not here.
 /// </summary>
 internal static class CatalogueSeed

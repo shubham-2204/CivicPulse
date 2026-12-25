@@ -3,7 +3,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Validation;
 
-/// <summary>API-12 profile field rules (TRD §9.5, §22.2).</summary>
+/// <summary>Profile field rules.</summary>
 public static partial class ProfileValidator
 {
     public static IReadOnlyDictionary<string, string[]> Validate(

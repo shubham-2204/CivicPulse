@@ -4,7 +4,7 @@ using System.Text;
 namespace CivicPulse.Domain;
 
 /// <summary>
-/// Locality/search normalisation (TRD §16.2, TA-18): letters and digits only, invariant lower-case.
+/// Locality/search normalisation: letters and digits only, invariant lower-case.
 /// </summary>
 public static class SearchTextNormalizer
 {

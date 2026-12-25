@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Api.Errors;
 
-/// <summary>Maps exceptions to RFC 9457 problem details with a stable code (TRD 22.3, 8.4).</summary>
+/// <summary>Maps exceptions to RFC 9457 problem details with a stable code.</summary>
 public sealed partial class ProblemDetailsExceptionHandler : IExceptionHandler
 {
     private readonly ILogger<ProblemDetailsExceptionHandler> _logger;

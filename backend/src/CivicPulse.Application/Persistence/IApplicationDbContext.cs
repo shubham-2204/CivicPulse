@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CivicPulse.Application.Persistence;
 
 /// <summary>
-/// Application persistence port (TRD 6.5). EF Core is the unit of work.
+/// Application persistence port. EF Core is the unit of work.
 /// </summary>
 public interface IApplicationDbContext
 {

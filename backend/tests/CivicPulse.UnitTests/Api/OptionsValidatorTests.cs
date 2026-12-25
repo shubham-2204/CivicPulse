@@ -5,7 +5,6 @@ namespace CivicPulse.UnitTests.Api;
 public sealed class OptionsValidatorTests
 {
     [Fact]
-    [Trait("Req", "TRD-24.2")]
     public void Security_DefaultSessionMinutes_Succeeds()
     {
         var validator = new OptionsStartupValidator("Production");
@@ -14,7 +13,6 @@ public sealed class OptionsValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "TD-44")]
     public void Security_NonDefaultSessionMinutes_FailsOutsideDev()
     {
         var validator = new OptionsStartupValidator("Production");
@@ -23,7 +21,6 @@ public sealed class OptionsValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "TD-41")]
     public void Security_CookieSecureFalse_FailsOutsideDevelopment()
     {
         var validator = new OptionsStartupValidator("Production");
@@ -32,7 +29,6 @@ public sealed class OptionsValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-24.2")]
     public void SecurityOptions_ToString_HidesSecrets()
     {
         var options = new SecurityOptions

@@ -5,8 +5,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class BcryptPasswordHasherTests
 {
     [Fact]
-    [Trait("Req", "IMP-067")]
-    [Trait("Req", "TD-15")]
     public void Hash_Verifies_AndFitsVarchar100()
     {
         var hasher = new BcryptPasswordHasher(BcryptPasswordHasher.FastTestWorkFactor);
@@ -20,7 +18,6 @@ public sealed class BcryptPasswordHasherTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-067")]
     public void Verify_UnusableHash_ReturnsFalse()
     {
         var hasher = new BcryptPasswordHasher(BcryptPasswordHasher.FastTestWorkFactor);

@@ -22,7 +22,7 @@ const long defaultMaxRequestBodyBytes = 1 * 1024 * 1024;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// TRD 24.1 order: appsettings → environment file → user-secrets (Development) → CIVICPULSE_ env → command line.
+// Configuration order: appsettings → environment file → user-secrets (Development) → CIVICPULSE_ env → command line.
 builder.Configuration.Sources.Clear();
 builder.Configuration
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
@@ -42,7 +42,7 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = defaultMaxRequestBodyBytes;
 });
 
-// TRD 11.2: HTTP redirects to HTTPS on 7080. Testing uses TestServer without TLS.
+// HTTP redirects to HTTPS on 7080. Testing uses TestServer without TLS.
 builder.Services.AddHttpsRedirection(options =>
 {
     options.HttpsPort = 7080;
@@ -194,7 +194,7 @@ app.UseAuthorization();
 app.MapControllers();
 SpaEntryPageEndpoint.Map(app, spaTemplate, wwwrootProvider);
 
-// Testing-only probe for session-handler integration (IMP-070). Not mapped outside Testing.
+// Testing-only probe for session-handler integration. Not mapped outside Testing.
 if (app.Environment.IsEnvironment("Testing"))
 {
     app.MapGet(

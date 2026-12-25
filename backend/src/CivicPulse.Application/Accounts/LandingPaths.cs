@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Accounts;
 
-/// <summary>Post-sign-in landing paths by role (TRD §9.3 API-04).</summary>
+/// <summary>Post-sign-in landing paths by role.</summary>
 public static class LandingPaths
 {
     public const string Citizen = "/community";

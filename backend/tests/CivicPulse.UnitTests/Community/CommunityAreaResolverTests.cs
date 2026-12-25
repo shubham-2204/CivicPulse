@@ -7,8 +7,6 @@ namespace CivicPulse.UnitTests.Community;
 public sealed class CommunityAreaResolverTests
 {
     [Fact]
-    [Trait("Req", "IMP-151")]
-    [Trait("Req", "BR-COM-05")]
     public void Request_coordinates_win_over_home_area()
     {
         var area = CommunityAreaResolver.Resolve("26.91", "75.78", "10", 26.8, 75.7);
@@ -19,7 +17,6 @@ public sealed class CommunityAreaResolverTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-152")]
     public void Home_area_is_used_when_request_has_no_coordinates()
     {
         var area = CommunityAreaResolver.Resolve(null, null, null, 26.85, 75.81);
@@ -29,7 +26,6 @@ public sealed class CommunityAreaResolverTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-152")]
     public void City_is_used_when_no_request_or_home_area()
     {
         var area = CommunityAreaResolver.Resolve(null, null, "8", null, null);
@@ -47,7 +43,6 @@ public sealed class CommunityAreaResolverTests
     [InlineData("26.9", "75.8", "0")]
     [InlineData("26.9", "75.8", "51")]
     [InlineData("abc", "75.8", "5")]
-    [Trait("Req", "EC-54")]
     public void Invalid_or_half_supplied_area_is_rejected(string? lat, string? lon, string? radius)
     {
         var error = Assert.Throws<ValidationException>(
@@ -56,7 +51,6 @@ public sealed class CommunityAreaResolverTests
     }
 
     [Fact]
-    [Trait("Req", "TA-03")]
     public void Window_and_cap_live_in_one_named_place()
     {
         Assert.Equal(1000, CommunityWindow.MostRecentComplaints);
@@ -64,7 +58,6 @@ public sealed class CommunityAreaResolverTests
     }
 
     [Fact]
-    [Trait("Req", "TA-04")]
     public void Supporter_count_is_per_complaint()
     {
         var counts = new Dictionary<long, int> { [11] = 3, [12] = 9 };

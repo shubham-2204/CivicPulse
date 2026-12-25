@@ -10,7 +10,6 @@ public sealed class CsvCellTests
     [InlineData("-1", "'-1")]
     [InlineData("@SUM(1)", "'@SUM(1)")]
     [InlineData("   =hidden", "'   =hidden")]
-    [Trait("Req", "BR-INS-06")]
     public void Safe_PrefixesFormulaStarters(string input, string expected)
     {
         Assert.Equal(expected, CsvCell.Safe(input));
@@ -20,14 +19,12 @@ public sealed class CsvCellTests
     [InlineData("\tTAB")]
     [InlineData("\rCR")]
     [InlineData("\nLF")]
-    [Trait("Req", "BR-INS-06")]
     public void Safe_PrefixesControlStarters(string input)
     {
         Assert.Equal("'" + input, CsvCell.Safe(input));
     }
 
     [Fact]
-    [Trait("Req", "BR-INS-06")]
     public void Safe_LeavesOrdinaryText()
     {
         Assert.Equal("Road repair", CsvCell.Safe("Road repair"));
@@ -35,7 +32,6 @@ public sealed class CsvCellTests
     }
 
     [Fact]
-    [Trait("Req", "TD-26")]
     public void Quote_EnclosesAndDoublesInternalQuotes()
     {
         Assert.Equal("\"a,b\"", CsvCell.Quote("a,b"));
@@ -43,7 +39,6 @@ public sealed class CsvCellTests
     }
 
     [Fact]
-    [Trait("Req", "EC-50")]
     public void Format_AppliesSafeThenQuote()
     {
         Assert.Equal("\"'=cmd\"", CsvCell.Format("=cmd"));

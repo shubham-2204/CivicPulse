@@ -76,7 +76,6 @@ public sealed class ApplicationServiceRegistrationTests
     ];
 
     [Fact]
-    [Trait("Req", "AUD-23")]
     public void AddCivicPulseApplication_RegistersTheSameServicesAndLifetimes()
     {
         var services = new ServiceCollection();
@@ -99,7 +98,6 @@ public sealed class ApplicationServiceRegistrationTests
     }
 
     [Fact]
-    [Trait("Req", "AUD-23")]
     public void LocationsAndImaging_RegisterInfrastructurePortsWithUnchangedLifetimes()
     {
         var services = new ServiceCollection();

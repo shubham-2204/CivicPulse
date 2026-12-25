@@ -31,7 +31,6 @@ public sealed class AdministratorWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-140")]
     public async Task Administrator_endpoints_refuse_visitor_citizen_and_officer()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -98,10 +97,6 @@ public sealed class AdministratorWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-140")]
-    [Trait("Req", "T-02")]
-    [Trait("Req", "T-03")]
-    [Trait("Req", "T-04")]
     public async Task Assign_and_reject_cover_failure_scenarios()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -209,8 +204,6 @@ public sealed class AdministratorWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-140")]
-    [Trait("Req", "VC-21")]
     public async Task Concurrent_assigns_and_disable_never_leave_disabled_officer_with_work()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -294,7 +287,6 @@ public sealed class AdministratorWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-140")]
     public async Task Administrator_detail_hides_fingerprint_and_anonymous_identity()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

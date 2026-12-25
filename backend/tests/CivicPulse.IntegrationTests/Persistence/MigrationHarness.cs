@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CivicPulse.IntegrationTests.Persistence;
 
 /// <summary>
-/// IMP-061 harness: apply migrations to an empty civicpulse_test schema.
+/// Apply migrations to an empty civicpulse_test schema.
 /// A later migration extends <see cref="ApplyUpgradeWithExistingRowsAsync"/> once one exists.
 /// </summary>
 public static class MigrationHarness

@@ -4,13 +4,13 @@ using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Locations;
 
-/// <summary>API-13 gazetteer locality search (TRD §16.2).</summary>
+/// <summary>Gazetteer locality search.</summary>
 public sealed class SearchLocalities
 {
-    /// <summary>API-13 / API-14 query upper bound (TA-06).</summary>
+    /// <summary>Upper bound on locality and address search query length.</summary>
     public const int QueryMaxLength = 150;
 
-    /// <summary>API-13: fewer folded characters → empty list (TA-06).</summary>
+    /// <summary>Fewer folded characters than this yield an empty locality-search list.</summary>
     public const int MinFoldedLength = 2;
 
     public const int MaxResults = 5;

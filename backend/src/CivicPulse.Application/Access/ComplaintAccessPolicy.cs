@@ -7,7 +7,7 @@ using CivicPulse.Domain.Exceptions;
 namespace CivicPulse.Application.Access;
 
 /// <summary>
-/// Object-level complaint access (TRD §10.4). Answers who; the state machine answers when.
+/// Object-level complaint access. Answers who; the state machine answers when.
 /// </summary>
 public sealed class ComplaintAccessPolicy
 {

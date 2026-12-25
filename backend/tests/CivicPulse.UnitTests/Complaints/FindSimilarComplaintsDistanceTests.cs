@@ -3,14 +3,13 @@ using CivicPulse.Domain.Geography;
 
 namespace CivicPulse.UnitTests.Complaints;
 
-/// <summary>Distance gates used by API-16 (IMP-110).</summary>
+/// <summary>Distance gates used by similar-complaint search.</summary>
 public sealed class FindSimilarComplaintsDistanceTests
 {
     private const double OriginLat = 26.9124;
     private const double OriginLon = 75.7873;
 
     [Fact]
-    [Trait("Req", "IMP-110")]
     public void Link_radius_is_stricter_than_suggestion_radius()
     {
         Assert.True(DomainLimits.DuplicateLinkRadiusMeters < DomainLimits.DuplicateSuggestionRadiusMeters);
@@ -19,7 +18,6 @@ public sealed class FindSimilarComplaintsDistanceTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-110")]
     [InlineData(249)]
     [InlineData(250)]
     [InlineData(251)]
@@ -34,7 +32,6 @@ public sealed class FindSimilarComplaintsDistanceTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-110")]
     public void Bounding_box_includes_249m_and_excludes_points_well_outside()
     {
         var box = GeoDistance.BoundingBox(OriginLat, OriginLon, DomainLimits.DuplicateSuggestionRadiusMeters);

@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Domain.Complaints;
 
-/// <summary>Due date and overdue checks (TRD 19, BR-SLA-02, 03, 07).</summary>
+/// <summary>Due date and overdue checks.</summary>
 public static class SlaCalculator
 {
     /// <summary>due_at = created_at + max(1, targetHours). Computed once at creation.</summary>

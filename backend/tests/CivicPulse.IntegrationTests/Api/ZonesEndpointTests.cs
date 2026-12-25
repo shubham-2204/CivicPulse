@@ -15,8 +15,6 @@ public sealed class ZonesEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-08")]
     public async Task Get_zones_returns_other_and_cache_header()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

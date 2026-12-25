@@ -22,9 +22,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
-    [Trait("Req", "IMP-003")]
-    [Trait("Req", "IMP-060")]
     public async Task Runtime_and_migration_accounts_are_separate_and_enforce_least_privilege()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -66,7 +63,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
     public async Task Runtime_account_cannot_create_alter_drop_or_grant_privileges()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -92,7 +88,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
     public async Task Migration_account_can_execute_ddl_on_schema_but_cannot_grant_privileges()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -120,8 +115,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
-    [Trait("Req", "IMP-060")]
     public async Task Startup_never_falls_back_to_migration_account_or_runs_migrations_under_runtime_account()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -213,7 +206,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
     public async Task Administrator_bootstrap_succeeds_under_least_privilege_runtime_account()
     {
         var ct = TestContext.Current.CancellationToken;

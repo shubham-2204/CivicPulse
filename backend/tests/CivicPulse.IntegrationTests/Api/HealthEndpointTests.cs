@@ -15,7 +15,6 @@ public sealed class HealthEndpointTests : IClassFixture<CivicPulseApiFactory>
     }
 
     [Fact]
-    [Trait("Req", "API-01")]
     public async Task GetHealth_Returns200Up_WithoutDatabase()
     {
         var response = await _client.GetAsync("/api/v1/health", TestContext.Current.CancellationToken);
@@ -29,8 +28,6 @@ public sealed class HealthEndpointTests : IClassFixture<CivicPulseApiFactory>
     }
 
     [Fact]
-    [Trait("Req", "API-01")]
-    [Trait("Req", "TD-43")]
     public async Task GetHealth_MatchesGoldenSnapshot()
     {
         var response = await _client.GetAsync("/api/v1/health", TestContext.Current.CancellationToken);

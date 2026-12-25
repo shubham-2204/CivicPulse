@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 namespace CivicPulse.Infrastructure.Locations;
 
 /// <summary>
-/// Loads <c>Locations:FilePath</c> once (TRD §16.1). Empty path → empty gazetteer.
+/// Loads <c>Locations:FilePath</c> once. Empty path → empty gazetteer.
 /// </summary>
 public sealed class JsonGazetteer : IGazetteer
 {

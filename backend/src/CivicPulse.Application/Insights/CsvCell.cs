@@ -1,7 +1,7 @@
 namespace CivicPulse.Application.Insights;
 
 /// <summary>
-/// CSV cell formula protection and quoting (TRD 17.6, BR-INS-06, TD-26).
+/// CSV cell formula protection and quoting.
 /// Apply <see cref="Safe"/> before <see cref="Quote"/>.
 /// </summary>
 public static class CsvCell

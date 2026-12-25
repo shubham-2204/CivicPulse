@@ -44,8 +44,6 @@ public sealed class IndexInventoryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-066")]
-    [Trait("Req", "VC-05")]
     public async Task Secondary_indexes_match_inventory_and_foreign_keys_are_covered()
     {
         await using var provider = _fixture.CreateProvider();
@@ -96,12 +94,12 @@ public sealed class IndexInventoryTests
             Assert.Equal(columns, entry.Cols.OrderBy(c => c.Seq).Select(c => c.Column).ToArray());
         }
 
-        // VC-05 / DBO-04: descending index may not be emitted by the provider.
+        // The MySQL provider may not emit a descending index.
         var created = actual["IX_complaints_created"].Cols.OrderBy(c => c.Seq).ToArray();
         var descending = created.All(c => c.Collation == "D");
         if (!descending)
         {
-            // Recorded deviation: Fluent declares IsDescending; Oracle provider emits ascending (DBO-04).
+            // Fluent declares IsDescending; the MySQL provider may emit the columns ascending.
             Assert.Equal(["created_at", "id"], created.Select(c => c.Column).ToArray());
         }
 

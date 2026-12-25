@@ -1,7 +1,7 @@
 namespace CivicPulse.Application.Community;
 
 /// <summary>
-/// Named place for the community window and issue cap (TA-03; owner-approved baseline, OD-2).
+/// Named place for the community window and issue cap.
 /// </summary>
 public static class CommunityWindow
 {

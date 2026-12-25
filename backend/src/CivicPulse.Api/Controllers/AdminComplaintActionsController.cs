@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>Administrator assign and reject actions on a complaint (TRD §9.9).</summary>
+/// <summary>Administrator assign and reject actions on a complaint.</summary>
 [ApiController]
 [Route("api/v1/complaints")]
 public sealed class AdminComplaintActionsController : ControllerBase

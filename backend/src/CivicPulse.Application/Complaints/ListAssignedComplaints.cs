@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-21 officer assigned-work list (TRD §9.7, §17.1).</summary>
+/// <summary>Officer assigned-work list.</summary>
 public sealed class ListAssignedComplaints
 {
     private readonly IApplicationDbContext _db;

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization.Policy;
 namespace CivicPulse.Api.Errors;
 
 /// <summary>
-/// Maps challenge/forbid to AUTH_REQUIRED / ROLE_NOT_ALLOWED problem details (TRD §10.2–10.3).
+/// Maps challenge/forbid to AUTH_REQUIRED / ROLE_NOT_ALLOWED problem details.
 /// </summary>
 public sealed class ProblemDetailsAuthorizationMiddlewareResultHandler : IAuthorizationMiddlewareResultHandler
 {

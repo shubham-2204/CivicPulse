@@ -2,7 +2,7 @@ using CivicPulse.Domain;
 
 namespace CivicPulse.UnitTests.TestDoubles;
 
-/// <summary>Deterministic <see cref="IRandomSource"/> for tests (TRD 27.1).</summary>
+/// <summary>Deterministic <see cref="IRandomSource"/> for tests.</summary>
 public sealed class FakeRandomSource : IRandomSource
 {
     private readonly byte[] _bytes;

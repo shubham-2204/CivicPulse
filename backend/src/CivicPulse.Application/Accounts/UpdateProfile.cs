@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Accounts;
 
-/// <summary>API-12 update own profile (TRD §9.5).</summary>
+/// <summary>Update the caller's own profile.</summary>
 public sealed class UpdateProfile
 {
     private readonly IApplicationDbContext _db;

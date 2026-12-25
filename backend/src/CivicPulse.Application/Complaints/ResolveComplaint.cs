@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-29 resolve with repair evidence (T-07; TRD §9.9, §14.2, §15).</summary>
+/// <summary>Officer resolve with repair evidence.</summary>
 public sealed class ResolveComplaint
 {
     private readonly ComplaintLockService _locks;
@@ -52,7 +52,7 @@ public sealed class ResolveComplaint
             .SingleOrDefaultAsync(c => c.Id == complaintId, cancellationToken);
         _ = EnsureCanResolve(preview, actorUserId, role, note);
 
-        // Sanitise before the row lock so CPU work does not hold FOR UPDATE (AUD-12).
+        // Sanitise before the row lock so CPU work does not hold FOR UPDATE.
         var sanitized = await _sanitizer.SanitizeAsync(photoBytes, cancellationToken);
 
         return await _locks.ExecuteAsync(

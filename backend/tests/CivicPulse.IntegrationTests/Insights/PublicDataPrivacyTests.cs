@@ -17,9 +17,6 @@ public sealed class PublicDataPrivacyTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-165")]
-    [Trait("Req", "BR-ANO-02")]
-    [Trait("Req", "NFR-SEC-08")]
     public async Task Community_tracking_statistics_and_csv_never_expose_private_identity()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

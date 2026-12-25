@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-22 administrator all-complaints queue (TRD §9.7, §17.1).</summary>
+/// <summary>Administrator all-complaints queue.</summary>
 public sealed class ListAllComplaints
 {
     private readonly IApplicationDbContext _db;

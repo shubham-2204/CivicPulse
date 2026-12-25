@@ -5,7 +5,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-33 restore (T-11).</summary>
+/// <summary>Citizen restore of a soft-deleted complaint.</summary>
 public sealed class RestoreComplaint
 {
     private readonly ComplaintLockService _locks;

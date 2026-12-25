@@ -15,7 +15,7 @@ using CivicPulse.Infrastructure.Seeding;
 
 namespace CivicPulse.Api.Session;
 
-/// <summary>Builds the API-02 session bootstrap payload (TRD §9.3).</summary>
+/// <summary>Builds the session bootstrap payload.</summary>
 internal static class SessionViewFactory
 {
     public static SessionView Create(
@@ -54,7 +54,7 @@ internal static class SessionViewFactory
                 UserRoleLiteral.ToLiteral(currentUser.Role),
                 LandingPaths.For(currentUser.Role));
 
-            // Cookie wins over profile (TA-07).
+            // Cookie wins over the stored profile preference.
             if (!request.Cookies.ContainsKey(CookieNames.Language)
                 || !LanguageLiteral.All.Contains(request.Cookies[CookieNames.Language]!))
             {

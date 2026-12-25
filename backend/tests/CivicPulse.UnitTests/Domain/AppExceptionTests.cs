@@ -8,7 +8,6 @@ public sealed class AppExceptionTests
     private static readonly ErrorCode _sampleCode = new("SAMPLE_CODE");
 
     [Fact]
-    [Trait("Req", "TD-06")]
     public void EachClass_IsAnAppExceptionAndCarriesItsCode()
     {
         AppException[] exceptions =
@@ -26,7 +25,6 @@ public sealed class AppExceptionTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-22.3")]
     public void ValidationException_CarriesTheFieldList()
     {
         var errors = new Dictionary<string, string[]>
@@ -43,14 +41,12 @@ public sealed class AppExceptionTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-22.3")]
     public void ValidationException_WithoutFields_HasAnEmptyList()
     {
         Assert.Empty(new ValidationException(_sampleCode).Errors);
     }
 
     [Fact]
-    [Trait("Req", "TRD-6.3")]
     public void ErrorCode_IsComparedByValue()
     {
         Assert.Equal(new ErrorCode("A"), new ErrorCode("A"));

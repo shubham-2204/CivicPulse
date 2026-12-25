@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-11 and API-12 own profile (TRD §9.5).</summary>
+/// <summary>Read and update the caller's own profile.</summary>
 [ApiController]
 [Route("api/v1/profile")]
 [Authorize(Policy = AuthPolicies.AnyUser)]

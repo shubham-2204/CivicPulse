@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>Shared community read for API-34 and API-35 (TRD §18.5, TA-03, TA-04).</summary>
+/// <summary>Shared community read for the map and nearby feed.</summary>
 public sealed class CommunityQuery
 {
     private readonly IApplicationDbContext _db;

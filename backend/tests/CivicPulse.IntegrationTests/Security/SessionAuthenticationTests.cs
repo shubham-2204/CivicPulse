@@ -20,7 +20,6 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task ValidSessionCookie_Authenticates()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -41,7 +40,6 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task ExpiredClock_RejectsCookie()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -67,7 +65,6 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task TamperedCookie_Rejects()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -87,7 +84,6 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task RevokedSession_Rejects()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

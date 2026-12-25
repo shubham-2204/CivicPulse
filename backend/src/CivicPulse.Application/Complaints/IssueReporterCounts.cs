@@ -6,7 +6,7 @@ namespace CivicPulse.Application.Complaints;
 
 /// <summary>
 /// Distinct reporter fingerprints on each issue root. Deleted and rejected
-/// complaints are excluded (TRD §18.2, §18.5).
+/// complaints are excluded.
 /// </summary>
 internal static class IssueReporterCounts
 {

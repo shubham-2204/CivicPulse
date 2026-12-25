@@ -1,7 +1,7 @@
 namespace CivicPulse.Application.Persistence;
 
 /// <summary>
-/// Parameterised <c>SELECT id … FOR UPDATE</c> / <c>FOR SHARE</c> on the EF connection (TRD §14.2–§14.3).
+/// Parameterised <c>SELECT id … FOR UPDATE</c> / <c>FOR SHARE</c> on the EF connection.
 /// Must run inside an open <see cref="ITransactionRunner"/> transaction.
 /// </summary>
 public interface IRowLock

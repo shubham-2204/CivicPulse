@@ -12,7 +12,7 @@ using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 namespace CivicPulse.Infrastructure.Geocoding;
 
 /// <summary>
-/// Photon geocoder with process-wide throttle, cache and SSRF controls (TRD §16.3, TD-24).
+/// Photon geocoder with process-wide throttle, cache and SSRF controls.
 /// </summary>
 public sealed partial class PhotonGeocoder : IGeocoder
 {

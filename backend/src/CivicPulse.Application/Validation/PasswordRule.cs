@@ -5,7 +5,7 @@ using CivicPulse.Domain.Exceptions;
 namespace CivicPulse.Application.Validation;
 
 /// <summary>
-/// Password length rule: 10–72 characters and at most 72 UTF-8 bytes (BR-AUTH-02, TD-15).
+/// Password length rule: 10–72 characters and at most 72 UTF-8 bytes.
 /// </summary>
 public static class PasswordRule
 {

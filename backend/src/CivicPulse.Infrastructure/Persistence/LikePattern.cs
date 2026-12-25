@@ -1,7 +1,7 @@
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// Builds a MySQL LIKE pattern with ESCAPE '!' (TRD 17.3, BR-LST-03, TD-18).
+/// Builds a MySQL LIKE pattern with ESCAPE '!' so %, _ and ! in the query stay literal.
 /// First 120 UTF-16 code units; escape !, %, _; wrap with %.
 /// </summary>
 public static class LikePattern

@@ -7,8 +7,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class HmacReporterFingerprintTests
 {
     [Fact]
-    [Trait("Req", "IMP-069")]
-    [Trait("Req", "TD-14")]
     public void ForAccount_MatchesIndependentHmac()
     {
         var key = Enumerable.Range(1, 32).Select(i => (byte)i).ToArray();
@@ -23,7 +21,6 @@ public sealed class HmacReporterFingerprintTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-069")]
     public void DifferentKey_DifferentFingerprint()
     {
         var keyA = Enumerable.Range(1, 32).Select(i => (byte)i).ToArray();

@@ -1,6 +1,6 @@
 namespace CivicPulse.Api.Security;
 
-/// <summary>Named authorisation policies (TRD §10.3).</summary>
+/// <summary>Named authorisation policies.</summary>
 public static class AuthPolicies
 {
     public const string Citizen = "Citizen";

@@ -3,7 +3,7 @@ using CivicPulse.Application.Complaints;
 
 namespace CivicPulse.Api.Mapping;
 
-/// <summary>Maps complaint detail to the API-23 wire shape, including evidence download URLs.</summary>
+/// <summary>Maps complaint detail to the wire shape, including evidence download URLs.</summary>
 internal static class ComplaintDetailMapper
 {
     public static ComplaintDetailView ToView(ComplaintDetailResult result)

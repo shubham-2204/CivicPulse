@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-23 complaint detail with private timeline (TRD §9.8).</summary>
+/// <summary>Complaint detail with private timeline.</summary>
 public sealed class GetComplaintDetail
 {
     private readonly IApplicationDbContext _db;

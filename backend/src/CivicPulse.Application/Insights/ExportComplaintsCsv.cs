@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-41 role-scoped CSV export (TRD §9.11, §17.1, §17.6).</summary>
+/// <summary>Role-scoped CSV export of complaints.</summary>
 public sealed class ExportComplaintsCsv
 {
     public const int MaxRows = 1000;

@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Administration;
 
-/// <summary>API-42 list officers including disabled (TRD §9.12).</summary>
+/// <summary>List officers including disabled accounts.</summary>
 public sealed class ListOfficers
 {
     private readonly IApplicationDbContext _db;

@@ -22,8 +22,6 @@ public sealed class ComplaintSubmitAndSimilarTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-111")]
-    [Trait("Req", "API-17")]
     public async Task Submit_creates_complaint_evidence_and_reported_event()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -55,8 +53,6 @@ public sealed class ComplaintSubmitAndSimilarTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-110")]
-    [Trait("Req", "API-16")]
     public async Task Similar_returns_nearby_same_category_and_excludes_far_deleted_rejected()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -128,9 +124,6 @@ public sealed class ComplaintSubmitAndSimilarTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-110")]
-    [Trait("Req", "API-16")]
-    [Trait("Req", "BR-PRI-01")]
     public async Task Similar_priority_uses_issue_distinct_reporter_fingerprints()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -182,8 +175,6 @@ public sealed class ComplaintSubmitAndSimilarTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-112")]
-    [Trait("Req", "API-18")]
     public async Task Put_edit_returns_405_for_owner()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

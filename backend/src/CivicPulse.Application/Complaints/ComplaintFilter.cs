@@ -6,7 +6,7 @@ using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>Shared list filter for API-19 to API-22 and CSV (TRD §17.1).</summary>
+/// <summary>Shared list filter for citizen, officer, administrator lists and CSV.</summary>
 public sealed class ComplaintFilter
 {
     public int Page { get; init; }
@@ -18,7 +18,7 @@ public sealed class ComplaintFilter
     public long? CategoryId { get; init; }
 }
 
-/// <summary>One query pipeline for the four lists (TRD §17.1–§17.3).</summary>
+/// <summary>One query pipeline for the four complaint lists.</summary>
 public static class ListQuery
 {
     public const int PageSize = 10;

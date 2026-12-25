@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Officer admin audit row (DATABASE_SCHEMA §8.9, §18.2.1 DBO-02).</summary>
+/// <summary>Officer administration audit row.</summary>
 public sealed class AdministrationEvent
 {
     public const int NoteMaxLength = 400;
@@ -24,8 +24,8 @@ public sealed class AdministrationEvent
     public DateTime CreatedAt { get; private set; }
 
     /// <summary>
-    /// Writes create/enable/disable audit (KL-12; DBO-02 / OD-8: null, empty and whitespace-only
-    /// notes normalize to <see langword="null"/>; non-empty notes are trimmed).
+    /// Writes create/enable/disable audit. Null, empty and whitespace-only
+    /// notes normalize to <see langword="null"/>; non-empty notes are trimmed.
     /// </summary>
     public static AdministrationEvent Create(
         AdministrationEventCode eventCode,

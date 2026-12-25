@@ -8,8 +8,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class PasswordRuleTests
 {
     [Theory]
-    [Trait("Req", "IMP-067")]
-    [Trait("Req", "BR-AUTH-02")]
     [InlineData(9, false)]
     [InlineData(10, true)]
     [InlineData(72, true)]
@@ -21,8 +19,6 @@ public sealed class PasswordRuleTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-067")]
-    [Trait("Req", "BR-AUTH-02")]
     public void Utf8ByteLimit_RejectsMultiByteOver72Bytes()
     {
         // 24 Devanagari letters × 3 bytes = 72 bytes, length 24 — valid.
@@ -37,7 +33,6 @@ public sealed class PasswordRuleTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-067")]
     public void EnsureValid_ThrowsValidationFailed()
     {
         var exception = Assert.Throws<ValidationException>(() => PasswordRule.EnsureValid("short"));
