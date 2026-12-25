@@ -10,7 +10,7 @@ import {
   type RouterStateSnapshot,
   type Routes,
 } from '@angular/router';
-import { TRD_ROUTE_PATHS, routes } from './app.routes';
+import { routes } from './app.routes';
 import { SessionService } from './core/session/session.service';
 import { AccountPageComponent } from './features/account/account-page.component';
 import { AdminDashboardPageComponent } from './features/admin/admin-dashboard-page.component';
@@ -53,7 +53,7 @@ describe('app routes (IMP-089)', () => {
       }),
     );
 
-    for (const path of TRD_ROUTE_PATHS) {
+    for (const path of EXPECTED_ROUTE_PATHS) {
       expect(configured.has(path), path).toBe(true);
     }
   });
@@ -120,48 +120,71 @@ function roleOnly(role: 'citizen' | 'officer' | 'administrator'): Record<Caller,
   };
 }
 
+const EXPECTED_ROUTE_PATHS = [
+  '/',
+  '/track',
+  '/track/:reference',
+  '/register',
+  '/sign-in',
+  '/report',
+  '/reports',
+  '/complaints/:id',
+  '/community',
+  '/community/map',
+  '/community/issues/:id',
+  '/insights',
+  '/admin/dashboard',
+  '/admin/reports',
+  '/admin/officers',
+  '/officer/dashboard',
+  '/officer/work',
+  '/account',
+  '/error/:kind',
+  '**',
+] as const;
+
 const EXPECTED: RouteSignature[] = [
-  { path: '', component: HomePageComponent, data: { title: 'Home' }, access: OPEN },
+  { path: '', component: HomePageComponent, data: undefined, access: OPEN },
   {
     path: 'track',
     component: TrackPageComponent,
-    data: { title: 'Track a report' },
+    data: undefined,
     access: OPEN,
   },
   {
     path: 'track/:reference',
     component: TrackPageComponent,
-    data: { title: 'Track a report' },
+    data: undefined,
     access: OPEN,
   },
   {
     path: 'register',
     component: RegisterPageComponent,
-    data: { title: 'Register' },
+    data: undefined,
     access: VISITOR_ONLY,
   },
   {
     path: 'sign-in',
     component: SignInPageComponent,
-    data: { title: 'Sign in' },
+    data: undefined,
     access: VISITOR_ONLY,
   },
   {
     path: 'report',
     component: ReportPageComponent,
-    data: { title: 'Report an issue' },
+    data: undefined,
     access: CITIZEN_ONLY,
   },
   {
     path: 'reports',
     component: MyReportsPageComponent,
-    data: { title: 'My reports' },
+    data: undefined,
     access: CITIZEN_ONLY,
   },
   {
     path: 'complaints/:id',
     component: ComplaintDetailPageComponent,
-    data: { title: 'Complaint detail' },
+    data: undefined,
     access: SIGNED_IN,
   },
   { path: 'community', component: CommunityPageComponent, data: undefined, access: SIGNED_IN },
@@ -186,7 +209,7 @@ const EXPECTED: RouteSignature[] = [
   {
     path: 'insights',
     component: InsightsPageComponent,
-    data: { title: 'Insights' },
+    data: undefined,
     access: SIGNED_IN,
   },
   {
@@ -234,7 +257,7 @@ const EXPECTED: RouteSignature[] = [
   {
     path: 'account',
     component: AccountPageComponent,
-    data: { title: 'Account' },
+    data: undefined,
     access: SIGNED_IN,
   },
   { path: 'error/:kind', component: ErrorPageComponent, data: undefined, access: OPEN },

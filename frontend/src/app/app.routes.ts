@@ -54,27 +54,3 @@ export const routes: Routes = [
   },
   notFoundRoute(),
 ];
-
-/** Paths required by TRD §7.2 (inspection helper for tests). */
-export const TRD_ROUTE_PATHS = [
-  '/',
-  '/track',
-  '/track/:reference',
-  '/register',
-  '/sign-in',
-  '/report',
-  '/reports',
-  '/complaints/:id',
-  '/community',
-  '/community/map',
-  '/community/issues/:id',
-  '/insights',
-  '/admin/dashboard',
-  '/admin/reports',
-  '/admin/officers',
-  '/officer/dashboard',
-  '/officer/work',
-  '/account',
-  '/error/:kind',
-  '**',
-] as const;
