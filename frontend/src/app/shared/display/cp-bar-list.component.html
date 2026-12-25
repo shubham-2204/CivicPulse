@@ -1,0 +1,36 @@
+<section class="cp-bar-list" [attr.aria-labelledby]="titleId">
+  <h3 class="cp-bar-list__title" [id]="titleId">{{ titleKey() | transloco }}</h3>
+  @if (descriptionKey()) {
+    <p class="cp-bar-list__desc">{{ descriptionKey()! | transloco }}</p>
+  }
+
+  @if (isEmpty()) {
+    <p class="cp-bar-list__empty">{{ 'common.noData' | transloco }}</p>
+  } @else if (workloadItems().length) {
+    <ul class="cp-bar-list__rows">
+      @for (item of sortedWorkload(); track item.label) {
+        <li class="cp-bar-list__row" [attr.aria-label]="workloadName(item)">
+          <span class="cp-bar-list__label">{{ item.label }}</span>
+          <span class="cp-bar-list__track" aria-hidden="true">
+            <span class="cp-bar-list__fill" [style.width.%]="barWidth(item.open)"></span>
+          </span>
+          <span class="cp-bar-list__values">
+            {{ item.open }} / {{ item.overdue }} / {{ item.closed }}
+          </span>
+        </li>
+      }
+    </ul>
+  } @else {
+    <ul class="cp-bar-list__rows">
+      @for (item of sortedItems(); track item.label) {
+        <li class="cp-bar-list__row" [attr.aria-label]="item.label + ', ' + item.value">
+          <span class="cp-bar-list__label">{{ item.label }}</span>
+          <span class="cp-bar-list__track" aria-hidden="true">
+            <span class="cp-bar-list__fill" [style.width.%]="barWidth(item.value)"></span>
+          </span>
+          <span class="cp-bar-list__value">{{ item.value }}</span>
+        </li>
+      }
+    </ul>
+  }
+</section>
