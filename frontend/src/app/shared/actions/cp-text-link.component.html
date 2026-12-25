@@ -1,0 +1,18 @@
+<!-- Angular projects default content into one <ng-content> only, so both branches share it. -->
+<ng-template #label><ng-content /></ng-template>
+@if (routerLink(); as link) {
+  <a class="cp-text-link" [class.cp-text-link--standalone]="standalone()" [routerLink]="link">
+    <ng-container [ngTemplateOutlet]="label" />
+  </a>
+} @else {
+  <a
+    class="cp-text-link"
+    [class.cp-text-link--standalone]="standalone()"
+    [attr.href]="href()"
+    [attr.download]="download() || null"
+    [attr.target]="external() ? '_blank' : null"
+    [attr.rel]="external() ? 'noopener noreferrer' : null"
+  >
+    <ng-container [ngTemplateOutlet]="label" />
+  </a>
+}

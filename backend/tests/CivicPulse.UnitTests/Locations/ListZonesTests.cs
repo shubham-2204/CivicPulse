@@ -6,8 +6,6 @@ namespace CivicPulse.UnitTests.Locations;
 public sealed class ListZonesTests
 {
     [Fact]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-08")]
     public void Lists_zones_with_mean_centre_and_other()
     {
         var list = new ListZones(new JsonGazetteer(GazetteerTestFixture.Invented()));

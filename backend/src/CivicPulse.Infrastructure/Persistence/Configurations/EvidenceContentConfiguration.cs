@@ -21,7 +21,7 @@ public sealed class EvidenceContentConfiguration : IEntityTypeConfiguration<Evid
             .HasColumnType("longblob")
             .IsRequired();
 
-        builder.HasOne<ComplaintEvidence>()
+        builder.HasOne(content => content.Evidence)
             .WithOne()
             .HasForeignKey<EvidenceContent>(content => content.EvidenceId)
             .HasConstraintName("FK_evidence_content_complaint_evidence")

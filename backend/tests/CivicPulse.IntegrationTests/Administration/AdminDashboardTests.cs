@@ -4,8 +4,8 @@ using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain.Entities;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using MySql.Data.MySqlClient;
 
@@ -25,8 +25,6 @@ public sealed class AdminDashboardTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-134")]
-    [Trait("Req", "API-39")]
     public async Task Dashboard_returns_tiles_lists_and_refuses_non_admin()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -113,8 +111,6 @@ public sealed class AdminDashboardTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-134")]
-    [Trait("Req", "API-39")]
     public async Task Overdue_is_false_at_due_at_and_true_one_second_later()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -164,8 +160,6 @@ public sealed class AdminDashboardTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-134")]
-    [Trait("Req", "KL-16")]
     public async Task Open_work_bound_counts_at_most_5000_oldest()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

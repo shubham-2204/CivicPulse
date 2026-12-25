@@ -1,22 +1,22 @@
 import { Routes } from '@angular/router';
 import { authGuard } from '../../core/guards/auth.guard';
-import { CommunityIssuePageComponent } from './community-issue-page.component';
-import { CommunityPageComponent } from './community-page.component';
 
 export const COMMUNITY_ROUTES: Routes = [
   {
-    path: 'community',
+    path: '',
+    pathMatch: 'full',
     canActivate: [authGuard],
-    component: CommunityPageComponent,
+    loadComponent: () => import('./community-page.component').then((m) => m.CommunityPageComponent),
   },
   {
-    path: 'community/map',
+    path: 'map',
     canActivate: [authGuard],
-    component: CommunityPageComponent,
+    loadComponent: () => import('./community-page.component').then((m) => m.CommunityPageComponent),
   },
   {
-    path: 'community/issues/:id',
+    path: 'issues/:id',
     canActivate: [authGuard],
-    component: CommunityIssuePageComponent,
+    loadComponent: () =>
+      import('./community-issue-page.component').then((m) => m.CommunityIssuePageComponent),
   },
 ];

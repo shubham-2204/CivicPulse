@@ -2,13 +2,16 @@ using CivicPulse.Application.Access;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
-using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Geography;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>Shared community read for API-34 and API-35 (TRD §18.5, TA-03, TA-04).</summary>
+/// <summary>Shared community read for the map and nearby feed.</summary>
 public sealed class CommunityQuery
 {
     private readonly IApplicationDbContext _db;
@@ -39,6 +42,21 @@ public sealed class CommunityQuery
             .OrderByDescending(c => c.CreatedAt)
             .ThenByDescending(c => c.Id)
             .Take(CommunityWindow.MostRecentComplaints)
+            .Select(c => new CommunityComplaintRow(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.Latitude,
+                c.Longitude,
+                c.CategoryId,
+                c.ReporterId,
+                c.ReporterFingerprint,
+                c.Status,
+                c.ZoneCode,
+                c.IssueRootId,
+                c.CreatedAt,
+                c.DeletedAt))
             .ToListAsync(cancellationToken);
 
         var fingerprint = _fingerprint.ForAccount(userId);
@@ -73,7 +91,23 @@ public sealed class CommunityQuery
         CancellationToken cancellationToken = default)
     {
         var complaint = await _db.Complaints.AsNoTracking()
-            .SingleOrDefaultAsync(c => c.Id == complaintId, cancellationToken);
+            .Where(c => c.Id == complaintId)
+            .Select(c => new CommunityComplaintRow(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.Latitude,
+                c.Longitude,
+                c.CategoryId,
+                c.ReporterId,
+                c.ReporterFingerprint,
+                c.Status,
+                c.ZoneCode,
+                c.IssueRootId,
+                c.CreatedAt,
+                c.DeletedAt))
+            .SingleOrDefaultAsync(cancellationToken);
         if (complaint is null
             || complaint.DeletedAt is not null
             || complaint.Status == ComplaintStatus.Rejected)
@@ -82,9 +116,9 @@ public sealed class CommunityQuery
         }
 
         var fingerprint = _fingerprint.ForAccount(userId);
-        var area = new CommunityArea(null, null, Limits.RadiusKmDefault, CommunityArea.City);
+        var area = new CommunityArea(null, null, CommunityArea.RadiusKmDefault, CommunityArea.City);
         var cards = await BuildCardsAsync(
-            new List<Complaint> { complaint },
+            [complaint],
             userId,
             role,
             fingerprint,
@@ -126,7 +160,7 @@ public sealed class CommunityQuery
     }
 
     private async Task<IReadOnlyList<CommunityCard>> BuildCardsAsync(
-        List<Complaint> complaints,
+        IReadOnlyList<CommunityComplaintRow> complaints,
         long userId,
         UserRole role,
         string fingerprint,
@@ -142,7 +176,7 @@ public sealed class CommunityQuery
             .Select(c => c.IssueRootId ?? c.Id)
             .Distinct()
             .ToArray();
-        var reporterCounts = await ReporterCountsAsync(roots, cancellationToken);
+        var reporterCounts = await IssueReporterCounts.ForRootsAsync(_db, roots, cancellationToken);
 
         var ids = complaints.Select(c => c.Id).ToArray();
         var supporterCounts = await _db.ComplaintSupports.AsNoTracking()
@@ -159,7 +193,9 @@ public sealed class CommunityQuery
 
         var ranked = CommunityRanker.SelectRepresentatives(
             complaints,
-            c => c,
+            c => c.Id,
+            c => c.Status,
+            c => c.IssueRootId,
             c => reporterCounts.GetValueOrDefault(c.IssueRootId ?? c.Id),
             c => CommunitySupporterCount.ForComplaint(supporterCounts, c.Id));
 
@@ -205,32 +241,29 @@ public sealed class CommunityQuery
         }).ToArray();
     }
 
-    private async Task<Dictionary<long, int>> ReporterCountsAsync(
-        long[] roots,
-        CancellationToken cancellationToken)
+    private bool IsOwn(long userId, UserRole role, string fingerprint, CommunityComplaintRow complaint)
     {
-        var rows = await _db.Complaints.AsNoTracking()
-            .Where(c => c.DeletedAt == null && c.Status != ComplaintStatus.Rejected)
-            .Where(c =>
-                (c.IssueRootId != null && roots.Contains(c.IssueRootId.Value))
-                || (c.IssueRootId == null && roots.Contains(c.Id)))
-            .Select(c => new { Root = c.IssueRootId ?? c.Id, c.ReporterFingerprint })
-            .ToListAsync(cancellationToken);
-
-        return rows
-            .GroupBy(x => x.Root)
-            .ToDictionary(
-                g => g.Key,
-                g => g.Select(x => x.ReporterFingerprint).Distinct(StringComparer.Ordinal).Count());
-    }
-
-    private bool IsOwn(long userId, UserRole role, string fingerprint, Complaint complaint)
-    {
-        if (_access.IsOwner(userId, role, complaint))
+        if (_access.IsOwner(userId, role, complaint.ReporterId, complaint.ReporterFingerprint))
         {
             return true;
         }
 
         return string.Equals(complaint.ReporterFingerprint, fingerprint, StringComparison.Ordinal);
     }
+
+    private sealed record CommunityComplaintRow(
+        long Id,
+        string Reference,
+        string Title,
+        string Address,
+        double Latitude,
+        double Longitude,
+        long CategoryId,
+        long ReporterId,
+        string ReporterFingerprint,
+        ComplaintStatus Status,
+        string ZoneCode,
+        long? IssueRootId,
+        DateTime CreatedAt,
+        DateTime? DeletedAt);
 }

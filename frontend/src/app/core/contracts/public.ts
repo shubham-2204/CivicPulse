@@ -1,3 +1,5 @@
+import type { ComplaintStatus } from './domain';
+
 export interface PublicStatisticsView {
   total: number;
   awaitingReview: number;
@@ -15,17 +17,17 @@ export interface PublicNamedItem {
 
 export interface PublicTimelineItem {
   eventCode: string;
-  status: string | null;
+  status: ComplaintStatus | null;
   at: string;
 }
 
-/** API-10 public tracking payload (BR-PUB-02). No description, photos, names or notes. */
+/** Public tracking payload. No description, photos, names or notes. */
 export interface PublicTrackingView {
   reference: string;
   title: string;
   category: PublicNamedItem;
   department: PublicNamedItem;
-  status: string;
+  status: ComplaintStatus;
   zoneCode: string;
   address: string;
   createdAt: string;

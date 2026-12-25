@@ -1,17 +1,17 @@
 import { Routes } from '@angular/router';
 import { roleGuard } from '../../core/guards/role.guard';
-import { OfficerDashboardPageComponent } from './officer-dashboard-page.component';
-import { OfficerWorkPageComponent } from './officer-work-page.component';
 
 export const OFFICER_ROUTES: Routes = [
   {
-    path: 'officer/dashboard',
+    path: 'dashboard',
     canActivate: [roleGuard('OFFICER')],
-    component: OfficerDashboardPageComponent,
+    loadComponent: () =>
+      import('./officer-dashboard-page.component').then((m) => m.OfficerDashboardPageComponent),
   },
   {
-    path: 'officer/work',
+    path: 'work',
     canActivate: [roleGuard('OFFICER')],
-    component: OfficerWorkPageComponent,
+    loadComponent: () =>
+      import('./officer-work-page.component').then((m) => m.OfficerWorkPageComponent),
   },
 ];

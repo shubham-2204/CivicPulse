@@ -2,11 +2,17 @@ using CivicPulse.Application.Access;
 using CivicPulse.Application.Evidence;
 using CivicPulse.Application.Imaging;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
+using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-29 resolve with repair evidence (T-07; TRD §9.9, §14.2, §15).</summary>
+/// <summary>Officer resolve with repair evidence.</summary>
 public sealed class ResolveComplaint
 {
     private readonly ComplaintLockService _locks;
@@ -29,7 +35,7 @@ public sealed class ResolveComplaint
         _timeProvider = timeProvider;
     }
 
-    public Task<ComplaintActionResult> ExecuteAsync(
+    public async Task<ComplaintActionResult> ExecuteAsync(
         long complaintId,
         long actorUserId,
         UserRole role,
@@ -42,24 +48,18 @@ public sealed class ResolveComplaint
             throw new ForbiddenException(ErrorCodes.RoleNotAllowed);
         }
 
-        return _locks.ExecuteAsync(
+        var preview = await _db.Complaints.AsNoTracking()
+            .SingleOrDefaultAsync(c => c.Id == complaintId, cancellationToken);
+        _ = EnsureCanResolve(preview, actorUserId, role, note);
+
+        // Sanitise before the row lock so CPU work does not hold FOR UPDATE.
+        var sanitized = await _sanitizer.SanitizeAsync(photoBytes, cancellationToken);
+
+        return await _locks.ExecuteAsync(
             complaintId,
             async (complaint, ct) =>
             {
-                if (!ComplaintAccessPolicy.IsAssignedOfficer(actorUserId, role, complaint))
-                {
-                    throw new ForbiddenException(ErrorCodes.ReportNotAvailable);
-                }
-
-                _ = ComplaintStateMachine.Require(ComplaintAction.Resolve, complaint.Status);
-
-                if (!NoteRules.TryNormalize(note, out var trimmed))
-                {
-                    throw new ValidationException(ErrorCodes.NoteRequiredUpdate);
-                }
-
-                // Photograph after lock, assignment, status and note (TRD §14.2).
-                var sanitized = _sanitizer.Sanitize(photoBytes.Span, ct);
+                var lockedNote = EnsureCanResolve(complaint, actorUserId, role, note);
                 await _evidence.AddSanitizedAsync(
                     complaint.Id,
                     EvidencePurpose.Repair,
@@ -74,7 +74,7 @@ public sealed class ResolveComplaint
                         transition,
                         actorUserId,
                         now,
-                        userNote: trimmed));
+                        userNote: lockedNote));
 
                 return new ComplaintActionResult(
                     complaint.Id,
@@ -82,5 +82,31 @@ public sealed class ResolveComplaint
                     complaint.UpdatedAt);
             },
             cancellationToken: cancellationToken);
+    }
+
+    private static string EnsureCanResolve(
+        Complaint? complaint,
+        long actorUserId,
+        UserRole role,
+        string? note)
+    {
+        if (!ComplaintAccessPolicy.Exists(complaint))
+        {
+            throw new NotFoundException(ErrorCodes.ReportNotFound);
+        }
+
+        if (!ComplaintAccessPolicy.IsAssignedOfficer(actorUserId, role, complaint!))
+        {
+            throw new ForbiddenException(ErrorCodes.ReportNotAvailable);
+        }
+
+        _ = ComplaintStateMachine.Require(ComplaintAction.Resolve, complaint!.Status);
+
+        if (!NoteRules.TryNormalize(note, out var trimmed))
+        {
+            throw new ValidationException(ErrorCodes.NoteRequiredUpdate);
+        }
+
+        return trimmed;
     }
 }

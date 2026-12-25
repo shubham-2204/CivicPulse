@@ -17,8 +17,6 @@ public sealed class OfficerListAndDashboardTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-143")]
-    [Trait("Req", "API-21")]
     public async Task Assigned_list_is_scoped_filtered_and_paged()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -139,8 +137,6 @@ public sealed class OfficerListAndDashboardTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-144")]
-    [Trait("Req", "API-40")]
     public async Task Dashboard_counts_known_dataset_and_excludes_other_officers()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

@@ -1,11 +1,13 @@
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Access;
 
 /// <summary>
-/// Object-level complaint access (TRD §10.4). Answers who; the state machine answers when.
+/// Object-level complaint access. Answers who; the state machine answers when.
 /// </summary>
 public sealed class ComplaintAccessPolicy
 {
@@ -22,19 +24,25 @@ public sealed class ComplaintAccessPolicy
     public bool IsOwner(long userId, UserRole role, Complaint complaint)
     {
         ArgumentNullException.ThrowIfNull(complaint);
+        return IsOwner(userId, role, complaint.ReporterId, complaint.ReporterFingerprint);
+    }
+
+    public bool IsOwner(long userId, UserRole role, long reporterId, string reporterFingerprint)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
 
         if (role != UserRole.Citizen)
         {
             return false;
         }
 
-        if (complaint.ReporterId == userId)
+        if (reporterId == userId)
         {
             return true;
         }
 
         return string.Equals(
-            complaint.ReporterFingerprint,
+            reporterFingerprint,
             _fingerprint.ForAccount(userId),
             StringComparison.Ordinal);
     }

@@ -1,10 +1,11 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace CivicPulse.Api.Security;
 
 /// <summary>
-/// Unsafe JSON endpoints require application/json (TRD §11.3); unsupported types → MALFORMED_REQUEST.
+/// Unsafe JSON endpoints require application/json; unsupported types → MALFORMED_REQUEST.
 /// </summary>
 public sealed class JsonContentTypeFilter : IAsyncResourceFilter, IOrderedFilter
 {

@@ -1,0 +1,9 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-4);
+}
+.cp-officer-resolve__photo-error {
+  margin: 0;
+  color: var(--cp-color-error-text);
+}

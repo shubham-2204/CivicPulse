@@ -3,9 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { convertToParamMap, provideRouter, ActivatedRoute } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { of } from 'rxjs';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { ErrorPageComponent } from './error-page.component';
-import { ERROR_PAGE_KINDS, errorPageSpec } from './error-page.kinds';
+import { ERROR_PAGE_KINDS, errorPageSpec } from './error-page-kinds';
 
 const translations = {
   errors: {
@@ -40,8 +40,8 @@ function routeWithKind(kind: string): ActivatedRoute {
   } as unknown as ActivatedRoute;
 }
 
-describe('SCR-17 error page (IMP-098)', () => {
-  it('defines ten situations with PRD titles and details', () => {
+describe('error page', () => {
+  it('defines ten situations with titles and details', () => {
     expect(ERROR_PAGE_KINDS).toHaveLength(10);
     for (const kind of ERROR_PAGE_KINDS) {
       const spec = errorPageSpec(kind);

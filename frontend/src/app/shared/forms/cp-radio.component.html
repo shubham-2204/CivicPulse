@@ -1,0 +1,13 @@
+<label class="cp-radio" [attr.for]="controlId()">
+  <input
+    class="cp-radio__input"
+    type="radio"
+    [id]="controlId()"
+    [name]="name()"
+    [value]="value()"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    (change)="onSelect()"
+  />
+  <span class="cp-radio__label">{{ labelKey() | transloco }}</span>
+</label>

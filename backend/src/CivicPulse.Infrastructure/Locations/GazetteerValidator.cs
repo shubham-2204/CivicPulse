@@ -1,4 +1,5 @@
 using CivicPulse.Application.Locations;
+using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
 
 namespace CivicPulse.Infrastructure.Locations;
@@ -114,7 +115,7 @@ public static class GazetteerValidator
                 return false;
             }
 
-            if (!IsFiniteCoordinate(locality.Lat, locality.Lon))
+            if (!CoordinateRules.IsValid(locality.Lat, locality.Lon))
             {
                 reason = "locality coordinates must be finite WGS-84 values.";
                 return false;
@@ -153,7 +154,7 @@ public static class GazetteerValidator
 
         foreach (var name in aliases.Prepend(locality.NameEn))
         {
-            var folded = Fold.Apply(name);
+            var folded = SearchTextNormalizer.Normalize(name);
             if (folded.Length == 0)
             {
                 continue;
@@ -171,10 +172,4 @@ public static class GazetteerValidator
 
         return true;
     }
-
-    private static bool IsFiniteCoordinate(double lat, double lon) =>
-        double.IsFinite(lat)
-        && double.IsFinite(lon)
-        && lat is >= -90 and <= 90
-        && lon is >= -180 and <= 180;
 }

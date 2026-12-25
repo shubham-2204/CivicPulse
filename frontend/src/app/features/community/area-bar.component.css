@@ -1,0 +1,94 @@
+.cp-area-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-3);
+  padding: var(--cp-space-4);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-surface);
+}
+.cp-area-bar__current {
+  margin: 0;
+  font-weight: var(--cp-font-weight-semibold);
+}
+.cp-area-bar__kicker {
+  display: block;
+  font-weight: var(--cp-font-weight-regular, 400);
+  color: var(--cp-color-text-muted);
+  font-size: var(--cp-font-size-caption);
+}
+.cp-area-bar__always,
+.cp-area-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-3);
+  align-items: end;
+}
+.cp-area-bar__more {
+  display: block;
+}
+.cp-area-bar__more > summary {
+  min-height: var(--cp-touch-target);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.cp-area-bar__select,
+.cp-area-bar__search,
+.cp-area-bar__radius-num {
+  min-height: var(--cp-touch-target);
+  width: 100%;
+  min-width: 12rem;
+  padding: 0 var(--cp-space-3);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-control);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-surface);
+  color: var(--cp-color-text-primary);
+  font: inherit;
+}
+.cp-area-bar__results {
+  list-style: none;
+  margin: var(--cp-space-1) 0 0;
+  padding: 0;
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  max-height: 12rem;
+  overflow: auto;
+}
+.cp-area-bar__results li {
+  min-height: var(--cp-touch-target);
+  padding: var(--cp-space-2) var(--cp-space-3);
+  cursor: pointer;
+}
+.cp-area-bar__result--active {
+  background: var(--cp-color-bg-sunken);
+}
+.cp-area-bar__radius {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-2);
+  align-items: center;
+}
+.cp-area-bar__radius input[type='range'] {
+  width: 10rem;
+  min-height: var(--cp-touch-target);
+}
+.cp-area-bar__radius-num {
+  width: 5rem;
+  min-width: 5rem;
+}
+.cp-area-bar__error {
+  margin: 0;
+  color: var(--cp-color-error-text);
+}
+.cp-area-bar__hint,
+.cp-area-bar__privacy {
+  margin: 0;
+  color: var(--cp-color-text-muted);
+  font-size: var(--cp-font-size-caption);
+}
+@media (min-width: 56rem) {
+  .cp-area-bar__more > summary {
+    display: none;
+  }
+}

@@ -1,0 +1,36 @@
+@if (items().length) {
+  <section class="cp-dup" [attr.aria-label]="'report.duplicatesLabel' | transloco">
+    <h2>{{ 'report.duplicatesTitle' | transloco }}</h2>
+    <ul class="cp-dup__list">
+      @for (item of items(); track item.id) {
+        <li class="cp-dup__card" [class.cp-dup__card--linked]="linkedId() === item.id">
+          <div class="cp-dup__head">
+            <strong>{{ item.title }}</strong>
+            <span class="cp-dup__ref">{{ item.reference }}</span>
+          </div>
+          <p class="cp-dup__address">{{ item.address }}</p>
+          <div class="cp-dup__meta">
+            <cp-status-chip [status]="item.status" />
+            <cp-priority-chip [priority]="item.priority" />
+            <span>{{
+              'report.distanceMeters' | transloco: { meters: wholeMetres(item.distanceMeters) }
+            }}</span>
+            <span>{{ 'report.supporters' | transloco: { count: item.supporterCount } }}</span>
+          </div>
+          @if (linkedId() === item.id) {
+            <div class="cp-dup__linked">
+              <span>{{ 'report.linked' | transloco }}</span>
+              <cp-button variant="tertiary" size="sm" type="button" (click)="unlink.emit()">
+                {{ 'report.removeLink' | transloco }}
+              </cp-button>
+            </div>
+          } @else if (item.canLink) {
+            <cp-button variant="secondary" size="sm" type="button" (click)="link.emit(item.id)">
+              {{ 'report.sameIssue' | transloco }}
+            </cp-button>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+}

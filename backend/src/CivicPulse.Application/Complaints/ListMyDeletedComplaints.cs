@@ -1,11 +1,13 @@
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-20 own deleted complaints (TRD §9.7, TA-14).</summary>
+/// <summary>Own deleted complaints.</summary>
 public sealed class ListMyDeletedComplaints
 {
     private readonly IApplicationDbContext _db;
@@ -39,16 +41,17 @@ public sealed class ListMyDeletedComplaints
 
         var totalItems = await ordered.CountAsync(cancellationToken);
         var rows = await ordered
-            .Skip(page * Limits.PageSize)
-            .Take(Limits.PageSize)
+            .Skip(page * ListQuery.PageSize)
+            .Take(ListQuery.PageSize)
+            .Select(c => new DeletedComplaintListItem(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.DeletedAt!.Value))
             .ToListAsync(cancellationToken);
 
-        var items = rows.Select(c => new DeletedComplaintListItem(
-            c.Id,
-            c.Reference,
-            c.Title,
-            c.Address,
-            c.DeletedAt!.Value)).ToArray();
+        var items = rows;
 
         return ListQuery.ToPage(items, page, totalItems);
     }

@@ -4,11 +4,11 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
@@ -30,8 +30,6 @@ public sealed class AdminAssignRejectOfficersTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-130")]
-    [Trait("Req", "API-25")]
     public async Task Assign_then_reassign_writes_events_and_updates_department()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -124,8 +122,6 @@ public sealed class AdminAssignRejectOfficersTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-131")]
-    [Trait("Req", "API-26")]
     public async Task Reject_reported_complaint_is_terminal()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -158,8 +154,6 @@ public sealed class AdminAssignRejectOfficersTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-132")]
-    [Trait("Req", "API-22")]
     public async Task Admin_complaints_lists_active_only_with_category_filter()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -203,11 +197,6 @@ public sealed class AdminAssignRejectOfficersTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-133")]
-    [Trait("Req", "API-42")]
-    [Trait("Req", "API-43")]
-    [Trait("Req", "API-44")]
-    [Trait("Req", "API-45")]
     public async Task Officer_create_enable_disable_and_active_work_guard()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -261,7 +250,7 @@ public sealed class AdminAssignRejectOfficersTests
         await using (var scope = factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();
-            // Soft-deleted Assigned work must not block disable (EC-37).
+            // Soft-deleted Assigned work must not block disable.
             await db.Database.ExecuteSqlAsync(
                 $"UPDATE complaints SET deleted_at = UTC_TIMESTAMP(6) WHERE id = {complaintId}",
                 TestContext.Current.CancellationToken);

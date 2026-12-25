@@ -1,0 +1,31 @@
+<div class="cp-form-field" [class.cp-form-field--error]="!!errorKey() || !!errorText()">
+  <label class="cp-form-field__label" [attr.for]="controlId()">
+    {{ labelKey() | transloco }}
+    @if (required()) {
+      <span class="cp-form-field__required">{{ 'forms.required' | transloco }}</span>
+    }
+  </label>
+  <div class="cp-form-field__control">
+    <ng-content />
+  </div>
+  @if (hintKey() || counterText()) {
+    <div class="cp-form-field__meta" [id]="hintId()">
+      @if (hintKey()) {
+        <span class="cp-form-field__hint">{{ hintKey()! | transloco }}</span>
+      }
+      @if (counterText()) {
+        <span class="cp-form-field__counter" aria-live="polite">{{ counterText() }}</span>
+      }
+    </div>
+  }
+  @if (errorText() || errorKey()) {
+    <p class="cp-form-field__error" [id]="errorId()" role="alert">
+      <span aria-hidden="true">!</span>
+      @if (errorText()) {
+        {{ errorText() }}
+      } @else {
+        {{ errorKey()! | transloco }}
+      }
+    </p>
+  }
+</div>

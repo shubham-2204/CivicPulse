@@ -1,0 +1,105 @@
+<section class="cp-complaint-detail">
+  <cp-page-header titleKey="complaints.detailTitle" />
+
+  @if (ack(); as acknowledgement) {
+    <cp-submission-acknowledgement [data]="acknowledgement" />
+  }
+
+  @if (updated()) {
+    <cp-message-banner tone="success" bodyKey="detail.updated" />
+  }
+
+  @if (loading()) {
+    <cp-loading-indicator />
+  } @else if (loadErrorKey(); as err) {
+    <cp-message-banner tone="error" [bodyKey]="err" />
+  } @else if (detail(); as d) {
+    <div class="cp-complaint-detail__header">
+      <p class="cp-complaint-detail__service">{{ categoryLabel(d) }} · {{ departmentLabel(d) }}</p>
+      <p class="cp-complaint-detail__ref">{{ d.reference }}</p>
+      <div class="cp-complaint-detail__ref-actions cp-no-print">
+        <cp-button variant="tertiary" type="button" (click)="copyReference(d.reference)">
+          {{ (copied() ? 'detail.copied' : 'detail.copy') | transloco }}
+        </cp-button>
+        <cp-button variant="tertiary" type="button" (click)="print()">
+          {{ 'detail.print' | transloco }}
+        </cp-button>
+      </div>
+      <h2 class="cp-complaint-detail__title">{{ d.title }}</h2>
+      <div class="cp-complaint-detail__badges">
+        <cp-status-chip [status]="d.status" size="lg" />
+        @if (d.overdue) {
+          <cp-overdue-badge />
+        }
+        @if (d.anonymous) {
+          <cp-tag labelKey="tags.anonymous" />
+        }
+      </div>
+    </div>
+
+    @if (d.anonymous) {
+      <cp-message-banner
+        tone="info"
+        titleKey="detail.identityProtected"
+        bodyKey="detail.identityProtectedBody"
+      />
+    }
+
+    <cp-stepper [status]="d.status" />
+
+    <section class="cp-complaint-detail__block">
+      <h3>{{ 'detail.facts' | transloco }}</h3>
+      <cp-detail-list [items]="factItems()" />
+      <p class="cp-complaint-detail__description">{{ d.description }}</p>
+    </section>
+
+    @if (thumbItems().length) {
+      <section class="cp-complaint-detail__block">
+        <h3>{{ 'detail.evidence' | transloco }}</h3>
+        <cp-image-thumbnails [items]="thumbItems()" />
+      </section>
+    }
+
+    @if (beforeUrl() && afterUrl()) {
+      <section class="cp-complaint-detail__block">
+        <h3>{{ 'detail.beforeAfter' | transloco }}</h3>
+        <cp-before-after-slider [beforeUrl]="beforeUrl()!" [afterUrl]="afterUrl()!" />
+      </section>
+    }
+
+    <section class="cp-complaint-detail__block">
+      <h3>{{ 'detail.timeline' | transloco }}</h3>
+      <cp-timeline [events]="timelineEvents()" variant="full" />
+    </section>
+
+    <section class="cp-complaint-detail__block">
+      <h3>{{ 'detail.location' | transloco }}</h3>
+      <p>{{ d.address }}</p>
+      <p>{{ zoneLabel(d.zoneCode) }}</p>
+      <cp-civic-map
+        mode="display"
+        [pin]="{ lat: d.latitude, lon: d.longitude }"
+        [centre]="{ lat: d.latitude, lon: d.longitude }"
+        [ariaLabel]="'detail.locationMap' | transloco"
+      />
+    </section>
+
+    <cp-admin-action-panels
+      [complaintId]="d.id"
+      [departmentId]="d.department.id"
+      [actions]="d.actions"
+      (refreshed)="onActionUpdated()"
+    />
+    <cp-officer-action-panels
+      [complaintId]="d.id"
+      [actions]="d.actions"
+      (refreshed)="onActionUpdated()"
+    />
+    <cp-citizen-action-panels
+      [complaintId]="d.id"
+      [actions]="d.actions"
+      (refreshed)="onActionUpdated()"
+      (deleted)="onDeleted()"
+    />
+  }
+</section>

@@ -6,6 +6,5 @@ export const ACCOUNT_ROUTES: Routes = [
     path: 'account',
     canActivate: [authGuard],
     loadComponent: () => import('./account-page.component').then((m) => m.AccountPageComponent),
-    data: { title: 'Account' },
   },
 ];

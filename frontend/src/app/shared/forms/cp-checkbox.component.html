@@ -1,0 +1,12 @@
+<label class="cp-checkbox" [attr.for]="controlId()">
+  <input
+    class="cp-checkbox__input"
+    type="checkbox"
+    [id]="controlId()"
+    [checked]="checked()"
+    [disabled]="isDisabled()"
+    (change)="onToggle($event)"
+    (blur)="onTouched()"
+  />
+  <span class="cp-checkbox__label">{{ labelKey() | transloco }}</span>
+</label>

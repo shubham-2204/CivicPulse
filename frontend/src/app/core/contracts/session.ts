@@ -1,3 +1,5 @@
+import type { AppLanguage, ThemeChoice, UserRole } from './domain';
+
 export interface SessionView {
   authenticated: boolean;
   sessionExpired: boolean;
@@ -11,13 +13,17 @@ export interface SessionView {
 
 export interface SessionUserView {
   displayName: string;
-  role: string;
+  role: UserRole;
   landingPath: string;
 }
 
+export interface LoginResponse {
+  user: SessionUserView;
+}
+
 export interface SessionPreferencesView {
-  language: string;
-  theme: string;
+  language: AppLanguage;
+  theme: ThemeChoice;
 }
 
 export interface SessionCityView {
@@ -71,5 +77,5 @@ export interface SessionLimitsView {
 
 export interface SessionDemoView {
   password: string;
-  accounts: { role: string; email: string }[];
+  accounts: { role: UserRole; email: string }[];
 }

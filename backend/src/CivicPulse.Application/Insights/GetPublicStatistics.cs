@@ -1,13 +1,12 @@
-using CivicPulse.Application.Administration;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-09 city-wide public statistics (TRD §9.4, §17.4).</summary>
+/// <summary>City-wide public statistics.</summary>
 public sealed class GetPublicStatistics
 {
     private readonly IApplicationDbContext _db;
@@ -30,14 +29,10 @@ public sealed class GetPublicStatistics
         var active = ComplaintScope.AllActive(_db.Complaints.AsNoTracking())
             .Where(c => c.Status != ComplaintStatus.Rejected);
 
-        var awaitingReview = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Reported, cancellationToken);
-        var beingWorkedOn = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Assigned || c.Status == ComplaintStatus.InProgress,
-            cancellationToken);
-        var resolved = await active.CountAsync(
-            c => c.Status == ComplaintStatus.Resolved || c.Status == ComplaintStatus.Closed,
-            cancellationToken);
+        var counts = await ComplaintStatusCounter.CountAsync(active, cancellationToken);
+        var awaitingReview = counts.Reported;
+        var beingWorkedOn = counts.Assigned + counts.InProgress;
+        var resolved = counts.Resolved + counts.Closed;
         var total = awaitingReview + beingWorkedOn + resolved;
         var resolvedPercent = total == 0
             ? 0

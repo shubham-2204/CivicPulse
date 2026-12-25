@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -19,8 +20,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
-    [Trait("Req", "VC-25")]
     public async Task Two_transactions_on_one_row_serialize()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -45,7 +44,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 await locks.LockComplaintForUpdateAsync(complaintId, ct);
@@ -63,7 +62,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 order.Enqueue("b-waiting");
@@ -83,7 +82,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
     public async Task Deadlock_is_retried_once_by_transaction_runner()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -114,7 +112,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 Interlocked.Increment(ref attemptsA);
@@ -130,7 +128,7 @@ public sealed class TransactionLockTests
             await using var provider = _fixture.CreateProvider();
             await using var scope = provider.CreateAsyncScope();
             var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-            var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+            var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
             await runner.RunAsync(async ct =>
             {
                 Interlocked.Increment(ref attemptsB);
@@ -146,7 +144,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
     public async Task Lock_wait_timeout_maps_to_service_unavailable()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -166,7 +163,7 @@ public sealed class TransactionLockTests
         await using var holderProvider = _fixture.CreateProvider();
         await using var holderScope = holderProvider.CreateAsyncScope();
         var holderRunner = holderScope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-        var holderLocks = holderScope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+        var holderLocks = holderScope.ServiceProvider.GetRequiredService<IRowLock>();
         var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
         using var holdCts = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
@@ -192,7 +189,7 @@ public sealed class TransactionLockTests
             await setTimeout.ExecuteNonQueryAsync(TestContext.Current.CancellationToken);
         }
 
-        var waiterLocks = waiterScope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+        var waiterLocks = waiterScope.ServiceProvider.GetRequiredService<IRowLock>();
         var exception = await Assert.ThrowsAnyAsync<Exception>(() =>
             waiterLocks.LockComplaintForUpdateAsync(complaintId, TestContext.Current.CancellationToken));
 
@@ -210,8 +207,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
-    [Trait("Req", "S-11")]
     public async Task Duplicate_key_1062_is_recognised()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -233,14 +228,13 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
     public async Task Missing_complaint_lock_throws_not_found()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var provider = _fixture.CreateProvider();
         await using var scope = provider.CreateAsyncScope();
         var runner = scope.ServiceProvider.GetRequiredService<ITransactionRunner>();
-        var locks = scope.ServiceProvider.GetRequiredService<IComplaintRowLock>();
+        var locks = scope.ServiceProvider.GetRequiredService<IRowLock>();
 
         var exception = await Assert.ThrowsAsync<NotFoundException>(() =>
             runner.RunAsync(ct => locks.LockComplaintForUpdateAsync(9_999_999, ct), TestContext.Current.CancellationToken));

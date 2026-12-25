@@ -1,0 +1,63 @@
+<div class="cp-table" [attr.data-presentation]="presentation()">
+  <table class="cp-table__grid">
+    <caption class="cp-table__caption">
+      {{
+        captionKey() | transloco
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.id) {
+          <th scope="col" [class.cp-table__numeric]="column.numeric">
+            {{ column.headerKey | transloco }}
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr>
+          @for (column of columns(); track column.id) {
+            <td [class.cp-table__numeric]="column.numeric">
+              @if (linkColumnId() === column.id && rowHref()) {
+                <a
+                  class="cp-table__link"
+                  [routerLink]="rowHref()!(row)"
+                  [attr.title]="cell(row, column.id)"
+                >
+                  {{ cell(row, column.id) }}
+                </a>
+              } @else {
+                <span [attr.title]="cell(row, column.id)">{{ cell(row, column.id) }}</span>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <ul class="cp-table__stack" [attr.aria-label]="captionKey() | transloco">
+    @for (row of rows(); track $index) {
+      <li class="cp-table__card">
+        @if (rowHref(); as hrefFn) {
+          <a class="cp-table__card-link" [routerLink]="hrefFn(row)">
+            @for (column of columns(); track column.id) {
+              <div class="cp-table__pair">
+                <span class="cp-table__pair-label">{{ column.headerKey | transloco }}</span>
+                <span class="cp-table__pair-value">{{ cell(row, column.id) }}</span>
+              </div>
+            }
+          </a>
+        } @else {
+          @for (column of columns(); track column.id) {
+            <div class="cp-table__pair">
+              <span class="cp-table__pair-label">{{ column.headerKey | transloco }}</span>
+              <span class="cp-table__pair-value">{{ cell(row, column.id) }}</span>
+            </div>
+          }
+        }
+      </li>
+    }
+  </ul>
+</div>

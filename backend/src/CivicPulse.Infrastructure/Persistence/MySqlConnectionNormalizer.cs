@@ -3,7 +3,7 @@ using MySql.Data.MySqlClient;
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// Applies connection settings required by TRD 13.1: <c>utf8mb4</c> character set.
+/// Applies connection settings required by the database: <c>utf8mb4</c> character set.
 /// Session <c>+00:00</c> is set by <see cref="SessionTimeZoneInterceptor"/>.
 /// </summary>
 public static class MySqlConnectionNormalizer

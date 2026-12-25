@@ -1,10 +1,10 @@
-using CivicPulse.Api.Options;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Security;
 
 /// <summary>
-/// Writes the five CivicPulse cookies with the exact attributes of TRD §11.1 (IMP-071).
+/// Writes the five CivicPulse cookies with the attributes the SPA and session layer expect.
 /// </summary>
 public sealed class CookieWriter
 {

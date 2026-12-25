@@ -1,11 +1,14 @@
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-10 public tracking by reference (TRD §9.4, §18.1).</summary>
+/// <summary>Public tracking by reference.</summary>
 public sealed class GetPublicTracking
 {
     private readonly IApplicationDbContext _db;

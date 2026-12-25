@@ -1,7 +1,11 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+
+namespace CivicPulse.Domain.Lifecycle;
 
 /// <summary>
-/// Single source for allowed status transitions (TRD §14.4; PRD §8.3–§8.4).
+/// Single source for allowed status transitions.
 /// Controllers and use cases never compare statuses themselves.
 /// </summary>
 public static class ComplaintStateMachine
@@ -152,7 +156,7 @@ public static class ComplaintStateMachine
 
     public static IReadOnlyList<ComplaintTransition> All => _transitions;
 
-    /// <summary>PRD §8.4 Available(actions) projection for the UI actions array.</summary>
+    /// <summary>Available(actions) projection for the UI actions array.</summary>
     public static IReadOnlyList<ComplaintAction> Available(
         ComplaintActorKind actor,
         ComplaintStatus status,

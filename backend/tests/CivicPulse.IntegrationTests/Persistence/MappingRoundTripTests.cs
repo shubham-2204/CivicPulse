@@ -1,5 +1,5 @@
 using System.Globalization;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,8 +17,6 @@ public sealed class MappingRoundTripTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-065")]
-    [Trait("Req", "VC-12")]
     public async Task Enum_literals_round_trip_as_database_strings()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -59,8 +57,6 @@ public sealed class MappingRoundTripTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-065")]
-    [Trait("Req", "VC-13")]
     public async Task Boolean_columns_store_explicit_values_without_surprise_defaults()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -104,8 +100,6 @@ public sealed class MappingRoundTripTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-065")]
-    [Trait("Req", "VC-14")]
     public async Task DateTime6_and_DateOnly_round_trip()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -138,8 +132,6 @@ public sealed class MappingRoundTripTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-065")]
-    [Trait("Req", "VC-15")]
     public async Task Evidence_blob_round_trips_near_5_mib_and_over_16_mib()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -155,8 +147,6 @@ public sealed class MappingRoundTripTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-065")]
-    [Trait("Req", "VC-16")]
     public async Task Email_and_reference_lookups_are_case_insensitive_with_significant_trailing_spaces()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -185,8 +175,6 @@ public sealed class MappingRoundTripTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-065")]
-    [Trait("Req", "VC-17")]
     public async Task Like_escape_character_matches_literals()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

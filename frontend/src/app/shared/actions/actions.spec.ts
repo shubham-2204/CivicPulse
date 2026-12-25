@@ -2,7 +2,7 @@ import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { CpButtonComponent } from './cp-button.component';
 import { CpIconButtonComponent } from './cp-icon-button.component';
 import { CpTextLinkComponent } from './cp-text-link.component';
@@ -25,7 +25,7 @@ const translations = {
   a11y: { clear: 'Clear' },
 };
 
-describe('actions and icons (IMP-090)', () => {
+describe('actions and icons', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [

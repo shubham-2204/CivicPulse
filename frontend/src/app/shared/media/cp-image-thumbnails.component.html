@@ -1,0 +1,48 @@
+<ul class="cp-thumbs" role="list">
+  @for (item of items(); track item.id; let i = $index) {
+    <li>
+      <button
+        type="button"
+        class="cp-thumbs__btn"
+        (click)="open(i, $event)"
+        [attr.aria-label]="item.captionKey | transloco"
+      >
+        <img [src]="item.url" alt="" class="cp-thumbs__img" />
+        <span class="cp-thumbs__caption">{{ item.captionKey | transloco }}</span>
+      </button>
+    </li>
+  }
+</ul>
+
+@if (viewerIndex() !== null) {
+  <div
+    class="cp-thumbs-viewer"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'media.viewerTitle' | transloco"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    (keydown.escape)="close()"
+  >
+    <div class="cp-thumbs-viewer__scrim" aria-hidden="true" (click)="close()"></div>
+    <div class="cp-thumbs-viewer__panel">
+      <cp-icon-button
+        class="cp-thumbs-viewer__close"
+        icon="close"
+        labelKey="a11y.close"
+        (click)="close()"
+      />
+      <img
+        [src]="activeUrl()"
+        [attr.alt]="activeCaptionKey() | transloco"
+        class="cp-thumbs-viewer__img"
+      />
+      @if (items().length > 1) {
+        <div class="cp-thumbs-viewer__nav">
+          <cp-icon-button icon="chevron-left" labelKey="common.previous" (click)="prev()" />
+          <cp-icon-button icon="chevron-right" labelKey="common.next" (click)="next()" />
+        </div>
+      }
+    </div>
+  </div>
+}

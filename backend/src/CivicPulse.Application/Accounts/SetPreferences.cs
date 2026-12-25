@@ -1,6 +1,6 @@
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Accounts;

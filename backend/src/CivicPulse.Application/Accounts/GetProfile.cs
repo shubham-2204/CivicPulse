@@ -1,10 +1,12 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Accounts;
 
-/// <summary>API-11 own profile (TRD §9.5).</summary>
+/// <summary>Read the caller's own profile.</summary>
 public sealed class GetProfile
 {
     private readonly IApplicationDbContext _db;

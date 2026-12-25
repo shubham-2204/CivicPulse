@@ -1,32 +1,37 @@
 using CivicPulse.Application.Access;
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>API-37 community support (TRD §9.10, §18.4, TA-04).</summary>
+/// <summary>Community support for a complaint.</summary>
 public sealed class SupportComplaint
 {
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _locks;
+    private readonly IRowLock _locks;
     private readonly ComplaintAccessPolicy _access;
     private readonly TimeProvider _timeProvider;
+    private readonly IDatabaseErrorClassifier _errorClassifier;
 
     public SupportComplaint(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock locks,
+        IRowLock locks,
         ComplaintAccessPolicy access,
-        TimeProvider timeProvider)
+        TimeProvider timeProvider,
+        IDatabaseErrorClassifier errorClassifier)
     {
         _db = db;
         _transactions = transactions;
         _locks = locks;
         _access = access;
         _timeProvider = timeProvider;
+        _errorClassifier = errorClassifier;
     }
 
     public Task<SupportComplaintResult> ExecuteAsync(
@@ -63,14 +68,17 @@ public sealed class SupportComplaint
                 }
 
                 var now = _timeProvider.GetUtcNow().UtcDateTime;
-                _db.ComplaintSupports.Add(ComplaintSupport.Create(complaint.Id, userId, now));
+                var support = ComplaintSupport.Create(complaint.Id, userId, now);
+                _db.ComplaintSupports.Add(support);
                 try
                 {
                     await _db.SaveChangesAsync(ct);
                 }
-                catch (DbUpdateException exception) when (LooksLikeDuplicateKey(exception))
+                catch (DbUpdateException exception)
+                    when (_errorClassifier.IsUniqueConstraintViolation(exception, UniqueConstraints.ComplaintSupportKey))
                 {
-                    // Idempotent success (VC-22).
+                    // Duplicate support is idempotent; the failed insert must not be retried by a later save.
+                    _db.ComplaintSupports.Entry(support).State = EntityState.Detached;
                 }
 
                 var count = await _db.ComplaintSupports.AsNoTracking()
@@ -78,21 +86,6 @@ public sealed class SupportComplaint
                 return new SupportComplaintResult(true, count);
             },
             cancellationToken);
-    }
-
-    private static bool LooksLikeDuplicateKey(DbUpdateException exception)
-    {
-        for (var current = (Exception?)exception; current is not null; current = current.InnerException)
-        {
-            var text = current.Message;
-            if (text.Contains("1062", StringComparison.Ordinal)
-                || text.Contains("Duplicate", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 }
 

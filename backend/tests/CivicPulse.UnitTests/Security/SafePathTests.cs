@@ -5,8 +5,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class SafePathTests
 {
     [Theory]
-    [Trait("Req", "IMP-077")]
-    [Trait("Req", "NFR-SEC-12")]
     [InlineData(null, "/")]
     [InlineData("", "/")]
     [InlineData("/community", "/community")]

@@ -17,9 +17,6 @@ public sealed class InsightsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-153")]
-    [Trait("Req", "API-38")]
-    [Trait("Req", "EC-51")]
     public async Task Insights_are_role_scoped_and_hide_workload_from_non_admins()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -83,7 +80,6 @@ public sealed class InsightsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-153")]
     public async Task Closed_complaint_produces_average_hours_and_deleted_is_excluded()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -125,8 +121,6 @@ public sealed class InsightsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-153")]
-    [Trait("Req", "TA-19")]
     public async Task Zones_with_complaints_excludes_other()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

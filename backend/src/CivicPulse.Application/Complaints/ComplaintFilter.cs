@@ -1,10 +1,12 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>Shared list filter for API-19 to API-22 and CSV (TRD §17.1).</summary>
+/// <summary>Shared list filter for citizen, officer, administrator lists and CSV.</summary>
 public sealed class ComplaintFilter
 {
     public int Page { get; init; }
@@ -16,14 +18,17 @@ public sealed class ComplaintFilter
     public long? CategoryId { get; init; }
 }
 
-/// <summary>One query pipeline for the four lists (TRD §17.1–§17.3).</summary>
+/// <summary>One query pipeline for the four complaint lists.</summary>
 public static class ListQuery
 {
+    public const int PageSize = 10;
+    public const int PageMax = 10_000;
+
     public static void Validate(ComplaintFilter filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        if (filter.Page < 0 || filter.Page > Limits.PageMax)
+        if (filter.Page < 0 || filter.Page > PageMax)
         {
             throw new ValidationException(ErrorCodes.PageInvalid);
         }
@@ -78,7 +83,7 @@ public static class ListQuery
     {
         var totalPages = totalItems == 0
             ? 0
-            : (int)Math.Ceiling(totalItems / (double)Limits.PageSize);
-        return new PageResult<T>(items, page, Limits.PageSize, totalItems, totalPages);
+            : (int)Math.Ceiling(totalItems / (double)PageSize);
+        return new PageResult<T>(items, page, PageSize, totalItems, totalPages);
     }
 }

@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+.cp-table__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.cp-table__grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+.cp-table__grid th,
+.cp-table__grid td {
+  padding: var(--cp-space-3);
+  border-bottom: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  text-align: start;
+  font-size: var(--cp-font-size-table-cell);
+}
+.cp-table__grid th {
+  background: var(--cp-color-bg-sunken);
+  color: var(--cp-color-text-secondary);
+  font-size: var(--cp-font-size-table-head);
+  font-weight: var(--cp-font-weight-semibold);
+}
+.cp-table__grid tr:hover td {
+  background: var(--cp-color-bg-row-hover);
+}
+.cp-table__numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.cp-table__link {
+  color: var(--cp-color-text-link);
+  text-decoration: underline;
+}
+.cp-table__stack {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--cp-space-3);
+}
+.cp-table__card {
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-surface);
+  padding: var(--cp-space-3);
+}
+.cp-table__card-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-2);
+  min-height: var(--cp-table-row-comfortable);
+  color: inherit;
+  text-decoration: none;
+}
+.cp-table__pair-label {
+  font-size: var(--cp-font-size-caption);
+  color: var(--cp-color-text-muted);
+}
+.cp-table__pair-value {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Auto: stacked below 40rem (container + viewport fallback). */
+@container (max-width: 39.99rem) {
+  .cp-table[data-presentation='auto'] .cp-table__grid {
+    display: none;
+  }
+  .cp-table[data-presentation='auto'] .cp-table__stack {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (max-width: 39.99rem) {
+  .cp-table[data-presentation='auto'] .cp-table__grid {
+    display: none;
+  }
+  .cp-table[data-presentation='auto'] .cp-table__stack {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.cp-table[data-presentation='stacked'] .cp-table__grid {
+  display: none;
+}
+.cp-table[data-presentation='stacked'] .cp-table__stack {
+  display: flex;
+  flex-direction: column;
+}
+.cp-table[data-presentation='full'] .cp-table__stack,
+.cp-table[data-presentation='compact'] .cp-table__stack {
+  display: none;
+}

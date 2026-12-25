@@ -426,7 +426,7 @@ FodyWeavers.xsd
 #*.lscache
 
 # ---------------------------------------------------------------------------
-# CivicPulse additions (TRD 29 "What is committed"; IMP-036 review)
+# CivicPulse additions
 # ---------------------------------------------------------------------------
 
 # Secrets and local environment files
@@ -445,8 +445,8 @@ backend/src/CivicPulse.Api/wwwroot/
 test-results/
 playwright-report/
 
-# Database dumps (TRD 30.7 names civicpulse-<date>.sql)
-civicpulse-*.sql
+# Database dumps (no SQL file is tracked; migrations are C#)
+*.sql
 
 # Certificates and private keys
 *.pem
@@ -454,3 +454,31 @@ civicpulse-*.sql
 *.crt
 *.cer
 *.p12
+
+# Local logs, archives, backups and coverage output
+.tmp-logs/
+*.bak
+*.zip
+coverage/
+
+# Front-end workspace output and tooling
+/frontend/tmp
+/frontend/out-tsc
+/frontend/bazel-out
+/frontend/connect.lock
+/frontend/typings
+__screenshots__/
+!.vscode/mcp.json
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db

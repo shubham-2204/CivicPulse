@@ -1,0 +1,14 @@
+<dl class="cp-detail-list">
+  @for (item of items(); track item.labelKey) {
+    <div class="cp-detail-list__row">
+      <dt>{{ item.labelKey | transloco }}</dt>
+      <dd>
+        @if (item.value) {
+          {{ item.value }}
+        } @else {
+          {{ item.placeholderKey ?? 'common.notAvailable' | transloco }}
+        }
+      </dd>
+    </div>
+  }
+</dl>

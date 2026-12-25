@@ -1,0 +1,18 @@
+<button
+  type="button"
+  class="cp-switch"
+  role="switch"
+  [id]="controlId()"
+  [attr.aria-checked]="checked()"
+  [attr.aria-describedby]="describedBy()"
+  [disabled]="isDisabled()"
+  (click)="toggle()"
+>
+  <span class="cp-switch__track" aria-hidden="true">
+    <span class="cp-switch__thumb"></span>
+  </span>
+  <span class="cp-switch__label">
+    {{ labelKey() | transloco }}:
+    {{ (checked() ? 'forms.switchOn' : 'forms.switchOff') | transloco }}
+  </span>
+</button>

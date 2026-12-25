@@ -1,11 +1,12 @@
 using System.Text.Json;
 using CivicPulse.Application.Locations;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Geography;
 using CivicPulse.Infrastructure.Locations;
 
 namespace CivicPulse.UnitTests.Locations;
 
-/// <summary>The shipped Jaipur gazetteer (TRD §16.1; PRD Appendix B; data report docs/gazetteer).</summary>
+/// <summary>The shipped Jaipur gazetteer and the data report under docs/gazetteer.</summary>
 public sealed class ShippedGazetteerTests
 {
     private static readonly Lazy<string> _path = new(FindShippedFile);
@@ -13,8 +14,6 @@ public sealed class ShippedGazetteerTests
     private static string ShippedPath => _path.Value;
 
     [Fact]
-    [Trait("Req", "IMP-105")]
-    [Trait("Req", "OI-05")]
     public void Shipped_file_passes_validation_with_12_zones_and_116_localities()
     {
         var document = JsonGazetteer.Read(ShippedPath);
@@ -25,8 +24,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
-    [Trait("Req", "BR-LOC-02")]
     public void Per_zone_locality_counts_match_the_product_model()
     {
         var expected = new Dictionary<string, int>(StringComparer.Ordinal)
@@ -54,7 +51,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Every_locality_is_inside_the_Jaipur_area_and_near_the_city_centre()
     {
         var gazetteer = Load();
@@ -69,7 +65,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Every_point_states_its_quality_and_source_and_none_is_unspecified()
     {
         var document = JsonGazetteer.Read(ShippedPath)!;
@@ -82,7 +77,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void File_declares_demo_status_and_source_attribution()
     {
         using var json = JsonDocument.Parse(File.ReadAllText(ShippedPath));
@@ -98,7 +92,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void No_two_localities_share_a_point_or_a_folded_name()
     {
         var localities = Load().Localities;
@@ -112,7 +105,7 @@ public sealed class ShippedGazetteerTests
             }
         }
 
-        var names = localities.SelectMany(l => l.Aliases.Append(l.NameEn).Select(n => (Fold.Apply(n), l.Code)))
+        var names = localities.SelectMany(l => l.Aliases.Append(l.NameEn).Select(n => (SearchTextNormalizer.Normalize(n), l.Code)))
             .Distinct()
             .GroupBy(pair => pair.Item1, StringComparer.Ordinal)
             .Where(group => group.Count() > 1)
@@ -122,7 +115,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Hindi_names_are_Devanagari()
     {
         var gazetteer = Load();
@@ -131,7 +123,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Loading_the_file_twice_gives_identical_data()
     {
         var first = Load();
@@ -143,8 +134,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "BR-LOC-04")]
     [InlineData("Malviya Nag", "malviya-nagar")]
     [InlineData("malviyanagar", "malviya-nagar")]
     [InlineData("Johri", "johari-bazar")]
@@ -161,7 +150,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Label_does_not_repeat_a_zone_named_like_its_locality()
     {
         var mansarovar = new SearchLocalities(Load()).Execute("Mansarovar").Items[0];
@@ -173,7 +161,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Partial_name_lists_every_matching_locality_sorted_by_name()
     {
         var items = new SearchLocalities(Load()).Execute("Malviya").Items;
@@ -182,19 +169,16 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Search_returns_at_most_five_and_nothing_for_unknown_or_short_queries()
     {
         var search = new SearchLocalities(Load());
-        Assert.InRange(search.Execute("Nagar").Items.Count, 1, Limits.LocalitySearchMaxResults);
+        Assert.InRange(search.Execute("Nagar").Items.Count, 1, SearchLocalities.MaxResults);
         Assert.Empty(search.Execute("Zzqx Unknown").Items);
         Assert.Empty(search.Execute("M").Items);
         Assert.Empty(search.Execute("  ").Items);
     }
 
     [Theory]
-    [Trait("Req", "IMP-105")]
-    [Trait("Req", "BR-LOC-03")]
     [InlineData(26.9239, 75.8267, "WALLED_CITY")]
     [InlineData(26.9855, 75.8513, "HAWA_MAHAL_AMER")]
     [InlineData(26.8550, 75.8240, "MALVIYA_NAGAR")]
@@ -207,8 +191,6 @@ public sealed class ShippedGazetteerTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-08")]
     public void Zone_list_has_twelve_zones_with_centres_in_Jaipur_and_116_localities()
     {
         var result = new ListZones(Load()).Execute();

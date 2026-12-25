@@ -1,10 +1,10 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>API-35 nearby feed (TRD §9.10).</summary>
+/// <summary>Nearby community feed.</summary>
 public sealed class GetNearbyFeed
 {
     private readonly IApplicationDbContext _db;

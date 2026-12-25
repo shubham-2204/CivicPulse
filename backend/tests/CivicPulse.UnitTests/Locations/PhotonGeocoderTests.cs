@@ -1,8 +1,9 @@
 using System.Net;
 using System.Text;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Geocoding;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;
 
 namespace CivicPulse.UnitTests.Locations;
@@ -10,7 +11,6 @@ namespace CivicPulse.UnitTests.Locations;
 public sealed class PhotonGeocoderTests
 {
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Search_parses_features_and_caches()
     {
         var handler = new StubHandler(_ =>
@@ -34,7 +34,6 @@ public sealed class PhotonGeocoderTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Throttle_skips_second_call_within_one_second()
     {
         var handler = new StubHandler(_ =>
@@ -51,7 +50,6 @@ public sealed class PhotonGeocoderTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Failure_modes_yield_unavailable_without_query_in_logs()
     {
         foreach (var status in new[] { HttpStatusCode.InternalServerError, HttpStatusCode.Redirect })
@@ -81,7 +79,6 @@ public sealed class PhotonGeocoderTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Cache_evicts_oldest_at_257_entries()
     {
         var handler = new StubHandler(request =>
@@ -109,16 +106,15 @@ public sealed class PhotonGeocoderTests
     private static PhotonGeocoder Create(StubHandler handler, out FakeTimeProvider time)
     {
         time = new FakeTimeProvider(DateTimeOffset.UnixEpoch);
-        var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?>
+        var geocoder = Options.Create(
+            new GeocoderOptions
             {
-                ["Geocoder:BaseUrl"] = "https://photon.test",
-                ["Geocoder:UserAgent"] = "CivicPulse-Test",
-            })
-            .Build();
+                BaseUrl = "https://photon.test",
+                UserAgent = "CivicPulse-Test",
+            });
 
         var factory = new StubFactory(handler);
-        return new PhotonGeocoder(factory, configuration, NullLogger<PhotonGeocoder>.Instance, time);
+        return new PhotonGeocoder(factory, geocoder, NullLogger<PhotonGeocoder>.Instance, time);
     }
 
     private static HttpResponseMessage JsonResponse(string json) =>

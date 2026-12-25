@@ -1,4 +1,5 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.UnitTests.Domain;
 
@@ -11,7 +12,6 @@ public sealed class ProgressPercentTests
     [InlineData(ComplaintStatus.Resolved, 85)]
     [InlineData(ComplaintStatus.Closed, 100)]
     [InlineData(ComplaintStatus.Rejected, 0)]
-    [Trait("Req", "BR-COM-08")]
     public void For_EachStatus(ComplaintStatus status, int expected)
     {
         Assert.Equal(expected, ProgressPercent.For(status));

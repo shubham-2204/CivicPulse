@@ -6,8 +6,8 @@ using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain;
 using CivicPulse.Infrastructure.Persistence;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,8 +29,6 @@ public sealed class ReferenceCollisionTests
     private int CurrentYear => _fixture.TimeProvider.GetUtcNow().UtcDateTime.Year;
 
     [Fact]
-    [Trait("Req", "DBO-01")]
-    [Trait("Req", "IMP-111")]
     public async Task First_attempt_succeeds_on_single_reference_draw()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -61,8 +59,6 @@ public sealed class ReferenceCollisionTests
     [Theory]
     [InlineData(1)]
     [InlineData(2)]
-    [Trait("Req", "DBO-01")]
-    [Trait("Req", "IMP-111")]
     public async Task Reference_collisions_within_limit_retry_and_succeed_without_partial_rows(int collisions)
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -105,8 +101,6 @@ public sealed class ReferenceCollisionTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-01")]
-    [Trait("Req", "IMP-111")]
     public async Task Three_reference_collisions_exhaust_retry_limit_and_return_generic_error()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -152,8 +146,6 @@ public sealed class ReferenceCollisionTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-01")]
-    [Trait("Req", "IMP-111")]
     public async Task Unrelated_database_error_is_not_retried_and_leaves_no_partial_rows()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -202,7 +194,6 @@ public sealed class ReferenceCollisionTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-01")]
     public async Task Real_mysql_duplicate_key_on_other_unique_index_is_not_classified_as_reference_collision()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

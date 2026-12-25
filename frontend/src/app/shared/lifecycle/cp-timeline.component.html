@@ -1,0 +1,22 @@
+<ol class="cp-timeline">
+  @for (event of visibleEvents(); track $index) {
+    <li class="cp-timeline__item" [attr.data-status]="event.status ?? null">
+      <span class="cp-timeline__marker" aria-hidden="true"></span>
+      <div class="cp-timeline__content">
+        <h4 class="cp-timeline__label">{{ 'timeline.' + event.code | transloco }}</h4>
+        @if (event.status) {
+          <cp-status-chip [status]="event.status" />
+        }
+        @if (variant() === 'full' && event.note) {
+          <p class="cp-timeline__note">{{ event.note }}</p>
+        }
+        @if (variant() === 'full' && event.actorDisplayName) {
+          <p class="cp-timeline__actor">{{ event.actorDisplayName }}</p>
+        }
+        <time class="cp-timeline__time" [attr.datetime]="event.occurredAt">
+          {{ format.formatDateTime(event.occurredAt) }}
+        </time>
+      </div>
+    </li>
+  }
+</ol>

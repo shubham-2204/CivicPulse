@@ -1,10 +1,12 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-21 officer assigned-work list (TRD §9.7, §17.1).</summary>
+/// <summary>Officer assigned-work list.</summary>
 public sealed class ListAssignedComplaints
 {
     private readonly IApplicationDbContext _db;
@@ -40,8 +42,9 @@ public sealed class ListAssignedComplaints
         var filtered = ListQuery.Apply(scope, filter, _textSearch);
         var totalItems = await filtered.CountAsync(cancellationToken);
         var rows = await filtered
-            .Skip(filter.Page * Limits.PageSize)
-            .Take(Limits.PageSize)
+            .Skip(filter.Page * ListQuery.PageSize)
+            .Take(ListQuery.PageSize)
+            .Rows()
             .ToListAsync(cancellationToken);
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;

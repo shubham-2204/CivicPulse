@@ -2,15 +2,20 @@ using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-41 role-scoped CSV export (TRD §9.11, §17.1, §17.6).</summary>
+/// <summary>Role-scoped CSV export of complaints.</summary>
 public sealed class ExportComplaintsCsv
 {
+    public const int MaxRows = 1000;
+
     private readonly IApplicationDbContext _db;
     private readonly IReporterFingerprint _fingerprint;
     private readonly IComplaintTextSearch _textSearch;
@@ -54,7 +59,21 @@ public sealed class ExportComplaintsCsv
         var scope = Scope(role, userId);
         var filtered = ListQuery.Apply(scope, filter, _textSearch, applyCategory);
         var rows = await filtered
-            .Take(Limits.CsvMaxRows)
+            .Take(MaxRows)
+            .Select(c => new CsvSourceRow(
+                c.Reference,
+                c.Title,
+                c.CategoryId,
+                c.DepartmentId,
+                c.Status,
+                c.ZoneCode,
+                c.Address,
+                c.Latitude,
+                c.Longitude,
+                c.CreatedAt,
+                c.UpdatedAt,
+                c.DueAt,
+                c.Anonymous))
             .ToListAsync(cancellationToken);
 
         var csvRows = await MapAsync(rows, cancellationToken);
@@ -75,7 +94,7 @@ public sealed class ExportComplaintsCsv
     }
 
     private async Task<IReadOnlyList<CsvComplaintRow>> MapAsync(
-        List<Complaint> rows,
+        List<CsvSourceRow> rows,
         CancellationToken cancellationToken)
     {
         if (rows.Count == 0)
@@ -109,4 +128,19 @@ public sealed class ExportComplaintsCsv
             SlaCalculator.IsOverdue(row.Status, row.DueAt, now),
             row.Anonymous)).ToArray();
     }
+
+    private sealed record CsvSourceRow(
+        string Reference,
+        string Title,
+        long CategoryId,
+        long DepartmentId,
+        ComplaintStatus Status,
+        string ZoneCode,
+        string Address,
+        double Latitude,
+        double Longitude,
+        DateTime CreatedAt,
+        DateTime UpdatedAt,
+        DateTime DueAt,
+        bool Anonymous);
 }

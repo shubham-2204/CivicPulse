@@ -1,0 +1,71 @@
+<div class="cp-map-picker">
+  <cp-form-field labelKey="map.search" controlId="map-search">
+    <input
+      id="map-search"
+      class="cp-map-picker__search"
+      type="search"
+      [value]="searchText()"
+      (input)="onSearchInput($event)"
+      (keydown)="onSearchKey($event)"
+      [attr.aria-expanded]="results().length > 0"
+      aria-autocomplete="list"
+      aria-controls="map-search-results"
+    />
+  </cp-form-field>
+  @if (searchUnavailable()) {
+    <p class="cp-map-picker__hint" role="status">{{ 'map.searchUnavailable' | transloco }}</p>
+  }
+  @if (results().length > 0) {
+    <ul
+      id="map-search-results"
+      class="cp-map-picker__results"
+      role="listbox"
+      [attr.aria-label]="'map.search' | transloco"
+    >
+      @for (item of results(); track item.label + item.lat; let i = $index) {
+        <li
+          role="option"
+          [attr.aria-selected]="highlight() === i"
+          [class.cp-map-picker__result--active]="highlight() === i"
+          (mousedown)="chooseResult(item)"
+        >
+          {{ item.label }}
+        </li>
+      }
+    </ul>
+  }
+
+  <cp-civic-map
+    mode="picker"
+    [pin]="pin()"
+    [centre]="centre()"
+    [ariaLabel]="'map.pickerAria' | transloco"
+    (pinChange)="onPinChange($event)"
+  />
+
+  @if (helperText(); as helper) {
+    <p class="cp-map-picker__helper">{{ helper }}</p>
+  }
+
+  <div class="cp-map-picker__manual" [formGroup]="coordsForm">
+    <cp-form-field labelKey="map.latitude" controlId="map-lat" [required]="true">
+      <cp-text-input controlId="map-lat" inputmode="decimal" formControlName="lat" />
+    </cp-form-field>
+    <cp-form-field labelKey="map.longitude" controlId="map-lon" [required]="true">
+      <cp-text-input controlId="map-lon" inputmode="decimal" formControlName="lon" />
+    </cp-form-field>
+    <cp-button variant="secondary" type="button" (click)="applyTyped()">
+      {{ 'map.applyCoordinates' | transloco }}
+    </cp-button>
+    <cp-button variant="tertiary" type="button" [busy]="locating()" (click)="useDeviceLocation()">
+      {{ 'map.useDeviceLocation' | transloco }}
+    </cp-button>
+  </div>
+
+  @if (locationErrorKey(); as err) {
+    <p class="cp-map-picker__error" role="alert">{{ err | transloco }}</p>
+  }
+  @if (!hasPin()) {
+    <p class="cp-map-picker__hint">{{ 'map.pinRequired' | transloco }}</p>
+  }
+</div>

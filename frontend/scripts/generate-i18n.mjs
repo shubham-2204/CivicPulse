@@ -83,8 +83,8 @@ function formatStringTuple(items) {
 
 fs.writeFileSync(
   path.join(root, 'src', 'app', 'core', 'i18n-catalogue-codes.ts'),
-  `/** Backend ErrorCodes.All stable codes for translation parity (IMP-087). */\n` +
-    `export const CATALOGUE_ERROR_CODES = ${formatStringTuple(catalogueErrorCodes)};\n` +
+  `/** Backend ErrorCodes.All stable codes for translation parity. */\n` +
+    `export const API_ERROR_CODES = ${formatStringTuple(catalogueErrorCodes)};\n` +
     `export const DEPARTMENT_CODES = ${formatStringTuple(departmentCodes)};\n` +
     `export const CATEGORY_CODES = ${formatStringTuple(categoryCodes)};\n\n` +
     `export type CatalogueCategoryCode = (typeof CATEGORY_CODES)[number];\n`,

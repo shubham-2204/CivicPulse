@@ -1,12 +1,11 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.UnitTests.Domain;
 
 public sealed class UserOfficerAdministrationTests
 {
     [Fact]
-    [Trait("Req", "IMP-133")]
     public void CreateOfficer_is_enabled_with_department()
     {
         var now = DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Utc);
@@ -25,7 +24,6 @@ public sealed class UserOfficerAdministrationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-133")]
     public void AdministrationEvent_create_leaves_note_null()
     {
         var now = DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Utc);

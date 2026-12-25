@@ -1,27 +1,20 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  OnInit,
-  signal,
-} from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { catchError, finalize, forkJoin, map, merge, of, Subject, switchMap } from 'rxjs';
+import { ApiClient } from '../../core/api/api-client';
 import type {
   ComplaintDetailView,
   SubmissionAcknowledgement,
   TimelineEventItem,
 } from '../../core/contracts/complaints';
 import type { ZonesView } from '../../core/contracts/locations';
-import { zoneDisplayName } from '../../core/zone-label';
-import { PreferenceService } from '../../core/preference.service';
-import { TimeFormat } from '../../core/time-format';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { TimeFormat } from '../../core/formatting/time-format';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import {
   CpDetailListComponent,
   type CpDetailListItem,
@@ -29,29 +22,26 @@ import {
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
 import { CpStepperComponent } from '../../shared/lifecycle/cp-stepper.component';
 import {
   CpTimelineComponent,
   type CpTimelineEvent,
 } from '../../shared/lifecycle/cp-timeline.component';
-import { CivicMapComponent } from '../../shared/map/civic-map.component';
+import { CivicMapComponent } from '../../shared/map/cp-civic-map.component';
 import {
   ImageThumbnailsComponent,
   type ImageThumbItem,
-} from '../../shared/media/image-thumbnails.component';
-import { navigateAfterSuccessfulDelete } from './af01-post-delete-destination';
+} from '../../shared/media/cp-image-thumbnails.component';
+import { navigateAfterSuccessfulDelete } from './post-delete-navigation';
 import { BeforeAfterSliderComponent } from './before-after-slider.component';
 import { AdminActionPanelsComponent } from './admin-action-panels.component';
 import { CitizenActionPanelsComponent } from './citizen-action-panels.component';
 import { OfficerActionPanelsComponent } from './officer-action-panels.component';
 import { SubmissionAcknowledgementComponent } from './submission-acknowledgement.component';
 
-/** SCR-06 Complaint detail (IMP-127) with citizen panels (IMP-128). */
+/** Complaint detail with citizen panels. */
 @Component({
   selector: 'cp-complaint-detail-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,161 +65,18 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
     CpLoadingIndicatorComponent,
     CpMessageBannerComponent,
   ],
-  template: `
-    <section class="cp-complaint-detail">
-      <cp-page-header titleKey="complaints.detailTitle" />
-
-      @if (ack(); as acknowledgement) {
-        <cp-submission-acknowledgement [data]="acknowledgement" />
-      }
-
-      @if (updated()) {
-        <cp-message-banner tone="success" bodyKey="detail.updated" />
-      }
-
-      @if (loading()) {
-        <cp-loading-indicator />
-      } @else if (loadErrorKey(); as err) {
-        <cp-message-banner tone="error" [bodyKey]="err" />
-      } @else if (detail(); as d) {
-        <div class="cp-complaint-detail__header">
-          <p class="cp-complaint-detail__service">
-            {{ categoryLabel(d) }} · {{ departmentLabel(d) }}
-          </p>
-          <p class="cp-complaint-detail__ref">{{ d.reference }}</p>
-          <div class="cp-complaint-detail__ref-actions cp-no-print">
-            <cp-button variant="tertiary" type="button" (click)="copyReference(d.reference)">
-              {{ (copied() ? 'detail.copied' : 'detail.copy') | transloco }}
-            </cp-button>
-            <cp-button variant="tertiary" type="button" (click)="print()">
-              {{ 'detail.print' | transloco }}
-            </cp-button>
-          </div>
-          <h2 class="cp-complaint-detail__title">{{ d.title }}</h2>
-          <div class="cp-complaint-detail__badges">
-            <cp-status-chip [status]="asStatus(d.status)" size="lg" />
-            @if (d.overdue) {
-              <cp-overdue-badge />
-            }
-            @if (d.anonymous) {
-              <cp-tag labelKey="tags.anonymous" />
-            }
-          </div>
-        </div>
-
-        @if (d.anonymous) {
-          <cp-message-banner
-            tone="info"
-            titleKey="detail.identityProtected"
-            bodyKey="detail.identityProtectedBody"
-          />
-        }
-
-        <cp-stepper [status]="asStatus(d.status)" />
-
-        <section class="cp-complaint-detail__block">
-          <h3>{{ 'detail.facts' | transloco }}</h3>
-          <cp-detail-list [items]="factItems()" />
-          <p class="cp-complaint-detail__description">{{ d.description }}</p>
-        </section>
-
-        @if (thumbItems().length) {
-          <section class="cp-complaint-detail__block">
-            <h3>{{ 'detail.evidence' | transloco }}</h3>
-            <cp-image-thumbnails [items]="thumbItems()" />
-          </section>
-        }
-
-        @if (beforeUrl() && afterUrl()) {
-          <section class="cp-complaint-detail__block">
-            <h3>{{ 'detail.beforeAfter' | transloco }}</h3>
-            <cp-before-after-slider [beforeUrl]="beforeUrl()!" [afterUrl]="afterUrl()!" />
-          </section>
-        }
-
-        <section class="cp-complaint-detail__block">
-          <h3>{{ 'detail.timeline' | transloco }}</h3>
-          <cp-timeline [events]="timelineEvents()" variant="full" />
-        </section>
-
-        <section class="cp-complaint-detail__block">
-          <h3>{{ 'detail.location' | transloco }}</h3>
-          <p>{{ d.address }}</p>
-          <p>{{ zoneLabel(d.zoneCode) }}</p>
-          <cp-civic-map
-            mode="display"
-            [pin]="{ lat: d.latitude, lon: d.longitude }"
-            [centre]="{ lat: d.latitude, lon: d.longitude }"
-            [ariaLabel]="'detail.locationMap' | transloco"
-          />
-        </section>
-
-        <cp-admin-action-panels
-          [complaintId]="d.id"
-          [departmentId]="d.department.id"
-          [actions]="d.actions"
-          (refreshed)="onActionUpdated()"
-        />
-        <cp-officer-action-panels
-          [complaintId]="d.id"
-          [actions]="d.actions"
-          (refreshed)="onActionUpdated()"
-        />
-        <cp-citizen-action-panels
-          [complaintId]="d.id"
-          [actions]="d.actions"
-          (refreshed)="onActionUpdated()"
-          (deleted)="onDeleted()"
-        />
-      }
-    </section>
-  `,
-  styles: `
-    .cp-complaint-detail {
-      max-width: var(--cp-container-form);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-5);
-    }
-    .cp-complaint-detail__service,
-    .cp-complaint-detail__ref {
-      margin: 0;
-      color: var(--cp-color-text-muted);
-      font-size: var(--cp-font-size-caption);
-    }
-    .cp-complaint-detail__ref-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--cp-space-2);
-      margin: var(--cp-space-2) 0;
-    }
-    .cp-complaint-detail__title {
-      margin: var(--cp-space-1) 0 var(--cp-space-3);
-      font-size: var(--cp-font-size-h2);
-    }
-    .cp-complaint-detail__badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--cp-space-2);
-    }
-    .cp-complaint-detail__block h3 {
-      margin: 0 0 var(--cp-space-3);
-      font-size: var(--cp-font-size-h3);
-    }
-    .cp-complaint-detail__description {
-      margin: var(--cp-space-4) 0 0;
-      white-space: pre-wrap;
-    }
-  `,
+  templateUrl: './complaint-detail-page.component.html',
+  styleUrl: './complaint-detail-page.component.css',
 })
-export class ComplaintDetailPageComponent implements OnInit {
+export class ComplaintDetailPageComponent {
   private readonly api = inject(ApiClient);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly format = inject(TimeFormat);
   private readonly transloco = inject(TranslocoService);
   private readonly preferences = inject(PreferenceService);
+  private readonly reloadIds = new Subject<number>();
+  private loadSeq = 0;
   private readonly activeLang = toSignal(this.transloco.langChanges$, {
     initialValue: this.transloco.getActiveLang(),
   });
@@ -244,41 +91,41 @@ export class ComplaintDetailPageComponent implements OnInit {
 
   readonly factItems = computed((): CpDetailListItem[] => {
     this.activeLang();
-    const d = this.detail();
-    if (!d) {
+    const detail = this.detail();
+    if (!detail) {
       return [];
     }
     return [
-      { labelKey: 'detail.category', value: this.categoryLabel(d) },
-      { labelKey: 'detail.department', value: this.departmentLabel(d) },
-      { labelKey: 'detail.address', value: d.address },
-      { labelKey: 'detail.zone', value: this.zoneLabel(d.zoneCode) },
+      { labelKey: 'detail.category', value: this.categoryLabel(detail) },
+      { labelKey: 'detail.department', value: this.departmentLabel(detail) },
+      { labelKey: 'detail.address', value: detail.address },
+      { labelKey: 'detail.zone', value: this.zoneLabel(detail.zoneCode) },
       {
         labelKey: 'detail.officer',
-        value: d.assignedOfficerName,
+        value: detail.assignedOfficerName,
         placeholderKey: 'detail.awaitingAssignment',
       },
-      { labelKey: 'detail.reportedBy', value: this.reportedByLabel(d.reportedBy) },
-      { labelKey: 'detail.createdAt', value: this.format.formatDateTime(d.createdAt) },
-      { labelKey: 'detail.dueAt', value: this.format.formatDateTime(d.dueAt) },
-      { labelKey: 'detail.lastUpdate', value: this.format.formatDateTime(d.updatedAt) },
+      { labelKey: 'detail.reportedBy', value: this.reportedByLabel(detail.reportedBy) },
+      { labelKey: 'detail.createdAt', value: this.format.formatDateTime(detail.createdAt) },
+      { labelKey: 'detail.dueAt', value: this.format.formatDateTime(detail.dueAt) },
+      { labelKey: 'detail.lastUpdate', value: this.format.formatDateTime(detail.updatedAt) },
       {
         labelKey: 'detail.resolvedAt',
-        value: d.resolvedAt ? this.format.formatDateTime(d.resolvedAt) : null,
+        value: detail.resolvedAt ? this.format.formatDateTime(detail.resolvedAt) : null,
       },
       {
         labelKey: 'detail.closedAt',
-        value: d.closedAt ? this.format.formatDateTime(d.closedAt) : null,
+        value: detail.closedAt ? this.format.formatDateTime(detail.closedAt) : null,
       },
     ];
   });
 
   readonly thumbItems = computed((): ImageThumbItem[] => {
-    const d = this.detail();
-    if (!d) {
+    const detail = this.detail();
+    if (!detail) {
       return [];
     }
-    return d.evidence.map((item) => ({
+    return detail.evidence.map((item) => ({
       id: String(item.id),
       url: item.url,
       captionKey: item.purpose === 'REPAIR' ? 'detail.evidenceRepair' : 'detail.evidenceOriginal',
@@ -297,14 +144,14 @@ export class ComplaintDetailPageComponent implements OnInit {
 
   readonly timelineEvents = computed((): CpTimelineEvent[] => {
     const lang = this.activeLang();
-    const d = this.detail();
-    if (!d) {
+    const detail = this.detail();
+    if (!detail) {
       return [];
     }
-    return d.timeline.map((event) => ({
+    return detail.timeline.map((event) => ({
       code: event.eventCode,
-      status: (event.toStatus as ComplaintStatus) || null,
-      note: this.resolveTimelineNote(event, d.anonymous, lang),
+      status: event.toStatus,
+      note: this.resolveTimelineNote(event, detail.anonymous, lang),
       actorDisplayName: event.actorName,
       occurredAt: event.createdAt,
     }));
@@ -339,22 +186,13 @@ export class ComplaintDetailPageComponent implements OnInit {
       this.ack.set(state.acknowledgement);
       history.replaceState({ ...history.state, acknowledgement: undefined }, '');
     }
-  }
 
-  ngOnInit(): void {
-    this.route.paramMap.subscribe((params) => {
-      const id = Number(params.get('id'));
-      if (!Number.isFinite(id) || id <= 0) {
-        this.loadErrorKey.set('complaints.loadFailed');
-        this.loading.set(false);
-        return;
-      }
-      void this.load(id);
-    });
-  }
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
+    merge(this.route.paramMap.pipe(map((params) => Number(params.get('id')))), this.reloadIds)
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => this.loadDetail(id)),
+      )
+      .subscribe();
   }
 
   categoryLabel(detail: ComplaintDetailView): string {
@@ -373,12 +211,7 @@ export class ComplaintDetailPageComponent implements OnInit {
     try {
       await navigator.clipboard.writeText(reference);
     } catch {
-      const area = document.createElement('textarea');
-      area.value = reference;
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand('copy');
-      area.remove();
+      // Keep the Copied label even when the Clipboard API is unavailable.
     }
     this.copied.set(true);
   }
@@ -403,7 +236,7 @@ export class ComplaintDetailPageComponent implements OnInit {
   reload(): void {
     const id = this.detail()?.id;
     if (id) {
-      void this.load(id);
+      this.reloadIds.next(id);
     }
   }
 
@@ -416,21 +249,35 @@ export class ComplaintDetailPageComponent implements OnInit {
     void navigateAfterSuccessfulDelete(this.router);
   }
 
-  private async load(id: number): Promise<void> {
+  private loadDetail(id: number) {
+    if (!Number.isFinite(id) || id <= 0) {
+      this.loadErrorKey.set('complaints.loadFailed');
+      this.loading.set(false);
+      return of(null);
+    }
+
+    const seq = ++this.loadSeq;
     this.loading.set(true);
     this.loadErrorKey.set(null);
-    try {
-      const [detail, zones] = await Promise.all([
-        firstValueFrom(this.api.getComplaintDetail(id)),
-        firstValueFrom(this.api.getZones()).catch(() => null),
-      ]);
-      this.detail.set(detail);
-      this.zones.set(zones);
-    } catch {
-      this.detail.set(null);
-      this.loadErrorKey.set('complaints.loadFailed');
-    } finally {
-      this.loading.set(false);
-    }
+    return forkJoin({
+      detail: this.api.getComplaintDetail(id),
+      zones: this.api.getZones().pipe(catchError(() => of(null))),
+    }).pipe(
+      map(({ detail, zones }) => {
+        this.detail.set(detail);
+        this.zones.set(zones);
+        return null;
+      }),
+      catchError(() => {
+        this.detail.set(null);
+        this.loadErrorKey.set('complaints.loadFailed');
+        return of(null);
+      }),
+      finalize(() => {
+        if (seq === this.loadSeq) {
+          this.loading.set(false);
+        }
+      }),
+    );
   }
 }

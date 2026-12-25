@@ -1,0 +1,83 @@
+@switch (variant()) {
+  @case ('linked') {
+    @if (routerLink(); as link) {
+      <a
+        class="cp-kpi"
+        [attr.data-status]="statusBorder()"
+        [routerLink]="link"
+        [queryParams]="queryParams()"
+        [fragment]="fragment() ?? undefined"
+        [attr.aria-label]="accessibleName()"
+        (click)="focusFragmentTarget()"
+      >
+        <span class="cp-kpi__stripe" aria-hidden="true"></span>
+        @if (icon(); as iconName) {
+          <cp-icon [name]="iconName" size="lg" />
+        }
+        <span class="cp-kpi__value">{{ value() }}</span>
+        <span class="cp-kpi__label">{{ labelKey() | transloco }}</span>
+        @if (unitKey()) {
+          <span class="cp-kpi__unit">{{ unitKey()! | transloco }}</span>
+        }
+        <cp-icon class="cp-kpi__chevron" name="chevron-right" size="sm" />
+      </a>
+    } @else {
+      <a
+        class="cp-kpi"
+        [attr.data-status]="statusBorder()"
+        [attr.href]="href()"
+        [attr.aria-label]="accessibleName()"
+      >
+        <span class="cp-kpi__stripe" aria-hidden="true"></span>
+        @if (icon(); as iconName) {
+          <cp-icon [name]="iconName" size="lg" />
+        }
+        <span class="cp-kpi__value">{{ value() }}</span>
+        <span class="cp-kpi__label">{{ labelKey() | transloco }}</span>
+        @if (unitKey()) {
+          <span class="cp-kpi__unit">{{ unitKey()! | transloco }}</span>
+        }
+        <cp-icon class="cp-kpi__chevron" name="chevron-right" size="sm" />
+      </a>
+    }
+  }
+  @case ('filter') {
+    <button
+      type="button"
+      class="cp-kpi cp-kpi--filter"
+      [class.cp-kpi--pressed]="pressed()"
+      [attr.data-status]="statusBorder()"
+      [attr.aria-pressed]="pressed()"
+      [attr.aria-label]="accessibleName()"
+      (click)="pressedChange.emit(!pressed())"
+    >
+      <span class="cp-kpi__stripe" aria-hidden="true"></span>
+      @if (icon(); as iconName) {
+        <cp-icon [name]="iconName" size="lg" />
+      }
+      <span class="cp-kpi__value">{{ value() }}</span>
+      <span class="cp-kpi__label">{{ labelKey() | transloco }}</span>
+      @if (unitKey()) {
+        <span class="cp-kpi__unit">{{ unitKey()! | transloco }}</span>
+      }
+    </button>
+  }
+  @default {
+    <div
+      class="cp-kpi"
+      role="group"
+      [attr.data-status]="statusBorder()"
+      [attr.aria-labelledby]="labelId"
+    >
+      <span class="cp-kpi__stripe" aria-hidden="true"></span>
+      @if (icon(); as iconName) {
+        <cp-icon [name]="iconName" size="lg" />
+      }
+      <span class="cp-kpi__value">{{ value() }}</span>
+      <span class="cp-kpi__label" [id]="labelId">{{ labelKey() | transloco }}</span>
+      @if (unitKey()) {
+        <span class="cp-kpi__unit">{{ unitKey()! | transloco }}</span>
+      }
+    </div>
+  }
+}

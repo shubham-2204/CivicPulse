@@ -5,7 +5,7 @@ import {
 } from './category-icons';
 
 /**
- * Own SVG icon family (C-52, G-09).
+ * Own SVG icon family.
  * Structured elements only — no third-party pack, no data: URLs, no [innerHTML].
  */
 export const CP_UI_ICON_NAMES = [

@@ -1,30 +1,39 @@
 using CivicPulse.Application.Imaging;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using SkiaSharp;
 
 namespace CivicPulse.Infrastructure.Imaging;
 
 /// <summary>
-/// Header-first validation and Variant-B untagged re-encode (TRD §15.3–15.4, S07-B).
+/// Header-first validation and untagged re-encode that strips metadata.
 /// </summary>
 public sealed class SkiaImageSanitizer : IImageSanitizer
 {
+    // "5 MB" means 5 MiB.
+    public const int PhotoMaxBytes = 5 * 1024 * 1024;
+    public const int PhotoMaxSidePixels = 5000;
+    public const int PhotoMaxTotalPixels = 12_000_000;
+
     private static readonly SemaphoreSlim _concurrency = new(2, 2);
     private static readonly SKSamplingOptions _sampling = new(SKFilterMode.Nearest, SKMipmapMode.None);
 
-    public SanitizedImage Sanitize(ReadOnlySpan<byte> bytes, CancellationToken cancellationToken = default)
+    public async Task<SanitizedImage> SanitizeAsync(
+        ReadOnlyMemory<byte> bytes,
+        CancellationToken cancellationToken = default)
     {
         if (bytes.IsEmpty)
         {
             throw new ValidationException(ErrorCodes.PhotoMissing);
         }
 
-        if (bytes.Length > Limits.PhotoMaxBytes)
+        if (bytes.Length > PhotoMaxBytes)
         {
             throw new ValidationException(ErrorCodes.PhotoTooLarge);
         }
 
-        _concurrency.Wait(cancellationToken);
+        await _concurrency.WaitAsync(cancellationToken);
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -55,9 +64,9 @@ public sealed class SkiaImageSanitizer : IImageSanitizer
         var height = codec.Info.Height;
         if (width <= 0
             || height <= 0
-            || width > Limits.PhotoMaxSidePixels
-            || height > Limits.PhotoMaxSidePixels
-            || (long)width * height > Limits.PhotoMaxTotalPixels)
+            || width > PhotoMaxSidePixels
+            || height > PhotoMaxSidePixels
+            || (long)width * height > PhotoMaxTotalPixels)
         {
             throw new ValidationException(ErrorCodes.PhotoDimensionsExceeded);
         }

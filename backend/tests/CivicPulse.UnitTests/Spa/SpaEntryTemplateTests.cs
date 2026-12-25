@@ -5,7 +5,6 @@ namespace CivicPulse.UnitTests.Spa;
 public sealed class SpaEntryTemplateTests
 {
     [Fact]
-    [Trait("Req", "IMP-081")]
     public void ValidTemplate_AllowsRepeatedNonce()
     {
         var html =
@@ -25,7 +24,6 @@ public sealed class SpaEntryTemplateTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
     public void MissingOrRepeatedLang_Fails()
     {
         var missing =

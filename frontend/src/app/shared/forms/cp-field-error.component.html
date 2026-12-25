@@ -1,0 +1,6 @@
+@if (messageKey()) {
+  <p class="cp-field-error" role="alert">
+    <span aria-hidden="true">!</span>
+    {{ messageKey()! | transloco }}
+  </p>
+}

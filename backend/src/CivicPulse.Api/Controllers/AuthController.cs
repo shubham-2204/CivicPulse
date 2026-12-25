@@ -1,17 +1,17 @@
 using System.Globalization;
 using System.Security.Claims;
 using CivicPulse.Api.Contracts;
-using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Security;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-03 register, API-04 login, API-05 logout (TRD §9.3).</summary>
+/// <summary>Register, login, and logout.</summary>
 [ApiController]
 [Route("api/v1/auth")]
 public sealed class AuthController : ControllerBase

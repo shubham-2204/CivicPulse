@@ -14,8 +14,6 @@ public sealed class SecurityHeadersTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-080")]
-    [Trait("Req", "IMP-084")]
     public async Task ApiResponse_CarriesExactSecurityHeaders_AndNoCors()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

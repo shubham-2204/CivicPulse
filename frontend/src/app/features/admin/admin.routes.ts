@@ -1,23 +1,22 @@
 import { Routes } from '@angular/router';
 import { roleGuard } from '../../core/guards/role.guard';
-import { AdminDashboardPageComponent } from './admin-dashboard-page.component';
-import { AdminReportsPageComponent } from './admin-reports-page.component';
-import { OfficersPageComponent } from './officers-page.component';
 
 export const ADMIN_ROUTES: Routes = [
   {
-    path: 'admin/dashboard',
+    path: 'dashboard',
     canActivate: [roleGuard('ADMINISTRATOR')],
-    component: AdminDashboardPageComponent,
+    loadComponent: () =>
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
-    path: 'admin/reports',
+    path: 'reports',
     canActivate: [roleGuard('ADMINISTRATOR')],
-    component: AdminReportsPageComponent,
+    loadComponent: () =>
+      import('./admin-reports-page.component').then((m) => m.AdminReportsPageComponent),
   },
   {
-    path: 'admin/officers',
+    path: 'officers',
     canActivate: [roleGuard('ADMINISTRATOR')],
-    component: OfficersPageComponent,
+    loadComponent: () => import('./officers-page.component').then((m) => m.OfficersPageComponent),
   },
 ];

@@ -19,11 +19,6 @@ public sealed class CommunityQueryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-151")]
-    [Trait("Req", "IMP-152")]
-    [Trait("Req", "API-34")]
-    [Trait("Req", "API-35")]
-    [Trait("Req", "API-36")]
     public async Task Map_feed_and_summary_group_rank_and_hide_identity()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -91,8 +86,6 @@ public sealed class CommunityQueryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-152")]
-    [Trait("Req", "EC-54")]
     public async Task Area_resolution_and_invalid_area()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -147,9 +140,6 @@ public sealed class CommunityQueryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-151")]
-    [Trait("Req", "BR-PRI-01")]
-    [Trait("Req", "BR-PRI-02")]
     public async Task Distinct_fingerprints_drive_priority_and_window_limits()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -190,9 +180,6 @@ public sealed class CommunityQueryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-151")]
-    [Trait("Req", "EC-46")]
-    [Trait("Req", "EC-47")]
     public async Task Window_of_1000_and_cap_of_200_are_enforced()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -225,7 +212,6 @@ public sealed class CommunityQueryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-152")]
     public async Task Deleted_and_rejected_complaints_are_absent()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

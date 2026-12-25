@@ -2,13 +2,13 @@ using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-06 language and theme switch (TRD §9.3).</summary>
+/// <summary>Language and theme switch.</summary>
 [ApiController]
 [Route("api/v1")]
 public sealed class PreferencesController : ControllerBase

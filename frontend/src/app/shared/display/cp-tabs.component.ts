@@ -10,66 +10,8 @@ export interface CpTabItem {
   selector: 'cp-tabs',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslocoPipe],
-  template: `
-    <div class="cp-tabs">
-      <div class="cp-tabs__list" role="tablist" tabindex="0" (keydown)="onKeydown($event)">
-        @for (tab of tabs(); track tab.id; let i = $index) {
-          <button
-            type="button"
-            class="cp-tabs__tab"
-            role="tab"
-            [id]="tabId(tab.id)"
-            [attr.aria-selected]="tab.id === activeId()"
-            [attr.aria-controls]="panelId(tab.id)"
-            [attr.tabindex]="tab.id === activeId() ? 0 : -1"
-            (click)="select(tab.id)"
-          >
-            {{ tab.labelKey | transloco }}
-          </button>
-        }
-      </div>
-      <div
-        class="cp-tabs__panel"
-        role="tabpanel"
-        [id]="panelId(activeId())"
-        [attr.aria-labelledby]="tabId(activeId())"
-      >
-        <ng-content />
-      </div>
-    </div>
-  `,
-  styles: `
-    .cp-tabs__list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--cp-space-2);
-      border-bottom: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
-    }
-    .cp-tabs__tab {
-      min-height: var(--cp-touch-target);
-      min-width: var(--cp-touch-target);
-      padding: var(--cp-space-1) var(--cp-space-3);
-      border: none;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      color: var(--cp-color-text-secondary);
-      font: inherit;
-      line-height: var(--cp-line-height-button);
-      cursor: pointer;
-    }
-    .cp-tabs__tab[aria-selected='true'] {
-      color: var(--cp-color-text-primary);
-      font-weight: var(--cp-font-weight-semibold);
-      border-bottom-color: var(--cp-color-primary);
-    }
-    .cp-tabs__tab:focus-visible {
-      outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
-      outline-offset: var(--cp-focus-offset);
-    }
-    .cp-tabs__panel {
-      padding-top: var(--cp-space-4);
-    }
-  `,
+  templateUrl: './cp-tabs.component.html',
+  styleUrl: './cp-tabs.component.css',
 })
 export class CpTabsComponent {
   readonly tabs = input<CpTabItem[]>([]);

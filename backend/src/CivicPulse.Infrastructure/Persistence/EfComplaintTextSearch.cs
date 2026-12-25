@@ -1,5 +1,4 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 

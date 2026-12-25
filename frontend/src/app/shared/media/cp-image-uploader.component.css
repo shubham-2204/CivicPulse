@@ -1,0 +1,42 @@
+.cp-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-3);
+  padding: var(--cp-space-4);
+  border: var(--cp-border-width-2) dashed var(--cp-color-border-control);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-sunken);
+}
+.cp-uploader--error {
+  border-color: var(--cp-color-error-fg);
+}
+.cp-uploader__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-3);
+}
+.cp-uploader__hint,
+.cp-uploader__name {
+  margin: 0;
+  color: var(--cp-color-text-secondary);
+  font-size: var(--cp-font-size-caption);
+}
+.cp-uploader__error {
+  margin: 0;
+  color: var(--cp-color-error-text);
+}
+.cp-uploader__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.cp-uploader__video,
+.cp-uploader__preview {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: #000;
+  border-radius: var(--cp-radius-md);
+}

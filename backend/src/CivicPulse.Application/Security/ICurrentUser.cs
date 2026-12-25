@@ -1,8 +1,8 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Security;
 
-/// <summary>Authenticated caller resolved from the session handler (TRD §6.6).</summary>
+/// <summary>Authenticated caller resolved from the session handler.</summary>
 public interface ICurrentUser
 {
     bool IsAuthenticated { get; }

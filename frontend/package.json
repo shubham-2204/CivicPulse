@@ -9,8 +9,9 @@
     "test": "ng test",
     "lint": "eslint .",
     "format:check": "prettier --check .",
+    "generate:tokens": "node scripts/generate-tokens.mjs",
     "e2e": "playwright test",
-    "e2e:smoke": "playwright test e2e/shell.smoke.spec.ts --project=chromium",
+    "e2e:smoke": "playwright test e2e/mocked/shell-smoke.spec.ts --project=chromium",
     "postinstall": "node scripts/patch-leaflet-empty-url.mjs"
   },
   "private": true,

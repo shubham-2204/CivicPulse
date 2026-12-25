@@ -1,5 +1,5 @@
-using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;
@@ -9,7 +9,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class CookieWriterTests
 {
     [Fact]
-    [Trait("Req", "IMP-071")]
     public void SessionCookie_HasTrdAttributes()
     {
         var writer = Create(cookieSecure: true);
@@ -25,7 +24,6 @@ public sealed class CookieWriterTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-071")]
     public void AntiforgeryAndXsrf_AreStrictSessionCookies()
     {
         var writer = Create(cookieSecure: true);
@@ -44,8 +42,6 @@ public sealed class CookieWriterTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-071")]
-    [Trait("Req", "TD-34")]
     public void PreferenceCookies_LiveOneYear()
     {
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
@@ -60,7 +56,6 @@ public sealed class CookieWriterTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-071")]
     public void CookieNames_MatchTrd()
     {
         Assert.Equal("cp_session", CookieNames.Session);

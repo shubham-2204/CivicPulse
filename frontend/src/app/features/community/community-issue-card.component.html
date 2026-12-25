@@ -1,0 +1,71 @@
+<article
+  class="cp-community-card"
+  [class.cp-community-card--selected]="selected()"
+  [attr.id]="'community-card-' + item().complaintId"
+  [attr.data-selected]="selected() ? 'true' : null"
+>
+  <cp-card>
+    <p class="cp-community-card__ref">{{ item().reference }}</p>
+    <h3 class="cp-community-card__title">
+      <a [routerLink]="['/community/issues', item().complaintId]">{{ item().title }}</a>
+    </h3>
+    <p class="cp-community-card__meta">
+      <span class="cp-community-card__icon" aria-hidden="true">
+        <cp-icon [name]="categoryIcon()" size="sm" />
+      </span>
+      {{ 'catalogue.categories.' + item().category.code | transloco }}
+      · {{ item().address }} · {{ zoneLabel() || item().zoneCode }}
+    </p>
+    <div class="cp-community-card__chips">
+      <cp-status-chip [status]="item().status" />
+      <cp-priority-chip [priority]="item().priority" />
+      @if (showYours()) {
+        <cp-tag labelKey="tags.yours" />
+      }
+    </div>
+    <cp-progress-meter [percent]="asProgress(item().progressPercent)" [status]="item().status" />
+    <dl class="cp-community-card__counts">
+      <div>
+        <dt>{{ 'community.card.reporters' | transloco }}</dt>
+        <dd>{{ item().reporterCount }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'community.card.supporters' | transloco }}</dt>
+        <dd>{{ item().supporterCount }}</dd>
+      </div>
+      @if (showDistance()) {
+        <div>
+          <dt>{{ 'community.card.distance' | transloco }}</dt>
+          <dd>{{ 'community.card.metres' | transloco: { metres: item().distanceMeters } }}</dd>
+        </div>
+      }
+    </dl>
+    @if (showSupport()) {
+      <div class="cp-community-card__support">
+        @if (item().supportedByMe) {
+          <cp-button
+            variant="secondary"
+            type="button"
+            [disabled]="true"
+            [ariaLabel]="'community.support.supportedNamed' | transloco: { title: item().title }"
+          >
+            {{ 'community.support.supported' | transloco }}
+          </cp-button>
+        } @else {
+          <cp-button
+            variant="secondary"
+            type="button"
+            [busy]="supporting()"
+            [ariaLabel]="'community.support.named' | transloco: { title: item().title }"
+            (click)="support.emit()"
+          >
+            {{ 'community.support.action' | transloco }}
+          </cp-button>
+        }
+      </div>
+    }
+    @if (supportErrorKey(); as err) {
+      <cp-message-banner tone="error" [bodyKey]="err" />
+    }
+  </cp-card>
+</article>

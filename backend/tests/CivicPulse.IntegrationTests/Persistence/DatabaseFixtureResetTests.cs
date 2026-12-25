@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using CivicPulse.Infrastructure.Persistence;
-using CivicPulse.IntegrationTests.Infrastructure;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,8 +18,6 @@ public sealed class DatabaseFixtureResetTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-063")]
-    [Trait("Req", "VC-37")]
     public async Task Respawn_keeps_catalogue_and_clears_self_referencing_complaints()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -55,7 +53,6 @@ public sealed class DatabaseFixtureResetTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-063")]
     public void Reset_deletes_only_from_the_test_schema()
     {
         var schemas = Regex.Matches(_fixture.ResetSql, @"DELETE FROM `(?<schema>[^`]+)`\.", RegexOptions.IgnoreCase)
@@ -67,7 +64,6 @@ public sealed class DatabaseFixtureResetTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-063")]
     public async Task Api_factory_starts_in_testing_with_fake_time_and_helpers()
     {
         await using var factory = _fixture.CreateApiFactory();

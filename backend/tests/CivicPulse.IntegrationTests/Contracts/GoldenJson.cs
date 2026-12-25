@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 namespace CivicPulse.IntegrationTests.Contracts;
 
 /// <summary>
-/// Reads and compares golden JSON snapshots under contracts/golden (TRD 27.5 / IMP-049, IMP-166).
+/// Reads and compares golden JSON snapshots under contracts/golden.
 /// </summary>
 /// <remarks>
 /// Setting the environment variable <c>CIVICPULSE_UPDATE_GOLDEN=1</c> rewrites each asserted

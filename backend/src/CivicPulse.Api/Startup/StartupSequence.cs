@@ -1,11 +1,14 @@
 using CivicPulse.Api.Spa;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Seeding;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Startup;
 
-/// <summary>TRD §30.4 ordered start-up: secrets → options → migrate → bootstrap → demo → summary.</summary>
+/// <summary>Ordered start-up: secrets → options → migrate → bootstrap → demo → summary.</summary>
 public static class StartupSequence
 {
     private static readonly Action<ILogger, string, bool, bool, string, Exception?> _logSummary =
@@ -31,7 +34,7 @@ public static class StartupSequence
             : configuration["urls"]?.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .ToList();
 
-        RemainingOptionsStartupValidator.Validate(
+        OptionsStartupValidator.Validate(
             configuration,
             environment.EnvironmentName,
             logger,
@@ -42,15 +45,16 @@ public static class StartupSequence
         await StartupMigration.ApplyAsync(app.Services, environment.EnvironmentName, cancellationToken);
 
         var timeProvider = app.Services.GetRequiredService<TimeProvider>();
-        await BootstrapAdministrator.RunAsync(app.Services, configuration, timeProvider, cancellationToken);
+        await BootstrapAdministrator.RunAsync(
+            app.Services,
+            app.Services.GetRequiredService<IOptions<AdminOptions>>().Value,
+            timeProvider,
+            cancellationToken);
 
-        var demoEnabled = string.Equals(
-            configuration["Demo:Enabled"],
-            "true",
-            StringComparison.OrdinalIgnoreCase);
+        var demoEnabled = app.Services.GetRequiredService<IOptions<DemoOptions>>().Value.Enabled;
         if (demoEnabled)
         {
-            await SeedDemoData.RunAsync(app.Services, cancellationToken);
+            await DemoDataSeeder.RunAsync(app.Services, cancellationToken);
         }
 
         _logSummary(
@@ -58,7 +62,7 @@ public static class StartupSequence
             environment.EnvironmentName,
             demoEnabled,
             template is not null,
-            TryHost(configuration["Geocoder:BaseUrl"]),
+            TryHost(app.Services.GetRequiredService<IOptions<GeocoderOptions>>().Value.BaseUrl),
             null);
 
         IFileProvider? wwwroot = null;

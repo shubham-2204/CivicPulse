@@ -1,6 +1,6 @@
 namespace CivicPulse.Application.Locations;
 
-/// <summary>External address geocoder (TRD §16.3). Failures yield empty results, never throw to callers.</summary>
+/// <summary>External address geocoder. Failures yield empty results, never throw to callers.</summary>
 public interface IGeocoder
 {
     Task<GeocodeSearchOutcome> SearchAsync(string query, CancellationToken cancellationToken = default);

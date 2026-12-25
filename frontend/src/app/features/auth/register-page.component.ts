@@ -3,14 +3,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { ErrorMapper } from '../../core/error-mapper';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { SessionService } from '../../core/session.service';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { ErrorMapper } from '../../core/errors/error-mapper';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
+import { SessionService } from '../../core/session/session.service';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpTextLinkComponent } from '../../shared/actions/cp-text-link.component';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
@@ -19,9 +19,9 @@ import {
   emailValidator,
   passwordMatchValidator,
   passwordRuleValidator,
-} from './auth-validators';
+} from '../../shared/forms/form-validators';
 
-/** SCR-03 Register (IMP-119). */
+/** Register. */
 @Component({
   selector: 'cp-register-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,110 +35,8 @@ import {
     CpTextLinkComponent,
     CpMessageBannerComponent,
   ],
-  template: `
-    <section class="cp-auth-page">
-      <cp-page-header titleKey="auth.register.title" descriptionKey="auth.register.description" />
-
-      @if (formErrorKey(); as bannerKey) {
-        <cp-message-banner tone="error" [bodyKey]="bannerKey" />
-      }
-
-      <form class="cp-auth-page__form" [formGroup]="form" (ngSubmit)="submit()">
-        <cp-form-field
-          labelKey="auth.fields.displayName"
-          controlId="register-display-name"
-          [required]="true"
-          [errorKey]="clientErrorKey('displayName')"
-          [errorText]="serverError('displayName')"
-        >
-          <cp-text-input
-            controlId="register-display-name"
-            formControlName="displayName"
-            autocomplete="name"
-            [invalid]="hasFieldIssue('displayName')"
-          />
-        </cp-form-field>
-
-        <cp-form-field
-          labelKey="auth.fields.email"
-          controlId="register-email"
-          [required]="true"
-          [errorKey]="clientErrorKey('email')"
-          [errorText]="serverError('email')"
-        >
-          <cp-text-input
-            controlId="register-email"
-            type="email"
-            formControlName="email"
-            autocomplete="email"
-            [invalid]="hasFieldIssue('email')"
-          />
-        </cp-form-field>
-
-        <cp-form-field
-          labelKey="auth.fields.password"
-          controlId="register-password"
-          [required]="true"
-          hintKey="auth.hints.password"
-          [errorKey]="clientErrorKey('password')"
-          [errorText]="serverError('password')"
-        >
-          <cp-text-input
-            controlId="register-password"
-            type="password"
-            formControlName="password"
-            autocomplete="new-password"
-            [showPasswordToggle]="true"
-            [invalid]="hasFieldIssue('password')"
-          />
-        </cp-form-field>
-
-        <cp-form-field
-          labelKey="auth.fields.passwordConfirmation"
-          controlId="register-password-confirmation"
-          [required]="true"
-          [errorKey]="clientErrorKey('passwordConfirmation')"
-          [errorText]="serverError('passwordConfirmation')"
-        >
-          <cp-text-input
-            controlId="register-password-confirmation"
-            type="password"
-            formControlName="passwordConfirmation"
-            autocomplete="new-password"
-            [showPasswordToggle]="true"
-            [invalid]="hasFieldIssue('passwordConfirmation')"
-          />
-        </cp-form-field>
-
-        <cp-button variant="primary" type="submit" [busy]="busy()" [disabled]="form.invalid">
-          {{ 'auth.register.submit' | transloco }}
-        </cp-button>
-      </form>
-
-      <p class="cp-auth-page__switch">
-        {{ 'auth.register.haveAccount' | transloco }}
-        <cp-text-link routerLink="/sign-in">{{ 'shell.signIn' | transloco }}</cp-text-link>
-      </p>
-    </section>
-  `,
-  styles: `
-    .cp-auth-page {
-      max-width: 28rem;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-5);
-    }
-    .cp-auth-page__form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-4);
-    }
-    .cp-auth-page__switch {
-      margin: 0;
-      color: var(--cp-color-text-secondary);
-    }
-  `,
+  templateUrl: './register-page.component.html',
+  styleUrl: './register-page.component.css',
 })
 export class RegisterPageComponent {
   private readonly fb = inject(FormBuilder);
@@ -183,7 +81,7 @@ export class RegisterPageComponent {
       if (
         field === 'passwordConfirmation' &&
         this.form.hasError('passwordMatch') &&
-        control?.touched
+        (control?.touched || control?.dirty)
       ) {
         return 'auth.errors.passwordMatch';
       }
@@ -199,7 +97,7 @@ export class RegisterPageComponent {
       return 'auth.errors.passwordRule';
     }
     if (
-      control.errors['passwordMatch'] ||
+      (field === 'passwordConfirmation' && this.form.hasError('passwordMatch')) ||
       (field === 'passwordConfirmation' && control.errors['required'])
     ) {
       return 'auth.errors.passwordMatch';
@@ -230,16 +128,18 @@ export class RegisterPageComponent {
     try {
       const value = this.form.getRawValue();
       await firstValueFrom(
-        this.api.register({
-          displayName: value.displayName.trim(),
-          email: value.email.trim(),
-          password: value.password,
-          passwordConfirmation: value.passwordConfirmation,
-        }),
+        this.api.register(
+          {
+            displayName: value.displayName.trim(),
+            email: value.email.trim(),
+            password: value.password,
+            passwordConfirmation: value.passwordConfirmation,
+          },
+          inlineErrorContext(),
+        ),
       );
       await this.router.navigate(['/sign-in'], { state: { fromRegistration: true } });
     } catch (error) {
-      markProblemHandled(error);
       if (error instanceof ApiProblemError) {
         this.fieldErrors.set(error.problem.errors ?? null);
         if (!error.problem.errors || Object.keys(error.problem.errors).length === 0) {

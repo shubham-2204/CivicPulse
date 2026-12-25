@@ -1,5 +1,5 @@
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence.Conversions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -101,8 +101,8 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(user => user.HomeLongitude)
             .HasColumnName("home_longitude");
 
-        // Store defaults 'en' / 'system' (TA-16) via converted CLR defaults + ValueGeneratedNever
-        // so the application value is always sent (DATABASE_SCHEMA §14.3 / §14.5).
+        // Store defaults 'en' / 'system' via converted CLR defaults + ValueGeneratedNever
+        // so the application value is always sent.
         builder.Property(user => user.Language)
             .HasColumnName("language")
             .HasColumnType("char(2)")

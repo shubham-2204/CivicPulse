@@ -52,8 +52,7 @@ public sealed record EvidenceItem(
     string ContentType,
     int Width,
     int Height,
-    DateTime CreatedAt,
-    string Url);
+    DateTime CreatedAt);
 
 public sealed record TimelineEventItem(
     long Id,

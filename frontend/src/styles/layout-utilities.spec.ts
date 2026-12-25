@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+describe('responsive layout utilities', () => {
+  const css = readFileSync(join(import.meta.dirname, 'layout.css'), 'utf8');
+
+  it('defines container width classes', () => {
+    expect(css).toContain('.cp-container');
+    expect(css).toContain('.cp-container--wide');
+    expect(css).toContain('.cp-container--form');
+    expect(css).toContain('.cp-container--auth');
+    expect(css).toContain('overflow-wrap: anywhere');
+    expect(css).toContain('@container cp-page');
+    expect(css).toContain('.cp-tile-grid');
+    expect(css).toContain('.cp-map-frame');
+  });
+});

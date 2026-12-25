@@ -8,16 +8,21 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { filter, firstValueFrom, map, startWith } from 'rxjs';
-import { ApiClient } from '../core/api-client';
-import { CookieProbe } from '../core/cookie-probe';
-import { PreferenceService, type AppLanguage, type TextSize } from '../core/preference.service';
-import { resolveSafePath } from '../core/safe-path';
-import { SessionService } from '../core/session.service';
+import { ApiClient } from '../core/api/api-client';
+import { inlineErrorContext } from '../core/interceptors/problem.interceptor';
+import { resolveSafePath } from '../core/navigation/safe-path';
+import { CookieProbe } from '../core/preferences/cookie-probe';
+import {
+  PreferenceService,
+  type AppLanguage,
+  type TextSize,
+} from '../core/preferences/preference.service';
+import { SessionService } from '../core/session/session.service';
 import { CpButtonComponent } from '../shared/actions/cp-button.component';
 import { CpIconButtonComponent } from '../shared/actions/cp-icon-button.component';
 import { CpMessageBannerComponent } from '../shared/feedback/cp-message-banner.component';
@@ -103,7 +108,10 @@ export class ShellComponent {
 
   constructor() {
     this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
       .subscribe((event) => {
         this.drawerOpen.set(false);
         const nav = event as NavigationEnd;
@@ -121,7 +129,7 @@ export class ShellComponent {
     return isNavEntryCurrent(item, this.url());
   }
 
-  /** Split AF-06 in-page hashes so Angular can scroll to the Home sections. */
+  /** Split in-page hashes so Angular can scroll to the Home sections. */
   navLink(path: string | null): string {
     if (!path) {
       return '/';
@@ -144,7 +152,7 @@ export class ShellComponent {
   setLanguage(lang: AppLanguage): void {
     this.preferences.setLanguage(lang, { persistCookie: true });
     if (this.authenticated()) {
-      void firstValueFrom(this.api.setPreferences({ language: lang }));
+      void this.syncPreferences({ language: lang });
     }
   }
 
@@ -152,7 +160,18 @@ export class ShellComponent {
     const next = this.effectiveTheme() === 'dark' ? 'light' : 'dark';
     this.preferences.setTheme(next, { persistCookie: true });
     if (this.authenticated()) {
-      void firstValueFrom(this.api.setPreferences({ theme: next }));
+      void this.syncPreferences({ theme: next });
+    }
+  }
+
+  private async syncPreferences(body: {
+    language?: AppLanguage;
+    theme?: 'light' | 'dark';
+  }): Promise<void> {
+    try {
+      await firstValueFrom(this.api.setPreferences(body, inlineErrorContext()));
+    } catch {
+      // The client preference is already applied; a failed sync stays on this page.
     }
   }
 

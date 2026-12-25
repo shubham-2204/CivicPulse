@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-09 and API-10 public statistics and tracking (TRD §9.4).</summary>
+/// <summary>Public statistics and tracking.</summary>
 [ApiController]
 [Route("api/v1/public")]
 public sealed class PublicController : ControllerBase

@@ -13,70 +13,8 @@ import { CpIconButtonComponent } from '../actions/cp-icon-button.component';
       multi: true,
     },
   ],
-  template: `
-    <div class="cp-text-input" [class.cp-text-input--invalid]="invalid()">
-      <input
-        class="cp-text-input__control"
-        [id]="controlId()"
-        [attr.type]="effectiveType()"
-        [attr.autocomplete]="autocomplete()"
-        [attr.inputmode]="inputmode()"
-        [attr.aria-invalid]="invalid() ? true : null"
-        [attr.aria-describedby]="describedBy()"
-        [disabled]="isDisabled()"
-        [readonly]="readonly()"
-        [value]="value()"
-        (input)="onInput($event)"
-        (blur)="onTouched()"
-      />
-      @if (showPasswordToggle() && type() === 'password') {
-        <cp-icon-button
-          class="cp-text-input__toggle"
-          [icon]="reveal() ? 'eye-off' : 'eye'"
-          [labelKey]="reveal() ? 'forms.hidePassword' : 'forms.showPassword'"
-          (click)="reveal.set(!reveal())"
-        />
-      }
-    </div>
-  `,
-  styles: `
-    .cp-text-input {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-    .cp-text-input__control {
-      width: 100%;
-      min-height: var(--cp-touch-target);
-      padding: 0 var(--cp-space-3);
-      border: var(--cp-border-width-1) solid var(--cp-color-border-control);
-      border-radius: var(--cp-radius-md);
-      background: var(--cp-color-bg-surface);
-      color: var(--cp-color-text-primary);
-      font: inherit;
-    }
-    .cp-text-input__control:focus-visible {
-      outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
-      outline-offset: var(--cp-focus-offset);
-      border-color: var(--cp-color-primary);
-    }
-    .cp-text-input--invalid .cp-text-input__control {
-      border-width: var(--cp-border-width-2);
-      border-color: var(--cp-color-error-fg);
-    }
-    .cp-text-input__control:disabled {
-      background: var(--cp-color-bg-disabled);
-      color: var(--cp-color-text-disabled);
-    }
-    .cp-text-input__control:read-only {
-      background: var(--cp-color-bg-sunken);
-    }
-    .cp-text-input__toggle {
-      position: absolute;
-      inset-inline-end: var(--cp-space-1);
-    }
-  `,
+  templateUrl: './cp-text-input.component.html',
+  styleUrl: './cp-text-input.component.css',
 })
 export class CpTextInputComponent implements ControlValueAccessor {
   readonly controlId = input.required<string>();

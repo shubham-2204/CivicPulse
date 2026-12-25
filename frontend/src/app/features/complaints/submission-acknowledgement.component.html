@@ -1,0 +1,28 @@
+<div class="cp-ack" data-print-ack>
+  <cp-message-banner tone="success" titleKey="ack.title" bodyKey="ack.body" />
+  <dl class="cp-ack__facts">
+    <div>
+      <dt>{{ 'ack.reference' | transloco }}</dt>
+      <dd class="cp-ack__ref">{{ data().reference }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'ack.department' | transloco }}</dt>
+      <dd>{{ data().departmentName }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'ack.dueAt' | transloco }}</dt>
+      <dd>{{ dueLabel() }}</dd>
+    </div>
+  </dl>
+  <div class="cp-ack__actions cp-no-print">
+    <cp-button variant="secondary" type="button" (click)="copyReference()">
+      {{ copied() ? ('ack.copied' | transloco) : ('ack.copy' | transloco) }}
+    </cp-button>
+    <cp-button variant="tertiary" type="button" (click)="print()">
+      {{ 'ack.print' | transloco }}
+    </cp-button>
+    <cp-text-link [routerLink]="['/track', data().reference]" [standalone]="true">
+      {{ 'ack.trackPublic' | transloco }}
+    </cp-text-link>
+  </div>
+</div>

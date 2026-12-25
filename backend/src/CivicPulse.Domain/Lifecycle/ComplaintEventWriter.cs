@@ -1,9 +1,10 @@
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
 
-namespace CivicPulse.Domain;
+namespace CivicPulse.Domain.Lifecycle;
 
 /// <summary>
-/// Builds the single complaint_events row for a transition (DATABASE_SCHEMA §8.8; TRD §13.6).
+/// Builds the single complaint_events row for a transition.
 /// </summary>
 public static class ComplaintEventWriter
 {
@@ -34,7 +35,7 @@ public static class ComplaintEventWriter
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(subjectName);
             subject = subjectName.Trim();
-            // subject_name VARCHAR(80) (DATABASE_SCHEMA §8.8).
+            // subject_name is limited to 80 characters.
             if (subject.Length > 80)
             {
                 subject = subject[..80];
@@ -58,7 +59,7 @@ public static class ComplaintEventWriter
             utcNow);
     }
 
-    /// <summary>T-01 REPORTED event (creation path; not a state-machine transition).</summary>
+    /// <summary>REPORTED event for the creation path; not a state-machine transition.</summary>
     public static ComplaintEvent CreateReported(
         long complaintId,
         long actorUserId,

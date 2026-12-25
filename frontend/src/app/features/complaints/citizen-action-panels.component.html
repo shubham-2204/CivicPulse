@@ -1,0 +1,73 @@
+@if (inlineErrorKey(); as err) {
+  <cp-message-banner tone="error" [bodyKey]="err" />
+}
+@if (successKey(); as ok) {
+  <cp-message-banner tone="success" [bodyKey]="ok" />
+}
+
+<cp-action-panel
+  actionId="confirm"
+  [actions]="actions()"
+  titleKey="actions.confirmTitle"
+  explanationKey="actions.confirmExplain"
+>
+  <cp-button panelActions variant="primary" [busy]="busy() === 'confirm'" (click)="confirm()">
+    {{ 'actions.confirmClose' | transloco }}
+  </cp-button>
+</cp-action-panel>
+
+<cp-action-panel
+  actionId="reopen"
+  [actions]="actions()"
+  titleKey="actions.reopenTitle"
+  explanationKey="actions.reopenExplain"
+>
+  <div [formGroup]="reopenForm">
+    <cp-form-field
+      labelKey="actions.reopenReason"
+      controlId="citizen-reopen-reason"
+      [required]="true"
+      [errorKey]="reopenError()"
+    >
+      <cp-textarea controlId="citizen-reopen-reason" formControlName="note" />
+    </cp-form-field>
+  </div>
+  <cp-button
+    panelActions
+    type="button"
+    variant="primary"
+    [busy]="busy() === 'reopen'"
+    (click)="reopen()"
+  >
+    {{ 'actions.reopenSubmit' | transloco }}
+  </cp-button>
+</cp-action-panel>
+
+<cp-action-panel
+  actionId="delete"
+  [actions]="actions()"
+  titleKey="actions.deleteTitle"
+  explanationKey="actions.deleteExplain"
+>
+  <cp-button
+    panelActions
+    variant="danger"
+    [busy]="busy() === 'delete'"
+    (click)="openDeleteDialog()"
+  >
+    {{ 'actions.deleteSubmit' | transloco }}
+  </cp-button>
+</cp-action-panel>
+
+<cp-dialog
+  [open]="deleteOpen()"
+  titleKey="dialogs.deleteTitle"
+  bodyKey="dialogs.deleteBody"
+  confirmLabelKey="actions.deleteSubmit"
+  cancelLabelKey="dialogs.cancel"
+  [destructive]="true"
+  [confirmBusy]="busy() === 'delete'"
+  (confirmed)="deleteConfirmed()"
+  (cancelled)="deleteOpen.set(false)"
+  (openChange)="deleteOpen.set($event)"
+/>

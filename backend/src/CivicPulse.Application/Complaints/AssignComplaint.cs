@@ -1,20 +1,24 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-25 assign and reassign (T-02, T-03; TRD §9.9, §14.2–§14.3).</summary>
+/// <summary>Assign and reassign a complaint.</summary>
 public sealed class AssignComplaint
 {
     private readonly ComplaintLockService _locks;
-    private readonly IComplaintRowLock _rowLocks;
+    private readonly IRowLock _rowLocks;
     private readonly IApplicationDbContext _db;
     private readonly TimeProvider _timeProvider;
 
     public AssignComplaint(
         ComplaintLockService locks,
-        IComplaintRowLock rowLocks,
+        IRowLock rowLocks,
         IApplicationDbContext db,
         TimeProvider timeProvider)
     {
@@ -65,7 +69,10 @@ public sealed class AssignComplaint
                     throw new ValidationException(ErrorCodes.OfficerUnknown);
                 }
 
-                await _rowLocks.LockUserForShareAsync(oid, ct);
+                if (!await _rowLocks.TryLockUserForShareAsync(oid, ct))
+                {
+                    throw new ValidationException(ErrorCodes.OfficerUnknown);
+                }
 
                 var officer = await _db.Users.SingleOrDefaultAsync(u => u.Id == oid, ct);
                 if (officer is null || officer.Role != UserRole.Officer)

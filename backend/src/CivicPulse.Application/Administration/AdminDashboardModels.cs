@@ -1,4 +1,5 @@
 using CivicPulse.Application.Complaints;
+using CivicPulse.Application.Insights;
 
 namespace CivicPulse.Application.Administration;
 
@@ -10,14 +11,6 @@ public sealed record AdminDashboardTiles(
     int VerifiedClosed,
     double? AverageHoursToClosure,
     int ActiveOfficers);
-
-public sealed record DepartmentWorkloadItem(
-    DepartmentRef Department,
-    int Open,
-    int Overdue,
-    int Closed);
-
-public sealed record ZoneCountItem(string ZoneCode, int Count);
 
 public sealed record TopServiceItem(CategoryRef Category, int Count);
 

@@ -1,11 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Playwright 1.66.0 — Chromium plus Firefox and Edge channels (TRD §27.6 / IMP-101).
+ * Playwright 1.66.0 — Chromium plus Firefox and Edge channels.
  * Smoke journey fails on any CSP violation.
  */
 export default defineConfig({
-  testDir: './e2e',
+  testDir: './e2e/mocked',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
   retries: process.env['CI'] ? 1 : 0,

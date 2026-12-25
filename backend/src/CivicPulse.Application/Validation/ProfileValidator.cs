@@ -1,9 +1,9 @@
 using System.Text.RegularExpressions;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Validation;
 
-/// <summary>API-12 profile field rules (TRD §9.5, §22.2).</summary>
+/// <summary>Profile field rules.</summary>
 public static partial class ProfileValidator
 {
     public static IReadOnlyDictionary<string, string[]> Validate(
@@ -132,7 +132,7 @@ public static partial class ProfileValidator
             return;
         }
 
-        if (!IsValidCoordinate(homeLatitude!.Value, homeLongitude!.Value))
+        if (!CoordinateRules.IsValid(homeLatitude!.Value, homeLongitude!.Value))
         {
             errors["homeLatitude"] = ["INVALID_COORDINATE"];
             errors["homeLongitude"] = ["INVALID_COORDINATE"];
@@ -141,12 +141,6 @@ public static partial class ProfileValidator
 
     private static bool IsValidPhone(string phone) =>
         phone.Length is >= 7 and <= 24 && PhonePattern().IsMatch(phone);
-
-    private static bool IsValidCoordinate(double lat, double lon) =>
-        double.IsFinite(lat)
-        && double.IsFinite(lon)
-        && lat is >= -90 and <= 90
-        && lon is >= -180 and <= 180;
 
     [GeneratedRegex(@"^[0-9A-Za-z][0-9A-Za-z \-]{0,15}$", RegexOptions.CultureInvariant)]
     private static partial Regex PostalCodePattern();

@@ -1,0 +1,10 @@
+<div class="cp-banner" [attr.data-tone]="tone()" [attr.role]="role()">
+  <cp-icon class="cp-banner__icon" [name]="icon()" />
+  <div class="cp-banner__content">
+    @if (titleKey()) {
+      <strong class="cp-banner__title">{{ titleKey()! | transloco }}</strong>
+    }
+    <p class="cp-banner__body">{{ bodyKey() | transloco }}</p>
+  </div>
+  <div class="cp-banner__action"><ng-content select="[bannerAction]" /></div>
+</div>

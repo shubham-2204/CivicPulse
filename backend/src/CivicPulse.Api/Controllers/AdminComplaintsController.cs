@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-22 administrator all-complaints queue (TRD §9.7).</summary>
+/// <summary>Administrator all-complaints queue.</summary>
 [ApiController]
 [Route("api/v1/admin/complaints")]
 [Authorize(Policy = AuthPolicies.Administrator)]

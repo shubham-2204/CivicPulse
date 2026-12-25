@@ -1,7 +1,12 @@
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
+
 namespace CivicPulse.Domain.Entities;
 
 /// <summary>
-/// Complaint aggregate root (DATABASE_SCHEMA §8.5) with guarded lifecycle methods (TRD §14.4; PRD §8.6).
+/// Complaint aggregate root with guarded lifecycle methods.
 /// </summary>
 public sealed class Complaint
 {
@@ -29,7 +34,7 @@ public sealed class Complaint
 
     public long ReporterId { get; private set; }
 
-    /// <summary>HMAC fingerprint; never projected into DTOs or logs (NFR-SEC-15).</summary>
+    /// <summary>HMAC fingerprint; never projected into DTOs or logs.</summary>
     public string ReporterFingerprint { get; private set; } = null!;
 
     public bool Anonymous { get; private set; }
@@ -56,30 +61,25 @@ public sealed class Complaint
 
     public bool IsDeleted => DeletedAt is not null;
 
-    /// <summary>T-01 create path (TRD §14.6).</summary>
+    /// <summary>Create a newly reported complaint.</summary>
     public static Complaint CreateReported(
         string reference,
-        string title,
-        string description,
-        string address,
-        double latitude,
-        double longitude,
-        long categoryId,
+        NewComplaintDetails details,
         long departmentId,
         long reporterId,
         string reporterFingerprint,
-        bool anonymous,
         string zoneCode,
         DateTime dueAtUtc,
         DateTime createdAtUtc)
     {
+        ArgumentNullException.ThrowIfNull(details);
         ArgumentException.ThrowIfNullOrWhiteSpace(reference);
-        ArgumentException.ThrowIfNullOrWhiteSpace(title);
-        ArgumentException.ThrowIfNullOrWhiteSpace(description);
-        ArgumentException.ThrowIfNullOrWhiteSpace(address);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Title);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Description);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Address);
         ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
         ArgumentException.ThrowIfNullOrWhiteSpace(zoneCode);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(categoryId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(details.CategoryId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(departmentId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(reporterId);
 
@@ -87,16 +87,16 @@ public sealed class Complaint
         return new Complaint
         {
             Reference = reference.Trim(),
-            Title = title.Trim(),
-            Description = description.Trim(),
-            Address = address.Trim(),
-            Latitude = latitude,
-            Longitude = longitude,
-            CategoryId = categoryId,
+            Title = details.Title.Trim(),
+            Description = details.Description.Trim(),
+            Address = details.Address.Trim(),
+            Latitude = details.Latitude,
+            Longitude = details.Longitude,
+            CategoryId = details.CategoryId,
             DepartmentId = departmentId,
             ReporterId = reporterId,
             ReporterFingerprint = reporterFingerprint,
-            Anonymous = anonymous,
+            Anonymous = details.Anonymous,
             Status = ComplaintStatus.Reported,
             AssignedOfficerId = null,
             ZoneCode = zoneCode.Trim(),
@@ -110,14 +110,14 @@ public sealed class Complaint
         };
     }
 
-    /// <summary>TD-42: set after insert (self id or linked issue root).</summary>
+    /// <summary>Set after insert: the complaint's own id, or the linked issue root.</summary>
     public void SetIssueRootId(long issueRootId)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(issueRootId);
         IssueRootId = issueRootId;
     }
 
-    /// <summary>T-02 / T-03 — assign or reassign (event code follows current status).</summary>
+    /// <summary>Assign or reassign (event code follows current status).</summary>
     public ComplaintTransition Assign(long departmentId, long officerId, DateTime utcNow)
     {
         EnsureNotDeleted();
@@ -152,12 +152,11 @@ public sealed class Complaint
         return transition;
     }
 
-    public ComplaintTransition PostProgress(DateTime utcNow)
+    public ComplaintTransition PostProgress()
     {
         EnsureNotDeleted();
         var transition = ComplaintStateMachine.Require(ComplaintAction.PostProgress, Status);
-        // Progress does not change status or updated_at (TRD §14.4 T-06).
-        _ = utcNow;
+        // Progress does not change status or updated_at.
         return transition;
     }
 
@@ -213,91 +212,6 @@ public sealed class Complaint
         DeletedAt = null;
         Touch(utcNow, transition.TouchUpdatedAt);
         return transition;
-    }
-
-    /// <summary>
-    /// Seam for access-policy and mapping tests until Phase 5 lifecycle factories exist.
-    /// </summary>
-    internal static Complaint CreateForTests(
-        long id,
-        long reporterId,
-        string reporterFingerprint,
-        long? assignedOfficerId = null,
-        DateTime? deletedAt = null)
-    {
-        return CreateForLifecycleTests(
-            ComplaintStatus.Reported,
-            id,
-            reporterId,
-            reporterFingerprint,
-            assignedOfficerId,
-            deletedAt);
-    }
-
-    internal static Complaint CreateForLifecycleTests(
-        ComplaintStatus status,
-        long id = 1,
-        long reporterId = 10,
-        string reporterFingerprint = "fingerprint",
-        long? assignedOfficerId = null,
-        DateTime? deletedAt = null,
-        DateTime? resolvedAt = null,
-        DateTime? closedAt = null,
-        long departmentId = 1)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
-
-        if (status is ComplaintStatus.Assigned
-            or ComplaintStatus.InProgress
-            or ComplaintStatus.Resolved
-            or ComplaintStatus.Closed)
-        {
-            assignedOfficerId ??= 20;
-        }
-        // Reported/Rejected normally have no officer; keep an explicit id for access-policy seams.
-
-        if (status is ComplaintStatus.Resolved or ComplaintStatus.Closed)
-        {
-            resolvedAt ??= DateTime.UnixEpoch;
-        }
-        else
-        {
-            resolvedAt = null;
-        }
-
-        if (status == ComplaintStatus.Closed)
-        {
-            closedAt ??= DateTime.UnixEpoch;
-        }
-        else
-        {
-            closedAt = null;
-        }
-
-        return new Complaint
-        {
-            Id = id,
-            Reference = "CP-TEST-" + id.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            Title = "Test complaint",
-            Description = "Test complaint description",
-            Address = "Test address line",
-            Latitude = 26.9,
-            Longitude = 75.8,
-            CategoryId = 1,
-            DepartmentId = departmentId,
-            ReporterId = reporterId,
-            ReporterFingerprint = reporterFingerprint,
-            Anonymous = false,
-            Status = status,
-            AssignedOfficerId = assignedOfficerId,
-            ZoneCode = "Z1",
-            DueAt = DateTime.UnixEpoch,
-            CreatedAt = DateTime.UnixEpoch,
-            UpdatedAt = DateTime.UnixEpoch,
-            ResolvedAt = resolvedAt,
-            ClosedAt = closedAt,
-            DeletedAt = deletedAt,
-        };
     }
 
     private void EnsureNotDeleted()

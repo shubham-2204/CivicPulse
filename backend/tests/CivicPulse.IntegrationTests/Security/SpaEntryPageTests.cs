@@ -1,14 +1,8 @@
 using System.Net;
-using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using CivicPulse.IntegrationTests.Persistence;
-using Microsoft.AspNetCore.Hosting;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.AspNetCore.TestHost;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Time.Testing;
 
 namespace CivicPulse.IntegrationTests.Security;
 
@@ -23,8 +17,6 @@ public sealed class SpaEntryPageTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
-    [Trait("Req", "IMP-084")]
     public async Task EntryPage_HeaderNonceMatchesBody_AndIsNotCached()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -38,7 +30,7 @@ public sealed class SpaEntryPageTests
 
         try
         {
-            await using var factory = new SpaApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
+            await using var factory = new ContentRootApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
             using var client = factory.CreateClient(
                 new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = true });
 
@@ -71,7 +63,37 @@ public sealed class SpaEntryPageTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
+    public async Task ExistingWwwrootAsset_IsServed()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        var root = CreateContentRootWithTemplate(
+            """
+            <html lang="__CP_LANG__" data-theme="__CP_THEME__">
+            <app-root ngCspNonce="__CP_NONCE__"></app-root>
+            </html>
+            """);
+        await File.WriteAllTextAsync(
+            Path.Combine(root, "wwwroot", "app.js"),
+            "window.civicPulseAsset = true;",
+            TestContext.Current.CancellationToken);
+
+        try
+        {
+            await using var factory = new ContentRootApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
+            using var client = factory.CreateClient();
+            using var response = await client.GetAsync("/app.js", TestContext.Current.CancellationToken);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            Assert.Equal("window.civicPulseAsset = true;", body);
+            Assert.DoesNotContain("<html", body, StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task MissingAssetWithExtension_ReturnsEmpty404_NotHtml()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -84,7 +106,7 @@ public sealed class SpaEntryPageTests
 
         try
         {
-            await using var factory = new SpaApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
+            await using var factory = new ContentRootApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
             using var client = factory.CreateClient();
             using var response = await client.GetAsync("/missing.js", TestContext.Current.CancellationToken);
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -98,7 +120,6 @@ public sealed class SpaEntryPageTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
     public void MalformedTemplate_RefusesAtStartup()
     {
         var root = CreateContentRootWithTemplate(
@@ -110,7 +131,7 @@ public sealed class SpaEntryPageTests
 
         try
         {
-            var factory = new SpaApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
+            var factory = new ContentRootApiFactory(_fixture.ConnectionString, _fixture.TimeProvider, root);
             var exception = Assert.Throws<InvalidOperationException>(() => factory.CreateClient());
             Assert.Contains("__CP_NONCE__", exception.Message, StringComparison.Ordinal);
         }
@@ -121,53 +142,5 @@ public sealed class SpaEntryPageTests
     }
 
     private static string CreateContentRootWithTemplate(string html)
-    {
-        var root = Path.Combine(Path.GetTempPath(), "civicpulse-spa-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(Path.Combine(root, "wwwroot"));
-        File.WriteAllText(Path.Combine(root, "wwwroot", "index.html"), html);
-        File.WriteAllText(Path.Combine(root, "appsettings.json"), "{}");
-        return root;
-    }
-
-    private sealed class SpaApiFactory : WebApplicationFactory<Program>
-    {
-        private readonly string _connectionString;
-        private readonly FakeTimeProvider _timeProvider;
-        private readonly string _contentRoot;
-
-        public SpaApiFactory(string connectionString, FakeTimeProvider timeProvider, string contentRoot)
-        {
-            _connectionString = connectionString;
-            _timeProvider = timeProvider;
-            _contentRoot = contentRoot;
-        }
-
-        protected override void ConfigureWebHost(IWebHostBuilder builder)
-        {
-            builder.UseEnvironment("Testing");
-            builder.UseContentRoot(_contentRoot);
-            builder.ConfigureAppConfiguration((_, config) =>
-            {
-                config.AddInMemoryCollection(
-                    new Dictionary<string, string?>
-                    {
-                        ["ConnectionStrings:Default"] = _connectionString,
-                        ["Security:FingerprintKey"] = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)),
-                        ["Security:SessionSigningKey"] = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)),
-                        ["Security:SessionMinutes"] = "30",
-                        ["Security:CookieSecure"] = "false",
-                        ["Geocoder:BaseUrl"] = "https://photon.komoot.io",
-                        ["Maps:Street:UrlTemplate"] = "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-                        ["Maps:Satellite:UrlTemplate"] =
-                            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-                    });
-            });
-
-            builder.ConfigureTestServices(services =>
-            {
-                services.RemoveAll<TimeProvider>();
-                services.AddSingleton<TimeProvider>(_timeProvider);
-            });
-        }
-    }
+        => ContentRootApiFactory.CreateContentRoot(html);
 }

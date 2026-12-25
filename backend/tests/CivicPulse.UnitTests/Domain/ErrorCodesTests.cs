@@ -1,11 +1,12 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.UnitTests.Domain;
 
-/// <summary>Every TRD 8.4 catalogue row has English text and an error class; the set equals the table.</summary>
+/// <summary>Every catalogue row has English text and an error class; the set equals the table.</summary>
 public sealed class ErrorCodesTests
 {
-    // Exact codes and English details from TRD 8.4. Classes from TRD 6.3 / HTTP mapping (TA-09 included).
+    // Exact codes, English details, and HTTP-mapped error classes.
     private static readonly (string Code, string Detail, ErrorClass Class)[] _catalogue =
     [
         ("AUTH_REQUIRED", "Your session has expired. Please sign in again.", ErrorClass.Unauthenticated),
@@ -49,7 +50,6 @@ public sealed class ErrorCodesTests
     ];
 
     [Fact]
-    [Trait("Req", "TRD-8.4")]
     public void All_EqualsTheTrdCatalogueSet()
     {
         Assert.Equal(_catalogue.Length, ErrorCodes.All.Count);
@@ -61,7 +61,6 @@ public sealed class ErrorCodesTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-8.4")]
     public void EveryCode_HasEnglishTextAndErrorClass()
     {
         Assert.All(
@@ -75,7 +74,6 @@ public sealed class ErrorCodesTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-8.4")]
     public void EveryRow_MatchesTrdDetailAndClass()
     {
         Assert.All(
@@ -89,14 +87,12 @@ public sealed class ErrorCodesTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-8.4")]
     public void All_HasUniqueCodes()
     {
         Assert.Equal(ErrorCodes.All.Count, ErrorCodes.All.Select(e => e.Code.Value).Distinct().Count());
     }
 
     [Fact]
-    [Trait("Req", "TA-09")]
     public void Ta09_Classifications_MatchRecordedChoices()
     {
         Assert.Equal(ErrorClass.Validation, ErrorCodes.SupportOwn.Class);
@@ -108,7 +104,6 @@ public sealed class ErrorCodesTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-6.3")]
     public void ErrorEntry_ConvertsToErrorCode_ForExceptions()
     {
         AppException exception = new ForbiddenException(ErrorCodes.CsrfInvalid);
@@ -118,9 +113,36 @@ public sealed class ErrorCodesTests
     }
 
     [Fact]
-    [Trait("Req", "TRD-8.4")]
     public void GetRequired_UnknownCode_Throws()
     {
         Assert.Throws<ArgumentException>(() => ErrorCodes.GetRequired(new ErrorCode("NOT_A_REAL_CODE")));
+    }
+
+    [Fact]
+    public void GetRequired_ReturnsTheCatalogueEnglishDetail()
+    {
+        Assert.Equal(
+            ErrorCodes.InvalidCredentials.EnglishDetail,
+            ErrorCodes.GetRequired(ErrorCodes.InvalidCredentials).EnglishDetail);
+    }
+
+    [Fact]
+    public void GetRequired_ReturnsTheCatalogueClass()
+    {
+        Assert.Equal(ErrorClass.TooLarge, ErrorCodes.GetRequired(ErrorCodes.PayloadTooLarge).Class);
+    }
+
+    [Fact]
+    public void GetRequired_CoversEveryCatalogueCode()
+    {
+        Assert.All(
+            ErrorCodes.All,
+            entry => Assert.Equal(entry.EnglishDetail, ErrorCodes.GetRequired(entry.Code).EnglishDetail));
+    }
+
+    [Fact]
+    public void GetRequired_UnknownCatalogueCode_Throws()
+    {
+        Assert.Throws<ArgumentException>(() => ErrorCodes.GetRequired(new ErrorCode("UNKNOWN")));
     }
 }

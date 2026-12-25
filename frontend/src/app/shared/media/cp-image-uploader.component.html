@@ -1,0 +1,80 @@
+<div class="cp-uploader" [class.cp-uploader--error]="!!errorKey()">
+  @if (!file() && !cameraOpen()) {
+    <div class="cp-uploader__empty">
+      <p class="cp-uploader__hint">{{ 'media.uploaderHint' | transloco }}</p>
+      <div class="cp-uploader__actions">
+        <cp-button variant="secondary" type="button" (click)="pickFile()">
+          {{ 'media.chooseFile' | transloco }}
+        </cp-button>
+        <cp-button variant="tertiary" type="button" (click)="startCamera()">
+          {{ 'media.useCamera' | transloco }}
+        </cp-button>
+      </div>
+    </div>
+  }
+
+  @if (cameraOpen()) {
+    <div class="cp-uploader__camera">
+      @if (cameraErrorKey(); as camErr) {
+        <p class="cp-uploader__error" role="alert">{{ camErr | transloco }}</p>
+        <cp-button variant="secondary" type="button" (click)="cancelCamera()">
+          {{ 'media.backToFile' | transloco }}
+        </cp-button>
+      } @else if (pendingBlob()) {
+        <img [src]="previewUrl()" alt="" class="cp-uploader__preview" />
+        <div class="cp-uploader__actions">
+          <cp-button variant="primary" type="button" (click)="acceptCapture()">
+            {{ 'media.usePhoto' | transloco }}
+          </cp-button>
+          <cp-button variant="secondary" type="button" (click)="retake()">
+            {{ 'media.retake' | transloco }}
+          </cp-button>
+        </div>
+      } @else {
+        <video
+          #video
+          autoplay
+          playsinline
+          muted
+          aria-hidden="true"
+          class="cp-uploader__video"
+        ></video>
+        <div class="cp-uploader__actions">
+          <cp-button variant="primary" type="button" [busy]="capturing()" (click)="capture()">
+            {{ 'media.capture' | transloco }}
+          </cp-button>
+          <cp-button variant="secondary" type="button" (click)="cancelCamera()">
+            {{ 'dialogs.cancel' | transloco }}
+          </cp-button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (file() && !cameraOpen()) {
+    <cp-image-thumbnails
+      [items]="[{ id: 'chosen', url: previewUrl(), captionKey: 'media.original' }]"
+    />
+    <p class="cp-uploader__name">{{ file()!.name }}</p>
+    <div class="cp-uploader__actions">
+      <cp-button variant="secondary" type="button" (click)="pickFile()">
+        {{ 'media.replace' | transloco }}
+      </cp-button>
+      <cp-button variant="tertiary" type="button" (click)="clear()">
+        {{ 'media.remove' | transloco }}
+      </cp-button>
+    </div>
+  }
+
+  @if (errorKey(); as err) {
+    <p class="cp-uploader__error" role="alert">{{ err | transloco }}</p>
+  }
+
+  <input
+    #fileInput
+    type="file"
+    accept="image/png,image/jpeg,.png,.jpg,.jpeg"
+    class="cp-uploader__input"
+    (change)="onFileSelected($event)"
+  />
+</div>

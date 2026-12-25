@@ -1,10 +1,17 @@
 using CivicPulse.Application.Persistence;
+using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Geography;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-16 duplicate suggestions within 250 m (TRD §9.6, §18.2).</summary>
+/// <summary>Duplicate suggestions within 250 m.</summary>
 public sealed class FindSimilarComplaints
 {
     private static readonly ComplaintStatus[] _eligibleStatuses =
@@ -33,7 +40,7 @@ public sealed class FindSimilarComplaints
             throw new ValidationException(ErrorCodes.CategoryInvalid);
         }
 
-        if (!IsValidCoordinate(latitude, longitude))
+        if (!CoordinateRules.IsValid(latitude, longitude))
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
@@ -53,13 +60,25 @@ public sealed class FindSimilarComplaints
 
         var lat = latitude!.Value;
         var lon = longitude!.Value;
-        var box = GeoDistance.BoundingBox(lat, lon, Limits.DuplicateSuggestionRadiusMeters);
+        var box = GeoDistance.BoundingBox(lat, lon, DomainLimits.DuplicateSuggestionRadiusMeters);
 
-        var candidates = await _db.Complaints.AsNoTracking()
+        var nearby = _db.Complaints.AsNoTracking()
             .Where(c => c.DeletedAt == null)
             .Where(c => c.CategoryId == categoryId.Value)
             .Where(c => _eligibleStatuses.Contains(c.Status))
-            .Where(c => c.Latitude >= box.MinLatitude && c.Latitude <= box.MaxLatitude)
+            .Where(c => c.Latitude >= box.MinLatitude && c.Latitude <= box.MaxLatitude);
+        nearby = FilterLongitude(nearby, box);
+
+        var candidates = await nearby
+            .Select(c => new SimilarCandidateRow(
+                c.Id,
+                c.Reference,
+                c.Title,
+                c.Address,
+                c.Status,
+                c.Latitude,
+                c.Longitude,
+                c.IssueRootId))
             .ToListAsync(cancellationToken);
 
         var inBox = candidates.Where(c => box.Contains(c.Latitude, c.Longitude)).ToList();
@@ -71,13 +90,13 @@ public sealed class FindSimilarComplaints
             .ToDictionaryAsync(x => x.ComplaintId, x => x.Count, cancellationToken);
 
         var roots = inBox.Select(c => c.IssueRootId ?? c.Id).Distinct().ToArray();
-        var reporterCounts = await ReporterCountsAsync(roots, cancellationToken);
+        var reporterCounts = await IssueReporterCounts.ForRootsAsync(_db, roots, cancellationToken);
 
         var items = new List<SimilarComplaintItem>();
         foreach (var complaint in inBox)
         {
             var metres = GeoDistance.MetresBetween(lat, lon, complaint.Latitude, complaint.Longitude);
-            if (metres > Limits.DuplicateSuggestionRadiusMeters)
+            if (metres > DomainLimits.DuplicateSuggestionRadiusMeters)
             {
                 continue;
             }
@@ -99,7 +118,7 @@ public sealed class FindSimilarComplaints
                 metres,
                 supporters,
                 PriorityLiteral.ToLiteral(PriorityCalculator.For(reporterCount, complaint.Status)),
-                metres <= Limits.DuplicateLinkRadiusMeters));
+                metres <= DomainLimits.DuplicateLinkRadiusMeters));
         }
 
         var ordered = items
@@ -111,37 +130,37 @@ public sealed class FindSimilarComplaints
         return new SimilarComplaintsResult(ordered);
     }
 
-    private async Task<Dictionary<long, int>> ReporterCountsAsync(
-        long[] roots,
-        CancellationToken cancellationToken)
+    private static IQueryable<Complaint> FilterLongitude(
+        IQueryable<Complaint> query,
+        GeoBoundingBox box)
     {
-        if (roots.Length == 0)
+        if (box.LongitudeRanges.Count == 1)
         {
-            return [];
+            var (minLon, maxLon) = box.LongitudeRanges[0];
+            if (minLon <= -180.0 && maxLon >= 180.0)
+            {
+                return query;
+            }
+
+            return query.Where(c => c.Longitude >= minLon && c.Longitude <= maxLon);
         }
 
-        var rows = await _db.Complaints.AsNoTracking()
-            .Where(c => c.DeletedAt == null && c.Status != ComplaintStatus.Rejected)
-            .Where(c =>
-                (c.IssueRootId != null && roots.Contains(c.IssueRootId.Value))
-                || (c.IssueRootId == null && roots.Contains(c.Id)))
-            .Select(c => new { Root = c.IssueRootId ?? c.Id, c.ReporterFingerprint })
-            .ToListAsync(cancellationToken);
-
-        return rows
-            .GroupBy(x => x.Root)
-            .ToDictionary(
-                g => g.Key,
-                g => g.Select(x => x.ReporterFingerprint).Distinct(StringComparer.Ordinal).Count());
+        var west = box.LongitudeRanges[0];
+        var east = box.LongitudeRanges[1];
+        return query.Where(c =>
+            (c.Longitude >= west.MinLon && c.Longitude <= west.MaxLon)
+            || (c.Longitude >= east.MinLon && c.Longitude <= east.MaxLon));
     }
 
-    private static bool IsValidCoordinate(double? lat, double? lon) =>
-        lat is not null
-        && lon is not null
-        && double.IsFinite(lat.Value)
-        && double.IsFinite(lon.Value)
-        && lat.Value is >= -90 and <= 90
-        && lon.Value is >= -180 and <= 180;
+    private sealed record SimilarCandidateRow(
+        long Id,
+        string Reference,
+        string Title,
+        string Address,
+        ComplaintStatus Status,
+        double Latitude,
+        double Longitude,
+        long? IssueRootId);
 }
 
 public sealed record SimilarComplaintsResult(IReadOnlyList<SimilarComplaintItem> Items);

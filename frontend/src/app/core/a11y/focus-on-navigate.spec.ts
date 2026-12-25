@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { FocusOnNavigate } from './focus-on-navigate';
 
 @Component({
@@ -13,7 +13,7 @@ import { FocusOnNavigate } from './focus-on-navigate';
 })
 class FocusHostComponent {}
 
-describe('FocusOnNavigate (IMP-099)', () => {
+describe('FocusOnNavigate', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FocusHostComponent],

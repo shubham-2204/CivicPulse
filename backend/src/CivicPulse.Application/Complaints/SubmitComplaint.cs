@@ -3,13 +3,20 @@ using CivicPulse.Application.Evidence;
 using CivicPulse.Application.Imaging;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
+using CivicPulse.Application.Validation;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Geography;
+using CivicPulse.Domain.Lifecycle;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-17 complaint submission T-01 (TRD §9.6, §14.6, §33.7 DBO-01).</summary>
+/// <summary>Citizen complaint submission, including reference-number collision retry.</summary>
 public sealed class SubmitComplaint
 {
     public const int MaxReferenceAttempts = 3;
@@ -17,7 +24,7 @@ public sealed class SubmitComplaint
 
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _locks;
+    private readonly IRowLock _locks;
     private readonly IDatabaseErrorClassifier _errorClassifier;
     private readonly IImageSanitizer _sanitizer;
     private readonly EvidenceService _evidence;
@@ -29,7 +36,7 @@ public sealed class SubmitComplaint
     public SubmitComplaint(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock locks,
+        IRowLock locks,
         IDatabaseErrorClassifier errorClassifier,
         IImageSanitizer sanitizer,
         EvidenceService evidence,
@@ -51,13 +58,14 @@ public sealed class SubmitComplaint
     }
 
     public async Task<SubmitComplaintResult> ExecuteAsync(
-        User caller,
+        long callerUserId,
         UserRole role,
         SubmitComplaintCommand command,
         CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(caller);
         ArgumentNullException.ThrowIfNull(command);
+
+        var caller = await _db.Users.SingleAsync(u => u.Id == callerUserId, cancellationToken);
 
         if (role != UserRole.Citizen)
         {
@@ -80,9 +88,9 @@ public sealed class SubmitComplaint
         var department = await _db.Departments.AsNoTracking()
             .SingleAsync(d => d.Id == category.DepartmentId, cancellationToken);
 
-        // Photograph before the transaction (TRD §14.6).
+        // Sanitise the photograph before the transaction so CPU work does not hold the write.
         var photoBytes = command.PhotoBytes ?? ReadOnlyMemory<byte>.Empty;
-        var sanitized = _sanitizer.Sanitize(photoBytes.Span, cancellationToken);
+        var sanitized = await _sanitizer.SanitizeAsync(photoBytes, cancellationToken);
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;
         var zone = _zoneResolver.Resolve(command.Latitude!.Value, command.Longitude!.Value);
@@ -109,7 +117,7 @@ public sealed class SubmitComplaint
                 attempt < MaxReferenceAttempts
                 && _errorClassifier.IsUniqueConstraintViolation(exception, ReferenceUniqueConstraint))
             {
-                // Rollback already occurred in ITransactionRunner; retry with a fresh reference (DBO-01).
+                // Rollback already occurred in ITransactionRunner; retry with a fresh reference.
             }
         }
     }
@@ -143,16 +151,17 @@ public sealed class SubmitComplaint
 
                 var complaint = Complaint.CreateReported(
                     reference,
-                    command.Title!,
-                    command.Description!,
-                    command.Address!,
-                    command.Latitude!.Value,
-                    command.Longitude!.Value,
-                    category.Id,
+                    new NewComplaintDetails(
+                        command.Title!,
+                        command.Description!,
+                        command.Address!,
+                        command.Latitude!.Value,
+                        command.Longitude!.Value,
+                        category.Id,
+                        identity.Anonymous),
                     category.DepartmentId,
                     identity.ReporterId,
                     identity.Fingerprint,
-                    identity.Anonymous,
                     zoneCode,
                     dueAt,
                     now);
@@ -206,7 +215,7 @@ public sealed class SubmitComplaint
         if (linked.CategoryId != categoryId
             || linked.Status is ComplaintStatus.Closed or ComplaintStatus.Rejected
             || GeoDistance.MetresBetween(latitude, longitude, linked.Latitude, linked.Longitude)
-                > Limits.DuplicateLinkRadiusMeters)
+                > DomainLimits.DuplicateLinkRadiusMeters)
         {
             throw new ValidationException(ErrorCodes.LinkInvalid);
         }
@@ -223,16 +232,16 @@ public sealed class SubmitComplaint
             errors["categoryId"] = ["REQUIRED"];
         }
 
-        ValidateText(errors, "title", command.Title, Limits.TitleMinLength, Limits.TitleMaxLength);
+        ValidateText(errors, "title", command.Title, DomainLimits.TitleMinLength, DomainLimits.TitleMaxLength);
         ValidateText(
             errors,
             "description",
             command.Description,
-            Limits.DescriptionMinLength,
-            Limits.DescriptionMaxLength);
-        ValidateText(errors, "address", command.Address, Limits.AddressMinLength, Limits.AddressMaxLength);
+            DomainLimits.DescriptionMinLength,
+            DomainLimits.DescriptionMaxLength);
+        ValidateText(errors, "address", command.Address, DomainLimits.AddressMinLength, DomainLimits.AddressMaxLength);
 
-        if (!IsValidCoordinate(command.Latitude, command.Longitude))
+        if (!CoordinateRules.IsValid(command.Latitude, command.Longitude))
         {
             errors["latitude"] = ["INVALID_COORDINATE"];
             errors["longitude"] = ["INVALID_COORDINATE"];
@@ -266,14 +275,6 @@ public sealed class SubmitComplaint
             errors[field] = ["TOO_SHORT"];
         }
     }
-
-    private static bool IsValidCoordinate(double? lat, double? lon) =>
-        lat is not null
-        && lon is not null
-        && double.IsFinite(lat.Value)
-        && double.IsFinite(lon.Value)
-        && lat.Value is >= -90 and <= 90
-        && lon.Value is >= -180 and <= 180;
 }
 
 public sealed class SubmitComplaintCommand

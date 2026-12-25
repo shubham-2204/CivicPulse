@@ -1,5 +1,5 @@
 using CivicPulse.Api.Middleware;
-using CivicPulse.IntegrationTests.Infrastructure;
+using CivicPulse.IntegrationTests.TestHost;
 
 namespace CivicPulse.IntegrationTests.Api;
 
@@ -13,7 +13,6 @@ public sealed class CorrelationIdTests : IClassFixture<CivicPulseApiFactory>
     }
 
     [Fact]
-    [Trait("Req", "NFR-OBS-01")]
     public async Task Health_EchoesValidIncomingCorrelationId()
     {
         const string id = "test-corr-12345678";
@@ -27,7 +26,6 @@ public sealed class CorrelationIdTests : IClassFixture<CivicPulseApiFactory>
     }
 
     [Fact]
-    [Trait("Req", "NFR-OBS-01")]
     public async Task Health_GeneratesCorrelationIdWhenMissing()
     {
         var response = await _client.GetAsync("/api/v1/health", TestContext.Current.CancellationToken);

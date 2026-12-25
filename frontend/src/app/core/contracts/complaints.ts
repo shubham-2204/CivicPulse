@@ -1,12 +1,21 @@
+import type {
+  ComplaintAction,
+  ComplaintPriority,
+  ComplaintStatus,
+  EvidencePurpose,
+  NoteKind,
+  ReportedBy,
+} from './domain';
+
 export interface SimilarComplaintItem {
   id: number;
   reference: string;
   title: string;
   address: string;
-  status: string;
+  status: ComplaintStatus;
   distanceMeters: number;
   supporterCount: number;
-  priority: string;
+  priority: ComplaintPriority;
   canLink: boolean;
 }
 
@@ -17,12 +26,12 @@ export interface SimilarComplaintsView {
 export interface SubmitComplaintResult {
   id: number;
   reference: string;
-  status: string;
+  status: ComplaintStatus;
   department: { id: number; name: string };
   dueAt: string;
 }
 
-/** Router state payload for the one-time acknowledgement banner (IMP-125). */
+/** Router state payload for the one-time acknowledgement banner. */
 export interface SubmissionAcknowledgement {
   reference: string;
   departmentName: string;
@@ -47,7 +56,7 @@ export interface ComplaintListItem {
   reference: string;
   title: string;
   address: string;
-  status: string;
+  status: ComplaintStatus;
   overdue: boolean;
   dueAt: string;
   createdAt: string;
@@ -91,7 +100,7 @@ export interface DeletedComplaintListItem {
 
 export interface EvidenceItem {
   id: number;
-  purpose: string;
+  purpose: EvidencePurpose;
   contentType: string;
   width: number;
   height: number;
@@ -102,9 +111,9 @@ export interface EvidenceItem {
 export interface TimelineEventItem {
   id: number;
   eventCode: string;
-  toStatus: string;
+  toStatus: ComplaintStatus;
   note: string | null;
-  noteKind: string;
+  noteKind: NoteKind;
   subjectName: string | null;
   actorName: string;
   actorIsAnonymous: boolean;
@@ -116,7 +125,7 @@ export interface ComplaintDetailView {
   reference: string;
   title: string;
   address: string;
-  status: string;
+  status: ComplaintStatus;
   overdue: boolean;
   dueAt: string;
   createdAt: string;
@@ -129,17 +138,17 @@ export interface ComplaintDetailView {
   description: string;
   latitude: number;
   longitude: number;
-  reportedBy: string;
+  reportedBy: ReportedBy;
   resolvedAt: string | null;
   closedAt: string | null;
   evidence: EvidenceItem[];
   timeline: TimelineEventItem[];
-  actions: string[];
+  actions: ComplaintAction[];
 }
 
 export interface ComplaintActionResult {
   id: number;
-  status: string;
+  status: ComplaintStatus;
   updatedAt: string;
   deleted?: boolean | null;
 }

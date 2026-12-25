@@ -1,12 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// TRD §30.4 step 3 &amp; §33.7 DBO-06: verify runtime connection (<c>ConnectionStrings:Default</c>),
+/// Verify the runtime connection (<c>ConnectionStrings:Default</c>),
 /// apply migrations exclusively via <c>ConnectionStrings:Migration</c> when configured, never execute DDL
 /// under the runtime account, and warn when <c>max_allowed_packet</c> &lt; 64 MiB.
 /// </summary>
@@ -46,8 +45,7 @@ public static class StartupMigration
         }
 
         var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger("CivicPulse.Startup");
-        var configuration = services.GetService<IConfiguration>();
-        var migrationConnection = configuration?.GetConnectionString("Migration");
+        var migrationConnection = PersistenceServiceCollectionExtensions.ReadMigrationConnectionString(services);
 
         try
         {

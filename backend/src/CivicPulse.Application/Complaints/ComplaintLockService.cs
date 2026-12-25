@@ -1,24 +1,25 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
 /// <summary>
-/// Opens READ COMMITTED work, locks the complaint row FOR UPDATE, re-reads, then runs the change (TRD §14.2).
+/// Opens READ COMMITTED work, locks the complaint row FOR UPDATE, re-reads, then runs the change.
 /// Lock order: complaint then officer (caller takes officer FOR SHARE when needed).
 /// </summary>
 public sealed class ComplaintLockService
 {
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _locks;
+    private readonly IRowLock _locks;
 
     public ComplaintLockService(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock locks)
+        IRowLock locks)
     {
         _db = db;
         _transactions = transactions;

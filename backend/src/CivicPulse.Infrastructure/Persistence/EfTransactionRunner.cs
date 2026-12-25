@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
-/// <summary>EF Core implementation of <see cref="ITransactionRunner"/> (TRD §13.8, §14.3).</summary>
+/// <summary>EF Core implementation of <see cref="ITransactionRunner"/>.</summary>
 public sealed class EfTransactionRunner : ITransactionRunner
 {
     private readonly CivicPulseDbContext _db;

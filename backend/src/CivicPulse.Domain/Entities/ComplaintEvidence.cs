@@ -1,6 +1,8 @@
+using CivicPulse.Domain.Enums;
+
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Photograph metadata (DATABASE_SCHEMA §8.6). Append-only.</summary>
+/// <summary>Photograph metadata. Append-only.</summary>
 public sealed class ComplaintEvidence
 {
     private ComplaintEvidence()

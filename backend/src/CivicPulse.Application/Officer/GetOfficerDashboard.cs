@@ -1,0 +1,106 @@
+using CivicPulse.Application.Complaints;
+using CivicPulse.Application.Insights;
+using CivicPulse.Application.Persistence;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using Microsoft.EntityFrameworkCore;
+
+namespace CivicPulse.Application.Officer;
+
+/// <summary>Officer dashboard figures.</summary>
+public sealed class GetOfficerDashboard
+{
+    public const int OpenWorkMax = 5000;
+
+    private static readonly ComplaintStatus[] _openStatuses =
+    [
+        ComplaintStatus.Assigned,
+        ComplaintStatus.InProgress,
+    ];
+
+    private readonly IApplicationDbContext _db;
+    private readonly IClosedComplaintAggregates _closedAggregates;
+    private readonly TimeProvider _timeProvider;
+
+    public GetOfficerDashboard(
+        IApplicationDbContext db,
+        IClosedComplaintAggregates closedAggregates,
+        TimeProvider timeProvider)
+    {
+        _db = db;
+        _closedAggregates = closedAggregates;
+        _timeProvider = timeProvider;
+    }
+
+    public async Task<OfficerDashboardResult> ExecuteAsync(
+        long officerId,
+        UserRole role,
+        CancellationToken cancellationToken = default)
+    {
+        if (role != UserRole.Officer)
+        {
+            throw new ForbiddenException(ErrorCodes.RoleNotAllowed);
+        }
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var assigned = ComplaintScope.AssignedTo(_db.Complaints.AsNoTracking(), officerId);
+
+        var counts = await ComplaintStatusCounter.CountAsync(assigned, cancellationToken);
+        var newAssignments = counts.Assigned;
+        var inProgress = counts.InProgress;
+        var awaitingCitizenCheck = counts.Resolved;
+        var verifiedClosed = counts.Closed;
+        var averageHours = await AverageHoursToClosureAsync(officerId, cancellationToken);
+
+        var boundedOpen = ComplaintOpenWork.Bounded(assigned, _openStatuses, OpenWorkMax);
+
+        var overdue = await boundedOpen.CountAsync(c => c.DueAt < now, cancellationToken);
+
+        var attentionRows = await boundedOpen
+            .Where(c => c.DueAt < now)
+            .OrderBy(c => c.CreatedAt)
+            .ThenBy(c => c.Id)
+            .Take(5)
+            .Rows()
+            .ToListAsync(cancellationToken);
+
+        var latestRows = await assigned
+            .OrderByDescending(c => c.CreatedAt)
+            .ThenByDescending(c => c.Id)
+            .Take(6)
+            .Rows()
+            .ToListAsync(cancellationToken);
+
+        var needsAttention = await ComplaintListHydrator.MapAsync(
+            _db, attentionRows, now, cancellationToken);
+        var latest = await ComplaintListHydrator.MapAsync(
+            _db, latestRows, now, cancellationToken);
+
+        return new OfficerDashboardResult(
+            new OfficerDashboardTiles(
+                newAssignments,
+                inProgress,
+                awaitingCitizenCheck,
+                overdue,
+                verifiedClosed,
+                averageHours),
+            needsAttention,
+            latest);
+    }
+
+    private async Task<double?> AverageHoursToClosureAsync(
+        long officerId,
+        CancellationToken cancellationToken)
+    {
+        var averageSeconds = await _closedAggregates.AverageClosureSecondsForOfficerAsync(
+            officerId,
+            cancellationToken);
+        if (averageSeconds is null)
+        {
+            return null;
+        }
+
+        return Math.Round(averageSeconds.Value / 3600d, 1, MidpointRounding.AwayFromZero);
+    }
+}

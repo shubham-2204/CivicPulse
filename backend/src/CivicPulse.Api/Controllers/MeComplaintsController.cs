@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Security;
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-19 and API-20 citizen complaint lists (TRD §9.7).</summary>
+/// <summary>Citizen active and deleted complaint lists.</summary>
 [ApiController]
 [Route("api/v1/me/complaints")]
 [Authorize(Policy = AuthPolicies.Citizen)]
@@ -38,7 +39,7 @@ public sealed class MeComplaintsController : ControllerBase
             _currentUser.Role,
             new ComplaintFilter { Page = page, Status = status, Q = q },
             cancellationToken);
-        return Ok(new { page = result.Page, counts = result.Counts });
+        return Ok(new MyComplaintsResponse(result.Page, result.Counts));
     }
 
     [HttpGet("deleted")]

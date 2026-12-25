@@ -3,7 +3,7 @@ using CivicPulse.Domain.Entities;
 namespace CivicPulse.Application.Complaints;
 
 /// <summary>
-/// SQL-scoped complaint queries per role (TRD §6.4, §10.3 layer 4; PRD BR-LST-05).
+/// SQL-scoped complaint queries per role.
 /// </summary>
 public static class ComplaintScope
 {

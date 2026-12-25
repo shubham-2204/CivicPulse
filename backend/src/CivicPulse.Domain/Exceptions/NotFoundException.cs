@@ -1,4 +1,6 @@
-namespace CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+
+namespace CivicPulse.Domain.Exceptions;
 
 public sealed class NotFoundException : AppException
 {

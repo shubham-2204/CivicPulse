@@ -1,4 +1,4 @@
-import type { CatalogueCategoryCode } from '../../core/i18n-catalogue-codes';
+import type { CatalogueCategoryCode } from '../../core/i18n/catalogue-codes';
 
 export type CategoryIconSlug =
   | 'road'
@@ -28,7 +28,7 @@ export interface CategorySvgShape {
 
 /**
  * Original 24x24 single-colour outline pictograms (2px stroke, round caps/joins, currentColor)
- * implementing DESIGN.md section 13.10 (C-52) for all 16 seeded categories + unknown fallback.
+ * for all 16 seeded categories + unknown fallback.
  */
 export const CATEGORY_SVG_SHAPES: Record<CategoryIconSlug, CategorySvgShape> = {
   road: {

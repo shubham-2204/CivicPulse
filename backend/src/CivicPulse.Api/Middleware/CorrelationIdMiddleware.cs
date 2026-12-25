@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace CivicPulse.Api.Middleware;
 
-/// <summary>Accepts or generates X-Correlation-Id and puts it in the response and logging scope (TRD 23.3).</summary>
+/// <summary>Accepts or generates X-Correlation-Id and puts it in the response and logging scope.</summary>
 public sealed partial class CorrelationIdMiddleware
 {
     public const string HeaderName = "X-Correlation-Id";

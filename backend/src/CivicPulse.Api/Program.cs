@@ -1,20 +1,15 @@
 using System.Net;
-using CivicPulse.Api.Infrastructure;
+using CivicPulse.Api.Errors;
+using CivicPulse.Api.Json;
 using CivicPulse.Api.Middleware;
-using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
 using CivicPulse.Api.Spa;
 using CivicPulse.Api.Startup;
-using CivicPulse.Application.Access;
-using CivicPulse.Application.Accounts;
-using CivicPulse.Application.Administration;
-using CivicPulse.Application.Catalogue;
-using CivicPulse.Application.Community;
-using CivicPulse.Application.Complaints;
-using CivicPulse.Application.Evidence;
-using CivicPulse.Application.Insights;
+using CivicPulse.Application;
 using CivicPulse.Domain;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Geocoding;
+using CivicPulse.Infrastructure.Imaging;
 using CivicPulse.Infrastructure.Locations;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
@@ -27,7 +22,7 @@ const long defaultMaxRequestBodyBytes = 1 * 1024 * 1024;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// TRD 24.1 order: appsettings → environment file → user-secrets (Development) → CIVICPULSE_ env → command line.
+// Configuration order: appsettings → environment file → user-secrets (Development) → CIVICPULSE_ env → command line.
 builder.Configuration.Sources.Clear();
 builder.Configuration
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
@@ -47,35 +42,43 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = defaultMaxRequestBodyBytes;
 });
 
-// TRD 11.2: HTTP redirects to HTTPS on 7080. Testing uses TestServer without TLS.
+// HTTP redirects to HTTPS on 7080. Testing uses TestServer without TLS.
 builder.Services.AddHttpsRedirection(options =>
 {
     options.HttpsPort = 7080;
 });
 
-builder.Services.AddSingleton<IValidateOptions<SecurityOptions>, CivicPulseOptionsValidator>();
-builder.Services.AddSingleton<IValidateOptions<DemoOptions>, CivicPulseOptionsValidator>();
+builder.Services.AddSingleton(sp =>
+    new OptionsStartupValidator(sp.GetRequiredService<IHostEnvironment>().EnvironmentName));
+builder.Services.AddSingleton<IValidateOptions<SecurityOptions>>(static sp =>
+    sp.GetRequiredService<OptionsStartupValidator>());
+builder.Services.AddSingleton<IValidateOptions<DemoOptions>>(static sp =>
+    sp.GetRequiredService<OptionsStartupValidator>());
 
 builder.Services.AddOptions<ConnectionStringsOptions>()
-    .Bind(builder.Configuration.GetSection(ConnectionStringsOptions.SectionName));
+    .BindConfiguration(ConnectionStringsOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<SecurityOptions>()
-    .Bind(builder.Configuration.GetSection(SecurityOptions.SectionName))
+    .BindConfiguration(SecurityOptions.SectionName)
     .ValidateOnStart();
 builder.Services.AddOptions<AdminOptions>()
-    .Bind(builder.Configuration.GetSection(AdminOptions.SectionName));
+    .BindConfiguration(AdminOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<DemoOptions>()
-    .Bind(builder.Configuration.GetSection(DemoOptions.SectionName))
+    .BindConfiguration(DemoOptions.SectionName)
     .ValidateOnStart();
 builder.Services.AddOptions<GeocoderOptions>()
-    .Bind(builder.Configuration.GetSection(GeocoderOptions.SectionName));
+    .BindConfiguration(GeocoderOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<MapsOptions>()
-    .Bind(builder.Configuration.GetSection(MapsOptions.SectionName));
+    .BindConfiguration(MapsOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOptions<LocationsOptions>()
-    .Bind(builder.Configuration.GetSection(LocationsOptions.SectionName));
+    .BindConfiguration(LocationsOptions.SectionName)
+    .ValidateOnStart();
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IRandomSource, CryptoRandomSource>();
-builder.Services.AddSingleton<MessageCatalogue>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CivicPulse.Application.Security.ICurrentUser, CurrentUser>();
 builder.Services.AddSingleton<CookieWriter>();
@@ -84,12 +87,14 @@ builder.Services.AddSingleton<AntiforgeryTokenIssuer>();
 builder.Services.AddTransient<CsrfValidationFilter>();
 builder.Services.AddTransient<JsonContentTypeFilter>();
 
+builder.Services.AddCivicPulseApplication();
 builder.Services.AddCivicPulsePersistence();
 builder.Services.AddCivicPulseSecurity();
 builder.Services.AddCivicPulseLocations();
+builder.Services.AddCivicPulseImaging();
 builder.Services.AddHttpClient(nameof(PhotonGeocoder), (sp, client) =>
     {
-        var userAgent = sp.GetRequiredService<IConfiguration>()["Geocoder:UserAgent"];
+        var userAgent = sp.GetRequiredService<IOptions<GeocoderOptions>>().Value.UserAgent;
         client.Timeout = TimeSpan.FromSeconds(7);
         client.DefaultRequestHeaders.UserAgent.ParseAdd(
             string.IsNullOrWhiteSpace(userAgent)
@@ -102,50 +107,6 @@ builder.Services.AddHttpClient(nameof(PhotonGeocoder), (sp, client) =>
         ConnectTimeout = TimeSpan.FromSeconds(5),
         AutomaticDecompression = DecompressionMethods.All,
     });
-builder.Services.AddScoped<RegisterCitizen>();
-builder.Services.AddScoped<SignIn>();
-builder.Services.AddScoped<SignOutSession>();
-builder.Services.AddScoped<SetPreferences>();
-builder.Services.AddScoped<GetProfile>();
-builder.Services.AddScoped<UpdateProfile>();
-builder.Services.AddScoped<SupportComplaint>();
-builder.Services.AddScoped<CommunityQuery>();
-builder.Services.AddScoped<GetCommunityMap>();
-builder.Services.AddScoped<GetNearbyFeed>();
-builder.Services.AddScoped<GetCommunityIssueSummary>();
-builder.Services.AddScoped<GetInsights>();
-builder.Services.AddScoped<GetPublicStatistics>();
-builder.Services.AddScoped<GetPublicTracking>();
-builder.Services.AddScoped<ExportComplaintsCsv>();
-builder.Services.AddScoped<GetCatalogue>();
-builder.Services.AddScoped<ComplaintAccessPolicy>();
-builder.Services.AddScoped<ComplaintLockService>();
-builder.Services.AddScoped<FindSimilarComplaints>();
-builder.Services.AddScoped<SubmitComplaint>();
-builder.Services.AddScoped<RefuseComplaintEdit>();
-builder.Services.AddScoped<ListMyComplaints>();
-builder.Services.AddScoped<ListMyDeletedComplaints>();
-builder.Services.AddScoped<GetComplaintDetail>();
-builder.Services.AddScoped<GetEvidenceContent>();
-builder.Services.AddScoped<ConfirmComplaint>();
-builder.Services.AddScoped<ReopenComplaint>();
-builder.Services.AddScoped<SoftDeleteComplaint>();
-builder.Services.AddScoped<RestoreComplaint>();
-builder.Services.AddScoped<AssignComplaint>();
-builder.Services.AddScoped<RejectComplaint>();
-builder.Services.AddScoped<StartWorkComplaint>();
-builder.Services.AddScoped<PostProgressComplaint>();
-builder.Services.AddScoped<ResolveComplaint>();
-builder.Services.AddScoped<ListAllComplaints>();
-builder.Services.AddScoped<ListAssignedComplaints>();
-builder.Services.AddScoped<ListOfficers>();
-builder.Services.AddScoped<CreateOfficer>();
-builder.Services.AddScoped<SetOfficerEnabled>();
-builder.Services.AddScoped<GetAdminDashboard>();
-builder.Services.AddScoped<GetOfficerDashboard>();
-builder.Services.AddScoped<EnsureAnonymousAccount>();
-builder.Services.AddScoped<ReporterIdentity>();
-builder.Services.AddScoped<EvidenceService>();
 builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, ProblemDetailsAuthorizationMiddlewareResultHandler>();
 
 builder.Services.AddAuthentication(SessionAuthenticationHandler.SchemeName)
@@ -209,9 +170,9 @@ if (!app.Environment.IsEnvironment("Testing"))
 }
 
 app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseExceptionHandler();
 app.UseRequestTimeouts();
-app.UseMiddleware<SecurityHeadersMiddleware>();
 
 if (wwwrootProvider is not null)
 {
@@ -228,11 +189,12 @@ if (wwwrootProvider is not null)
 }
 
 app.UseAuthentication();
+app.UseMiddleware<UnknownApiNotFoundMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
-SpaEntryPageEndpoint.Map(app, spaTemplate);
+SpaEntryPageEndpoint.Map(app, spaTemplate, wwwrootProvider);
 
-// Testing-only probe for session-handler integration (IMP-070). Not mapped outside Testing.
+// Testing-only probe for session-handler integration. Not mapped outside Testing.
 if (app.Environment.IsEnvironment("Testing"))
 {
     app.MapGet(

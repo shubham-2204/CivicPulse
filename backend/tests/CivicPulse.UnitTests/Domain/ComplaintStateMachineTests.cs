@@ -1,5 +1,7 @@
-using CivicPulse.Domain;
-using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
+using CivicPulse.UnitTests.Builders;
 
 namespace CivicPulse.UnitTests.Domain;
 
@@ -10,8 +12,6 @@ public sealed class ComplaintStateMachineTests
     private static readonly ComplaintActorKind[] _allActors = Enum.GetValues<ComplaintActorKind>();
 
     [Fact]
-    [Trait("Req", "IMP-102")]
-    [Trait("Req", "BR-LIF-01")]
     public void Exhaustive_status_by_action_is_allowed_or_refused()
     {
         foreach (var status in _allStatuses)
@@ -39,8 +39,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-102")]
-    [Trait("Req", "FR-LIF-11")]
     [InlineData(ComplaintActorKind.Administrator, ComplaintStatus.Reported, new[] { ComplaintAction.Assign, ComplaintAction.Reject })]
     [InlineData(ComplaintActorKind.Administrator, ComplaintStatus.Assigned, new[] { ComplaintAction.Reassign })]
     [InlineData(ComplaintActorKind.AssignedOfficer, ComplaintStatus.Assigned, new[] { ComplaintAction.StartWork })]
@@ -56,7 +54,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void Available_when_deleted_only_owner_restore()
     {
         foreach (var actor in _allActors)
@@ -77,23 +74,20 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
-    [Trait("Req", "BR-LIF-15")]
     public void Progress_does_not_touch_updated_at()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.InProgress);
+        var complaint = ComplaintBuilder.InProgress();
         var before = complaint.UpdatedAt;
-        var transition = complaint.PostProgress(DateTime.UnixEpoch.AddDays(1));
+        var transition = complaint.PostProgress();
         Assert.False(transition.TouchUpdatedAt);
         Assert.Equal(before, complaint.UpdatedAt);
         Assert.Equal(ComplaintStatus.InProgress, complaint.Status);
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void Assign_from_reported_sets_officer_and_status()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.Reported);
+        var complaint = ComplaintBuilder.Reported();
         var now = DateTime.UnixEpoch.AddHours(1);
         var transition = complaint.Assign(departmentId: 2, officerId: 99, now);
         Assert.Equal(ComplaintEventCode.Assigned, transition.EventCode);
@@ -104,10 +98,9 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void Reopen_clears_resolved_at()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.Resolved);
+        var complaint = ComplaintBuilder.Resolved();
         Assert.NotNull(complaint.ResolvedAt);
         complaint.Reopen(DateTime.UnixEpoch.AddDays(2));
         Assert.Equal(ComplaintStatus.InProgress, complaint.Status);
@@ -115,10 +108,9 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void SoftDelete_then_restore_round_trip()
     {
-        var complaint = Complaint.CreateForLifecycleTests(ComplaintStatus.Reported);
+        var complaint = ComplaintBuilder.Reported();
         var deletedAt = DateTime.UnixEpoch.AddDays(1);
         complaint.SoftDelete(deletedAt);
         Assert.True(complaint.IsDeleted);
@@ -130,7 +122,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void EventWriter_assign_sets_subject_and_user_note()
     {
         var transition = ComplaintStateMachine.Require(ComplaintAction.Assign, ComplaintStatus.Reported);
@@ -150,7 +141,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void EventWriter_system_notes_for_delete()
     {
         var transition = ComplaintStateMachine.Require(ComplaintAction.SoftDelete, ComplaintStatus.Closed);
