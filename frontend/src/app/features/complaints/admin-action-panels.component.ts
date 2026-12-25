@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -207,12 +208,14 @@ export class AdminActionPanelsComponent {
       }
     });
 
-    this.assignForm.controls.departmentId.valueChanges.subscribe((value) => {
-      const id = Number(value);
-      if (Number.isFinite(id) && id > 0) {
-        void this.loadOfficers(id);
-      }
-    });
+    this.assignForm.controls.departmentId.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe((value) => {
+        const id = Number(value);
+        if (Number.isFinite(id) && id > 0) {
+          void this.loadOfficers(id);
+        }
+      });
   }
 
   async assign(): Promise<void> {
