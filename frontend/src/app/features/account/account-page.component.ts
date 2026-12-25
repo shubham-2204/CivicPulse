@@ -11,7 +11,7 @@ import { PreferenceService } from '../../core/preferences/preference.service';
 import { SessionService } from '../../core/session/session.service';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
-import { CpRadioComponent } from '../../shared/forms/cp-choice.component';
+import { CpRadioComponent } from '../../shared/forms/cp-radio.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import { CpSelectComponent, type CpSelectOption } from '../../shared/forms/cp-select.component';
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';

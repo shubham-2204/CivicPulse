@@ -6,7 +6,7 @@ import { provideTestTransloco, seedTranslations } from '../../../testing/translo
 import { CpFormFieldComponent } from './cp-form-field.component';
 import { CpTextInputComponent } from './cp-text-input.component';
 import { CpTextareaComponent } from './cp-textarea.component';
-import { CpErrorSummaryComponent } from './cp-validation.component';
+import { CpErrorSummaryComponent } from './cp-error-summary.component';
 import { utf16Length } from './utf16-length';
 
 const translations = {
