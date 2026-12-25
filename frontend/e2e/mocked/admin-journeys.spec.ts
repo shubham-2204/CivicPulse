@@ -291,7 +291,9 @@ test.describe('administrator list and officer screens', () => {
 
 test.describe('administrator dashboard and complaint actions', () => {
   for (const language of ['en', 'hi'] as const) {
-    test(`dashboard figures match the administrator dashboard payload (${language})`, async ({ page }) => {
+    test(`dashboard figures match the administrator dashboard payload (${language})`, async ({
+      page,
+    }) => {
       await stubAdmin(page, language);
       await page.route('**/api/v1/admin/dashboard', async (route) => {
         await route.fulfill({

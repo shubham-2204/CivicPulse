@@ -148,9 +148,7 @@ for (const language of ['en', 'hi'] as const) {
   const copy = publicCopy[language];
 
   test.describe(`public journeys (${language})`, () => {
-    test(`home shows figures, catalogue, zones, how it works and anonymity`, async ({
-      page,
-    }) => {
+    test(`home shows figures, catalogue, zones, how it works and anonymity`, async ({ page }) => {
       await stubPublic(page, language);
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('CivicPulse');
@@ -164,9 +162,7 @@ for (const language of ['en', 'hi'] as const) {
       await expect(page.getByRole('link', { name: copy.report }).first()).toBeVisible();
     });
 
-    test(`track by reference shows public progress and uniform not-found`, async ({
-      page,
-    }) => {
+    test(`track by reference shows public progress and uniform not-found`, async ({ page }) => {
       await stubPublic(page, language);
       await page.route('**/api/v1/public/tracking/**', async (route) => {
         const url = route.request().url();
