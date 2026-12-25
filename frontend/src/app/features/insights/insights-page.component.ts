@@ -86,11 +86,11 @@ export class InsightsPageComponent implements OnInit {
 
   readonly serviceItems = computed((): CpBarListItem[] => {
     this.activeTranslation();
-    const data = this.insights();
-    if (!data) {
+    const insights = this.insights();
+    if (!insights) {
       return [];
     }
-    return data.byCategory
+    return insights.byCategory
       .filter((item) => item.count > 0)
       .map((item) => ({
         label: this.transloco.translate(`catalogue.categories.${item.category.code}`),
@@ -99,11 +99,11 @@ export class InsightsPageComponent implements OnInit {
   });
 
   readonly zoneItems = computed((): CpBarListItem[] => {
-    const data = this.insights();
-    if (!data) {
+    const insights = this.insights();
+    if (!insights) {
       return [];
     }
-    return data.byZone
+    return insights.byZone
       .filter((item) => item.count > 0)
       .map((item) => ({
         label: this.zoneLabel(item.zoneCode),
@@ -113,11 +113,11 @@ export class InsightsPageComponent implements OnInit {
 
   readonly workloadItems = computed((): CpWorkloadItem[] => {
     this.activeTranslation();
-    const data = this.insights();
-    if (!data?.departmentWorkload) {
+    const insights = this.insights();
+    if (!insights?.departmentWorkload) {
       return [];
     }
-    return data.departmentWorkload.map((item) => ({
+    return insights.departmentWorkload.map((item) => ({
       label: this.transloco.translate(`catalogue.departments.${item.department.code}`),
       open: item.open,
       overdue: item.overdue,

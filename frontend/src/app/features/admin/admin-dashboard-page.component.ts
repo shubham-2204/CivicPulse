@@ -58,11 +58,11 @@ export class AdminDashboardPageComponent implements OnInit {
   readonly zones = signal<ZonesView | null>(null);
 
   readonly workloadItems = computed((): CpWorkloadItem[] => {
-    const data = this.dashboard();
-    if (!data) {
+    const dashboard = this.dashboard();
+    if (!dashboard) {
       return [];
     }
-    return data.departmentWorkload.map((item) => ({
+    return dashboard.departmentWorkload.map((item) => ({
       label: this.transloco.translate(`catalogue.departments.${item.department.code}`),
       open: item.open,
       overdue: item.overdue,
@@ -71,22 +71,22 @@ export class AdminDashboardPageComponent implements OnInit {
   });
 
   readonly zoneItems = computed((): CpBarListItem[] => {
-    const data = this.dashboard();
-    if (!data) {
+    const dashboard = this.dashboard();
+    if (!dashboard) {
       return [];
     }
-    return data.byZone.map((item) => ({
+    return dashboard.byZone.map((item) => ({
       label: zoneDisplayName(item.zoneCode, this.zones(), this.preferences.language()),
       value: item.count,
     }));
   });
 
   readonly serviceItems = computed((): CpBarListItem[] => {
-    const data = this.dashboard();
-    if (!data) {
+    const dashboard = this.dashboard();
+    if (!dashboard) {
       return [];
     }
-    return data.topServices.map((item) => ({
+    return dashboard.topServices.map((item) => ({
       label: this.transloco.translate(`catalogue.categories.${item.category.code}`),
       value: item.count,
     }));
