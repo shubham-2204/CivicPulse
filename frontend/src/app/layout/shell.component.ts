@@ -14,6 +14,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { TranslocoPipe } from '@jsverse/transloco';
 import { filter, firstValueFrom, map, startWith } from 'rxjs';
 import { ApiClient } from '../core/api/api-client';
+import { inlineErrorContext } from '../core/interceptors/problem.interceptor';
 import { resolveSafePath } from '../core/navigation/safe-path';
 import { CookieProbe } from '../core/preferences/cookie-probe';
 import {
@@ -151,7 +152,7 @@ export class ShellComponent {
   setLanguage(lang: AppLanguage): void {
     this.preferences.setLanguage(lang, { persistCookie: true });
     if (this.authenticated()) {
-      void firstValueFrom(this.api.setPreferences({ language: lang }));
+      void this.syncPreferences({ language: lang });
     }
   }
 
@@ -159,7 +160,18 @@ export class ShellComponent {
     const next = this.effectiveTheme() === 'dark' ? 'light' : 'dark';
     this.preferences.setTheme(next, { persistCookie: true });
     if (this.authenticated()) {
-      void firstValueFrom(this.api.setPreferences({ theme: next }));
+      void this.syncPreferences({ theme: next });
+    }
+  }
+
+  private async syncPreferences(body: {
+    language?: AppLanguage;
+    theme?: 'light' | 'dark';
+  }): Promise<void> {
+    try {
+      await firstValueFrom(this.api.setPreferences(body, inlineErrorContext()));
+    } catch {
+      // The client preference is already applied; a failed sync stays on this page.
     }
   }
 
