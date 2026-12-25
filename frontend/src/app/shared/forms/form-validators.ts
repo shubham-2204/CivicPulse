@@ -43,16 +43,6 @@ export function passwordMatchValidator(passwordKey: string, confirmationKey: str
   return (group: AbstractControl): ValidationErrors | null => {
     const password = group.get(passwordKey)?.value;
     const confirmation = group.get(confirmationKey)?.value;
-    if (password !== confirmation) {
-      group.get(confirmationKey)?.setErrors({ passwordMatch: true });
-      return { passwordMatch: true };
-    }
-    const confirmationControl = group.get(confirmationKey);
-    if (confirmationControl?.hasError('passwordMatch')) {
-      const rest = { ...(confirmationControl.errors ?? {}) };
-      delete rest['passwordMatch'];
-      confirmationControl.setErrors(Object.keys(rest).length ? rest : null);
-    }
-    return null;
+    return password === confirmation ? null : { passwordMatch: true };
   };
 }

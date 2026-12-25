@@ -151,7 +151,12 @@
         />
       </section>
 
-      <cp-button variant="primary" type="submit" [busy]="busy()" [disabled]="form.invalid">
+      <cp-button
+        variant="primary"
+        type="submit"
+        [busy]="busy()"
+        [disabled]="form.controls.displayName.invalid"
+      >
         {{ 'account.save' | transloco }}
       </cp-button>
     </form>
