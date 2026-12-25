@@ -1,0 +1,52 @@
+.cp-officers {
+  max-width: var(--cp-container-wide, 80rem);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-4);
+}
+.cp-officers__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: var(--cp-space-4);
+  align-items: start;
+}
+.cp-officers__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-3);
+}
+.cp-officers__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--cp-space-3);
+}
+.cp-officers__name,
+.cp-officers__form-title {
+  margin: 0;
+}
+.cp-officers__meta {
+  margin: var(--cp-space-1) 0 0;
+  color: var(--cp-color-text-secondary);
+}
+.cp-officers__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-2);
+  align-items: center;
+}
+.cp-officers__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-3);
+  margin-top: var(--cp-space-3);
+}
+@media (max-width: 55.99rem) {
+  .cp-officers__layout {
+    grid-template-columns: 1fr;
+  }
+}
