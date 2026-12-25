@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { ErrorMapper } from '../../core/errors/error-mapper';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { CommunityAreaStore } from '../../core/session/community-area.store';
 import { SessionService } from '../../core/session/session.service';
 import { ShellNoticesService } from '../../layout/shell-notices.service';
@@ -273,17 +273,19 @@ export class SignInPageComponent {
     try {
       const value = this.form.getRawValue();
       await firstValueFrom(
-        this.api.login({
-          email: value.email.trim(),
-          password: value.password,
-        }),
+        this.api.login(
+          {
+            email: value.email.trim(),
+            password: value.password,
+          },
+          inlineErrorContext(),
+        ),
       );
       this.notices.clear();
       const view = await this.session.refresh();
       const landing = view.user?.landingPath ?? '/';
       await this.router.navigateByUrl(landing);
     } catch (error) {
-      markProblemHandled(error);
       if (error instanceof ApiProblemError) {
         this.fieldErrors.set(error.problem.errors ?? null);
         this.formErrorKey.set(

@@ -11,8 +11,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type { InsightsView } from '../../core/contracts/insights';
-import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { downloadComplaintsCsv } from '../../core/api/csv-download';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
@@ -247,12 +246,11 @@ export class InsightsPageComponent implements OnInit {
     this.exporting.set(true);
     this.exportError.set(null);
     try {
-      const blob = await firstValueFrom(this.api.exportComplaintsCsv());
+      const blob = await firstValueFrom(
+        this.api.exportComplaintsCsv(undefined, inlineErrorContext()),
+      );
       downloadComplaintsCsv(blob);
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
+    } catch {
       this.exportError.set('insights.exportFailed');
     } finally {
       this.exporting.set(false);
@@ -268,15 +266,12 @@ export class InsightsPageComponent implements OnInit {
     this.errorKey.set(null);
     try {
       const [insights, zones] = await Promise.all([
-        firstValueFrom(this.api.getInsights()),
+        firstValueFrom(this.api.getInsights(inlineErrorContext())),
         firstValueFrom(this.api.getZones()).catch(() => null),
       ]);
       this.insights.set(insights);
       this.zones.set(zones);
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
+    } catch {
       this.insights.set(null);
       this.errorKey.set('insights.loadFailed');
     } finally {

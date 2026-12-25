@@ -16,7 +16,7 @@ import type { ZonesView } from '../../core/contracts/locations';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { zoneDisplayName } from '../../core/formatting/zone-label';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session/session.service';
 import { TimeFormat } from '../../core/formatting/time-format';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -245,7 +245,9 @@ export class CommunityIssuePageComponent implements OnInit {
     this.supporting.set(true);
     this.supportError.set(null);
     try {
-      const result = await firstValueFrom(this.api.supportCommunityIssue(item.complaintId));
+      const result = await firstValueFrom(
+        this.api.supportCommunityIssue(item.complaintId, inlineErrorContext()),
+      );
       this.supported.set(true);
       this.issue.set({
         ...item,
@@ -255,7 +257,6 @@ export class CommunityIssuePageComponent implements OnInit {
       });
     } catch (error) {
       if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
         const code = error.problem.code;
         this.supportError.set(
           code === 'SUPPORT_OWN' || code === 'SUPPORT_INACTIVE'
@@ -276,7 +277,7 @@ export class CommunityIssuePageComponent implements OnInit {
     }
     try {
       const [summary, zones] = await Promise.all([
-        firstValueFrom(this.api.getCommunityIssue(id)),
+        firstValueFrom(this.api.getCommunityIssue(id, inlineErrorContext())),
         firstValueFrom(this.api.getZones()).catch(() => null),
       ]);
       this.issue.set(summary);
@@ -298,9 +299,6 @@ export class CommunityIssuePageComponent implements OnInit {
               'code' in error.error
             ? String((error.error as { code?: string }).code)
             : undefined;
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
       if (code === 'REPORT_NOT_FOUND' || status === 404) {
         void this.router.navigate(['/error', 'report-missing']);
         return;

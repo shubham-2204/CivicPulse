@@ -6,7 +6,7 @@ import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiProblemError } from '../contracts/problem';
 import { SessionService } from '../session/session.service';
-import { markProblemHandled, problemInterceptor } from './problem.interceptor';
+import { inlineErrorContext, problemInterceptor } from './problem.interceptor';
 
 function flushMicrotasks(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0));
@@ -85,11 +85,10 @@ describe('problemInterceptor (IMP-088)', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/error', 'wrong-role']);
   });
 
-  it('skips SCR-17 when the caller marks the problem handled', async () => {
-    const pending = firstValueFrom(http.get('/api/v1/x')).catch((error: unknown) => {
-      markProblemHandled(error);
-      return error;
-    });
+  it('skips SCR-17 when the request opts into inline handling', async () => {
+    const pending = firstValueFrom(http.get('/api/v1/x', { context: inlineErrorContext() })).catch(
+      (error: unknown) => error,
+    );
     httpMock
       .expectOne('/api/v1/x')
       .flush({ status: 403, code: 'ROLE_NOT_ALLOWED' }, { status: 403, statusText: 'Forbidden' });
@@ -137,12 +136,9 @@ describe('problemInterceptor (IMP-088)', () => {
     body: string | object,
     handled: boolean,
   ): Promise<unknown> {
-    const pending = firstValueFrom(http.get('/api/v1/x')).catch((error: unknown) => {
-      if (handled) {
-        markProblemHandled(error);
-      }
-      return error;
-    });
+    const pending = firstValueFrom(
+      http.get('/api/v1/x', handled ? { context: inlineErrorContext() } : {}),
+    ).catch((error: unknown) => error);
     httpMock.expectOne('/api/v1/x').flush(body, { status, statusText: 'Status' });
     const error = await pending;
     await flushMicrotasks();

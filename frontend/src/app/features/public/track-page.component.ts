@@ -18,7 +18,7 @@ import type { CatalogueView } from '../../core/contracts/catalogue';
 import type { PublicTrackingView } from '../../core/contracts/public';
 import type { ZonesView } from '../../core/contracts/locations';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { zoneDisplayName } from '../../core/formatting/zone-label';
 import { TimeFormat } from '../../core/formatting/time-format';
@@ -346,7 +346,9 @@ export class TrackPageComponent {
           .then((catalogue) => this.catalogue.set(catalogue))
           .catch(() => this.catalogue.set(null));
       }
-      const item = await firstValueFrom(this.api.getPublicTracking(reference));
+      const item = await firstValueFrom(
+        this.api.getPublicTracking(reference, inlineErrorContext()),
+      );
       if (seq !== this.lookupSeq) {
         return;
       }
@@ -373,9 +375,6 @@ export class TrackPageComponent {
               'code' in error.error
             ? String((error.error as { code?: string }).code)
             : undefined;
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
       if (code === 'TRACKING_NOT_FOUND' || status === 404) {
         this.notFound.set(true);
         return;

@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { ErrorMapper } from '../../core/errors/error-mapper';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session/session.service';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpTextLinkComponent } from '../../shared/actions/cp-text-link.component';
@@ -230,16 +230,18 @@ export class RegisterPageComponent {
     try {
       const value = this.form.getRawValue();
       await firstValueFrom(
-        this.api.register({
-          displayName: value.displayName.trim(),
-          email: value.email.trim(),
-          password: value.password,
-          passwordConfirmation: value.passwordConfirmation,
-        }),
+        this.api.register(
+          {
+            displayName: value.displayName.trim(),
+            email: value.email.trim(),
+            password: value.password,
+            passwordConfirmation: value.passwordConfirmation,
+          },
+          inlineErrorContext(),
+        ),
       );
       await this.router.navigate(['/sign-in'], { state: { fromRegistration: true } });
     } catch (error) {
-      markProblemHandled(error);
       if (error instanceof ApiProblemError) {
         this.fieldErrors.set(error.problem.errors ?? null);
         if (!error.problem.errors || Object.keys(error.problem.errors).length === 0) {

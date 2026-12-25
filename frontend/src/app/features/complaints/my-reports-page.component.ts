@@ -19,7 +19,10 @@ import type {
 } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { downloadComplaintsCsv } from '../../core/api/csv-download';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import {
+  inlineErrorContext,
+  navigateUnhandledProblem,
+} from '../../core/interceptors/problem.interceptor';
 import { TimeFormat } from '../../core/formatting/time-format';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -358,16 +361,16 @@ export class MyReportsPageComponent implements OnInit {
     this.exportError.set(null);
     try {
       const blob = await firstValueFrom(
-        this.api.exportComplaintsCsv({
-          status: this.status() || null,
-          q: this.query() || null,
-        }),
+        this.api.exportComplaintsCsv(
+          {
+            status: this.status() || null,
+            q: this.query() || null,
+          },
+          inlineErrorContext(),
+        ),
       );
       downloadComplaintsCsv(blob);
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
+    } catch {
       this.exportError.set('reports.exportFailed');
     } finally {
       this.exporting.set(false);
@@ -463,7 +466,7 @@ export class MyReportsPageComponent implements OnInit {
     this.errorKey.set(null);
     const request =
       this.tab() === 'deleted'
-        ? this.api.listMyDeletedComplaints(this.page()).pipe(
+        ? this.api.listMyDeletedComplaints(this.page(), inlineErrorContext()).pipe(
             map((page) => {
               this.deletedItems.set([...page.items]);
               this.totalPages.set(Math.max(1, page.totalPages));
@@ -472,11 +475,14 @@ export class MyReportsPageComponent implements OnInit {
             }),
           )
         : this.api
-            .listMyComplaints({
-              status: this.status() || null,
-              q: this.query() || null,
-              page: this.page(),
-            })
+            .listMyComplaints(
+              {
+                status: this.status() || null,
+                q: this.query() || null,
+                page: this.page(),
+              },
+              inlineErrorContext(),
+            )
             .pipe(
               map((result) => {
                 this.activeItems.set([...result.page.items]);
@@ -494,7 +500,6 @@ export class MyReportsPageComponent implements OnInit {
         if (error instanceof ApiProblemError) {
           const code = error.problem.code;
           if (code === 'PAGE_INVALID' || code === 'STATUS_FILTER_INVALID') {
-            markProblemHandled(error);
             this.errorKey.set(`errors.${code}`);
             return of(null);
           }
@@ -503,9 +508,9 @@ export class MyReportsPageComponent implements OnInit {
             error.problem.status === 503 ||
             error.problem.status === 500
           ) {
+            navigateUnhandledProblem(this.router, error);
             return of(null);
           }
-          markProblemHandled(error);
         }
         this.errorKey.set('reports.loadFailed');
         return of(null);

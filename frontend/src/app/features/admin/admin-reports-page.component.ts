@@ -16,7 +16,10 @@ import type { CatalogueView } from '../../core/contracts/catalogue';
 import type { ComplaintListItem } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { downloadComplaintsCsv } from '../../core/api/csv-download';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import {
+  inlineErrorContext,
+  navigateUnhandledProblem,
+} from '../../core/interceptors/problem.interceptor';
 import { TimeFormat } from '../../core/formatting/time-format';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -318,17 +321,17 @@ export class AdminReportsPageComponent implements OnInit {
     try {
       const category = Number(this.categoryId());
       const blob = await firstValueFrom(
-        this.api.exportComplaintsCsv({
-          status: this.status() || null,
-          q: this.query() || null,
-          categoryId: Number.isFinite(category) && category > 0 ? category : null,
-        }),
+        this.api.exportComplaintsCsv(
+          {
+            status: this.status() || null,
+            q: this.query() || null,
+            categoryId: Number.isFinite(category) && category > 0 ? category : null,
+          },
+          inlineErrorContext(),
+        ),
       );
       downloadComplaintsCsv(blob);
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
+    } catch {
       this.exportError.set('reports.exportFailed');
     } finally {
       this.exporting.set(false);
@@ -369,12 +372,15 @@ export class AdminReportsPageComponent implements OnInit {
     this.errorKey.set(null);
     const category = Number(this.categoryId());
     return this.api
-      .listAdminComplaints({
-        status: this.status() || null,
-        q: this.query() || null,
-        categoryId: Number.isFinite(category) && category > 0 ? category : null,
-        page: this.page(),
-      })
+      .listAdminComplaints(
+        {
+          status: this.status() || null,
+          q: this.query() || null,
+          categoryId: Number.isFinite(category) && category > 0 ? category : null,
+          page: this.page(),
+        },
+        inlineErrorContext(),
+      )
       .pipe(
         map((result) => {
           this.items.set([...result.items]);
@@ -390,7 +396,6 @@ export class AdminReportsPageComponent implements OnInit {
               code === 'STATUS_FILTER_INVALID' ||
               code === 'CATEGORY_INVALID'
             ) {
-              markProblemHandled(error);
               this.errorKey.set(`errors.${code}`);
               return of(null);
             }
@@ -399,9 +404,9 @@ export class AdminReportsPageComponent implements OnInit {
               error.problem.status === 503 ||
               error.problem.status === 500
             ) {
+              navigateUnhandledProblem(this.router, error);
               return of(null);
             }
-            markProblemHandled(error);
           }
           this.errorKey.set('adminReports.loadFailed');
           return of(null);

@@ -11,14 +11,17 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { catchError, EMPTY, firstValueFrom, map, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type { OfficerListItem } from '../../core/contracts/admin';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import {
+  inlineErrorContext,
+  navigateUnhandledProblem,
+} from '../../core/interceptors/problem.interceptor';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
@@ -150,6 +153,7 @@ import { CpActionPanelComponent } from '../../shared/lifecycle/cp-action-panel.c
 export class AdminActionPanelsComponent {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
 
   readonly complaintId = input.required<number>();
   readonly departmentId = input.required<number>();
@@ -245,7 +249,11 @@ export class AdminActionPanelsComponent {
     this.busy.set('assign');
     try {
       await firstValueFrom(
-        this.api.assignComplaint(this.complaintId(), { departmentId, officerId, note }),
+        this.api.assignComplaint(
+          this.complaintId(),
+          { departmentId, officerId, note },
+          inlineErrorContext(),
+        ),
       );
       this.assignForm.patchValue({ note: '' });
       this.refreshed.emit();
@@ -267,7 +275,9 @@ export class AdminActionPanelsComponent {
     }
     this.busy.set('reject');
     try {
-      await firstValueFrom(this.api.rejectComplaint(this.complaintId(), note));
+      await firstValueFrom(
+        this.api.rejectComplaint(this.complaintId(), note, inlineErrorContext()),
+      );
       this.rejectForm.reset({ note: '' });
       this.refreshed.emit();
     } catch (error) {
@@ -312,6 +322,7 @@ export class AdminActionPanelsComponent {
         error.problem.code === 'ASSIGN_STATUS_CONFLICT' ||
         error.problem.code === 'REJECT_STATUS_CONFLICT'
       ) {
+        navigateUnhandledProblem(this.router, error);
         return;
       }
       if (
@@ -322,13 +333,14 @@ export class AdminActionPanelsComponent {
         error.problem.status === 503 ||
         error.problem.status === 500
       ) {
+        navigateUnhandledProblem(this.router, error);
         return;
       }
       if (error.problem.code) {
-        markProblemHandled(error);
         this.inlineErrorKey.set(`errors.${error.problem.code}`);
         return;
       }
+      navigateUnhandledProblem(this.router, error);
     }
     this.inlineErrorKey.set('actions.actionFailed');
   }

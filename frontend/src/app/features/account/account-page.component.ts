@@ -6,7 +6,7 @@ import { ApiClient } from '../../core/api/api-client';
 import type { AppLanguage, ThemeChoice } from '../../core/contracts/domain';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { ErrorMapper } from '../../core/errors/error-mapper';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { SessionService } from '../../core/session/session.service';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
@@ -346,19 +346,22 @@ export class AccountPageComponent implements OnInit {
     try {
       const pin = this.homePin();
       const updated = await firstValueFrom(
-        this.api.updateProfile({
-          displayName: raw.displayName.trim(),
-          dateOfBirth: raw.dateOfBirth || null,
-          phone: raw.phone || null,
-          address: raw.address || null,
-          city: raw.city || null,
-          postalCode: raw.postalCode || null,
-          neighbourhood: raw.neighbourhood || null,
-          language: raw.language,
-          theme: raw.theme,
-          homeLatitude: pin?.lat ?? null,
-          homeLongitude: pin?.lon ?? null,
-        }),
+        this.api.updateProfile(
+          {
+            displayName: raw.displayName.trim(),
+            dateOfBirth: raw.dateOfBirth || null,
+            phone: raw.phone || null,
+            address: raw.address || null,
+            city: raw.city || null,
+            postalCode: raw.postalCode || null,
+            neighbourhood: raw.neighbourhood || null,
+            language: raw.language,
+            theme: raw.theme,
+            homeLatitude: pin?.lat ?? null,
+            homeLongitude: pin?.lon ?? null,
+          },
+          inlineErrorContext(),
+        ),
       );
       // DO-04: apply language/theme only after successful Save (no draft preview).
       this.preferences.setLanguage(updated.language, { persistCookie: false });
@@ -366,7 +369,6 @@ export class AccountPageComponent implements OnInit {
       await this.session.refresh();
       this.saved.set(true);
     } catch (error) {
-      markProblemHandled(error);
       if (error instanceof ApiProblemError) {
         this.fieldErrors.set(error.problem.errors ?? null);
         this.formErrorKey.set('account.errors.generic');
@@ -381,7 +383,7 @@ export class AccountPageComponent implements OnInit {
   private async load(): Promise<void> {
     this.loading.set(true);
     try {
-      const profile = await firstValueFrom(this.api.getProfile());
+      const profile = await firstValueFrom(this.api.getProfile(inlineErrorContext()));
       this.role.set(profile.role);
       this.memberSince.set(profile.memberSince.slice(0, 10));
       this.form.patchValue({
@@ -399,8 +401,7 @@ export class AccountPageComponent implements OnInit {
       if (profile.homeLatitude != null && profile.homeLongitude != null) {
         this.homePin.set({ lat: profile.homeLatitude, lon: profile.homeLongitude });
       }
-    } catch (error) {
-      markProblemHandled(error);
+    } catch {
       this.formErrorKey.set('account.errors.load');
     } finally {
       this.loading.set(false);
