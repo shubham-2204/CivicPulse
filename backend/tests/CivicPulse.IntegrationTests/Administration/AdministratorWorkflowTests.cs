@@ -15,7 +15,7 @@ using MySql.Data.MySqlClient;
 namespace CivicPulse.IntegrationTests.Administration;
 
 [Collection("civicpulse-db")]
-public sealed class Phase6ExitTests
+public sealed class AdministratorWorkflowTests
 {
     private const string AdminEmail = "exit-admin@example.com";
     private const string AdminTwoEmail = "exit-admin-two@example.com";
@@ -25,7 +25,7 @@ public sealed class Phase6ExitTests
 
     private readonly DatabaseFixture _fixture;
 
-    public Phase6ExitTests(DatabaseFixture fixture)
+    public AdministratorWorkflowTests(DatabaseFixture fixture)
     {
         _fixture = fixture;
     }

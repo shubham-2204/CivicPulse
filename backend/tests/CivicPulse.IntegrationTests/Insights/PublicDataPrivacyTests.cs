@@ -7,11 +7,11 @@ using CivicPulse.IntegrationTests.Persistence;
 namespace CivicPulse.IntegrationTests.Insights;
 
 [Collection("civicpulse-db")]
-public sealed class Phase8PrivacyTests
+public sealed class PublicDataPrivacyTests
 {
     private readonly DatabaseFixture _fixture;
 
-    public Phase8PrivacyTests(DatabaseFixture fixture)
+    public PublicDataPrivacyTests(DatabaseFixture fixture)
     {
         _fixture = fixture;
     }
