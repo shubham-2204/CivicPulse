@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="cp-icon-button"
+  [class.cp-icon-button--filled]="variant() === 'filled'"
+  [class.cp-icon-button--pressed]="pressed() === true"
+  [disabled]="disabled()"
+  [attr.aria-label]="labelKey() | transloco"
+  [attr.aria-pressed]="pressed() === null ? null : pressed()"
+>
+  <cp-icon [name]="icon()" />
+</button>
