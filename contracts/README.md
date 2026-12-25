@@ -1,6 +1,6 @@
 # Golden JSON contracts
 
-Shared snapshot files for TRD §27.5 / TD-43 (IMP-049 infrastructure, IMP-166 snapshot set).
+Shared snapshot files for the CivicPulse API.
 
 - Integration tests assert live API JSON against these files.
 - Frontend unit tests load the same files as fixtures.
@@ -12,26 +12,28 @@ Shared snapshot files for TRD §27.5 / TD-43 (IMP-049 infrastructure, IMP-166 sn
 
 ## Snapshot set
 
-| File | Endpoint | Shape (TRD) |
+| File | Endpoint | Shape |
 |---|---|---|
-| `health.get.json` | API-01 | Health |
-| `catalogue.get.json` | API-07 | Catalogue |
-| `me.complaints.get.json` | API-19 | `{ page: Page<ComplaintListItem>, counts }` (§9.7) |
-| `admin.complaints.get.json` | API-22 | `Page<ComplaintListItem>` with assigned officer (§9.7) |
-| `complaint.detail.get.json` | API-23 | `ComplaintDetail`, owner view (§9.15) |
-| `complaint.detail.closed.get.json` | API-23 | `ComplaintDetail`, administrator view of a closed complaint (§9.15) |
-| `community.map.get.json` | API-34 | `{ area, items: CommunityCard[] }` (§9.10) |
-| `community.issue.get.json` | API-36 | `CommunityIssueSummary` (§9.10) |
-| `insights.citizen.get.json` | API-38 | `Insights` without `departmentWorkload` (§9.15) |
-| `insights.admin.get.json` | API-38 | `Insights` with `departmentWorkload` (§9.15) |
-| `admin.dashboard.get.json` | API-39 | `AdminDashboard` (§9.15) |
-| `officer.dashboard.get.json` | API-40 | `OfficerDashboard` (§9.15) |
-| `public.statistics.get.json` | API-09 | Public statistics (§9.4) |
-| `public.tracking.get.json` | API-10 | Public tracking (§9.4) |
-| `problem.report-not-found.json` | API-23 | Problem details without field errors (§8.4) |
-| `problem.validation.json` | API-03 | Problem details with field errors (§8.4) |
+| `health.get.json` | `GET /api/v1/health` | Health |
+| `session.visitor.get.json` | `GET /api/v1/session` | Session for a visitor |
+| `session.citizen.get.json` | `GET /api/v1/session` | Session for a signed-in citizen, without email |
+| `catalogue.get.json` | `GET /api/v1/catalogue` | Catalogue |
+| `me.complaints.get.json` | `GET /api/v1/me/complaints` | `{ page: Page<ComplaintListItem>, counts }` |
+| `admin.complaints.get.json` | `GET /api/v1/admin/complaints` | `Page<ComplaintListItem>` with assigned officer |
+| `complaint.detail.get.json` | `GET /api/v1/complaints/{id}` | `ComplaintDetail`, owner view |
+| `complaint.detail.closed.get.json` | `GET /api/v1/complaints/{id}` | `ComplaintDetail`, administrator view of a closed complaint |
+| `community.map.get.json` | `GET /api/v1/community/map` | `{ area, items: CommunityCard[] }` |
+| `community.issue.get.json` | `GET /api/v1/community/issues/{id}` | `CommunityIssueSummary` |
+| `insights.citizen.get.json` | `GET /api/v1/insights` | `Insights` without `departmentWorkload` |
+| `insights.admin.get.json` | `GET /api/v1/insights` | `Insights` with `departmentWorkload` |
+| `admin.dashboard.get.json` | `GET /api/v1/admin/dashboard` | `AdminDashboard` |
+| `officer.dashboard.get.json` | `GET /api/v1/officer/dashboard` | `OfficerDashboard` |
+| `public.statistics.get.json` | `GET /api/v1/public/statistics` | Public statistics |
+| `public.tracking.get.json` | `GET /api/v1/public/tracking/{reference}` | Public tracking |
+| `problem.report-not-found.json` | `GET /api/v1/complaints/{id}` | Problem details without field errors |
+| `problem.validation.json` | `POST /api/v1/auth/register` | Problem details with field errors |
 
-The IMP-166 files are written by `GoldenContractTests` from a seeded scenario in
+The snapshot files are written by `GoldenContractTests` from a seeded scenario in
 `civicpulse_test`. Values that change between runs are replaced by
 `GoldenNormalizer`: database ids are renumbered per kind in order of first
 appearance, references become `CP-REF-n`, instants become
