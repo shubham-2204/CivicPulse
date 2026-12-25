@@ -1,0 +1,11 @@
+<textarea
+  class="cp-textarea"
+  [class.cp-textarea--invalid]="invalid()"
+  [id]="controlId()"
+  [attr.aria-invalid]="invalid() ? true : null"
+  [attr.aria-describedby]="describedBy()"
+  [disabled]="isDisabled()"
+  [value]="value()"
+  (input)="onInput($event)"
+  (blur)="onTouched()"
+></textarea>

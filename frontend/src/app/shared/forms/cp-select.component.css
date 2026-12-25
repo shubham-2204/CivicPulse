@@ -1,0 +1,37 @@
+.cp-select {
+  position: relative;
+  width: 100%;
+}
+.cp-select__control {
+  width: 100%;
+  min-height: var(--cp-touch-target);
+  padding: 0 calc(var(--cp-space-8) + var(--cp-space-2)) 0 var(--cp-space-3);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-control);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-surface);
+  color: var(--cp-color-text-primary);
+  font: inherit;
+  appearance: none;
+}
+.cp-select__control:focus-visible {
+  outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
+  outline-offset: var(--cp-focus-offset);
+  border-color: var(--cp-color-primary);
+}
+.cp-select--invalid .cp-select__control {
+  border-width: var(--cp-border-width-2);
+  border-color: var(--cp-color-error-fg);
+}
+.cp-select__chevron {
+  position: absolute;
+  inset-inline-end: var(--cp-space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--cp-color-text-muted);
+}
+.cp-select__reason {
+  margin: var(--cp-space-1) 0 0;
+  font-size: var(--cp-font-size-caption);
+  color: var(--cp-color-text-muted);
+}

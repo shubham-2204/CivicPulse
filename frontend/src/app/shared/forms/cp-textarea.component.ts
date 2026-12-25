@@ -19,42 +19,8 @@ import { utf16Length } from './utf16-length';
       multi: true,
     },
   ],
-  template: `
-    <textarea
-      class="cp-textarea"
-      [class.cp-textarea--invalid]="invalid()"
-      [id]="controlId()"
-      [attr.aria-invalid]="invalid() ? true : null"
-      [attr.aria-describedby]="describedBy()"
-      [disabled]="isDisabled()"
-      [value]="value()"
-      (input)="onInput($event)"
-      (blur)="onTouched()"
-    ></textarea>
-  `,
-  styles: `
-    .cp-textarea {
-      width: 100%;
-      min-height: 7rem;
-      max-height: 16rem;
-      padding: var(--cp-space-3);
-      border: var(--cp-border-width-1) solid var(--cp-color-border-control);
-      border-radius: var(--cp-radius-md);
-      background: var(--cp-color-bg-surface);
-      color: var(--cp-color-text-primary);
-      font: inherit;
-      resize: vertical;
-    }
-    .cp-textarea:focus-visible {
-      outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
-      outline-offset: var(--cp-focus-offset);
-      border-color: var(--cp-color-primary);
-    }
-    .cp-textarea--invalid {
-      border-width: var(--cp-border-width-2);
-      border-color: var(--cp-color-error-fg);
-    }
-  `,
+  templateUrl: './cp-textarea.component.html',
+  styleUrl: './cp-textarea.component.css',
 })
 export class CpTextareaComponent implements ControlValueAccessor {
   readonly controlId = input.required<string>();
