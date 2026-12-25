@@ -34,7 +34,7 @@ import {
   ImageThumbnailsComponent,
   type ImageThumbItem,
 } from '../../shared/media/cp-image-thumbnails.component';
-import { navigateAfterSuccessfulDelete } from './af01-post-delete-destination';
+import { navigateAfterSuccessfulDelete } from './post-delete-navigation';
 import { BeforeAfterSliderComponent } from './before-after-slider.component';
 import { AdminActionPanelsComponent } from './admin-action-panels.component';
 import { CitizenActionPanelsComponent } from './citizen-action-panels.component';

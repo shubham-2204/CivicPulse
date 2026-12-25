@@ -1,16 +1,18 @@
 /**
- * PD-01 URL query syntax for SCR-08, decided by OD-5 (AF-07).
- * Uses lat, lon and radiusKm, matching API-34/35. A zone or locality pick is
- * expressed as the resulting coordinates so no extra parameter is added.
+ * URL query syntax for the community feed.
+ * Uses lat, lon and radiusKm. A zone or locality pick is expressed as the
+ * resulting coordinates so no extra parameter is added.
  */
-export interface CommunityQuery {
+export interface CommunityFeedQuery {
   lat: string | null;
   lon: string | null;
   radiusKm: string | null;
   invalid: boolean;
 }
 
-export function parseCommunityQuery(params: { get(name: string): string | null }): CommunityQuery {
+export function parseCommunityFeedQuery(params: {
+  get(name: string): string | null;
+}): CommunityFeedQuery {
   const lat = emptyToNull(params.get('lat'));
   const lon = emptyToNull(params.get('lon'));
   const radiusKm = emptyToNull(params.get('radiusKm'));
@@ -22,13 +24,13 @@ export function parseCommunityQuery(params: { get(name: string): string | null }
   if (!latMissing && (!isCoordinate(lat, -90, 90) || !isCoordinate(lon, -180, 180))) {
     return { lat, lon, radiusKm, invalid: true };
   }
-  if (radiusKm !== null && !isRadius(radiusKm)) {
+  if (radiusKm !== null && !isCommunityRadius(radiusKm)) {
     return { lat, lon, radiusKm, invalid: true };
   }
   return { lat, lon, radiusKm, invalid: false };
 }
 
-export function communityQueryParams(query: {
+export function communityFeedQueryParams(query: {
   lat?: number | null;
   lon?: number | null;
   radiusKm?: number | null;
@@ -44,7 +46,7 @@ export function communityQueryParams(query: {
   return params;
 }
 
-export function isRadius(value: string | number): boolean {
+export function isCommunityRadius(value: string | number): boolean {
   const n = typeof value === 'number' ? value : Number(value);
   return Number.isInteger(n) && n >= 1 && n <= 50;
 }

@@ -1,8 +1,8 @@
-import { parseReportsQuery, reportsQueryParams } from './pd01-reports-query';
+import { myReportsQueryParams, parseMyReportsQuery } from './my-reports-query';
 
-describe('PD-01 reports query (IMP-126)', () => {
+describe('my reports query', () => {
   it('defaults to active tab and page 0', () => {
-    expect(parseReportsQuery({ get: () => null })).toEqual({
+    expect(parseMyReportsQuery({ get: () => null })).toEqual({
       tab: 'active',
       status: '',
       q: '',
@@ -17,7 +17,7 @@ describe('PD-01 reports query (IMP-126)', () => {
       ['q', 'pothole'],
       ['page', '2'],
     ]);
-    expect(parseReportsQuery({ get: (name) => map.get(name) ?? null })).toEqual({
+    expect(parseMyReportsQuery({ get: (name) => map.get(name) ?? null })).toEqual({
       tab: 'deleted',
       status: 'REPORTED',
       q: 'pothole',
@@ -26,8 +26,8 @@ describe('PD-01 reports query (IMP-126)', () => {
   });
 
   it('omits default active/page from query params', () => {
-    expect(reportsQueryParams({ tab: 'active', status: '', q: '', page: 0 })).toEqual({});
-    expect(reportsQueryParams({ tab: 'deleted', status: 'CLOSED', q: 'x', page: 1 })).toEqual({
+    expect(myReportsQueryParams({ tab: 'active', status: '', q: '', page: 0 })).toEqual({});
+    expect(myReportsQueryParams({ tab: 'deleted', status: 'CLOSED', q: 'x', page: 1 })).toEqual({
       tab: 'deleted',
       status: 'CLOSED',
       q: 'x',

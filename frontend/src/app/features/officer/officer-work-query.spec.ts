@@ -1,6 +1,6 @@
-import { officerWorkQueryParams, parseOfficerWorkQuery } from './pd01-officer-work-query';
+import { officerWorkQueryParams, parseOfficerWorkQuery } from './officer-work-query';
 
-describe('PD-01 officer work query (IMP-145)', () => {
+describe('officer work query', () => {
   it('parses status, q and page and omits defaults when writing', () => {
     const parsed = parseOfficerWorkQuery({
       get: (name) => ({ status: 'ASSIGNED', q: 'pothole', page: '2' })[name] ?? null,
