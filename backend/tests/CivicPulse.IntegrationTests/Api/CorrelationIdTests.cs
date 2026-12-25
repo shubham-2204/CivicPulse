@@ -1,5 +1,5 @@
 using CivicPulse.Api.Middleware;
-using CivicPulse.IntegrationTests.Infrastructure;
+using CivicPulse.IntegrationTests.TestHost;
 
 namespace CivicPulse.IntegrationTests.Api;
 

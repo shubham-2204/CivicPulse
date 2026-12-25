@@ -5,7 +5,7 @@ using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain.Entities;
-using CivicPulse.IntegrationTests.Infrastructure;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;

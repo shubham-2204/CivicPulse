@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using CivicPulse.Infrastructure.Persistence;
-using CivicPulse.IntegrationTests.Infrastructure;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 

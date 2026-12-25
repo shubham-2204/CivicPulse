@@ -47,7 +47,7 @@ public sealed class SessionAuthenticationTests
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         // Dedicated clock so Advance does not move the shared fixture time for other tests.
         var clock = new Microsoft.Extensions.Time.Testing.FakeTimeProvider(DateTimeOffset.UtcNow);
-        await using var factory = Infrastructure.CivicPulseApiFactory.ForDatabase(
+        await using var factory = TestHost.CivicPulseApiFactory.ForDatabase(
             _fixture.ConnectionString,
             clock);
         using var client = factory.CreateClient(
@@ -107,7 +107,7 @@ public sealed class SessionAuthenticationTests
     }
 
     private static async Task<string> SeedSessionAsync(
-        Infrastructure.CivicPulseApiFactory factory,
+        TestHost.CivicPulseApiFactory factory,
         int minutes,
         bool revoke = false)
     {
