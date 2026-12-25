@@ -1,0 +1,26 @@
+<div class="cp-tabs">
+  <div class="cp-tabs__list" role="tablist" tabindex="0" (keydown)="onKeydown($event)">
+    @for (tab of tabs(); track tab.id; let i = $index) {
+      <button
+        type="button"
+        class="cp-tabs__tab"
+        role="tab"
+        [id]="tabId(tab.id)"
+        [attr.aria-selected]="tab.id === activeId()"
+        [attr.aria-controls]="panelId(tab.id)"
+        [attr.tabindex]="tab.id === activeId() ? 0 : -1"
+        (click)="select(tab.id)"
+      >
+        {{ tab.labelKey | transloco }}
+      </button>
+    }
+  </div>
+  <div
+    class="cp-tabs__panel"
+    role="tabpanel"
+    [id]="panelId(activeId())"
+    [attr.aria-labelledby]="tabId(activeId())"
+  >
+    <ng-content />
+  </div>
+</div>
