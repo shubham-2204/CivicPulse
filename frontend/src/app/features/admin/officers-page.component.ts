@@ -15,6 +15,7 @@ import type { CatalogueView } from '../../core/contracts/catalogue';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { ErrorMapper } from '../../core/errors/error-mapper';
 import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
+import { SessionService } from '../../core/session/session.service';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpCardComponent } from '../../shared/display/cp-card.component';
@@ -64,6 +65,7 @@ export class OfficersPageComponent implements OnInit {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
   private readonly errors = inject(ErrorMapper);
+  private readonly session = inject(SessionService);
 
   readonly loading = signal(true);
   readonly creating = signal(false);
@@ -79,7 +81,17 @@ export class OfficersPageComponent implements OnInit {
   readonly form = this.fb.nonNullable.group({
     displayName: ['', [Validators.required, officerNameValidator()]],
     email: ['', [Validators.required, emailValidator()]],
-    password: ['', [Validators.required, passwordRuleValidator(10, 72, 72)]],
+    password: [
+      '',
+      [
+        Validators.required,
+        passwordRuleValidator(
+          this.session.limits()?.passwordMinLength ?? 10,
+          this.session.limits()?.passwordMaxLength ?? 72,
+          this.session.limits()?.passwordMaxUtf8Bytes ?? 72,
+        ),
+      ],
+    ],
     departmentId: ['', Validators.required],
   });
 

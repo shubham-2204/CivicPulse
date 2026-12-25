@@ -15,6 +15,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { catchError, EMPTY, firstValueFrom, map, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
+import { SessionService } from '../../core/session/session.service';
 import type { OfficerListItem } from '../../core/contracts/admin';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import { ApiProblemError } from '../../core/contracts/problem';
@@ -52,6 +53,7 @@ export class AdminActionPanelsComponent {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
+  private readonly session = inject(SessionService);
 
   readonly complaintId = input.required<number>();
   readonly departmentId = input.required<number>();
@@ -140,7 +142,7 @@ export class AdminActionPanelsComponent {
       return;
     }
     const length = utf16Length(note);
-    if (length < 5 || length > 1000) {
+    if (!this.noteLengthValid(length)) {
       this.assignError.set('errors.NOTE_REQUIRED_REASON');
       return;
     }
@@ -167,7 +169,7 @@ export class AdminActionPanelsComponent {
     this.inlineErrorKey.set(null);
     const note = this.rejectForm.controls.note.value.trim();
     const length = utf16Length(note);
-    if (length < 5 || length > 1000) {
+    if (!this.noteLengthValid(length)) {
       this.rejectError.set('errors.NOTE_REQUIRED_REASON');
       return;
     }
@@ -183,6 +185,13 @@ export class AdminActionPanelsComponent {
     } finally {
       this.busy.set(null);
     }
+  }
+
+  private noteLengthValid(length: number): boolean {
+    const limits = this.session.limits();
+    const min = limits?.noteMinLength ?? 5;
+    const max = limits?.noteMaxLength ?? 1000;
+    return length >= min && length <= max;
   }
 
   private async prepareAssign(departmentId: number): Promise<void> {
