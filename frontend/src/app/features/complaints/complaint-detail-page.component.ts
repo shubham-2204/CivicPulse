@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
+import { catchError, finalize, forkJoin, map, merge, of, Subject, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type {
   ComplaintDetailView,
@@ -220,6 +220,8 @@ export class ComplaintDetailPageComponent {
   private readonly format = inject(TimeFormat);
   private readonly transloco = inject(TranslocoService);
   private readonly preferences = inject(PreferenceService);
+  private readonly reloadIds = new Subject<number>();
+  private loadSeq = 0;
   private readonly activeLang = toSignal(this.transloco.langChanges$, {
     initialValue: this.transloco.getActiveLang(),
   });
@@ -330,15 +332,12 @@ export class ComplaintDetailPageComponent {
       history.replaceState({ ...history.state, acknowledgement: undefined }, '');
     }
 
-    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
-      const id = Number(params.get('id'));
-      if (!Number.isFinite(id) || id <= 0) {
-        this.loadErrorKey.set('complaints.loadFailed');
-        this.loading.set(false);
-        return;
-      }
-      void this.load(id);
-    });
+    merge(this.route.paramMap.pipe(map((params) => Number(params.get('id')))), this.reloadIds)
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((id) => this.loadDetail(id)),
+      )
+      .subscribe();
   }
 
   categoryLabel(detail: ComplaintDetailView): string {
@@ -382,7 +381,7 @@ export class ComplaintDetailPageComponent {
   reload(): void {
     const id = this.detail()?.id;
     if (id) {
-      void this.load(id);
+      this.reloadIds.next(id);
     }
   }
 
@@ -395,21 +394,35 @@ export class ComplaintDetailPageComponent {
     void navigateAfterSuccessfulDelete(this.router);
   }
 
-  private async load(id: number): Promise<void> {
+  private loadDetail(id: number) {
+    if (!Number.isFinite(id) || id <= 0) {
+      this.loadErrorKey.set('complaints.loadFailed');
+      this.loading.set(false);
+      return of(null);
+    }
+
+    const seq = ++this.loadSeq;
     this.loading.set(true);
     this.loadErrorKey.set(null);
-    try {
-      const [detail, zones] = await Promise.all([
-        firstValueFrom(this.api.getComplaintDetail(id)),
-        firstValueFrom(this.api.getZones()).catch(() => null),
-      ]);
-      this.detail.set(detail);
-      this.zones.set(zones);
-    } catch {
-      this.detail.set(null);
-      this.loadErrorKey.set('complaints.loadFailed');
-    } finally {
-      this.loading.set(false);
-    }
+    return forkJoin({
+      detail: this.api.getComplaintDetail(id),
+      zones: this.api.getZones().pipe(catchError(() => of(null))),
+    }).pipe(
+      map(({ detail, zones }) => {
+        this.detail.set(detail);
+        this.zones.set(zones);
+        return null;
+      }),
+      catchError(() => {
+        this.detail.set(null);
+        this.loadErrorKey.set('complaints.loadFailed');
+        return of(null);
+      }),
+      finalize(() => {
+        if (seq === this.loadSeq) {
+          this.loading.set(false);
+        }
+      }),
+    );
   }
 }
