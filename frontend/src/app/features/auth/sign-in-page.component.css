@@ -1,0 +1,45 @@
+.cp-auth-page {
+  max-width: 28rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-5);
+}
+.cp-auth-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-4);
+}
+.cp-auth-page__switch {
+  margin: 0;
+  color: var(--cp-color-text-secondary);
+}
+.cp-auth-page__demo {
+  padding: var(--cp-space-4);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-sunken);
+}
+.cp-auth-page__demo h2 {
+  margin: 0 0 var(--cp-space-2);
+  font-size: var(--cp-font-size-h3);
+}
+.cp-auth-page__demo ul {
+  margin: var(--cp-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-2);
+}
+.cp-auth-page__demo-fill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--cp-color-text-link);
+  text-align: start;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: var(--cp-touch-target);
+}
