@@ -142,7 +142,9 @@ test.describe('Officer journeys', () => {
   for (const language of ['en', 'hi'] as const) {
     const copy = officerCopy[language];
 
-    test(`dashboard figures match the officer dashboard payload (${language})`, async ({ page }) => {
+    test(`dashboard figures match the officer dashboard payload (${language})`, async ({
+      page,
+    }) => {
       await stubOfficer(page, language);
       await page.route('**/api/v1/officer/dashboard', async (route) => {
         await route.fulfill({
@@ -453,9 +455,7 @@ test.describe('Officer journeys', () => {
       );
     });
 
-    test(`shared tools account community insights and sign-out (${language})`, async ({
-      page,
-    }) => {
+    test(`shared tools account community insights and sign-out (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       let signedIn = true;
       await page.unroute('**/api/v1/session');

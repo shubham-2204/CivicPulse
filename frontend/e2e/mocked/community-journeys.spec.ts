@@ -114,9 +114,7 @@ test.describe('community journeys', () => {
     expect(violations()).toEqual([]);
   });
 
-  test('card link opens the issue summary and support can be pressed once', async ({
-    page,
-  }) => {
+  test('card link opens the issue summary and support can be pressed once', async ({ page }) => {
     await stubCommunity(page);
     let supports = 0;
     await page.route('**/api/v1/community/issues/11', async (route) => {
