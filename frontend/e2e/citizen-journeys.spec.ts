@@ -1,76 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
+import { citizenUser, stubCatalogue, stubSession as stubMockSession } from './support/mock-api';
 
 /**
- * Phase 5 citizen journey coverage (IMP-129 / CJ-01..CJ-06).
+ * Citizen journey coverage (CJ-01..CJ-06).
  * Uses route stubs so the SPA screens are exercised without requiring demo seed.
- * Post-delete destination is not asserted while AF-01 is open.
+ * Post-delete destination is not asserted while the delete destination remains open.
  */
 
-function sessionBody(authenticated: boolean): object {
-  const limits = {
-    titleMinLength: 5,
-    titleMaxLength: 120,
-    descriptionMinLength: 15,
-    descriptionMaxLength: 2000,
-    addressMinLength: 5,
-    addressMaxLength: 250,
-    noteMinLength: 5,
-    noteMaxLength: 1000,
-    pageSize: 10,
-    pageMax: 1000,
-    csvMaxRows: 1000,
-    communityWindow: 200,
-    communityIssuesMax: 200,
-    openWorkMax: 50,
-    photoMaxBytes: 5_242_880,
-    photoMaxSidePixels: 5000,
-    photoMaxTotalPixels: 12_000_000,
-    radiusKmMin: 1,
-    radiusKmMax: 50,
-    radiusKmDefault: 5,
-    duplicateSuggestionRadiusMeters: 250,
-    duplicateLinkRadiusMeters: 150,
-    sessionMinutes: 30,
-    passwordMinLength: 10,
-    passwordMaxLength: 72,
-    passwordMaxUtf8Bytes: 72,
-    zoneRadiusMeters: 5000,
-    reverseFallbackRadiusMeters: 500,
-    earthRadiusMeters: 6_371_000,
-  };
-
-  return {
-    authenticated,
-    sessionExpired: false,
-    user: authenticated
-      ? { displayName: 'Citizen', role: 'CITIZEN', landingPath: '/community' }
-      : null,
-    preferences: { language: 'en', theme: 'system' },
-    city: { name: 'Jaipur', centre: { lat: 26.9124, lon: 75.7873 }, defaultRadiusKm: 5 },
-    maps: {
-      street: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-      satellite: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-    },
-    limits,
-    demo: null,
-  };
-}
-
 async function stubSession(page: Page, authenticated = true): Promise<void> {
-  await page.route('**/api/v1/session', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(sessionBody(authenticated)),
-    });
+  await stubMockSession(page, {
+    authenticated,
+    user: authenticated ? citizenUser : null,
   });
 }
 
@@ -90,25 +30,7 @@ test.describe('citizen journeys (IMP-129)', () => {
 
   test('CJ-03 report wizard loads for a citizen (en)', async ({ page }) => {
     await stubSession(page);
-    await page.route('**/api/v1/catalogue', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          departments: [{ id: 1, code: 'ROADS', name: 'Roads and Infrastructure', enabled: true }],
-          categories: [
-            {
-              id: 1,
-              code: 'ROADS',
-              name: 'Roads',
-              departmentId: 1,
-              targetHours: 168,
-              iconCode: 'road',
-            },
-          ],
-        }),
-      });
-    });
+    await stubCatalogue(page);
     await page.goto('/report');
     await expect(page.locator('main#main-content')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

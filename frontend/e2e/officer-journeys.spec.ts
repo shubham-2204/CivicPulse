@@ -1,77 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { officerUser, sessionBody, stubCatalogue, stubSession } from './support/mock-api';
 
 /**
- * Phase 7 officer screens and journeys (IMP-145 to IMP-150).
+ * Officer screens and journeys.
  * Route stubs keep the SPA independent of demo seed.
  */
-
-function sessionBody(language: 'en' | 'hi'): object {
-  return {
-    authenticated: true,
-    sessionExpired: false,
-    user: { displayName: 'Desk Officer', role: 'OFFICER', landingPath: '/officer/dashboard' },
-    preferences: { language, theme: 'system' },
-    city: { name: 'Jaipur', centre: { lat: 26.9124, lon: 75.7873 }, defaultRadiusKm: 5 },
-    maps: {
-      street: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-      satellite: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-    },
-    limits: {
-      titleMinLength: 5,
-      titleMaxLength: 120,
-      descriptionMinLength: 15,
-      descriptionMaxLength: 2000,
-      addressMinLength: 5,
-      addressMaxLength: 250,
-      noteMinLength: 5,
-      noteMaxLength: 1000,
-      pageSize: 10,
-      pageMax: 10000,
-      csvMaxRows: 1000,
-      communityWindow: 1000,
-      communityIssuesMax: 200,
-      openWorkMax: 5000,
-      photoMaxBytes: 5242880,
-      photoMaxSidePixels: 5000,
-      photoMaxTotalPixels: 12000000,
-      radiusKmMin: 1,
-      radiusKmMax: 50,
-      radiusKmDefault: 5,
-      duplicateSuggestionRadiusMeters: 250,
-      duplicateLinkRadiusMeters: 150,
-      sessionMinutes: 30,
-      passwordMinLength: 10,
-      passwordMaxLength: 72,
-      passwordMaxUtf8Bytes: 72,
-      zoneRadiusMeters: 4500,
-      reverseFallbackRadiusMeters: 2000,
-      earthRadiusMeters: 6371000,
-    },
-    demo: null,
-  };
-}
-
-const catalogue = {
-  departments: [{ id: 1, code: 'ROADS', name: 'Roads and Infrastructure', enabled: true }],
-  categories: [
-    {
-      id: 1,
-      code: 'ROADS',
-      name: 'Roads',
-      departmentId: 1,
-      targetHours: 168,
-      iconCode: 'road',
-    },
-  ],
-};
 
 const workItem = {
   id: 31,
@@ -159,20 +92,8 @@ function officerDetail(
 }
 
 async function stubOfficer(page: Page, language: 'en' | 'hi' = 'en'): Promise<void> {
-  await page.route('**/api/v1/session', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(sessionBody(language)),
-    });
-  });
-  await page.route('**/api/v1/catalogue', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(catalogue),
-    });
-  });
+  await stubSession(page, { language, user: officerUser });
+  await stubCatalogue(page);
 }
 
 const jpeg = Buffer.from(
@@ -540,12 +461,8 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await page.unroute('**/api/v1/session');
       await page.route('**/api/v1/session', async (route) => {
         const body = signedIn
-          ? sessionBody(language)
-          : {
-              ...(sessionBody(language) as Record<string, unknown>),
-              authenticated: false,
-              user: null,
-            };
+          ? sessionBody({ language, user: officerUser })
+          : sessionBody({ language, user: null });
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
