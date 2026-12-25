@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { SessionService } from '../../core/session/session.service';
 import { provideTestTransloco } from '../../../testing/transloco-testing';
@@ -150,6 +150,51 @@ describe('OfficerWorkPageComponent (IMP-145)', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Nothing is assigned to you.');
+    http.verify();
+  });
+
+  it('keeps the newest work list when an earlier response arrives last', async () => {
+    const queryParamMap = new Subject<ReturnType<typeof convertToParamMap>>();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [OfficerWorkPageComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideTestTransloco(i18n),
+        { provide: ActivatedRoute, useValue: { queryParamMap } },
+        {
+          provide: SessionService,
+          useValue: { user: signal({ role: 'OFFICER' }), limits: signal({ pageSize: 10 }) },
+        },
+        {
+          provide: PreferenceService,
+          useValue: { language: signal('en'), theme: signal('system') },
+        },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(OfficerWorkPageComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    queryParamMap.next(convertToParamMap({ q: 'first' }));
+    const first = http.expectOne((r) => r.url.includes('/api/v1/officer/complaints'));
+    queryParamMap.next(convertToParamMap({ q: 'second' }));
+    expect(first.cancelled).toBe(true);
+    http
+      .expectOne((r) => r.url.includes('/api/v1/officer/complaints'))
+      .flush({
+        items: [{ ...workItem, title: 'Newest assigned pothole' }],
+        page: 0,
+        pageSize: 10,
+        totalItems: 1,
+        totalPages: 1,
+      });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.items()[0]?.title).toBe('Newest assigned pothole');
     http.verify();
   });
 });
