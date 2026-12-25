@@ -1,0 +1,52 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 16rem;
+  height: 100%;
+}
+.cp-civic-map-wrap {
+  position: relative;
+  /* Contain Leaflet's internal z-indexes (panes 400-700, controls 1000) below app overlays. */
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+}
+.cp-civic-map {
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  overflow: hidden;
+  background: var(--cp-color-bg-sunken);
+}
+.cp-civic-map__layers {
+  position: absolute;
+  z-index: 500;
+  inset-block-start: var(--cp-space-2);
+  inset-inline-end: var(--cp-space-2);
+  display: flex;
+  background: var(--cp-color-bg-surface);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  overflow: hidden;
+}
+.cp-civic-map__layer {
+  min-height: var(--cp-touch-target);
+  min-width: var(--cp-touch-target);
+  padding: 0 var(--cp-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--cp-color-text-primary);
+  font: inherit;
+}
+.cp-civic-map__layer[aria-pressed='true'] {
+  background: var(--cp-color-primary-subtle, var(--cp-color-bg-sunken));
+  font-weight: var(--cp-font-weight-semibold);
+}
+.cp-civic-map__fail {
+  margin: var(--cp-space-2) 0 0;
+  color: var(--cp-color-text-muted);
+  font-size: var(--cp-font-size-caption);
+}

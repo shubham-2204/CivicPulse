@@ -1,0 +1,26 @@
+<div class="cp-civic-map-wrap">
+  @if (showLayerSwitch()) {
+    <div class="cp-civic-map__layers" role="group" [attr.aria-label]="'map.layer' | transloco">
+      <button
+        type="button"
+        class="cp-civic-map__layer"
+        [attr.aria-pressed]="activeLayer() === 'street'"
+        (click)="layerChange.emit('street')"
+      >
+        {{ 'map.street' | transloco }}
+      </button>
+      <button
+        type="button"
+        class="cp-civic-map__layer"
+        [attr.aria-pressed]="activeLayer() === 'satellite'"
+        (click)="layerChange.emit('satellite')"
+      >
+        {{ 'map.satellite' | transloco }}
+      </button>
+    </div>
+  }
+  <div class="cp-civic-map" role="region" [attr.aria-label]="ariaLabel()" #host></div>
+  @if (tilesFailed()) {
+    <p class="cp-civic-map__fail">{{ 'map.tilesFailed' | transloco }}</p>
+  }
+</div>
