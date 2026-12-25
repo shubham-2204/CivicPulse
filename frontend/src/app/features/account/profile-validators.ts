@@ -3,16 +3,6 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 const PHONE = /^[0-9+\-() ]+$/;
 const POSTAL = /^[0-9A-Za-z][0-9A-Za-z -]{0,15}$/;
 
-export interface ProfileClientValues {
-  displayName: string;
-  dateOfBirth: string;
-  phone: string;
-  address: string;
-  city: string;
-  postalCode: string;
-  neighbourhood: string;
-}
-
 function text(value: unknown): string {
   return typeof value === 'string' ? value : '';
 }
@@ -88,34 +78,6 @@ function maxTrimmedLengthValidator(max: number): ValidatorFn {
   };
 }
 
-export function profileFieldCodes(control: AbstractControl | null): string[] {
+export function profileErrorCodes(control: AbstractControl | null): string[] {
   return control?.errors ? Object.keys(control.errors) : [];
-}
-
-function codesFor(value: string, validator: ValidatorFn): string[] {
-  const errors = validator({ value } as AbstractControl);
-  return errors ? Object.keys(errors) : [];
-}
-
-export function profileClientErrors(
-  values: ProfileClientValues,
-  todayUtc: string,
-): Record<string, string[]> {
-  const errors: Record<string, string[]> = {};
-  const checks: [keyof ProfileClientValues, ValidatorFn][] = [
-    ['displayName', profileDisplayNameValidator()],
-    ['dateOfBirth', profileDateOfBirthValidator(() => todayUtc)],
-    ['phone', profilePhoneValidator()],
-    ['address', profileAddressValidator()],
-    ['city', profileCityValidator()],
-    ['postalCode', profilePostalCodeValidator()],
-    ['neighbourhood', profileNeighbourhoodValidator()],
-  ];
-  for (const [field, validator] of checks) {
-    const codes = codesFor(values[field], validator);
-    if (codes.length) {
-      errors[field] = codes;
-    }
-  }
-  return errors;
 }

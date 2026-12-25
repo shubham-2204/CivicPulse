@@ -24,11 +24,11 @@ import {
   profileCityValidator,
   profileDateOfBirthValidator,
   profileDisplayNameValidator,
-  profileFieldCodes,
+  profileErrorCodes,
   profileNeighbourhoodValidator,
   profilePhoneValidator,
   profilePostalCodeValidator,
-} from './profile-client-errors';
+} from './profile-validators';
 
 /** SCR-16 Account (IMP-121). Language/theme apply on Save only (DO-04 provisional). */
 @Component({
@@ -118,9 +118,9 @@ export class AccountPageComponent implements OnInit {
     this.formErrorKey.set(null);
     this.fieldErrors.set(null);
     const raw = this.form.getRawValue();
-    const client = this.profileFieldErrors();
-    if (Object.keys(client).length > 0) {
-      this.fieldErrors.set(client);
+    const profileErrors = this.profileFieldErrors();
+    if (Object.keys(profileErrors).length > 0) {
+      this.fieldErrors.set(profileErrors);
       this.formErrorKey.set('account.errors.generic');
       return;
     }
@@ -178,7 +178,7 @@ export class AccountPageComponent implements OnInit {
     ] as const;
     const errors: Record<string, string[]> = {};
     for (const field of fields) {
-      const codes = profileFieldCodes(this.form.controls[field]);
+      const codes = profileErrorCodes(this.form.controls[field]);
       if (codes.length) {
         errors[field] = codes;
       }
