@@ -13,7 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
+import { catchError, EMPTY, firstValueFrom, map, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type { OfficerListItem } from '../../core/contracts/admin';
 import type { CatalogueView } from '../../core/contracts/catalogue';
@@ -209,13 +209,17 @@ export class AdminActionPanelsComponent {
     });
 
     this.assignForm.controls.departmentId.valueChanges
-      .pipe(takeUntilDestroyed())
-      .subscribe((value) => {
-        const id = Number(value);
-        if (Number.isFinite(id) && id > 0) {
-          void this.loadOfficers(id);
-        }
-      });
+      .pipe(
+        takeUntilDestroyed(),
+        switchMap((value) => {
+          const id = Number(value);
+          if (Number.isFinite(id) && id > 0) {
+            return this.loadOfficers(id).pipe(catchError(() => EMPTY));
+          }
+          return EMPTY;
+        }),
+      )
+      .subscribe();
   }
 
   async assign(): Promise<void> {
@@ -281,18 +285,24 @@ export class AdminActionPanelsComponent {
       if (!this.assignForm.controls.departmentId.value) {
         this.assignForm.controls.departmentId.setValue(String(departmentId), { emitEvent: false });
       }
-      await this.loadOfficers(Number(this.assignForm.controls.departmentId.value) || departmentId);
+      await firstValueFrom(
+        this.loadOfficers(Number(this.assignForm.controls.departmentId.value) || departmentId),
+      );
     } catch {
       this.inlineErrorKey.set('actions.actionFailed');
     }
   }
 
-  private async loadOfficers(departmentId: number): Promise<void> {
+  private loadOfficers(departmentId: number) {
     this.officersReady.set(false);
-    const result = await firstValueFrom(this.api.listOfficers({ departmentId, enabled: true }));
-    this.officers.set(result.items);
-    this.officersReady.set(true);
-    this.assignForm.controls.officerId.setValue('');
+    return this.api.listOfficers({ departmentId, enabled: true }).pipe(
+      map((result) => {
+        this.officers.set(result.items);
+        this.officersReady.set(true);
+        this.assignForm.controls.officerId.setValue('');
+        return null;
+      }),
+    );
   }
 
   private handleActionError(error: unknown): void {
