@@ -1,77 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { administratorUser, stubCatalogue, stubSession } from './support/mock-api';
 
 /**
- * Phase 6 administrator screens (IMP-135 / IMP-136).
+ * Administrator screens.
  * Route stubs keep the SPA independent of demo seed.
  */
-
-function sessionBody(role: 'ADMINISTRATOR', language: 'en' | 'hi'): object {
-  return {
-    authenticated: true,
-    sessionExpired: false,
-    user: { displayName: 'Admin', role, landingPath: '/admin/dashboard' },
-    preferences: { language, theme: 'system' },
-    city: { name: 'Jaipur', centre: { lat: 26.9124, lon: 75.7873 }, defaultRadiusKm: 5 },
-    maps: {
-      street: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-      satellite: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-    },
-    limits: {
-      titleMinLength: 5,
-      titleMaxLength: 120,
-      descriptionMinLength: 15,
-      descriptionMaxLength: 2000,
-      addressMinLength: 5,
-      addressMaxLength: 250,
-      noteMinLength: 5,
-      noteMaxLength: 1000,
-      pageSize: 10,
-      pageMax: 10000,
-      csvMaxRows: 1000,
-      communityWindow: 1000,
-      communityIssuesMax: 200,
-      openWorkMax: 5000,
-      photoMaxBytes: 5242880,
-      photoMaxSidePixels: 5000,
-      photoMaxTotalPixels: 12000000,
-      radiusKmMin: 1,
-      radiusKmMax: 50,
-      radiusKmDefault: 5,
-      duplicateSuggestionRadiusMeters: 250,
-      duplicateLinkRadiusMeters: 150,
-      sessionMinutes: 30,
-      passwordMinLength: 10,
-      passwordMaxLength: 72,
-      passwordMaxUtf8Bytes: 72,
-      zoneRadiusMeters: 4500,
-      reverseFallbackRadiusMeters: 2000,
-      earthRadiusMeters: 6371000,
-    },
-    demo: null,
-  };
-}
-
-const catalogue = {
-  departments: [{ id: 1, code: 'ROADS', name: 'Roads and Infrastructure', enabled: true }],
-  categories: [
-    {
-      id: 1,
-      code: 'ROADS',
-      name: 'Roads',
-      departmentId: 1,
-      targetHours: 168,
-      iconCode: 'road',
-    },
-  ],
-};
 
 const queueItem = {
   id: 21,
@@ -91,20 +24,8 @@ const queueItem = {
 };
 
 async function stubAdmin(page: Page, language: 'en' | 'hi' = 'en'): Promise<void> {
-  await page.route('**/api/v1/session', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(sessionBody('ADMINISTRATOR', language)),
-    });
-  });
-  await page.route('**/api/v1/catalogue', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(catalogue),
-    });
-  });
+  await stubSession(page, { language, user: administratorUser });
+  await stubCatalogue(page);
 }
 
 const dashboardBody = {

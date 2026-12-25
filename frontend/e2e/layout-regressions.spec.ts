@@ -1,69 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
+import { citizenUser, stubSession as stubMockSession } from './support/mock-api';
 
 /**
- * Regression coverage for E2E defects DEF-01, DEF-03, DEF-05, DEF-06 and DEF-08.
+ * Regression coverage for layout defects around links, the drawer, skip links and map stacking.
  * Stacking is only observable in a real browser, so these assertions use real pointer
  * clicks and elementFromPoint rather than DOM visibility.
  */
 
-const limits = {
-  titleMinLength: 5,
-  titleMaxLength: 120,
-  descriptionMinLength: 15,
-  descriptionMaxLength: 2000,
-  addressMinLength: 5,
-  addressMaxLength: 250,
-  noteMinLength: 5,
-  noteMaxLength: 1000,
-  pageSize: 10,
-  pageMax: 1000,
-  csvMaxRows: 1000,
-  communityWindow: 200,
-  communityIssuesMax: 200,
-  openWorkMax: 50,
-  photoMaxBytes: 5_242_880,
-  photoMaxSidePixels: 5000,
-  photoMaxTotalPixels: 12_000_000,
-  radiusKmMin: 1,
-  radiusKmMax: 50,
-  radiusKmDefault: 5,
-  duplicateSuggestionRadiusMeters: 250,
-  duplicateLinkRadiusMeters: 150,
-  sessionMinutes: 30,
-  passwordMinLength: 10,
-  passwordMaxLength: 72,
-  passwordMaxUtf8Bytes: 72,
-  zoneRadiusMeters: 5000,
-  reverseFallbackRadiusMeters: 500,
-  earthRadiusMeters: 6_371_000,
-};
-
-const tiles = {
-  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  attribution: '© OpenStreetMap',
-  maxZoom: 19,
-};
-
 async function stubSession(page: Page, authenticated: boolean): Promise<void> {
-  await page.route('**/api/v1/session', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        authenticated,
-        sessionExpired: false,
-        user: authenticated
-          ? { displayName: 'Citizen', role: 'CITIZEN', landingPath: '/community' }
-          : null,
-        preferences: { language: 'en', theme: 'system' },
-        city: { name: 'Jaipur', centre: { lat: 26.9124, lon: 75.7873 }, defaultRadiusKm: 5 },
-        maps: { street: tiles, satellite: tiles },
-        limits,
-        demo: null,
-      }),
-    }),
-  );
+  await stubMockSession(page, {
+    authenticated,
+    user: authenticated ? citizenUser : null,
+  });
   await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
+  await page.route('https://server.arcgisonline.com/**', (route) => route.abort());
 }
 
 /** Returns true when the topmost element at the centre of `selector` lies inside `container`. */

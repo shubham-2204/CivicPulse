@@ -1,68 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import { attachCspViolationListener } from './csp';
+import { attachCspViolationListener } from './support/csp-guard';
+import { citizenUser, officerUser, stubSession } from './support/mock-api';
 
 /**
- * Phase 8 community screens (IMP-156 to IMP-158).
- * Route stubs keep the SPA independent of demo seed. PD-01 area query decided by OD-5.
+ * Community screens (CJ-07).
+ * Route stubs keep the SPA independent of demo seed.
  */
-
-function sessionBody(role: 'CITIZEN' | 'OFFICER', language: 'en' | 'hi' = 'en'): object {
-  return {
-    authenticated: true,
-    sessionExpired: false,
-    user: {
-      displayName: role === 'CITIZEN' ? 'Citizen' : 'Officer',
-      role,
-      landingPath: role === 'CITIZEN' ? '/community' : '/officer/dashboard',
-    },
-    preferences: { language, theme: 'system' },
-    city: { name: 'Jaipur', centre: { lat: 26.9124, lon: 75.7873 }, defaultRadiusKm: 5 },
-    maps: {
-      street: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-      satellite: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-    },
-    limits: {
-      titleMinLength: 5,
-      titleMaxLength: 120,
-      descriptionMinLength: 15,
-      descriptionMaxLength: 2000,
-      addressMinLength: 5,
-      addressMaxLength: 250,
-      noteMinLength: 5,
-      noteMaxLength: 1000,
-      pageSize: 10,
-      pageMax: 1000,
-      csvMaxRows: 1000,
-      communityWindow: 200,
-      communityIssuesMax: 200,
-      openWorkMax: 50,
-      photoMaxBytes: 5_242_880,
-      photoMaxSidePixels: 5000,
-      photoMaxTotalPixels: 12_000_000,
-      radiusKmMin: 1,
-      radiusKmMax: 50,
-      radiusKmDefault: 5,
-      duplicateSuggestionRadiusMeters: 250,
-      duplicateLinkRadiusMeters: 150,
-      sessionMinutes: 30,
-      passwordMinLength: 10,
-      passwordMaxLength: 72,
-      passwordMaxUtf8Bytes: 72,
-      zoneRadiusMeters: 5000,
-      reverseFallbackRadiusMeters: 500,
-      earthRadiusMeters: 6_371_000,
-    },
-    demo: null,
-  };
-}
 
 const card = {
   complaintId: 11,
@@ -86,12 +29,8 @@ const card = {
 const ownCard = { ...card, complaintId: 12, reference: 'CP-12', title: 'Own pothole', mine: true };
 
 async function stubCommunity(page: Page, role: 'CITIZEN' | 'OFFICER' = 'CITIZEN'): Promise<void> {
-  await page.route('**/api/v1/session', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(sessionBody(role)),
-    });
+  await stubSession(page, {
+    user: role === 'CITIZEN' ? citizenUser : { ...officerUser, displayName: 'Officer' },
   });
   await page.route('**/api/v1/profile', async (route) => {
     await route.fulfill({

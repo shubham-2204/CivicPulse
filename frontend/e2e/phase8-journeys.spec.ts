@@ -1,86 +1,26 @@
 import { expect, test, type Page } from '@playwright/test';
+import {
+  administratorUser,
+  citizenUser,
+  stubCatalogue,
+  stubSession as stubMockSession,
+  type SessionUser,
+} from './support/mock-api';
 
 /**
- * Phase 8 remaining journeys (IMP-162, IMP-165): CSV download, VJ-04 to VJ-07,
- * CJ-07 to CJ-10. Route stubs keep the SPA independent of demo seed.
+ * Remaining journeys: CSV download, VJ-04 to VJ-07, CJ-08 to CJ-10.
+ * Route stubs keep the SPA independent of demo seed.
  */
 
-function sessionBody(
-  language: 'en' | 'hi',
-  user: { displayName: string; role: string; landingPath: string } | null,
-): object {
-  return {
-    authenticated: user !== null,
-    sessionExpired: false,
-    user,
-    preferences: { language, theme: 'system' },
-    city: { name: 'Jaipur', centre: { lat: 26.9124, lon: 75.7873 }, defaultRadiusKm: 5 },
-    maps: {
-      street: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-      satellite: {
-        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        attribution: '© OpenStreetMap',
-        maxZoom: 19,
-      },
-    },
-    limits: {
-      titleMinLength: 5,
-      titleMaxLength: 120,
-      descriptionMinLength: 15,
-      descriptionMaxLength: 2000,
-      addressMinLength: 5,
-      addressMaxLength: 250,
-      noteMinLength: 5,
-      noteMaxLength: 1000,
-      pageSize: 10,
-      pageMax: 1000,
-      csvMaxRows: 1000,
-      communityWindow: 200,
-      communityIssuesMax: 200,
-      openWorkMax: 50,
-      photoMaxBytes: 5_242_880,
-      photoMaxSidePixels: 5000,
-      photoMaxTotalPixels: 12_000_000,
-      radiusKmMin: 1,
-      radiusKmMax: 50,
-      radiusKmDefault: 5,
-      duplicateSuggestionRadiusMeters: 250,
-      duplicateLinkRadiusMeters: 150,
-      sessionMinutes: 30,
-      passwordMinLength: 10,
-      passwordMaxLength: 72,
-      passwordMaxUtf8Bytes: 72,
-      zoneRadiusMeters: 5000,
-      reverseFallbackRadiusMeters: 500,
-      earthRadiusMeters: 6_371_000,
-    },
-    demo: null,
-  };
-}
-
-const citizen = { displayName: 'Citizen', role: 'CITIZEN', landingPath: '/community' };
-const admin = {
-  displayName: 'Admin',
-  role: 'ADMINISTRATOR',
-  landingPath: '/admin/dashboard',
-};
+const citizen = citizenUser;
+const admin = administratorUser;
 
 async function stubSession(
   page: Page,
   language: 'en' | 'hi',
-  user: { displayName: string; role: string; landingPath: string } | null,
+  user: SessionUser | null,
 ): Promise<void> {
-  await page.route('**/api/v1/session', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(sessionBody(language, user)),
-    });
-  });
+  await stubMockSession(page, { language, user });
 }
 
 async function stubCsv(page: Page): Promise<{ lastUrl: () => string; contentType: () => string }> {
@@ -147,13 +87,7 @@ for (const language of ['en', 'hi'] as const) {
           }),
         });
       });
-      await page.route('**/api/v1/catalogue', async (route) => {
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify({ departments: [], categories: [] }),
-        });
-      });
+      await stubCatalogue(page, { departments: [], categories: [] });
       await page.route('**/api/v1/zones', async (route) => {
         await route.fulfill({
           status: 200,
@@ -342,25 +276,7 @@ test('IMP-162 citizen CSV download keeps the current list filters', async ({ pag
 
 test('IMP-162 administrator CSV download keeps status, category and search', async ({ page }) => {
   await stubSession(page, 'en', admin);
-  await page.route('**/api/v1/catalogue', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        departments: [{ id: 1, code: 'ROADS', name: 'Roads', enabled: true }],
-        categories: [
-          {
-            id: 1,
-            code: 'ROADS',
-            name: 'Roads',
-            departmentId: 1,
-            targetHours: 168,
-            iconCode: 'road',
-          },
-        ],
-      }),
-    });
-  });
+  await stubCatalogue(page);
   await page.route('**/api/v1/admin/complaints**', async (route) => {
     await route.fulfill({
       status: 200,
