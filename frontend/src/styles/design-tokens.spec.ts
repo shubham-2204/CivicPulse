@@ -1,9 +1,90 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CP_COLOR_TOKENS } from './design-tokens.colors';
+
+/** Colour token names from DESIGN §10.1 — both themes must define each. */
+const CP_COLOR_TOKENS = [
+  '--cp-color-primary',
+  '--cp-color-primary-hover',
+  '--cp-color-primary-active',
+  '--cp-color-primary-subtle',
+  '--cp-color-text-on-primary',
+  '--cp-color-secondary',
+  '--cp-color-secondary-hover',
+  '--cp-color-secondary-subtle',
+  '--cp-color-accent',
+  '--cp-color-text-link',
+  '--cp-color-bg-page',
+  '--cp-color-bg-surface',
+  '--cp-color-bg-raised',
+  '--cp-color-bg-sunken',
+  '--cp-color-bg-row-hover',
+  '--cp-color-bg-overlay',
+  '--cp-color-bg-utility',
+  '--cp-color-text-primary',
+  '--cp-color-text-secondary',
+  '--cp-color-text-muted',
+  '--cp-color-bg-inverse',
+  '--cp-color-text-inverse',
+  '--cp-color-text-utility',
+  '--cp-color-text-utility-muted',
+  '--cp-color-border-subtle',
+  '--cp-color-border-control',
+  '--cp-color-focus-ring',
+  '--cp-color-focus-ring-on-dark',
+  '--cp-color-bg-disabled',
+  '--cp-color-text-disabled',
+  '--cp-color-border-disabled',
+  '--cp-color-bar-track',
+  '--cp-color-success-fg',
+  '--cp-color-success-bg',
+  '--cp-color-success-border',
+  '--cp-color-success-text',
+  '--cp-color-warning-fg',
+  '--cp-color-warning-bg',
+  '--cp-color-warning-border',
+  '--cp-color-warning-text',
+  '--cp-color-error-fg',
+  '--cp-color-error-bg',
+  '--cp-color-error-border',
+  '--cp-color-error-text',
+  '--cp-color-info-fg',
+  '--cp-color-info-bg',
+  '--cp-color-info-border',
+  '--cp-color-info-text',
+  '--cp-color-text-on-danger',
+  '--cp-color-status-reported-text',
+  '--cp-color-status-reported-bg',
+  '--cp-color-status-reported-border',
+  '--cp-color-status-assigned-text',
+  '--cp-color-status-assigned-bg',
+  '--cp-color-status-assigned-border',
+  '--cp-color-status-in-progress-text',
+  '--cp-color-status-in-progress-bg',
+  '--cp-color-status-in-progress-border',
+  '--cp-color-status-resolved-text',
+  '--cp-color-status-resolved-bg',
+  '--cp-color-status-resolved-border',
+  '--cp-color-status-closed-text',
+  '--cp-color-status-closed-bg',
+  '--cp-color-status-closed-border',
+  '--cp-color-status-rejected-text',
+  '--cp-color-status-rejected-bg',
+  '--cp-color-status-rejected-border',
+  '--cp-color-status-overdue-text',
+  '--cp-color-status-overdue-bg',
+  '--cp-color-status-overdue-border',
+  '--cp-color-priority-high',
+  '--cp-color-priority-medium',
+  '--cp-color-priority-low',
+  '--cp-color-priority-closed',
+  '--cp-color-priority-high-text',
+  '--cp-color-priority-medium-text',
+  '--cp-color-priority-low-text',
+  '--cp-color-priority-closed-text',
+] as const;
 
 describe('design tokens (IMP-085)', () => {
-  const stylesDir = resolve(import.meta.dirname, '../../styles');
+  const stylesDir = import.meta.dirname;
   const css = readFileSync(resolve(stylesDir, 'tokens.css'), 'utf8');
   const baseCss = readFileSync(resolve(stylesDir, 'base.css'), 'utf8');
 
@@ -20,7 +101,7 @@ describe('design tokens (IMP-085)', () => {
   }
 
   it('imports the style partials with the tokens first', () => {
-    const entry = readFileSync(resolve(import.meta.dirname, '../../styles.css'), 'utf8');
+    const entry = readFileSync(resolve(import.meta.dirname, '../styles.css'), 'utf8');
     const imports = [...entry.matchAll(/@import '\.\/styles\/([a-z-]+\.css)';/g)].map(
       (match) => match[1],
     );

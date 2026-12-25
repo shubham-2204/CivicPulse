@@ -383,10 +383,4 @@ fs.mkdirSync(path.dirname(tokensPath), { recursive: true });
 await writeFormatted(tokensPath, tokensCss);
 
 const colorTokens = Object.keys(light).filter((k) => k.startsWith('--cp-color-'));
-await writeFormatted(
-  path.join(root, 'src', 'app', 'core', 'design-tokens.colors.ts'),
-  `/** Colour token names from DESIGN §10.1 — both themes must define each. */\n` +
-    `export const CP_COLOR_TOKENS = ${JSON.stringify(colorTokens, null, 2)} as const;\n`,
-);
-
 console.log('wrote src/styles/tokens.css; colour tokens:', colorTokens.length);
