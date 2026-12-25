@@ -38,7 +38,7 @@ class FormFieldHost {
   readonly control = new FormControl('', { nonNullable: true });
 }
 
-describe('form components (IMP-091)', () => {
+describe('form components', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FormFieldHost, CpTextareaComponent, CpErrorSummaryComponent],

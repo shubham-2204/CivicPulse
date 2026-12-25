@@ -12,7 +12,7 @@ import { SessionService } from '../session/session.service';
 
 export type ErrorHandlingPolicy = 'global' | 'inline';
 
-/** Default `global` keeps today's SCR-17 navigation for calls that never opt in. */
+/** Default `global` keeps today's error-page navigation for calls that never opt in. */
 export const ERROR_HANDLING = new HttpContextToken<ErrorHandlingPolicy>(() => 'global');
 
 export function inlineErrorContext(): HttpContext {
@@ -42,7 +42,7 @@ export const problemInterceptor: HttpInterceptorFn = (req, next) => {
       const problem = toProblem(error);
       const apiError = new ApiProblemError(problem);
 
-      // AUTH_REQUIRED = expired/missing session. INVALID_CREDENTIALS stays on the form (SCR-04).
+      // AUTH_REQUIRED = expired/missing session. INVALID_CREDENTIALS stays on the sign-in form.
       if (problem.code === 'AUTH_REQUIRED') {
         session.clear();
         void router.navigate(['/sign-in'], { queryParams: { expired: '1' } });

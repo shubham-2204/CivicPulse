@@ -1,4 +1,4 @@
-/** Hand-written shape for API-01 (TRD 9.3 / 27.5). */
+/** Hand-written shape for the health payload. */
 export interface HealthResponse {
   status: 'UP';
 }

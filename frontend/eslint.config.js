@@ -55,23 +55,23 @@ module.exports = tseslint.config(
         'error',
         {
           selector: "CallExpression[callee.property.name='bypassSecurityTrustHtml']",
-          message: 'bypassSecurityTrustHtml is forbidden (TRD 7.10 / NFR-SEC).',
+          message: 'bypassSecurityTrustHtml is forbidden.',
         },
         {
           selector: "CallExpression[callee.property.name='bypassSecurityTrustScript']",
-          message: 'bypassSecurityTrustScript is forbidden (TRD 7.10 / NFR-SEC).',
+          message: 'bypassSecurityTrustScript is forbidden.',
         },
         {
           selector: "CallExpression[callee.property.name='bypassSecurityTrustStyle']",
-          message: 'bypassSecurityTrustStyle is forbidden (TRD 7.10 / NFR-SEC).',
+          message: 'bypassSecurityTrustStyle is forbidden.',
         },
         {
           selector: "CallExpression[callee.property.name='bypassSecurityTrustUrl']",
-          message: 'bypassSecurityTrustUrl is forbidden (TRD 7.10 / NFR-SEC).',
+          message: 'bypassSecurityTrustUrl is forbidden.',
         },
         {
           selector: "CallExpression[callee.property.name='bypassSecurityTrustResourceUrl']",
-          message: 'bypassSecurityTrustResourceUrl is forbidden (TRD 7.10 / NFR-SEC).',
+          message: 'bypassSecurityTrustResourceUrl is forbidden.',
         },
       ],
     },
@@ -80,17 +80,17 @@ module.exports = tseslint.config(
     files: ['**/*.html'],
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
     rules: {
-      // angular-eslint has no-outerhtml; [innerHTML] is banned via AST below (CLN-55).
+      // angular-eslint has no-outerhtml; [innerHTML] is banned via AST below.
       '@angular-eslint/template/no-outerhtml': 'error',
       'no-restricted-syntax': [
         'error',
         {
           selector: 'BoundAttribute[name="innerHTML"]',
-          message: '[innerHTML] is forbidden (TRD 7.10 / NFR-SEC).',
+          message: '[innerHTML] is forbidden.',
         },
         {
           selector: 'BoundAttribute[name="outerHTML"]',
-          message: '[outerHTML] is forbidden (TRD 7.10 / NFR-SEC).',
+          message: '[outerHTML] is forbidden.',
         },
       ],
     },

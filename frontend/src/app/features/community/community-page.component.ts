@@ -38,7 +38,7 @@ import {
 
 const COMMUNITY_CAP = 200;
 
-/** SCR-08 Community map and nearby feed (IMP-156/157). PD-01 query syntax decided by OD-5. */
+/** Community map and nearby feed. Area filters live in the query string. */
 @Component({
   selector: 'cp-community-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

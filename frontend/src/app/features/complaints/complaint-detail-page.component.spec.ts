@@ -221,7 +221,7 @@ const hiI18n = {
   },
 };
 
-describe('ComplaintDetailPageComponent (IMP-127)', () => {
+describe('ComplaintDetailPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [ComplaintDetailPageComponent],
@@ -327,7 +327,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     return { fixture, navigate, panels, http };
   }
 
-  it('goes to /reports?tab=active&notice=deleted after a successful delete (G-03, AF-01)', async () => {
+  it('goes to /reports?tab=active&notice=deleted after a successful delete', async () => {
     const { navigate, panels } = await confirmDeleteFromDetail((req) =>
       req.flush({ id: 1, status: 'REPORTED', updatedAt: '2026-01-02T00:00:00Z' }),
     );
@@ -338,7 +338,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     });
   });
 
-  it('stays on the complaint with a localized error when delete fails (G-03)', async () => {
+  it('stays on the complaint with a localized error when delete fails', async () => {
     const { fixture, navigate, panels } = await confirmDeleteFromDetail((req) =>
       req.flush(
         { status: 400, title: 'Bad request', code: 'DELETE_NOT_ALLOWED' },
@@ -350,7 +350,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     expect(fixture.nativeElement.textContent).toContain('Delete failed, still active');
   });
 
-  it('shows Anonymous citizen to a non-owner viewer (IMP-149)', async () => {
+  it('shows Anonymous citizen to a non-owner viewer', async () => {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
@@ -368,7 +368,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     http.verify();
   });
 
-  it('shows Closed officer state with latest repair before and after (IMP-148)', async () => {
+  it('shows Closed officer state with latest repair before and after', async () => {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
@@ -423,7 +423,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     http.verify();
   });
 
-  it('shows reopened in-progress officer panels with latest repair (IMP-148)', async () => {
+  it('shows reopened in-progress officer panels with latest repair', async () => {
     const fixture = TestBed.createComponent(ComplaintDetailPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
@@ -469,7 +469,7 @@ describe('ComplaintDetailPageComponent (IMP-127)', () => {
     http.verify();
   });
 
-  it('renders distinct Hindi REPORTED note variants by anonymous flag without revealing identity (DBO-07)', async () => {
+  it('renders distinct Hindi REPORTED note variants by anonymous flag without revealing identity', async () => {
     const transloco = TestBed.inject(TranslocoService);
     transloco.setActiveLang('hi');
 

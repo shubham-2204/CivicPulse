@@ -39,7 +39,7 @@ function makeSession(
   return { authenticated, sessionExpired, user, landingPath };
 }
 
-describe('route guards (IMP-089)', () => {
+describe('route guards', () => {
   let session: SessionStub;
   let router: Router;
 

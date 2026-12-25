@@ -16,7 +16,7 @@ import { CpButtonComponent } from '../actions/cp-button.component';
 import { CameraCaptureService, CameraError } from './camera-capture.service';
 import { ImageThumbnailsComponent } from './cp-image-thumbnails.component';
 
-/** C-31 image uploader with C-32 camera path (IMP-122). */
+/** Image uploader with a camera path. */
 @Component({
   selector: 'cp-image-uploader',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,7 +59,7 @@ export class ImageUploaderComponent implements OnInit, OnDestroy {
     this.revokePreview();
   }
 
-  /** BR-RPT-12: clear photo after a failed submit while keeping other fields. */
+  /** Clear photo after a failed submit while keeping other fields. */
   resetPhoto(): void {
     this.clear();
   }

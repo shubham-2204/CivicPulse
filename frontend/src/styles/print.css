@@ -1,4 +1,4 @@
-/* IMP-125 acknowledgement print: hide chrome and action panels */
+/* Acknowledgement print: hide chrome and action panels */
 @media print {
   .cp-utility-bar,
   .cp-shell-header,

@@ -1,6 +1,6 @@
 import type { ZonesView } from '../contracts/locations';
 
-/** Localised zone name from API-08; falls back to the code when the gazetteer is empty. */
+/** Localised zone name from the zones payload; falls back to the code when the gazetteer is empty. */
 export function zoneDisplayName(code: string, view: ZonesView | null, language: string): string {
   if (!view) {
     return code;

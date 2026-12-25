@@ -15,7 +15,7 @@ function source(relative: string): string {
   return `${ts}\n${readFileSync(htmlPath, 'utf8')}`;
 }
 
-describe('SLA, overdue and priority display checklist (IMP-163)', () => {
+describe('SLA, overdue and priority display checklist', () => {
   it('keeps due, overdue and priority labels in both languages', () => {
     expect(en.status.OVERDUE).toBeTruthy();
     expect(hi.status.OVERDUE).toBeTruthy();
@@ -31,7 +31,7 @@ describe('SLA, overdue and priority display checklist (IMP-163)', () => {
     expect(hi.report.targetHours).toBeTruthy();
   });
 
-  it('shows due date and overdue badge on the screens the PRD lists', () => {
+  it('shows due date and overdue badge on the screens that list due dates', () => {
     const track = source('public/track-page.component.ts');
     const report = source('reporting/report-page.component.ts');
     const categoryTiles = source('reporting/category-tiles.component.ts');

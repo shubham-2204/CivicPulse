@@ -1,4 +1,4 @@
-/* C-36 community markers and clusters (IMP-157). Leaflet injects these outside Angular. */
+/* Community markers and clusters. Leaflet injects these outside Angular. */
 .cp-community-marker-wrap,
 .cp-community-cluster-wrap {
   background: transparent;

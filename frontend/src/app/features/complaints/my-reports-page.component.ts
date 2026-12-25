@@ -49,7 +49,7 @@ const STATUS_KEYS: (keyof StatusCounts)[] = [
   'REJECTED',
 ];
 
-/** SCR-07 My reports (IMP-126). PD-01 query syntax decided by OD-5 (AF-07). */
+/** My reports. Filters live in the query string. */
 @Component({
   selector: 'cp-my-reports-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

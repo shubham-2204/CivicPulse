@@ -47,7 +47,7 @@ const i18n = {
   catalogue: { departments: { ROADS: 'Roads' } },
 };
 
-describe('OfficersPageComponent (IMP-136)', () => {
+describe('OfficersPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [OfficersPageComponent],

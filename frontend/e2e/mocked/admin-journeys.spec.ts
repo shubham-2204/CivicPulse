@@ -99,8 +99,8 @@ const adminCopy = {
   },
 };
 
-test.describe('administrator journeys (IMP-135, IMP-136)', () => {
-  test('SCR-12 filters and paging (en)', async ({ page }) => {
+test.describe('administrator list and officer screens', () => {
+  test('all reports filters and paging (en)', async ({ page }) => {
     await stubAdmin(page, 'en');
     await page.route('**/api/v1/admin/complaints**', async (route) => {
       const url = new URL(route.request().url());
@@ -136,7 +136,7 @@ test.describe('administrator journeys (IMP-135, IMP-136)', () => {
     ).toBeVisible();
   });
 
-  test('SCR-12 filters and paging (hi)', async ({ page }) => {
+  test('all reports filters and paging (hi)', async ({ page }) => {
     await stubAdmin(page, 'hi');
     await page.route('**/api/v1/admin/complaints**', async (route) => {
       const url = new URL(route.request().url());
@@ -169,7 +169,7 @@ test.describe('administrator journeys (IMP-135, IMP-136)', () => {
     ).toBeVisible();
   });
 
-  test('SCR-13 create, disable with and without active work, enable', async ({ page }) => {
+  test('create, disable with and without active work, enable', async ({ page }) => {
     await stubAdmin(page, 'en');
     let officers = [
       {
@@ -289,9 +289,9 @@ test.describe('administrator journeys (IMP-135, IMP-136)', () => {
   });
 });
 
-test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () => {
+test.describe('administrator dashboard and complaint actions', () => {
   for (const language of ['en', 'hi'] as const) {
-    test(`AJ-01 dashboard figures equal API-39 (${language})`, async ({ page }) => {
+    test(`dashboard figures match the administrator dashboard payload (${language})`, async ({ page }) => {
       await stubAdmin(page, language);
       await page.route('**/api/v1/admin/dashboard', async (route) => {
         await route.fulfill({
@@ -311,7 +311,7 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
       await expect(page).toHaveURL(/\/admin\/reports/);
     });
 
-    test(`AJ-02 open a queue row on SCR-06 (${language})`, async ({ page }) => {
+    test(`open a queue row on complaint detail (${language})`, async ({ page }) => {
       await stubAdmin(page, language);
       await page.route('**/api/v1/admin/complaints**', async (route) => {
         await route.fulfill({
@@ -362,7 +362,7 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
       ).toBeVisible();
     });
 
-    test(`AJ-03 assign a reported complaint (${language})`, async ({ page }) => {
+    test(`assign a reported complaint (${language})`, async ({ page }) => {
       await stubAdmin(page, language);
       let assigned = false;
       await page.route('**/api/v1/complaints/21', async (route) => {
@@ -411,7 +411,7 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
       await expect(page.getByText(copy.updated)).toBeVisible();
     });
 
-    test(`AJ-04 reject a reported complaint (${language})`, async ({ page }) => {
+    test(`reject a reported complaint (${language})`, async ({ page }) => {
       await stubAdmin(page, language);
       let rejected = false;
       await page.route('**/api/v1/complaints/21', async (route) => {
@@ -456,7 +456,7 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
       await expect(page.getByText(copy.updated)).toBeVisible();
     });
 
-    test(`AJ-04 reject and stale conflict (${language})`, async ({ page }) => {
+    test(`reject and stale conflict (${language})`, async ({ page }) => {
       await stubAdmin(page, language);
       await page.route('**/api/v1/complaints/21', async (route) => {
         await route.fulfill({
@@ -490,7 +490,7 @@ test.describe('administrator journeys AJ-01 to AJ-05 (IMP-137 to IMP-140)', () =
     });
   }
 
-  test('AJ-05 officers screen in Hindi', async ({ page }) => {
+  test('officers screen in Hindi', async ({ page }) => {
     await stubAdmin(page, 'hi');
     await page.route('**/api/v1/admin/officers**', async (route) => {
       await route.fulfill({

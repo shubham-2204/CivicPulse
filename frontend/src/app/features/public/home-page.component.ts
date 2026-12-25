@@ -30,7 +30,7 @@ import {
 import { CpIconComponent } from '../../shared/icons/cp-icon.component';
 
 /**
- * SCR-01 Home (IMP-161). AF-06 in-page hashes. DO-03 / OD-3: "Report an issue" and the
+ * Home. In-page hashes target the services and how-it-works sections. "Report an issue" and the
  * catalogue report links are offered to visitors and citizens only; staff see the
  * catalogue as information. Nothing role-specific renders until the session is known.
  */
@@ -58,7 +58,7 @@ export class HomePageComponent implements OnInit {
   private readonly preferences = inject(PreferenceService);
   private readonly session = inject(SessionService);
 
-  /** Visitors are sent to sign-in (same as the visitor navigation); citizens go to SCR-05. */
+  /** Visitors are sent to sign-in (same as the visitor navigation); citizens go to the report wizard. */
   readonly reportPath = computed((): string | null => {
     if (!this.session.resolved()) {
       return null;

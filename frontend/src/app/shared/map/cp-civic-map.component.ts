@@ -25,7 +25,7 @@ interface ClusterLayer {
   addTo: (map: LeafletMap) => unknown;
 }
 
-/** C-35 Leaflet map wrapper — feature code never imports Leaflet directly. */
+/** Leaflet map wrapper — feature code never imports Leaflet directly. */
 @Component({
   selector: 'cp-civic-map',
   changeDetection: ChangeDetectionStrategy.OnPush,

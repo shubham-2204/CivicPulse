@@ -30,7 +30,7 @@ import { HomePageComponent } from './features/public/home-page.component';
 import { TrackPageComponent } from './features/public/track-page.component';
 import { ReportPageComponent } from './features/reporting/report-page.component';
 
-describe('app routes (IMP-089)', () => {
+describe('app routes', () => {
   it('declares prefix loaders and explicit paths, with the fallback last', () => {
     expect(routes.some((route) => route.path === '' && route.loadChildren)).toBe(false);
     expect(routes.at(-1)?.path).toBe('**');
@@ -40,7 +40,7 @@ describe('app routes (IMP-089)', () => {
     expect(routes.find((route) => route.path === 'error')?.loadChildren).toBeTypeOf('function');
   });
 
-  it('covers every TRD §7.2 path', async () => {
+  it('covers every product path', async () => {
     const configured = new Set(
       (await featureRoutes()).map((route) => {
         if (route.path === '' || route.path === undefined) {

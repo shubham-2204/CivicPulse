@@ -1,4 +1,4 @@
-/** Backend ErrorCodes.All stable codes for translation parity (IMP-087). */
+/** Backend ErrorCodes.All stable codes for translation parity. */
 export const API_ERROR_CODES = [
   'AUTH_REQUIRED',
   'INVALID_CREDENTIALS',

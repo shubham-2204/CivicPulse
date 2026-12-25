@@ -11,7 +11,7 @@ import { SessionService } from '../../core/session/session.service';
 import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { ReportPageComponent } from './report-page.component';
 
-describe('ReportPageComponent quick titles and Hindi validation (G-08, G-10)', () => {
+describe('ReportPageComponent quick titles and Hindi validation', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ReportPageComponent],

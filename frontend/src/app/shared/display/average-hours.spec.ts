@@ -1,6 +1,6 @@
 import { formatAverageHours, hasAverageHours, NO_AVERAGE_DISPLAY } from './average-hours';
 
-describe('formatAverageHours (EC-51, OD-7)', () => {
+describe('formatAverageHours', () => {
   it('uses the exact em dash for a missing average', () => {
     expect(NO_AVERAGE_DISPLAY).toBe('\u2014');
     expect(formatAverageHours(null)).toBe('—');

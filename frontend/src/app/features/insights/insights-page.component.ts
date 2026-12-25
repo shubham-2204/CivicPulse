@@ -38,7 +38,7 @@ const STATUS_TILES = [
   { key: 'REJECTED' as const, labelKey: 'status.chip.REJECTED' },
 ];
 
-/** SCR-10 Insights (IMP-159). Tiles are static (DESIGN §14.11); empty average is "—" (OD-7). */
+/** Insights. Tiles are static; an empty average is an em dash. */
 @Component({
   selector: 'cp-insights-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

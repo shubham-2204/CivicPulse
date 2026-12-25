@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-describe('responsive layout utilities (IMP-100)', () => {
+describe('responsive layout utilities', () => {
   const css = readFileSync(join(import.meta.dirname, 'layout.css'), 'utf8');
 
-  it('defines container width classes from DESIGN §15', () => {
+  it('defines container width classes', () => {
     expect(css).toContain('.cp-container');
     expect(css).toContain('.cp-container--wide');
     expect(css).toContain('.cp-container--form');

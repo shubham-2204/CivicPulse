@@ -6,7 +6,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { filter } from 'rxjs';
 
-/** Moves focus to main h1 and updates document title after navigation (TRD §21). */
+/** Moves focus to main h1 and updates document title after navigation. */
 @Injectable({ providedIn: 'root' })
 export class FocusOnNavigate {
   private readonly router = inject(Router);

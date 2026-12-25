@@ -48,7 +48,7 @@ function requestOptions(
   };
 }
 
-/** Sole owner of API URL prefixes (TRD §7.3). */
+/** Sole owner of API URL prefixes. */
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
   private readonly http = inject(HttpClient);

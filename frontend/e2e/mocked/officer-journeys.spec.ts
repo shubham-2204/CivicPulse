@@ -138,11 +138,11 @@ const officerCopy = {
   },
 };
 
-test.describe('Officer journeys OJ-01 to OJ-07', () => {
+test.describe('Officer journeys', () => {
   for (const language of ['en', 'hi'] as const) {
     const copy = officerCopy[language];
 
-    test(`OJ-01 dashboard figures equal API-40 (${language})`, async ({ page }) => {
+    test(`dashboard figures match the officer dashboard payload (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       await page.route('**/api/v1/officer/dashboard', async (route) => {
         await route.fulfill({
@@ -164,7 +164,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await expect(page).toHaveURL(/\/officer\/work\?status=ASSIGNED/);
     });
 
-    test(`OJ-02 my work filters and paging (${language})`, async ({ page }) => {
+    test(`my work filters and paging (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       await page.route('**/api/v1/officer/complaints**', async (route) => {
         const url = new URL(route.request().url());
@@ -199,7 +199,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await expect(page.getByText('Second page item').first()).toBeVisible();
     });
 
-    test(`OJ-03 start work (${language})`, async ({ page }) => {
+    test(`start work (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       let started = false;
       await page.route('**/api/v1/complaints/31', async (route) => {
@@ -232,7 +232,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await expect(page.getByRole('button', { name: copy.postUpdate })).toBeVisible();
     });
 
-    test(`OJ-04 post a progress update (${language})`, async ({ page }) => {
+    test(`post a progress update (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       await page.route('**/api/v1/complaints/31', async (route) => {
         await route.fulfill({
@@ -258,7 +258,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await expect(page.getByText(copy.updated)).toBeVisible();
     });
 
-    test(`OJ-05 resolve with repair evidence (${language})`, async ({ page }) => {
+    test(`resolve with repair evidence (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       let resolved = false;
       await page.route('**/api/v1/complaints/31', async (route) => {
@@ -314,7 +314,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await expect(page.getByRole('button', { name: copy.postUpdate })).toHaveCount(0);
     });
 
-    test(`OJ-03 stale status goes to SCR-17 (${language})`, async ({ page }) => {
+    test(`stale status goes to the error page (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       await page.route('**/api/v1/complaints/31', async (route) => {
         await route.fulfill({
@@ -340,7 +340,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       await expect(page).toHaveURL(/\/error\/status-conflict/);
     });
 
-    test(`OJ-06 closed and reopen then resolve again (${language})`, async ({ page }) => {
+    test(`closed and reopen then resolve again (${language})`, async ({ page }) => {
       await stubOfficer(page, language);
       let cycle: 'closed' | 'reopened' | 'resolved' = 'closed';
       await page.route('**/api/v1/complaints/31', async (route) => {
@@ -453,7 +453,7 @@ test.describe('Officer journeys OJ-01 to OJ-07', () => {
       );
     });
 
-    test(`OJ-07 shared tools account community insights and sign-out (${language})`, async ({
+    test(`shared tools account community insights and sign-out (${language})`, async ({
       page,
     }) => {
       await stubOfficer(page, language);

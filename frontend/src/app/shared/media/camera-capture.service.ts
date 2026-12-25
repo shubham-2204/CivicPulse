@@ -12,7 +12,7 @@ export class CameraError extends Error {
 const MAX_SIDE_PX = 2400;
 const JPEG_QUALITY = 0.92;
 
-/** C-32 camera capture helpers (TRD §15.6, TD-37). */
+/** Camera capture helpers. */
 @Injectable({ providedIn: 'root' })
 export class CameraCaptureService {
   async openStream(): Promise<MediaStream> {

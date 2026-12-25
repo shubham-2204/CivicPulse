@@ -1,11 +1,11 @@
 import { Injectable, signal } from '@angular/core';
 
-/** Detects whether script can read the XSRF-TOKEN cookie (NFR-USE-10). */
+/** Detects whether script can read the XSRF-TOKEN cookie. */
 @Injectable({ providedIn: 'root' })
 export class CookieProbe {
   readonly cookiesEnabled = signal(true);
 
-  /** Call after API-02 has set XSRF-TOKEN. */
+  /** Call after the session bootstrap has set XSRF-TOKEN. */
   probe(): boolean {
     const readable = this.canRead('XSRF-TOKEN');
     this.cookiesEnabled.set(readable);

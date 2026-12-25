@@ -14,9 +14,9 @@ import { CpActionPanelComponent } from '../../shared/lifecycle/cp-action-panel.c
 import { utf16Length } from '../../shared/forms/utf16-length';
 
 /**
- * Citizen confirm / reopen / delete panels (IMP-128).
+ * Citizen confirm / reopen / delete panels.
  * `deleted` is emitted only after the API confirms the delete; the parent then
- * applies the AF-01 destination. A failed delete stays on the page with an error.
+ * returns to My reports. A failed delete stays on the page with an error.
  */
 @Component({
   selector: 'cp-citizen-action-panels',
@@ -115,7 +115,7 @@ export class CitizenActionPanelsComponent {
 
   private handleActionError(error: unknown, failureKey = 'actions.actionFailed'): void {
     if (error instanceof ApiProblemError) {
-      // Leave STATUS_CONFLICT for SCR-17 via the interceptor.
+      // Leave STATUS_CONFLICT for the error page via the interceptor.
       if (
         error.problem.code === 'STATUS_CONFLICT' ||
         error.problem.code === 'ASSIGN_STATUS_CONFLICT' ||

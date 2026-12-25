@@ -29,7 +29,7 @@ const translations = {
   detail: { zone: 'Zone' },
 };
 
-describe('display components (IMP-093)', () => {
+describe('display components', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
@@ -81,7 +81,7 @@ describe('display components (IMP-093)', () => {
     expect((staticTile.nativeElement as HTMLElement).querySelector('a,button')).toBeNull();
   });
 
-  it('renders a linked KPI as one keyboard-reachable link with query and fragment (G-01)', async () => {
+  it('renders a linked KPI as one keyboard-reachable link with query and fragment', async () => {
     const query = TestBed.createComponent(CpKpiTileComponent);
     query.componentRef.setInput('variant', 'linked');
     query.componentRef.setInput('value', 3);

@@ -31,7 +31,7 @@ const i18n = {
   },
 };
 
-describe('AdminActionPanelsComponent (IMP-138)', () => {
+describe('AdminActionPanelsComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [AdminActionPanelsComponent],

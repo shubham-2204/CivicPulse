@@ -4,7 +4,7 @@ import { SessionService } from '../session/session.service';
 
 export type GuardRole = 'CITIZEN' | 'OFFICER' | 'ADMINISTRATOR';
 
-/** Usability-only role gate; wrong role → SCR-17 wrong-role (TRD §7.2). */
+/** Usability-only role gate; wrong role → wrong-role error page. */
 export function roleGuard(required: GuardRole): CanActivateFn {
   return () => {
     const session = inject(SessionService);

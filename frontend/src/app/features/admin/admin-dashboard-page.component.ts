@@ -28,7 +28,7 @@ import {
 } from '../../shared/display/cp-bar-list.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 
-/** SCR-11 Administrator dashboard (IMP-137). Tile destinations follow OD-3 (TRD §33.7). */
+/** Administrator dashboard. Tiles link into the filtered work queues. */
 @Component({
   selector: 'cp-admin-dashboard-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

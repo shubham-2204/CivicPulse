@@ -21,7 +21,7 @@ import {
   passwordRuleValidator,
 } from '../../shared/forms/form-validators';
 
-/** SCR-03 Register (IMP-119). */
+/** Register. */
 @Component({
   selector: 'cp-register-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

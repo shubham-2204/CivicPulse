@@ -73,7 +73,7 @@ const i18n = {
   },
 };
 
-describe('AccountPageComponent (IMP-121)', () => {
+describe('AccountPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
@@ -104,7 +104,7 @@ describe('AccountPageComponent (IMP-121)', () => {
     });
   });
 
-  it('loads profile and saves language/theme only after Save (DO-04)', async () => {
+  it('loads profile and saves language/theme only after Save', async () => {
     const fixture = TestBed.createComponent(AccountPageComponent);
     const http = TestBed.inject(HttpTestingController);
     const preferences = TestBed.inject(PreferenceService);

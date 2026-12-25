@@ -11,7 +11,7 @@ function controlValue(control: AbstractControl): string {
   return text(control.value);
 }
 
-/** Client checks matching BR-PRF-01 / ProfileValidator field codes. */
+/** Client checks matching ProfileValidator field codes. */
 export function profileDisplayNameValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const name = controlValue(control).trim();

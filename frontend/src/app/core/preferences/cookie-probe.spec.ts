@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { CookieProbe } from './cookie-probe';
 
-describe('CookieProbe (IMP-088)', () => {
+describe('CookieProbe', () => {
   beforeEach(() => {
     document.cookie.split(';').forEach((c) => {
       const name = c.split('=')[0]?.trim();

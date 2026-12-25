@@ -36,7 +36,7 @@ const i18n = {
   forms: { required: '(required)' },
 };
 
-describe('CitizenActionPanelsComponent (IMP-128)', () => {
+describe('CitizenActionPanelsComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [CitizenActionPanelsComponent],
@@ -60,7 +60,7 @@ describe('CitizenActionPanelsComponent (IMP-128)', () => {
     expect(text).not.toContain('Confirm and close');
   });
 
-  it('emits deleted only after the API confirms the delete (G-03)', async () => {
+  it('emits deleted only after the API confirms the delete', async () => {
     const fixture = TestBed.createComponent(CitizenActionPanelsComponent);
     fixture.componentRef.setInput('complaintId', 3);
     fixture.componentRef.setInput('actions', ['delete']);
@@ -93,7 +93,7 @@ describe('CitizenActionPanelsComponent (IMP-128)', () => {
     http.verify();
   });
 
-  it('keeps the citizen on the page with the delete error when it fails (G-03)', async () => {
+  it('keeps the citizen on the page with the delete error when it fails', async () => {
     const fixture = TestBed.createComponent(CitizenActionPanelsComponent);
     fixture.componentRef.setInput('complaintId', 3);
     fixture.componentRef.setInput('actions', ['delete']);
@@ -115,7 +115,7 @@ describe('CitizenActionPanelsComponent (IMP-128)', () => {
     http.verify();
   });
 
-  it('has English and Hindi wording for every delete message (G-03)', () => {
+  it('has English and Hindi wording for every delete message', () => {
     const pick = (lang: typeof en) => [
       lang.dialogs.deleteTitle,
       lang.dialogs.deleteBody,

@@ -19,7 +19,7 @@ const translations = {
   banner: { error: 'Something went wrong.' },
 };
 
-describe('feedback components (IMP-094)', () => {
+describe('feedback components', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [

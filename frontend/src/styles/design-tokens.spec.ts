@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-/** Colour token names from DESIGN §10.1 — both themes must define each. */
+/** Colour token names — both themes must define each. */
 const CP_COLOR_TOKENS = [
   '--cp-color-primary',
   '--cp-color-primary-hover',
@@ -83,7 +83,7 @@ const CP_COLOR_TOKENS = [
   '--cp-color-priority-closed-text',
 ] as const;
 
-describe('design tokens (IMP-085)', () => {
+describe('design tokens', () => {
   const stylesDir = import.meta.dirname;
   const css = readFileSync(resolve(stylesDir, 'tokens.css'), 'utf8');
   const baseCss = readFileSync(resolve(stylesDir, 'base.css'), 'utf8');

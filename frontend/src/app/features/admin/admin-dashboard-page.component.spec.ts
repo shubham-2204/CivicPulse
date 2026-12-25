@@ -94,7 +94,7 @@ const dashboard = {
   topServices: [{ category: { id: 1, code: 'ROADS', name: 'Roads' }, count: 12 }],
 };
 
-describe('AdminDashboardPageComponent (IMP-137)', () => {
+describe('AdminDashboardPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [AdminDashboardPageComponent],
@@ -135,7 +135,7 @@ describe('AdminDashboardPageComponent (IMP-137)', () => {
     return found!;
   }
 
-  it('links every SCR-11 tile to its OD-3 destination (G-01)', async () => {
+  it('links every administrator dashboard tile to its destination', async () => {
     const { root } = await renderWith(dashboard);
     const expected: [string, string][] = [
       ['All complaints', '/admin/reports'],
@@ -185,7 +185,7 @@ describe('AdminDashboardPageComponent (IMP-137)', () => {
     expect(zeroTile.textContent).not.toContain('—');
   });
 
-  it('renders API-39 figures and AF-02 tile links', async () => {
+  it('renders administrator dashboard figures and tile links', async () => {
     const fixture = TestBed.createComponent(AdminDashboardPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);

@@ -7,7 +7,7 @@ export interface CommunityArea {
   lon: number;
 }
 
-/** Post-registration community area (TA-17) — sessionStorage only. */
+/** Post-registration community area — sessionStorage only. */
 @Injectable({ providedIn: 'root' })
 export class CommunityAreaStore {
   setArea(lat: number, lon: number): void {

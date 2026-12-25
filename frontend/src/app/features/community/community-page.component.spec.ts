@@ -153,7 +153,7 @@ function stubMap(): void {
   }));
 }
 
-describe('CommunityPageComponent (IMP-157)', () => {
+describe('CommunityPageComponent', () => {
   beforeEach(() => {
     sessionStorage.clear();
     stubMap();

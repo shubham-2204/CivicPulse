@@ -5,7 +5,7 @@ import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { CivicMapComponent } from './cp-civic-map.component';
 import { setLeafletLoaderForTests, type LeafletModule } from './leaflet-loader';
 
-describe('CivicMapComponent (IMP-120)', () => {
+describe('CivicMapComponent', () => {
   afterEach(() => {
     setLeafletLoaderForTests(null);
   });

@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { SubmissionAcknowledgementComponent } from './submission-acknowledgement.component';
 
-describe('SubmissionAcknowledgementComponent (IMP-125)', () => {
+describe('SubmissionAcknowledgementComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [SubmissionAcknowledgementComponent],

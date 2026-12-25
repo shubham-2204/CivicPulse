@@ -7,7 +7,7 @@ import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { CATEGORY_CODE_TO_ICON_SLUG } from '../../shared/icons/category-icons';
 import { CategoryTilesComponent } from './category-tiles.component';
 
-describe('CategoryTilesComponent icons and keyboard navigation (G-09, C-52)', () => {
+describe('CategoryTilesComponent icons and keyboard navigation', () => {
   it('renders SVG category icons and supports keyboard roving navigation', async () => {
     await TestBed.configureTestingModule({
       imports: [CategoryTilesComponent],

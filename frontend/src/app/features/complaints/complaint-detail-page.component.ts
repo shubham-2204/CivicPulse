@@ -41,7 +41,7 @@ import { CitizenActionPanelsComponent } from './citizen-action-panels.component'
 import { OfficerActionPanelsComponent } from './officer-action-panels.component';
 import { SubmissionAcknowledgementComponent } from './submission-acknowledgement.component';
 
-/** SCR-06 Complaint detail (IMP-127) with citizen panels (IMP-128). */
+/** Complaint detail with citizen panels. */
 @Component({
   selector: 'cp-complaint-detail-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

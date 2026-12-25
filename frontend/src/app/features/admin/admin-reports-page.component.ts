@@ -43,7 +43,7 @@ const STATUS_KEYS = [
   'REJECTED',
 ] as const;
 
-/** SCR-12 All reports (IMP-135). PD-01 query syntax decided by OD-5 (AF-07). */
+/** All reports. Filters live in the query string. */
 @Component({
   selector: 'cp-admin-reports-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

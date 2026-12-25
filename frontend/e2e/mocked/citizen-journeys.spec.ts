@@ -2,9 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { citizenUser, stubCatalogue, stubSession as stubMockSession } from '../support/mock-api';
 
 /**
- * Citizen journey coverage (CJ-01..CJ-06).
+ * Citizen journey coverage: register, sign-in, report, my reports, detail, delete.
  * Uses route stubs so the SPA screens are exercised without requiring demo seed.
- * Post-delete destination is not asserted while the delete destination remains open.
+ * Post-delete destination is not asserted here; the unit suite covers the My reports redirect.
  */
 
 async function stubSession(page: Page, authenticated = true): Promise<void> {
@@ -14,21 +14,21 @@ async function stubSession(page: Page, authenticated = true): Promise<void> {
   });
 }
 
-test.describe('citizen journeys (IMP-129)', () => {
-  test('CJ-01 registration screen is reachable (en)', async ({ page }) => {
+test.describe('citizen journeys', () => {
+  test('registration screen is reachable (en)', async ({ page }) => {
     await stubSession(page, false);
     await page.goto('/register');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('main#main-content')).toBeVisible();
   });
 
-  test('CJ-02 sign-in screen is reachable (en)', async ({ page }) => {
+  test('sign-in screen is reachable (en)', async ({ page }) => {
     await stubSession(page, false);
     await page.goto('/sign-in');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('CJ-03 report wizard loads for a citizen (en)', async ({ page }) => {
+  test('report wizard loads for a citizen (en)', async ({ page }) => {
     await stubSession(page);
     await stubCatalogue(page);
     await page.goto('/report');
@@ -36,7 +36,7 @@ test.describe('citizen journeys (IMP-129)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('CJ-04 My reports active list with filters (en)', async ({ page }) => {
+  test('My reports active list with filters (en)', async ({ page }) => {
     await stubSession(page);
     await page.route('**/api/v1/me/complaints**', async (route) => {
       if (route.request().url().includes('/deleted')) {
@@ -97,7 +97,7 @@ test.describe('citizen journeys (IMP-129)', () => {
     await expect(page.getByText('CP-E2E-001')).toBeVisible();
   });
 
-  test('CJ-05 complaint detail loads facts (en)', async ({ page }) => {
+  test('complaint detail loads facts (en)', async ({ page }) => {
     await stubSession(page);
     await page.route('**/api/v1/complaints/11', async (route) => {
       await route.fulfill({
@@ -148,7 +148,7 @@ test.describe('citizen journeys (IMP-129)', () => {
     await expect(page.getByRole('button', { name: 'Delete report' })).toBeVisible();
   });
 
-  test('CJ-06 delete outcome without asserting AF-01 destination (en)', async ({ page }) => {
+  test('delete outcome without asserting the destination screen (en)', async ({ page }) => {
     await stubSession(page);
     await page.route('**/api/v1/complaints/11', async (route) => {
       if (route.request().method() === 'GET') {
@@ -253,11 +253,11 @@ test.describe('citizen journeys (IMP-129)', () => {
       .locator('.cp-dialog')
       .getByRole('button', { name: /Delete report/i })
       .click();
-    // Assert delete outcome only — do not assert the AF-01 destination screen.
+    // Assert delete outcome only — do not assert the destination screen.
     await expect(page.getByText(/Report deleted/i).first()).toBeVisible({ timeout: 10_000 });
   });
 
-  test('CJ-04 My reports heading in Hindi', async ({ page }) => {
+  test('My reports heading in Hindi', async ({ page }) => {
     await stubSession(page);
     await page.route('**/api/v1/me/complaints**', async (route) => {
       await route.fulfill({

@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { SessionService } from '../session/session.service';
 
-/** Usability-only; server enforces every rule (TRD §7.2). */
+/** Usability-only; server enforces every rule. */
 export const authGuard: CanActivateFn = () => {
   const session = inject(SessionService);
   const router = inject(Router);

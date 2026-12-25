@@ -44,7 +44,7 @@ export class PreferenceService {
     document.documentElement.lang = language;
     this.transloco?.setActiveLang(language);
     if (options.persistCookie) {
-      // Server owns durable cookies via API-06; client only mirrors for SPA-only refresh.
+      // Server owns durable preference cookies; client only mirrors for SPA-only refresh.
       this.writeCookie(LANG_COOKIE, language);
     }
   }

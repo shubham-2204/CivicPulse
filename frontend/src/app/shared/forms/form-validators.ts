@@ -1,6 +1,6 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
-/** Client mirror of RegisterCitizenValidator / PasswordRule (TRD §22.2). */
+/** Client mirror of RegisterCitizenValidator / PasswordRule. */
 export function displayNameValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const value = typeof control.value === 'string' ? control.value.trim() : '';

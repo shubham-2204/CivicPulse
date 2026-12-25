@@ -21,7 +21,7 @@ export interface PublicTimelineItem {
   at: string;
 }
 
-/** API-10 public tracking payload (BR-PUB-02). No description, photos, names or notes. */
+/** Public tracking payload. No description, photos, names or notes. */
 export interface PublicTrackingView {
   reference: string;
   title: string;

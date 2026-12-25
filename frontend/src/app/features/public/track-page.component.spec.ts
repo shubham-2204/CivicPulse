@@ -104,7 +104,7 @@ function configure(reference: string | null): void {
   });
 }
 
-describe('TrackPageComponent (IMP-160)', () => {
+describe('TrackPageComponent', () => {
   it('shows help cards before a search', async () => {
     configure(null);
     const fixture = TestBed.createComponent(TrackPageComponent);

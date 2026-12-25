@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { PreferenceService } from '../preferences/preference.service';
 
-/** Display-only UTC → local formatting (NFR-LOC-03). Never used for calculations. */
+/** Display-only UTC → local formatting. Never used for calculations. */
 @Injectable({ providedIn: 'root' })
 export class TimeFormat {
   private readonly preferences = inject(PreferenceService);

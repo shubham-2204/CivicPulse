@@ -39,7 +39,7 @@ import {
 } from '../../shared/lifecycle/cp-timeline.component';
 import { CivicMapComponent } from '../../shared/map/cp-civic-map.component';
 
-/** SCR-09 community issue summary (IMP-158). Back destination is PD while AF leaves it open. */
+/** Community issue summary. Citizens return to Nearby; staff return to the community map. */
 @Component({
   selector: 'cp-community-issue-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

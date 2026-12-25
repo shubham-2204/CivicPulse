@@ -41,7 +41,7 @@ import { DuplicateSuggestionsComponent } from './duplicate-suggestions.component
 import { quickTitleKeysForCategory } from './quick-titles';
 import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.component';
 
-/** SCR-05 Report an issue — four-step wizard (IMP-123/124). AF-03 rules decided under OD-4. */
+/** Report an issue — four-step wizard. Step markers are not links; ?category= preselects without skipping step 1. */
 @Component({
   selector: 'cp-report-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -13,7 +13,7 @@ import { FocusOnNavigate } from './focus-on-navigate';
 })
 class FocusHostComponent {}
 
-describe('FocusOnNavigate (IMP-099)', () => {
+describe('FocusOnNavigate', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FocusHostComponent],

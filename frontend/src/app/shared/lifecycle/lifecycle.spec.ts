@@ -41,7 +41,7 @@ const translations = {
   progress: { explanation: 'Shows the stage reached, not time remaining.' },
 };
 
-describe('lifecycle components (IMP-095)', () => {
+describe('lifecycle components', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [

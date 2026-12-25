@@ -25,7 +25,7 @@ const translations = {
   a11y: { clear: 'Clear' },
 };
 
-describe('actions and icons (IMP-090)', () => {
+describe('actions and icons', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [

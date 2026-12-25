@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import { csrfRetryInterceptor } from './csrf-retry.interceptor';
 import { problemInterceptor } from './problem.interceptor';
 
-describe('csrfRetryInterceptor (IMP-088)', () => {
+describe('csrfRetryInterceptor', () => {
   let http: HttpClient;
   let httpMock: HttpTestingController;
 

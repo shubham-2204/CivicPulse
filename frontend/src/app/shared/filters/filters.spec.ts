@@ -27,7 +27,7 @@ const translations = {
   },
 };
 
-describe('filter bar (IMP-096)', () => {
+describe('filter bar', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CpFilterBarComponent],

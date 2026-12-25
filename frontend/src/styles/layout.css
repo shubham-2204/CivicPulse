@@ -1,4 +1,4 @@
-/* Layout utilities (DESIGN §15 / IMP-100) */
+/* Layout utilities */
 .cp-container {
   width: 100%;
   max-width: var(--cp-container-standard);

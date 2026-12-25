@@ -13,7 +13,7 @@ import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-in
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 
-/** SCR-14 Officer dashboard (IMP-146). Tile destinations follow OD-3 (TRD §33.7). */
+/** Officer dashboard. Tiles link into the filtered work queues. */
 @Component({
   selector: 'cp-officer-dashboard-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

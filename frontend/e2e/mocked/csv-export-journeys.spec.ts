@@ -8,7 +8,7 @@ import {
 } from '../support/mock-api';
 
 /**
- * Remaining journeys: CSV download, VJ-04 to VJ-07, CJ-08 to CJ-10.
+ * Remaining journeys: CSV download, visitor utilities, account, and preferences.
  * Route stubs keep the SPA independent of demo seed.
  */
 
@@ -69,7 +69,7 @@ for (const language of ['en', 'hi'] as const) {
   const copy = phase8Copy[language];
 
   test.describe(`remaining journeys (${language})`, () => {
-    test(`VJ-04 language, theme and text size change on the current page`, async ({ page }) => {
+    test(`language, theme and text size change on the current page`, async ({ page }) => {
       await stubSession(page, language, null);
       await page.route('**/api/v1/public/statistics', async (route) => {
         await route.fulfill({
@@ -110,7 +110,7 @@ for (const language of ['en', 'hi'] as const) {
       await page.getByRole('button', { name: 'गहरी थीम चुनें' }).click();
     });
 
-    test(`VJ-05 protected page sends a visitor to sign-in`, async ({ page }) => {
+    test(`protected page sends a visitor to sign-in`, async ({ page }) => {
       await stubSession(page, language, null);
       await page.goto('/community');
       await expect(page).toHaveURL(/\/sign-in/);
@@ -118,13 +118,13 @@ for (const language of ['en', 'hi'] as const) {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.pageNotFound);
     });
 
-    test(`VJ-06 register screen is reachable`, async ({ page }) => {
+    test(`register screen is reachable`, async ({ page }) => {
       await stubSession(page, language, null);
       await page.goto('/register');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.createAccount);
     });
 
-    test(`VJ-07 sign-in screen is reachable and hides the demo box when demo is off`, async ({
+    test(`sign-in screen is reachable and hides the demo box when demo is off`, async ({
       page,
     }) => {
       await stubSession(page, language, null);
@@ -133,7 +133,7 @@ for (const language of ['en', 'hi'] as const) {
       await expect(page.locator('.cp-auth-page__demo')).toHaveCount(0);
     });
 
-    test(`CJ-08 insights CSV download uses civicpulse-reports.csv`, async ({ page }) => {
+    test(`insights CSV download uses civicpulse-reports.csv`, async ({ page }) => {
       await stubSession(page, language, citizen);
       await page.route('**/api/v1/insights', async (route) => {
         await route.fulfill({
@@ -177,7 +177,7 @@ for (const language of ['en', 'hi'] as const) {
       expect(csv.contentType()).toBe('text/csv; charset=utf-8');
     });
 
-    test(`CJ-09 account page loads for a citizen`, async ({ page }) => {
+    test(`account page loads for a citizen`, async ({ page }) => {
       await stubSession(page, language, citizen);
       await page.route('**/api/v1/profile', async (route) => {
         await route.fulfill({
@@ -206,7 +206,7 @@ for (const language of ['en', 'hi'] as const) {
       await expect(page.getByRole('button', { name: copy.save })).toBeVisible();
     });
 
-    test(`CJ-10 utility preferences stay on the current page`, async ({ page }) => {
+    test(`utility preferences stay on the current page`, async ({ page }) => {
       await stubSession(page, language, citizen);
       await page.route('**/api/v1/profile', async (route) => {
         await route.fulfill({
@@ -244,7 +244,7 @@ for (const language of ['en', 'hi'] as const) {
   });
 }
 
-test('IMP-162 citizen CSV download keeps the current list filters', async ({ page }) => {
+test('citizen CSV download keeps the current list filters', async ({ page }) => {
   await stubSession(page, 'en', citizen);
   await page.route('**/api/v1/me/complaints**', async (route) => {
     await route.fulfill({
@@ -274,7 +274,7 @@ test('IMP-162 citizen CSV download keeps the current list filters', async ({ pag
   expect(csv.lastUrl()).toContain('q=pothole');
 });
 
-test('IMP-162 administrator CSV download keeps status, category and search', async ({ page }) => {
+test('administrator CSV download keeps status, category and search', async ({ page }) => {
   await stubSession(page, 'en', admin);
   await stubCatalogue(page);
   await page.route('**/api/v1/admin/complaints**', async (route) => {

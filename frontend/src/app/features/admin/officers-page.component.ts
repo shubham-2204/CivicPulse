@@ -39,7 +39,7 @@ function officerNameValidator() {
   };
 }
 
-/** SCR-13 Officers (IMP-136). */
+/** Officers. */
 @Component({
   selector: 'cp-officers-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
