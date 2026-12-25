@@ -1,9 +1,10 @@
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
+import { problemInterceptor } from '../core/interceptors/problem.interceptor';
 import { TranslocoService } from '@jsverse/transloco';
 import { CookieProbe } from '../core/preferences/cookie-probe';
 import { PreferenceService } from '../core/preferences/preference.service';
@@ -113,5 +114,64 @@ describe('ShellComponent (IMP-097)', () => {
     expect(sizeBtns[0]?.getAttribute('aria-label')).toBe('Smaller text');
     expect(sizeBtns[1]?.getAttribute('aria-label')).toBe('Normal text');
     expect(sizeBtns[2]?.getAttribute('aria-label')).toBe('Larger text');
+  });
+
+  it('keeps the applied language and stays on the page when preference sync fails', async () => {
+    const language = signal<'en' | 'hi'>('en');
+    const setLanguage = vi.fn((lang: 'en' | 'hi') => language.set(lang));
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [ShellComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([{ path: 'error/:kind', children: [] }]),
+        provideHttpClient(withInterceptors([problemInterceptor])),
+        provideHttpClientTesting(),
+        {
+          provide: SessionService,
+          useValue: {
+            authenticated: signal(true),
+            user: signal({ role: 'CITIZEN' }),
+            landingPath: signal('/'),
+            clear: vi.fn(),
+          },
+        },
+        {
+          provide: PreferenceService,
+          useValue: {
+            language,
+            effectiveTheme: signal('light'),
+            textSize: signal('normal'),
+            setLanguage,
+            setTheme: vi.fn(),
+            setTextSize: vi.fn(),
+          },
+        },
+        {
+          provide: CookieProbe,
+          useValue: { cookiesEnabled: () => true },
+        },
+        ...provideTestTransloco(translations),
+      ],
+    }).compileComponents();
+    seedTranslations(TestBed.inject(TranslocoService), translations);
+
+    const fixture = TestBed.createComponent(ShellComponent);
+    const http = TestBed.inject(HttpTestingController);
+    const router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    fixture.detectChanges();
+
+    fixture.componentInstance.setLanguage('hi');
+    expect(setLanguage).toHaveBeenCalledWith('hi', { persistCookie: true });
+    http
+      .expectOne('/api/v1/preferences')
+      .flush({ status: 500, code: 'INTERNAL_ERROR' }, { status: 500, statusText: 'Error' });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(language()).toBe('hi');
+    expect(router.navigate).not.toHaveBeenCalled();
+    http.verify();
   });
 });
