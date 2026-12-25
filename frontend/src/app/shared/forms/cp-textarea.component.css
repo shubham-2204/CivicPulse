@@ -1,0 +1,21 @@
+.cp-textarea {
+  width: 100%;
+  min-height: 7rem;
+  max-height: 16rem;
+  padding: var(--cp-space-3);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-control);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-surface);
+  color: var(--cp-color-text-primary);
+  font: inherit;
+  resize: vertical;
+}
+.cp-textarea:focus-visible {
+  outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
+  outline-offset: var(--cp-focus-offset);
+  border-color: var(--cp-color-primary);
+}
+.cp-textarea--invalid {
+  border-width: var(--cp-border-width-2);
+  border-color: var(--cp-color-error-fg);
+}

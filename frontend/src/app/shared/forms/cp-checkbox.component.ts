@@ -13,34 +13,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
       multi: true,
     },
   ],
-  template: `
-    <label class="cp-checkbox" [attr.for]="controlId()">
-      <input
-        class="cp-checkbox__input"
-        type="checkbox"
-        [id]="controlId()"
-        [checked]="checked()"
-        [disabled]="isDisabled()"
-        (change)="onToggle($event)"
-        (blur)="onTouched()"
-      />
-      <span class="cp-checkbox__label">{{ labelKey() | transloco }}</span>
-    </label>
-  `,
-  styles: `
-    .cp-checkbox {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--cp-space-2);
-      min-height: var(--cp-touch-target);
-      cursor: pointer;
-    }
-    .cp-checkbox__input {
-      width: 1.5rem;
-      height: 1.5rem;
-      accent-color: var(--cp-color-primary);
-    }
-  `,
+  templateUrl: './cp-checkbox.component.html',
+  styleUrl: './cp-checkbox.component.css',
 })
 export class CpCheckboxComponent implements ControlValueAccessor {
   readonly controlId = input.required<string>();

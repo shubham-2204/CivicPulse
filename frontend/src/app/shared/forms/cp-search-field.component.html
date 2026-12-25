@@ -1,0 +1,22 @@
+<div class="cp-search">
+  <cp-icon class="cp-search__leading" name="search" size="sm" />
+  <input
+    class="cp-search__control"
+    type="search"
+    [id]="controlId()"
+    [attr.aria-label]="visibleLabel()"
+    [attr.aria-describedby]="describedBy()"
+    [disabled]="isDisabled()"
+    [value]="value()"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  />
+  @if (value()) {
+    <cp-icon-button
+      class="cp-search__clear"
+      icon="clear"
+      labelKey="forms.clearSearch"
+      (click)="clear()"
+    />
+  }
+</div>

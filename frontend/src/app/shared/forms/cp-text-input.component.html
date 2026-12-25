@@ -1,0 +1,24 @@
+<div class="cp-text-input" [class.cp-text-input--invalid]="invalid()">
+  <input
+    class="cp-text-input__control"
+    [id]="controlId()"
+    [attr.type]="effectiveType()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.inputmode]="inputmode()"
+    [attr.aria-invalid]="invalid() ? true : null"
+    [attr.aria-describedby]="describedBy()"
+    [disabled]="isDisabled()"
+    [readonly]="readonly()"
+    [value]="value()"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  />
+  @if (showPasswordToggle() && type() === 'password') {
+    <cp-icon-button
+      class="cp-text-input__toggle"
+      [icon]="reveal() ? 'eye-off' : 'eye'"
+      [labelKey]="reveal() ? 'forms.hidePassword' : 'forms.showPassword'"
+      (click)="reveal.set(!reveal())"
+    />
+  }
+</div>

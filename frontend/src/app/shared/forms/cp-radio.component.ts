@@ -5,35 +5,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
   selector: 'cp-radio',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslocoPipe],
-  template: `
-    <label class="cp-radio" [attr.for]="controlId()">
-      <input
-        class="cp-radio__input"
-        type="radio"
-        [id]="controlId()"
-        [name]="name()"
-        [value]="value()"
-        [checked]="checked()"
-        [disabled]="disabled()"
-        (change)="onSelect()"
-      />
-      <span class="cp-radio__label">{{ labelKey() | transloco }}</span>
-    </label>
-  `,
-  styles: `
-    .cp-radio {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--cp-space-2);
-      min-height: var(--cp-touch-target);
-      cursor: pointer;
-    }
-    .cp-radio__input {
-      width: 1.5rem;
-      height: 1.5rem;
-      accent-color: var(--cp-color-primary);
-    }
-  `,
+  templateUrl: './cp-radio.component.html',
+  styleUrl: './cp-radio.component.css',
 })
 export class CpRadioComponent {
   readonly controlId = input.required<string>();
