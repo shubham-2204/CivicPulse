@@ -1,0 +1,66 @@
+<section class="cp-track-page">
+  <div class="cp-track-page__search">
+    <h1 tabindex="-1">{{ 'track.title' | transloco }}</h1>
+    <form class="cp-track-page__form" (ngSubmit)="submit()">
+      <cp-form-field labelKey="track.referenceLabel" controlId="cp-track-reference">
+        <input
+          id="cp-track-reference"
+          class="cp-track-page__input"
+          name="reference"
+          autocomplete="off"
+          spellcheck="false"
+          [ngModel]="referenceInput()"
+          (ngModelChange)="referenceInput.set($event)"
+        />
+      </cp-form-field>
+      <cp-button type="submit" variant="primary" [busy]="loading()">{{
+        'track.action' | transloco
+      }}</cp-button>
+    </form>
+    @if (notFound()) {
+      <cp-message-banner tone="error" bodyKey="errors.TRACKING_NOT_FOUND" />
+      <p class="cp-track-page__advice">{{ 'track.checkNumber' | transloco }}</p>
+    }
+    @if (loadError(); as err) {
+      <cp-message-banner tone="error" [bodyKey]="err" />
+    }
+  </div>
+
+  @if (loading()) {
+    <cp-loading-indicator />
+  } @else if (result(); as item) {
+    <article class="cp-track-page__result" aria-live="polite">
+      <p class="cp-track-page__ref">{{ item.reference }}</p>
+      <h2 #resultHeading tabindex="-1" class="cp-track-page__title">{{ item.title }}</h2>
+      <p class="cp-track-page__service">{{ categoryLabel(item) }} · {{ departmentLabel(item) }}</p>
+      <div class="cp-track-page__chips">
+        <cp-status-chip [status]="item.status" size="lg" />
+        @if (item.overdue && item.status !== 'REJECTED') {
+          <cp-overdue-badge />
+        }
+      </div>
+      <cp-stepper [status]="item.status" />
+      <cp-detail-list [items]="factItems()" />
+      <section>
+        <h3>{{ 'track.timeline' | transloco }}</h3>
+        <cp-timeline [events]="timelineEvents()" variant="public" />
+      </section>
+      <cp-message-banner tone="info" bodyKey="track.privacyNote" />
+    </article>
+  } @else if (!notFound() && !loadError()) {
+    <div class="cp-track-page__help">
+      <article>
+        <h2>{{ 'track.helpFindTitle' | transloco }}</h2>
+        <p>{{ 'track.helpFindBody' | transloco }}</p>
+      </article>
+      <article>
+        <h2>{{ 'track.helpShownTitle' | transloco }}</h2>
+        <p>{{ 'track.helpShownBody' | transloco }}</p>
+      </article>
+      <article>
+        <h2>{{ 'track.helpSignInTitle' | transloco }}</h2>
+        <p>{{ 'track.helpSignInBody' | transloco }}</p>
+      </article>
+    </div>
+  }
+</section>
