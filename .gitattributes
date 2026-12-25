@@ -1,8 +1,8 @@
-# Text files are normalised to LF in the index and in the working tree
-# (RULES CLN-49, G-30). eol=lf overrides core.autocrlf on this machine.
+# Text files are normalised to LF in the index and in the working tree.
+# eol=lf overrides core.autocrlf.
 * text=auto eol=lf
 
-# Images and fonts are binary (TRD 29).
+# Images and fonts are binary.
 *.png binary
 *.jpg binary
 *.jpeg binary

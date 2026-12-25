@@ -1,7 +1,7 @@
 root = true
 
-# One .editorconfig for the repository (TRD 28.5, RULES CLN-47, REP-09).
-# UTF-8 and LF follow RULES CLN-49 and G-30 (.gitattributes forces LF in the working tree).
+# One .editorconfig for the repository.
+# UTF-8 and LF; .gitattributes forces LF in the working tree.
 
 [*]
 charset = utf-8
@@ -17,12 +17,12 @@ trim_trailing_whitespace = false
 
 [*.{cs,csx}]
 indent_size = 4
-# Line-length candidate (RULES CLN-50, G-02 confirmed 120). dotnet format does not enforce a
-# C# maximum line length (not verified to), so for C# this is a review guideline, not a build rule.
+# C# review guideline of 120 characters. dotnet format does not enforce a
+# C# maximum line length, so this is not a build rule.
 max_line_length = 120
 
 [*.ts]
-# Prettier reads max_line_length and uses it as printWidth (RULES CLN-50, G-02 confirmed 100).
+# Prettier reads max_line_length and uses it as printWidth.
 max_line_length = 100
 quote_type = single
 ij_typescript_use_double_quotes = false
@@ -31,7 +31,7 @@ ij_typescript_use_double_quotes = false
 indent_size = 2
 
 # ---------------------------------------------------------------------------
-# C# style, naming and analyzer severities (built-in analyzers only, RULES CLN-53)
+# C# style, naming and analyzer severities (built-in analyzers only)
 # ---------------------------------------------------------------------------
 [*.cs]
 
@@ -52,18 +52,18 @@ dotnet_style_predefined_type_for_member_access = true:warning
 # Braces
 csharp_prefer_braces = true:warning
 
-# Unused code is an error (RULES CLN-44)
+# Unused code is an error
 dotnet_diagnostic.IDE0005.severity = warning
 dotnet_diagnostic.IDE0051.severity = error
 dotnet_diagnostic.IDE0052.severity = error
 
-# Cyclomatic complexity (TRD 28.3, AR-06; threshold in CodeMetricsConfig.txt, RULES G-01)
+# Cyclomatic complexity; threshold in CodeMetricsConfig.txt
 dotnet_diagnostic.CA1502.severity = error
 
-# Interpolated raw SQL is an error (RULES CLN-54, TRD 11.6, 13.4)
+# Interpolated raw SQL is an error
 dotnet_diagnostic.EF1002.severity = error
 
-# Naming (RULES CLN-07, TRD 28.2). IDE1006 is a build error.
+# Naming. IDE1006 is a build error.
 dotnet_diagnostic.IDE1006.severity = error
 
 dotnet_naming_style.pascal_case.capitalization = pascal_case
@@ -123,7 +123,7 @@ dotnet_naming_rule.locals_and_parameters_are_camel_case.symbols = locals_and_par
 dotnet_naming_rule.locals_and_parameters_are_camel_case.style = camel_case
 dotnet_naming_rule.locals_and_parameters_are_camel_case.severity = error
 
-# Test methods are named Subject_Condition_Result (TRD 27.1), so CA1707 (no underscores) is off for tests only.
+# Test methods are named Subject_Condition_Result, so CA1707 (no underscores) is off for tests only.
 [backend/tests/**/*.cs]
 dotnet_diagnostic.CA1707.severity = none
 
