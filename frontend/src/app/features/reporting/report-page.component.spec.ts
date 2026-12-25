@@ -83,7 +83,7 @@ async function settleFocus(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-describe('ReportPageComponent wizard navigation (G-03, AF-03 / OD-4)', () => {
+describe('ReportPageComponent wizard navigation', () => {
   it('preselects ?category= without skipping Step 1', async () => {
     configure({ category: 'STREETLIGHTS' });
     const { fixture, root, http } = await render();

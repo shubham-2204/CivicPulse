@@ -52,7 +52,7 @@ const authI18n = {
   forms: { required: '(required)', showPassword: 'Show', hidePassword: 'Hide' },
 };
 
-describe('auth pages (IMP-119)', () => {
+describe('auth pages', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
@@ -142,7 +142,7 @@ describe('auth pages (IMP-119)', () => {
   });
 });
 
-describe('sign-in demo box (IMP-164)', () => {
+describe('sign-in demo box', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [

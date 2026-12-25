@@ -8,7 +8,7 @@ import { CpTextLinkComponent } from '../../shared/actions/cp-text-link.component
 import { CpIconComponent } from '../../shared/icons/cp-icon.component';
 import { errorPageSpec } from './error-page-kinds';
 
-/** SCR-17 — ten situations; 401 is never a page (IMP-098). */
+/** Ten error situations; 401 is never a page. */
 @Component({
   selector: 'cp-error-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

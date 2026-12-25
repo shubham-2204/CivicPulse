@@ -70,7 +70,7 @@ const adminInsights = {
   ],
 };
 
-describe('InsightsPageComponent (IMP-159)', () => {
+describe('InsightsPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [InsightsPageComponent],
@@ -154,19 +154,19 @@ describe('InsightsPageComponent (IMP-159)', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('shows the exact em dash when the average is absent (G-04, EC-51)', async () => {
+  it('shows the exact em dash when the average is absent', async () => {
     const root = await renderAverage(undefined);
     expect(averageValue(root)).toBe('—');
     expect(averageValue(root)).not.toBe('-');
   });
 
-  it('keeps a genuine zero average as a number, not the empty dash (G-04)', async () => {
+  it('keeps a genuine zero average as a number, not the empty dash', async () => {
     const root = await renderAverage(0);
     expect(averageValue(root)).toBe('0.0');
     expect(root.textContent).not.toContain('No closed complaints yet');
   });
 
-  it('formats a non-zero average to one decimal (G-04)', async () => {
+  it('formats a non-zero average to one decimal', async () => {
     const root = await renderAverage(3);
     expect(averageValue(root)).toBe('3.0');
   });

@@ -5,7 +5,7 @@ import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpPriorityChipComponent } from '../../shared/labels/cp-priority-chip.component';
 import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 
-/** C-48 duplicate suggestion cards (IMP-124). */
+/** Duplicate suggestion cards. */
 @Component({
   selector: 'cp-duplicate-suggestions',
   changeDetection: ChangeDetectionStrategy.OnPush,

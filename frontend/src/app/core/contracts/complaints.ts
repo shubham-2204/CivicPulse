@@ -31,7 +31,7 @@ export interface SubmitComplaintResult {
   dueAt: string;
 }
 
-/** Router state payload for the one-time acknowledgement banner (IMP-125). */
+/** Router state payload for the one-time acknowledgement banner. */
 export interface SubmissionAcknowledgement {
   reference: string;
   departmentName: string;

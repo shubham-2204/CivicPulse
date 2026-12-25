@@ -1,4 +1,4 @@
-/** RFC 9457 problem details as returned by the API (TRD §8.4 / §22). */
+/** RFC 9457 problem details as returned by the API. */
 export interface ApiProblem {
   type?: string;
   title?: string;

@@ -59,7 +59,7 @@ const dashboard = {
   latest: [{ ...listItem, id: 10, title: 'Newest assigned', overdue: false }],
 };
 
-describe('OfficerDashboardPageComponent (IMP-146)', () => {
+describe('OfficerDashboardPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [OfficerDashboardPageComponent],
@@ -77,7 +77,7 @@ describe('OfficerDashboardPageComponent (IMP-146)', () => {
     });
   });
 
-  it('renders API-40 figures and AF-02 tile links', async () => {
+  it('renders officer dashboard figures and tile links', async () => {
     const fixture = TestBed.createComponent(OfficerDashboardPageComponent);
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
@@ -112,7 +112,7 @@ describe('OfficerDashboardPageComponent (IMP-146)', () => {
     return found!;
   }
 
-  it('links every SCR-14 tile to its OD-3 destination (G-01)', async () => {
+  it('links every officer dashboard tile to its destination', async () => {
     const root = await renderWith(dashboard);
     const expected: [string, string][] = [
       ['New assignments', '/officer/work?status=ASSIGNED'],

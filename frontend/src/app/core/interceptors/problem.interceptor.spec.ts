@@ -12,7 +12,7 @@ function flushMicrotasks(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-describe('problemInterceptor (IMP-088)', () => {
+describe('problemInterceptor', () => {
   let http: HttpClient;
   let httpMock: HttpTestingController;
   let router: Router;
@@ -75,7 +75,7 @@ describe('problemInterceptor (IMP-088)', () => {
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
-  it('routes unhandled 403 ROLE_NOT_ALLOWED to SCR-17 kind', async () => {
+  it('routes unhandled 403 ROLE_NOT_ALLOWED to the wrong-role error page', async () => {
     const pending = firstValueFrom(http.get('/api/v1/x')).catch((e) => e);
     httpMock
       .expectOne('/api/v1/x')
@@ -85,7 +85,7 @@ describe('problemInterceptor (IMP-088)', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/error', 'wrong-role']);
   });
 
-  it('skips SCR-17 when the request opts into inline handling', async () => {
+  it('skips the error page when the request opts into inline handling', async () => {
     const pending = firstValueFrom(http.get('/api/v1/x', { context: inlineErrorContext() })).catch(
       (error: unknown) => error,
     );

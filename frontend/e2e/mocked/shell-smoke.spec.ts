@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('shell smoke (IMP-101)', () => {
+test.describe('shell smoke', () => {
   test('loads the application shell without CSP violations', async ({ page }) => {
     const cspViolations: string[] = [];
     page.on('console', (message) => {

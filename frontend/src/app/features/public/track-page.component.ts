@@ -38,7 +38,7 @@ import {
   type CpTimelineEvent,
 } from '../../shared/lifecycle/cp-timeline.component';
 
-/** SCR-02 public tracking (IMP-160). Invalid, unknown and deleted share one message. */
+/** Public tracking. Invalid, unknown and deleted share one message. */
 @Component({
   selector: 'cp-track-page',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -129,7 +129,7 @@ export class ShellComponent {
     return isNavEntryCurrent(item, this.url());
   }
 
-  /** Split AF-06 in-page hashes so Angular can scroll to the Home sections. */
+  /** Split in-page hashes so Angular can scroll to the Home sections. */
   navLink(path: string | null): string {
     if (!path) {
       return '/';

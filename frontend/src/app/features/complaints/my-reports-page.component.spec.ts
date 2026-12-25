@@ -71,7 +71,7 @@ const i18n = {
   forms: { choose: 'Choose', clearSearch: 'Clear' },
 };
 
-describe('MyReportsPageComponent (IMP-126)', () => {
+describe('MyReportsPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [MyReportsPageComponent],

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CpIconComponent } from '../icons/cp-icon.component';
 
-/** DA-07 recommended treatment while AF-05 remains open. */
+/** Loading treatment used while a screen is waiting on data. */
 @Component({
   selector: 'cp-loading-indicator',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { stubCatalogue, stubSession, type SessionUser } from '../support/mock-api';
 
 /**
- * Public screens: VJ-01, VJ-02, VJ-03 and Insights per role.
+ * Public screens: home, tracking, visitor report gate, and Insights per role.
  * Route stubs keep the SPA independent of demo seed.
  */
 
@@ -148,7 +148,7 @@ for (const language of ['en', 'hi'] as const) {
   const copy = publicCopy[language];
 
   test.describe(`public journeys (${language})`, () => {
-    test(`VJ-01 home shows figures, catalogue, zones, how it works and anonymity`, async ({
+    test(`home shows figures, catalogue, zones, how it works and anonymity`, async ({
       page,
     }) => {
       await stubPublic(page, language);
@@ -164,7 +164,7 @@ for (const language of ['en', 'hi'] as const) {
       await expect(page.getByRole('link', { name: copy.report }).first()).toBeVisible();
     });
 
-    test(`VJ-02 track by reference shows public progress and uniform not-found`, async ({
+    test(`track by reference shows public progress and uniform not-found`, async ({
       page,
     }) => {
       await stubPublic(page, language);
@@ -205,7 +205,7 @@ for (const language of ['en', 'hi'] as const) {
       await expect(page.getByText(copy.notFound)).toBeVisible();
     });
 
-    test(`VJ-03 category and report send a visitor to sign-in`, async ({ page }) => {
+    test(`category and report send a visitor to sign-in`, async ({ page }) => {
       await stubPublic(page, language);
       await page.goto('/');
       await page.locator('a.cp-home__category').first().click();
@@ -256,7 +256,7 @@ const insightsCopy = {
 for (const language of ['en', 'hi'] as const) {
   const copy = insightsCopy[language];
   for (const item of roles) {
-    test(`SCR-10 insights for ${item.role} (${language})`, async ({ page }) => {
+    test(`insights for ${item.role} (${language})`, async ({ page }) => {
       await stubInsights(page, language, item.user, item.scope);
       await page.goto('/insights');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.title);
@@ -269,7 +269,7 @@ for (const language of ['en', 'hi'] as const) {
         await expect(page.getByText(copy.workload)).toHaveCount(0);
       }
       if (item.scope === 'OWN') {
-        // OD-7: an absent average shows an em dash, never a hyphen.
+        // An absent average shows an em dash, never a hyphen.
         await expect(page.locator('.cp-kpi__value', { hasText: /^—$/ })).toBeVisible();
       }
     });

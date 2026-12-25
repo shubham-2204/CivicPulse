@@ -59,7 +59,7 @@ const translations = {
   },
 };
 
-describe('ShellComponent (IMP-097)', () => {
+describe('ShellComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ShellComponent],

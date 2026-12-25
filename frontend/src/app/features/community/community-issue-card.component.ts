@@ -15,7 +15,7 @@ import {
   type ProgressPercent,
 } from '../../shared/lifecycle/cp-progress-meter.component';
 
-/** C-50 community issue card (IMP-157). Never shows reporter identity. */
+/** Community issue card. Never shows reporter identity. */
 @Component({
   selector: 'cp-community-issue-card',
   changeDetection: ChangeDetectionStrategy.OnPush,

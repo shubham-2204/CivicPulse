@@ -85,7 +85,7 @@ const workItem = {
   assignedOfficerName: 'Desk Officer',
 };
 
-describe('OfficerWorkPageComponent (IMP-145)', () => {
+describe('OfficerWorkPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [OfficerWorkPageComponent],

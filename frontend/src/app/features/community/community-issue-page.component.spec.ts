@@ -125,7 +125,7 @@ function stubMap(): void {
   );
 }
 
-describe('CommunityIssuePageComponent (IMP-158)', () => {
+describe('CommunityIssuePageComponent', () => {
   beforeEach(() => {
     stubMap();
     TestBed.configureTestingModule({

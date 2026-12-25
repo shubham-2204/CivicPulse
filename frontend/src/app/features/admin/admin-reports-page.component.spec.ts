@@ -76,7 +76,7 @@ const i18n = {
   },
 };
 
-describe('AdminReportsPageComponent (IMP-135)', () => {
+describe('AdminReportsPageComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [AdminReportsPageComponent],

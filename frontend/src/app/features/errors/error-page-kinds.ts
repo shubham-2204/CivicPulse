@@ -1,6 +1,6 @@
 import type { CpIconName } from '../../shared/icons/icon-registry';
 
-/** Interceptor kind slugs (PD-02 renames deferred — AF-07 / IMP-032). */
+/** Interceptor kind slugs used as /error/:kind route parameters. */
 export type ErrorPageKind =
   | 'wrong-role'
   | 'report-not-available'

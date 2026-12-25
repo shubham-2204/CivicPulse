@@ -18,7 +18,7 @@ import { utf16Length } from '../../shared/forms/utf16-length';
 import { CpActionPanelComponent } from '../../shared/lifecycle/cp-action-panel.component';
 import { ImageUploaderComponent } from '../../shared/media/cp-image-uploader.component';
 
-/** Officer start / progress / resolve panels (IMP-147). */
+/** Officer start / progress / resolve panels. */
 @Component({
   selector: 'cp-officer-action-panels',
   changeDetection: ChangeDetectionStrategy.OnPush,

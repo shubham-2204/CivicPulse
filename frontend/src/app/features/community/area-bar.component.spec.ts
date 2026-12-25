@@ -36,7 +36,7 @@ const zones = [
   },
 ];
 
-describe('AreaBarComponent (IMP-156)', () => {
+describe('AreaBarComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [AreaBarComponent],

@@ -1,4 +1,4 @@
-/** EC-51 / OD-7: shown when there is no average (no verified closure yet). */
+/** Shown when there is no average (no verified closure yet). */
 export const NO_AVERAGE_DISPLAY = '—';
 
 /** Average hours to verified closure, one decimal; a genuine 0 stays "0.0". */

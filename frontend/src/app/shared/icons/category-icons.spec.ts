@@ -11,7 +11,7 @@ import {
 } from './category-icons';
 import { CP_ICON_NODES } from './icon-registry';
 
-describe('category SVG artwork and mappings (G-09, C-52)', () => {
+describe('category SVG artwork and mappings', () => {
   const assetsDir = resolve(import.meta.dirname, '../../../assets/icons/categories');
 
   it('maps all 16 seeded categories deterministically to 16 distinct non-fallback icons', () => {

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
-/** C-34 before/after evidence comparison (IMP-127). */
+/** Before/after evidence comparison. */
 @Component({
   selector: 'cp-before-after-slider',
   changeDetection: ChangeDetectionStrategy.OnPush,

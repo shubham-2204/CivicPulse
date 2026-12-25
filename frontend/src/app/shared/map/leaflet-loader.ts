@@ -24,7 +24,7 @@ function ensureStylesheet(href: string): void {
   document.head.appendChild(link);
 }
 
-/** Loads Leaflet (+ CSS) once; call only from map screens (IMP-120). */
+/** Loads Leaflet (+ CSS) once; call only from map screens. */
 export function loadLeaflet(): Promise<LeafletModule> {
   if (!leafletPromise) {
     ensureStylesheet('/assets/leaflet/leaflet.css');

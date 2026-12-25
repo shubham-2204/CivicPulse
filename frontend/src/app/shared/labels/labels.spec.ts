@@ -48,7 +48,7 @@ const statuses: ComplaintStatus[] = [
   'REJECTED',
 ];
 
-describe('status and labelling (IMP-092)', () => {
+describe('status and labelling', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [

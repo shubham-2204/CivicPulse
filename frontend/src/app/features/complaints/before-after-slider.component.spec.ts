@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { BeforeAfterSliderComponent } from './before-after-slider.component';
 
-describe('BeforeAfterSliderComponent (IMP-127)', () => {
+describe('BeforeAfterSliderComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [BeforeAfterSliderComponent],

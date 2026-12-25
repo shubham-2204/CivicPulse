@@ -3,7 +3,7 @@ import { attachCspViolationListener } from '../support/csp-guard';
 import { citizenUser, officerUser, stubSession } from '../support/mock-api';
 
 /**
- * Community screens (CJ-07).
+ * Community map, nearby feed, and issue summary.
  * Route stubs keep the SPA independent of demo seed.
  */
 
@@ -101,8 +101,8 @@ async function stubCommunity(page: Page, role: 'CITIZEN' | 'OFFICER' = 'CITIZEN'
   });
 }
 
-test.describe('community journeys (IMP-156 to IMP-158 / CJ-07)', () => {
-  test('CJ-07 area change updates the nearby feed request', async ({ page }) => {
+test.describe('community journeys', () => {
+  test('area change updates the nearby feed request', async ({ page }) => {
     const violations = attachCspViolationListener(page);
     await stubCommunity(page);
     await page.goto('/community');
@@ -114,7 +114,7 @@ test.describe('community journeys (IMP-156 to IMP-158 / CJ-07)', () => {
     expect(violations()).toEqual([]);
   });
 
-  test('CJ-07 card link opens the issue summary and support can be pressed once', async ({
+  test('card link opens the issue summary and support can be pressed once', async ({
     page,
   }) => {
     await stubCommunity(page);

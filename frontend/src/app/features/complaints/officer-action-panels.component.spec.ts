@@ -40,7 +40,7 @@ const i18n = {
   },
 };
 
-describe('OfficerActionPanelsComponent (IMP-147)', () => {
+describe('OfficerActionPanelsComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [OfficerActionPanelsComponent],

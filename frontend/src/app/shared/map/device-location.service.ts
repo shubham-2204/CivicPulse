@@ -17,7 +17,7 @@ export class DeviceLocationError extends Error {
 }
 
 /**
- * Browser geolocation wrapper (TRD §16.4).
+ * Browser geolocation wrapper.
  * Timeout 10 s, enableHighAccuracy false, maximumAge 60 s.
  */
 @Injectable({ providedIn: 'root' })

@@ -31,7 +31,7 @@ import { CpTextareaComponent } from '../../shared/forms/cp-textarea.component';
 import { utf16Length } from '../../shared/forms/utf16-length';
 import { CpActionPanelComponent } from '../../shared/lifecycle/cp-action-panel.component';
 
-/** Administrator assign / reassign / reject panels (IMP-138). */
+/** Administrator assign / reassign / reject panels. */
 @Component({
   selector: 'cp-admin-action-panels',
   changeDetection: ChangeDetectionStrategy.OnPush,

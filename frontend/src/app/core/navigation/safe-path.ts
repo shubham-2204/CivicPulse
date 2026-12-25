@@ -1,4 +1,4 @@
-/** Same-site relative path guard (mirrors backend SafePath / NFR-SEC-12). */
+/** Same-site relative path guard (mirrors backend SafePath). */
 export function resolveSafePath(candidate: string | null | undefined): string {
   if (candidate == null || candidate.trim().length === 0) {
     return '/';

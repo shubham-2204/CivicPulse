@@ -30,7 +30,7 @@ import {
   profilePostalCodeValidator,
 } from './profile-validators';
 
-/** SCR-16 Account (IMP-121). Language/theme apply on Save only (DO-04 provisional). */
+/** Account. Language and theme apply on Save only, with no draft preview. */
 @Component({
   selector: 'cp-account-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -149,7 +149,7 @@ export class AccountPageComponent implements OnInit {
           inlineErrorContext(),
         ),
       );
-      // DO-04: apply language/theme only after successful Save (no draft preview).
+      // Apply language/theme only after successful Save (no draft preview).
       this.preferences.setLanguage(updated.language, { persistCookie: false });
       this.preferences.setTheme(updated.theme, { persistCookie: false });
       await this.session.refresh();

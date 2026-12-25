@@ -40,7 +40,7 @@ import type {
 } from './session';
 
 /**
- * TD-43 / IMP-166: every golden snapshot written by the integration tests must carry exactly the
+ * Every golden snapshot written by the integration tests must carry exactly the
  * properties of its hand-written interface. Each key map is typed `Record<keyof T, true>`, so an
  * interface change fails type-checking and a snapshot change fails the key comparison.
  */
@@ -256,7 +256,7 @@ function withoutKey<T extends object, K extends keyof T>(keys: Keys<T>, key: K):
   return copy as Keys<Omit<T, K>>;
 }
 
-describe('golden contract fixtures (TD-43)', () => {
+describe('golden contract fixtures', () => {
   it('catalogue.get matches CatalogueView', () => {
     const catalogue = loadGoldenJson<CatalogueView>('catalogue.get');
     expectKeys(catalogue, { departments: true, categories: true });

@@ -122,7 +122,7 @@ function reportCta(root: HTMLElement): HTMLAnchorElement | undefined {
   );
 }
 
-describe('HomePageComponent (IMP-161)', () => {
+describe('HomePageComponent', () => {
   it('renders figures, catalogue, how it works, anonymity and zones', async () => {
     configure(fakeSession(true, null));
     const { root } = await render();
@@ -135,7 +135,7 @@ describe('HomePageComponent (IMP-161)', () => {
     expect(root.querySelector('a[href="/track"]')).toBeTruthy();
   });
 
-  it('offers a visitor "Report an issue" that leads to sign-in (G-02, DO-03)', async () => {
+  it('offers a visitor "Report an issue" that leads to sign-in', async () => {
     configure(fakeSession(true, null));
     const { root } = await render();
     expect(reportCta(root)?.getAttribute('href')).toBe('/sign-in');
@@ -143,7 +143,7 @@ describe('HomePageComponent (IMP-161)', () => {
     expect(category.getAttribute('href')).toBe('/report?category=ROADS');
   });
 
-  it('offers a citizen "Report an issue" and catalogue links to SCR-05 (G-02)', async () => {
+  it('offers a citizen "Report an issue" and catalogue links to the report wizard', async () => {
     configure(fakeSession(true, 'CITIZEN'));
     const { root } = await render();
     expect(reportCta(root)?.getAttribute('href')).toBe('/report');
@@ -152,7 +152,7 @@ describe('HomePageComponent (IMP-161)', () => {
   });
 
   for (const role of ['OFFICER', 'ADMINISTRATOR'] as const) {
-    it(`hides "Report an issue" and catalogue report links for ${role} (G-02)`, async () => {
+    it(`hides "Report an issue" and catalogue report links for ${role}`, async () => {
       configure(fakeSession(true, role));
       const { root } = await render();
       expect(reportCta(root)).toBeUndefined();
@@ -166,7 +166,7 @@ describe('HomePageComponent (IMP-161)', () => {
     });
   }
 
-  it('shows no report action while the session is still being restored (G-02)', async () => {
+  it('shows no report action while the session is still being restored', async () => {
     const session = fakeSession(false, null);
     configure(session);
     const { fixture, root } = await render();

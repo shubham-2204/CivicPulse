@@ -9,7 +9,7 @@ export interface ImageThumbItem {
   captionKey: string;
 }
 
-/** C-33 image thumbnails with larger view (IMP-122). */
+/** Image thumbnails with larger view. */
 @Component({
   selector: 'cp-image-thumbnails',
   changeDetection: ChangeDetectionStrategy.OnPush,

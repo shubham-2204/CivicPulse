@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
-/** C-37 map legend (IMP-157). Glyphs match community markers. */
+/** Map legend. Glyphs match community markers. */
 @Component({
   selector: 'cp-map-legend',
   changeDetection: ChangeDetectionStrategy.OnPush,

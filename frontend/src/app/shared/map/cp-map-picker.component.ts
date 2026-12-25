@@ -23,7 +23,7 @@ import { CivicMapComponent } from './cp-civic-map.component';
 import { DeviceLocationError, DeviceLocationService } from './device-location.service';
 import type { MapCoordinates } from './map-types';
 
-/** C-36 pin picker: search, map click/drag, device location, typed coordinates (IMP-120/121). */
+/** Pin picker: search, map click/drag, device location, typed coordinates. */
 @Component({
   selector: 'cp-map-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,

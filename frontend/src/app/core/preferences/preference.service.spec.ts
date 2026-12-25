@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { PreferenceService } from './preference.service';
 
-describe('PreferenceService (IMP-086)', () => {
+describe('PreferenceService', () => {
   let service: PreferenceService;
   let mediaMatches: boolean;
   let listeners: ((event: MediaQueryListEvent) => void)[];

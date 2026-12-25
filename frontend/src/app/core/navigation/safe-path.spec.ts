@@ -1,6 +1,6 @@
 import { resolveSafePath } from './safe-path';
 
-describe('resolveSafePath (IMP-088)', () => {
+describe('resolveSafePath', () => {
   it.each([
     [null, '/'],
     [undefined, '/'],

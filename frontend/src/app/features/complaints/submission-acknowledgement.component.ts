@@ -6,7 +6,7 @@ import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpTextLinkComponent } from '../../shared/actions/cp-text-link.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 
-/** One-time post-submit acknowledgement (IMP-125). */
+/** One-time post-submit acknowledgement. */
 @Component({
   selector: 'cp-submission-acknowledgement',
   changeDetection: ChangeDetectionStrategy.OnPush,

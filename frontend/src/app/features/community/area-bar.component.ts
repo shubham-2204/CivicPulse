@@ -27,7 +27,7 @@ export interface AreaPick {
   label: string;
 }
 
-/** C-49 area bar (IMP-156). Zone centres come from API-08 (TA-05, OD-2). */
+/** Area bar. Zone centres come from the zones payload. */
 @Component({
   selector: 'cp-area-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,

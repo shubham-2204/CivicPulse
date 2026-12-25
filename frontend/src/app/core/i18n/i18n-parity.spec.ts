@@ -44,7 +44,7 @@ function walkAppSourceFiles(dir: string): string[] {
   return results;
 }
 
-describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () => {
+describe('i18n parity and Hindi completion', () => {
   const enFlat = flatten(en);
   const hiFlat = flatten(hi);
 
@@ -61,7 +61,7 @@ describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () =>
     }
   });
 
-  it('contains zero [hi] placeholders in en.json, hi.json, and non-test app sources (G-08)', () => {
+  it('contains zero [hi] placeholders in en.json, hi.json, and non-test app sources', () => {
     for (const [key, value] of Object.entries(enFlat)) {
       expect(value.includes('[hi]'), `en ${key} has [hi]`).toBe(false);
     }
@@ -108,7 +108,7 @@ describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () =>
     }
   });
 
-  it('defines distinct Hindi REPORTED system notes and all fixed system timeline notes (DBO-07)', () => {
+  it('defines distinct Hindi REPORTED system notes and all fixed system timeline notes', () => {
     expect(enFlat['timeline.systemNote.REPORTED']).toBe('Report submitted for review.');
     expect(enFlat['timeline.systemNote.REPORTED_ANONYMOUS']).toBe(
       'Anonymous report submitted for review.',
@@ -126,12 +126,12 @@ describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () =>
     }
   });
 
-  it('uses the BR-AUTH-04 / BR-AUTH-16 duplicate email wording', () => {
+  it('uses the duplicate-email wording', () => {
     expect(enFlat['errors.EMAIL_ALREADY_REGISTERED']).toBe('This email is already registered.');
     expect(hiFlat['errors.EMAIL_ALREADY_REGISTERED']).toBe('यह ईमेल पहले से पंजीकृत है।');
   });
 
-  it('explains anonymity per BR-ANO-06 without claiming it hides identity from citizens', () => {
+  it('explains anonymity without claiming it hides identity from citizens', () => {
     for (const key of ['report.anonymousHelp', 'detail.identityProtectedBody']) {
       expect(enFlat[key], key).toContain('Anonymous citizen');
       expect(enFlat[key]!.toLowerCase(), key).not.toContain('other citizens cannot');
@@ -142,7 +142,7 @@ describe('i18n parity and Hindi completion (IMP-087, G-08, G-10, DBO-07)', () =>
     }
   });
 
-  it('defines 3 unique, valid quick titles in English and Hindi for all 16 categories (G-10)', () => {
+  it('defines 3 unique, valid quick titles in English and Hindi for all 16 categories', () => {
     const seenEn = new Set<string>();
     const seenHi = new Set<string>();
     for (const code of CATEGORY_CODES) {

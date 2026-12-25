@@ -14,7 +14,7 @@ import {
 } from '../../shared/icons/category-icons';
 import { CpIconComponent } from '../../shared/icons/cp-icon.component';
 
-/** C-30 category choice tiles (IMP-123, G-09). */
+/** Category choice tiles. */
 @Component({
   selector: 'cp-category-tiles',
   changeDetection: ChangeDetectionStrategy.OnPush,

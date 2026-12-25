@@ -1,7 +1,7 @@
 import { isNavEntryCurrent, isNavItemCurrent, navItemsFor } from './shell-nav';
 
-describe('shell navigation (IMP-097)', () => {
-  it('returns visitor items including AF-06 hash links and locked report', () => {
+describe('shell navigation', () => {
+  it('returns visitor items including in-page hash links and locked report', () => {
     const items = navItemsFor(null);
     expect(items.map((i) => i.id)).toEqual(['home', 'services', 'track', 'how', 'report']);
     expect(items.find((i) => i.id === 'services')?.path).toBe('/#services');
