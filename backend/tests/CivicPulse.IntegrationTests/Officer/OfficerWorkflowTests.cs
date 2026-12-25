@@ -10,11 +10,11 @@ using Microsoft.Extensions.DependencyInjection;
 namespace CivicPulse.IntegrationTests.Officer;
 
 [Collection("civicpulse-db")]
-public sealed class Phase7ExitTests
+public sealed class OfficerWorkflowTests
 {
     private readonly DatabaseFixture _fixture;
 
-    public Phase7ExitTests(DatabaseFixture fixture)
+    public OfficerWorkflowTests(DatabaseFixture fixture)
     {
         _fixture = fixture;
     }

@@ -6,20 +6,20 @@ using CivicPulse.IntegrationTests.Persistence;
 
 namespace CivicPulse.IntegrationTests.Security;
 
-/// <summary>IMP-084 consolidation for endpoints that exist in Phase 3.</summary>
+/// <summary>Cookie attributes, CSRF refusal order, and problem-details safety on the session API.</summary>
 [Collection("civicpulse-db")]
-public sealed class Phase3SecuritySuiteTests
+public sealed class SecurityBaselineTests
 {
     private readonly DatabaseFixture _fixture;
 
-    public Phase3SecuritySuiteTests(DatabaseFixture fixture)
+    public SecurityBaselineTests(DatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
     [Fact]
     [Trait("Req", "IMP-084")]
-    public async Task CookieAttributes_OnSessionBootstrap_MatchSection11_1()
+    public async Task Session_bootstrap_sets_cookie_path_httponly_and_samesite()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var factory = _fixture.CreateApiFactory();
@@ -44,7 +44,7 @@ public sealed class Phase3SecuritySuiteTests
 
     [Fact]
     [Trait("Req", "IMP-084")]
-    public async Task CsrfRefusalOrder_OnRegister_UnauthenticatedMissingToken()
+    public async Task Register_without_session_refuses_a_missing_csrf_token()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var factory = _fixture.CreateApiFactory();
@@ -71,7 +71,7 @@ public sealed class Phase3SecuritySuiteTests
 
     [Fact]
     [Trait("Req", "IMP-084")]
-    public async Task Preferences_WithoutAuth_StillAcceptsAnonymousCsrf()
+    public async Task Anonymous_preferences_accept_csrf()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var factory = _fixture.CreateApiFactory();
@@ -92,7 +92,7 @@ public sealed class Phase3SecuritySuiteTests
 
     [Fact]
     [Trait("Req", "IMP-084")]
-    public async Task ProblemDetails_ForAuthFailure_HasNoStackOrSql()
+    public async Task Auth_failure_problem_details_omit_stack_and_sql()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         await using var factory = _fixture.CreateApiFactory();
