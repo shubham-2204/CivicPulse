@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { stubCatalogue, stubSession, type SessionUser } from './support/mock-api';
+import { stubCatalogue, stubSession, type SessionUser } from '../support/mock-api';
 
 /**
  * Public screens: VJ-01, VJ-02, VJ-03 and Insights per role.

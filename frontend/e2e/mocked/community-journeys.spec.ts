@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { attachCspViolationListener } from './support/csp-guard';
-import { citizenUser, officerUser, stubSession } from './support/mock-api';
+import { attachCspViolationListener } from '../support/csp-guard';
+import { citizenUser, officerUser, stubSession } from '../support/mock-api';
 
 /**
  * Community screens (CJ-07).

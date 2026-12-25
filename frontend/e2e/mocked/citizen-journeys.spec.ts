@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { citizenUser, stubCatalogue, stubSession as stubMockSession } from './support/mock-api';
+import { citizenUser, stubCatalogue, stubSession as stubMockSession } from '../support/mock-api';
 
 /**
  * Citizen journey coverage (CJ-01..CJ-06).

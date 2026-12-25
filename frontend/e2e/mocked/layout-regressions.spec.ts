@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { citizenUser, stubSession as stubMockSession } from './support/mock-api';
+import { citizenUser, stubSession as stubMockSession } from '../support/mock-api';
 
 /**
  * Regression coverage for layout defects around links, the drawer, skip links and map stacking.

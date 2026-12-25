@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { officerUser, sessionBody, stubCatalogue, stubSession } from './support/mock-api';
+import { officerUser, sessionBody, stubCatalogue, stubSession } from '../support/mock-api';
 
 /**
  * Officer screens and journeys.

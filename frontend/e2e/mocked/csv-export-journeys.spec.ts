@@ -5,7 +5,7 @@ import {
   stubCatalogue,
   stubSession as stubMockSession,
   type SessionUser,
-} from './support/mock-api';
+} from '../support/mock-api';
 
 /**
  * Remaining journeys: CSV download, VJ-04 to VJ-07, CJ-08 to CJ-10.
@@ -68,7 +68,7 @@ const phase8Copy = {
 for (const language of ['en', 'hi'] as const) {
   const copy = phase8Copy[language];
 
-  test.describe(`phase 8 journeys (${language})`, () => {
+  test.describe(`remaining journeys (${language})`, () => {
     test(`VJ-04 language, theme and text size change on the current page`, async ({ page }) => {
       await stubSession(page, language, null);
       await page.route('**/api/v1/public/statistics', async (route) => {

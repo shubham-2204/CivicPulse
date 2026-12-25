@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { administratorUser, stubCatalogue, stubSession } from './support/mock-api';
+import { administratorUser, stubCatalogue, stubSession } from '../support/mock-api';
 
 /**
  * Administrator screens.
