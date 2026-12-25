@@ -11,7 +11,6 @@ namespace CivicPulse.UnitTests.Locations;
 public sealed class PhotonGeocoderTests
 {
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Search_parses_features_and_caches()
     {
         var handler = new StubHandler(_ =>
@@ -35,7 +34,6 @@ public sealed class PhotonGeocoderTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Throttle_skips_second_call_within_one_second()
     {
         var handler = new StubHandler(_ =>
@@ -52,7 +50,6 @@ public sealed class PhotonGeocoderTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Failure_modes_yield_unavailable_without_query_in_logs()
     {
         foreach (var status in new[] { HttpStatusCode.InternalServerError, HttpStatusCode.Redirect })
@@ -82,7 +79,6 @@ public sealed class PhotonGeocoderTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-107")]
     public async Task Cache_evicts_oldest_at_257_entries()
     {
         var handler = new StubHandler(request =>

@@ -8,7 +8,7 @@ namespace CivicPulse.Application.Insights;
 
 /// <summary>
 /// Shared zone counts and department workload for insights and the administrator dashboard.
-/// Query shape is unchanged; Phase 8 owns any later rewrite.
+/// Query shape is shared by insights and the administrator dashboard.
 /// </summary>
 internal static class ComplaintWorkloadQueries
 {

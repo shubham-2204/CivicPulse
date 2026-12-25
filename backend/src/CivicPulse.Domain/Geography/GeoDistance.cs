@@ -1,7 +1,7 @@
 namespace CivicPulse.Domain.Geography;
 
 /// <summary>
-/// Single haversine implementation and longitude-aware bounding box (TRD 18.2, BR-DUP-07, EC-23).
+/// Single haversine implementation and longitude-aware bounding box.
 /// Earth radius is <see cref="DomainLimits.EarthRadiusMeters"/>.
 /// </summary>
 public static class GeoDistance

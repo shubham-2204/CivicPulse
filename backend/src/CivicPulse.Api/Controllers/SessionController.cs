@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-02 session bootstrap (TRD §9.3).</summary>
+/// <summary>Session bootstrap for the SPA.</summary>
 [ApiController]
 [Route("api/v1")]
 public sealed class SessionController : ControllerBase

@@ -14,8 +14,6 @@ public sealed class AdministrationNotesNormalizationTests
     [InlineData("")]
     [InlineData(" ")]
     [InlineData("   \t\r\n  ")]
-    [Trait("Req", "DBO-02")]
-    [Trait("Req", "IMP-133")]
     public void AdministrationEvent_Create_normalizes_null_empty_and_whitespace_notes_to_null(string? input)
     {
         var audit = AdministrationEvent.Create(
@@ -29,8 +27,6 @@ public sealed class AdministrationNotesNormalizationTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-02")]
-    [Trait("Req", "IMP-133")]
     public void AdministrationEvent_Create_trims_non_empty_note_and_rejects_overlong_note()
     {
         var audit = AdministrationEvent.Create(
@@ -56,7 +52,6 @@ public sealed class AdministrationNotesNormalizationTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   \t\n ")]
-    [Trait("Req", "DBO-02")]
     public void ComplaintEventWriter_normalizes_null_empty_and_whitespace_user_notes_to_null(string? input)
     {
         var transition = ComplaintStateMachine.All.First(t => t.Action == ComplaintAction.Assign);
@@ -73,7 +68,6 @@ public sealed class AdministrationNotesNormalizationTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-02")]
     public void ComplaintEventWriter_trims_non_empty_user_note()
     {
         var transition = ComplaintStateMachine.All.First(t => t.Action == ComplaintAction.Assign);
@@ -94,7 +88,6 @@ public sealed class AdministrationNotesNormalizationTests
     [InlineData("")]
     [InlineData("    ")]
     [InlineData("  hi  ")]
-    [Trait("Req", "DBO-02")]
     public void NoteRules_rejects_null_empty_whitespace_and_short_notes_and_trims_valid_notes(string? invalid)
     {
         Assert.False(NoteRules.TryNormalize(invalid, out var rejected));

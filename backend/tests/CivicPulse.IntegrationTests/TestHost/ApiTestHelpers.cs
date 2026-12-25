@@ -4,7 +4,7 @@ using System.Net.Http.Json;
 namespace CivicPulse.IntegrationTests.TestHost;
 
 /// <summary>
-/// Sign-in, CSRF and multipart helpers (IMP-063). Extended as endpoints appear in later phases.
+/// Sign-in, CSRF and multipart helpers.
 /// </summary>
 public static class ApiTestHelpers
 {
@@ -15,7 +15,7 @@ public static class ApiTestHelpers
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(client);
-        // API-04 arrives in Phase 3; keep the contract stable for callers.
+        // Login posts email and password to the auth endpoint.
         return client.PostAsJsonAsync(
             "/api/v1/auth/login",
             new { email, password },
@@ -27,7 +27,7 @@ public static class ApiTestHelpers
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(client);
-        // API-02 issues XSRF-TOKEN; until then callers get null.
+        // Session bootstrap issues XSRF-TOKEN; callers get null when the cookie is absent.
         using var response = await client.GetAsync("/api/v1/session", cancellationToken);
         if (!response.Headers.TryGetValues("Set-Cookie", out var cookies))
         {

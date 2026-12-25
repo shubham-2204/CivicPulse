@@ -20,9 +20,6 @@ public sealed class CsvExportTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-155")]
-    [Trait("Req", "API-41")]
-    [Trait("Req", "PERM-40")]
     public async Task Export_requires_sign_in_and_returns_csv_headers()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -77,9 +74,6 @@ public sealed class CsvExportTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-155")]
-    [Trait("Req", "EC-49")]
-    [Trait("Req", "BR-INS-01")]
     public async Task Export_is_role_scoped_and_capped_at_1000_newest_rows()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -145,10 +139,6 @@ public sealed class CsvExportTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-155")]
-    [Trait("Req", "EC-50")]
-    [Trait("Req", "BR-INS-04")]
-    [Trait("Req", "BR-INS-06")]
     public async Task Export_applies_filters_formula_protection_and_hostile_text()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

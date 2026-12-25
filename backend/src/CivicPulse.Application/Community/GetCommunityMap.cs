@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>API-34 community map (TRD §9.10).</summary>
+/// <summary>Community map.</summary>
 public sealed class GetCommunityMap
 {
     private readonly IApplicationDbContext _db;

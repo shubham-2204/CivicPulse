@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-40 officer dashboard (TRD §9.11).</summary>
+/// <summary>Officer dashboard.</summary>
 [ApiController]
 [Route("api/v1/officer/dashboard")]
 [Authorize(Policy = AuthPolicies.Officer)]

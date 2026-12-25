@@ -6,7 +6,6 @@ namespace CivicPulse.UnitTests.Locations;
 public sealed class GazetteerValidatorTests
 {
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Alias_shared_by_two_localities_is_rejected()
     {
         var document = GazetteerTestFixture.Invented();
@@ -18,7 +17,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Alias_equal_to_another_locality_name_after_folding_is_rejected()
     {
         var document = GazetteerTestFixture.Invented();
@@ -28,7 +26,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Duplicate_primary_name_spelled_differently_is_rejected()
     {
         var document = GazetteerTestFixture.Invented();
@@ -38,7 +35,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Alias_that_repeats_its_own_name_is_accepted()
     {
         var document = GazetteerTestFixture.Invented();
@@ -48,7 +44,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-105")]
     [InlineData("")]
     [InlineData("   ")]
     public void Blank_alias_is_rejected(string alias)
@@ -60,7 +55,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Unknown_coordinate_quality_is_rejected()
     {
         var document = GazetteerTestFixture.Invented();
@@ -71,7 +65,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-105")]
     [InlineData(null, CoordinateQuality.Unspecified)]
     [InlineData("CROSS_CHECKED", CoordinateQuality.CrossChecked)]
     [InlineData("SOURCED", CoordinateQuality.Sourced)]
@@ -87,7 +80,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-105")]
     [InlineData(double.NaN, 75.0)]
     [InlineData(26.9, double.PositiveInfinity)]
     [InlineData(91.0, 75.0)]
@@ -102,7 +94,6 @@ public sealed class GazetteerValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Missing_file_reads_as_null()
     {
         Assert.Null(JsonGazetteer.Read(Path.Combine(Path.GetTempPath(), "civicpulse-missing-gazetteer.json")));

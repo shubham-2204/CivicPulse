@@ -1,6 +1,6 @@
 namespace CivicPulse.Infrastructure.Configuration;
 
-/// <summary>Database connection settings (TRD 24.2). Password never appears in ToString.</summary>
+/// <summary>Database connection settings. Password never appears in ToString.</summary>
 public sealed class ConnectionStringsOptions
 {
     public const string SectionName = "ConnectionStrings";

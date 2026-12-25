@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CivicPulse.Application.Complaints;
 
 /// <summary>
-/// Opens READ COMMITTED work, locks the complaint row FOR UPDATE, re-reads, then runs the change (TRD §14.2).
+/// Opens READ COMMITTED work, locks the complaint row FOR UPDATE, re-reads, then runs the change.
 /// Lock order: complaint then officer (caller takes officer FOR SHARE when needed).
 /// </summary>
 public sealed class ComplaintLockService

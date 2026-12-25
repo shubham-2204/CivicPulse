@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-09 city-wide public statistics (TRD §9.4, §17.4).</summary>
+/// <summary>City-wide public statistics.</summary>
 public sealed class GetPublicStatistics
 {
     private readonly IApplicationDbContext _db;

@@ -28,8 +28,6 @@ public sealed class AdministrationEventsVerificationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-139")]
-    [Trait("Req", "BR-AUD-06")]
     public async Task Events_written_only_for_officer_create_enable_disable_and_match_schema()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -168,9 +166,6 @@ public sealed class AdministrationEventsVerificationTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-02")]
-    [Trait("Req", "IMP-133")]
-    [Trait("Req", "IMP-139")]
     public async Task Administration_notes_persist_null_for_blank_inputs_and_trimmed_text_for_non_empty()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

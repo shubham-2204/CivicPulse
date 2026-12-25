@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Imaging;
 
-/// <summary>Header-first validation and metadata-free re-encode (TRD §15).</summary>
+/// <summary>Header-first validation and metadata-free re-encode.</summary>
 public interface IImageSanitizer
 {
     Task<SanitizedImage> SanitizeAsync(

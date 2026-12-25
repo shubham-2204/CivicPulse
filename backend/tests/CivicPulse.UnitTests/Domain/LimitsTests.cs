@@ -11,11 +11,10 @@ using CivicPulse.Infrastructure.Imaging;
 
 namespace CivicPulse.UnitTests.Domain;
 
-// Each constant against the PRD / TRD values named by IMP-039.
+// Each constant is pinned to the product limit it enforces.
 public sealed class LimitsTests
 {
     [Fact]
-    [Trait("Req", "PRD-9.18")]
     public void Title_MatchesPrdBounds()
     {
         Assert.Equal(5, DomainLimits.TitleMinLength);
@@ -23,7 +22,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "PRD-9.18")]
     public void Description_MatchesPrdBounds()
     {
         Assert.Equal(15, DomainLimits.DescriptionMinLength);
@@ -31,7 +29,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "PRD-9.18")]
     public void Address_MatchesPrdBounds()
     {
         Assert.Equal(5, DomainLimits.AddressMinLength);
@@ -39,7 +36,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "BR-LIF-05")]
     public void Note_MatchesPrdBounds()
     {
         Assert.Equal(5, DomainLimits.NoteMinLength);
@@ -47,7 +43,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "PRD-9.18")]
     public void Page_MatchesPrdBounds()
     {
         Assert.Equal(10, ListQuery.PageSize);
@@ -55,7 +50,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "KL-16")]
     public void AggregationCaps_MatchPrd()
     {
         Assert.Equal(1000, ExportComplaintsCsv.MaxRows);
@@ -67,7 +61,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "TA-01")]
     public void Photograph_MatchesPrdAndTrd()
     {
         Assert.Equal(5_242_880, SkiaImageSanitizer.PhotoMaxBytes);
@@ -76,7 +69,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "BR-COM-05")]
     public void FeedRadius_MatchesPrd()
     {
         Assert.Equal(1, CommunityArea.RadiusKmMin);
@@ -85,7 +77,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "BR-DUP-01")]
     public void DuplicateRadii_MatchPrd()
     {
         Assert.Equal(250, DomainLimits.DuplicateSuggestionRadiusMeters);
@@ -93,14 +84,12 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "BR-AUTH-08")]
     public void Session_MatchesPrd()
     {
         Assert.Equal(30, new SecurityOptions().SessionMinutes);
     }
 
     [Fact]
-    [Trait("Req", "BR-AUTH-02")]
     public void Password_MatchesPrd()
     {
         Assert.Equal(10, PasswordRule.MinLength);
@@ -109,7 +98,6 @@ public sealed class LimitsTests
     }
 
     [Fact]
-    [Trait("Req", "BR-LOC-01")]
     public void LocationRadii_MatchTrd()
     {
         Assert.Equal(4500, ZoneResolver.ZoneRadiusMeters);

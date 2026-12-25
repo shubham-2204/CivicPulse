@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-25 assign and reassign (T-02, T-03; TRD §9.9, §14.2–§14.3).</summary>
+/// <summary>Assign and reassign a complaint.</summary>
 public sealed class AssignComplaint
 {
     private readonly ComplaintLockService _locks;

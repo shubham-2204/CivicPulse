@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-08 zones (TRD §9.4).</summary>
+/// <summary>City zones.</summary>
 [ApiController]
 [Route("api/v1")]
 public sealed class ZonesController : ControllerBase

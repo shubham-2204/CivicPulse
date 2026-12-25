@@ -21,7 +21,6 @@ public sealed class ComplaintAccessPolicyTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-079")]
     public void Exists_False_WhenMissingOrDeleted()
     {
         Assert.False(ComplaintAccessPolicy.Exists(null));
@@ -34,7 +33,6 @@ public sealed class ComplaintAccessPolicyTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-079")]
     public void IsOwner_NamedReporter_OnlyCitizen()
     {
         var complaint = ComplaintBuilder.Reported(
@@ -47,7 +45,6 @@ public sealed class ComplaintAccessPolicyTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-079")]
     public void IsOwner_AnonymousFingerprintMatch()
     {
         var ownerId = 42L;
@@ -60,7 +57,6 @@ public sealed class ComplaintAccessPolicyTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-079")]
     public void IsAssignedOfficer_RequiresOfficerRoleAndMatch()
     {
         var complaint = ComplaintBuilder.Assigned(
@@ -74,7 +70,6 @@ public sealed class ComplaintAccessPolicyTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-079")]
     public void CanRead_OwnerAssignedOrAdministrator()
     {
         var complaint = ComplaintBuilder.Assigned(
@@ -90,7 +85,6 @@ public sealed class ComplaintAccessPolicyTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-079")]
     public void EnsureCanRead_MapsNotFoundAndForbidden()
     {
         Assert.Throws<NotFoundException>(() =>

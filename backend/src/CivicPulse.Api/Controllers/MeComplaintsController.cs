@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-19 and API-20 citizen complaint lists (TRD §9.7).</summary>
+/// <summary>Citizen active and deleted complaint lists.</summary>
 [ApiController]
 [Route("api/v1/me/complaints")]
 [Authorize(Policy = AuthPolicies.Citizen)]

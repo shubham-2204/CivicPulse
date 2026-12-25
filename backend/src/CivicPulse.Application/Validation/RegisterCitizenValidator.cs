@@ -1,6 +1,6 @@
 namespace CivicPulse.Application.Validation;
 
-/// <summary>Registration field rules in PRD order (TRD §9.3 API-03).</summary>
+/// <summary>Registration field rules in the order the form presents them.</summary>
 public static class RegisterCitizenValidator
 {
     public const string PasswordsDoNotMatch = "PASSWORDS_DO_NOT_MATCH";

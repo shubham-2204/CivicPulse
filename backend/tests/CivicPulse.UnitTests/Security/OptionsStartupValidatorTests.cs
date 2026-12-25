@@ -7,7 +7,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class OptionsStartupValidatorTests
 {
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void GoodDefaults_HaveNoProblems()
     {
         var problems = OptionsStartupValidator.CollectProblems(BuildConfig(), "Development");
@@ -15,8 +14,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
-    [Trait("Req", "IMP-083")]
     public void Admin_OnlyEmail_Refuses()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -26,7 +23,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void Admin_PlaceholderPassword_Refuses()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -39,7 +35,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void Admin_DemoPassword_RefusesAsPlaceholder()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -52,7 +47,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void Geocoder_HttpNonLoopback_Refuses()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -62,7 +56,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void Maps_MissingPlaceholders_Refuse()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -72,7 +65,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void Demo_NonLoopbackBinding_Refuses()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -83,7 +75,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void Demo_LoopbackBinding_AllowedInDevelopment()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -94,8 +85,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
-    [Trait("Req", "IMP-105")]
     public void Gazetteer_file_with_lat_lon_fields_is_accepted()
     {
         var path = WriteTempGazetteer(
@@ -113,8 +102,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-082")]
-    [Trait("Req", "IMP-105")]
     [InlineData("not json")]
     [InlineData("""{"zones":[{"code":"Z1","nameEn":"Zone","nameHi":"क्षेत्र"}],"localities":[{"code":"L1","nameEn":"Place","nameHi":"स्थान","zoneCode":"Z9","lat":26.9,"lon":75.8}]}""")]
     public void Invalid_gazetteer_file_is_reported_by_setting_name(string content)
@@ -133,7 +120,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-082")]
     public void Missing_gazetteer_file_is_reported()
     {
         var problems = OptionsStartupValidator.CollectProblems(
@@ -142,7 +128,6 @@ public sealed class OptionsStartupValidatorTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-082")]
     [InlineData("Security:SessionMinutes", "eight-hours")]
     [InlineData("Security:CookieSecure", "maybe")]
     [InlineData("Demo:Enabled", "yes")]

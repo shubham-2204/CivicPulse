@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 
 namespace CivicPulse.Infrastructure.Persistence;
 
-/// <summary>Parameterised row locks on the current EF transaction (TRD §14.2).</summary>
+/// <summary>Parameterised row locks on the current EF transaction.</summary>
 public sealed class MySqlRowLock : IRowLock
 {
     private const string ComplaintForUpdateSql = "SELECT id FROM `complaints` WHERE id = @id FOR UPDATE";
@@ -62,7 +62,7 @@ public sealed class MySqlRowLock : IRowLock
 
         await using var command = connection.CreateCommand();
         command.Transaction = _db.Database.CurrentTransaction.GetDbTransaction();
-        // SQL text is a fixed literal from this class; id is always parameterised (EF1002 / NFR-SEC-04).
+        // SQL text is a fixed literal from this class; id is always parameterised.
         command.CommandText = sql;
 
         var parameter = command.CreateParameter();

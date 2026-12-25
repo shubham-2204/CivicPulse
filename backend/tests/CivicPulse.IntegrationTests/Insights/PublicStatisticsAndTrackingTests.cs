@@ -18,9 +18,6 @@ public sealed class PublicStatisticsAndTrackingTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-154")]
-    [Trait("Req", "API-09")]
-    [Trait("Req", "BR-PUB-03")]
     public async Task Statistics_are_anonymous_and_exclude_rejected_and_deleted()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -124,11 +121,6 @@ public sealed class PublicStatisticsAndTrackingTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-154")]
-    [Trait("Req", "API-10")]
-    [Trait("Req", "BR-PUB-01")]
-    [Trait("Req", "BR-PUB-02")]
-    [Trait("Req", "KL-09")]
     public async Task Tracking_returns_public_fields_and_uniform_not_found()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

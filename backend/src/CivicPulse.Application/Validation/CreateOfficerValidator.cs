@@ -1,6 +1,6 @@
 namespace CivicPulse.Application.Validation;
 
-/// <summary>Officer create field rules (TRD §9.12 API-43).</summary>
+/// <summary>Officer create field rules.</summary>
 public static class CreateOfficerValidator
 {
     public const string PasswordRuleCode = RegisterCitizenValidator.PasswordRuleCode;

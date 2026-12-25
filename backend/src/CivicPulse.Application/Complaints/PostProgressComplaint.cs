@@ -4,7 +4,7 @@ using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-28 progress update (T-06; TRD §9.9, §14.2, §14.4).</summary>
+/// <summary>Officer progress update.</summary>
 public sealed class PostProgressComplaint
 {
     private readonly ComplaintLockService _locks;

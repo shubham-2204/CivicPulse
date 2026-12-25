@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Account row (DATABASE_SCHEMA §8.3).</summary>
+/// <summary>Account row.</summary>
 public sealed class User
 {
     private User()
@@ -97,7 +97,7 @@ public sealed class User
         };
     }
 
-    /// <summary>Disabled system citizen for anonymous reports (TRD §12.5, TD-39).</summary>
+    /// <summary>Disabled system citizen for anonymous reports.</summary>
     public static User CreateAnonymous(DateTime createdAtUtc)
     {
         var now = DateTime.SpecifyKind(createdAtUtc, DateTimeKind.Utc);
@@ -115,7 +115,7 @@ public sealed class User
         };
     }
 
-    /// <summary>API-43 officer create (always enabled; department required).</summary>
+    /// <summary>Create an officer (always enabled; department required).</summary>
     public static User CreateOfficer(
         string email,
         string passwordHash,
@@ -144,7 +144,7 @@ public sealed class User
         };
     }
 
-    /// <summary>API-44 / API-45 enable or disable (TA-11: caller still writes an admin event).</summary>
+    /// <summary>Enable or disable. The caller still writes an administration event.</summary>
     public void SetEnabled(bool enabled, DateTime updatedAtUtc)
     {
         Enabled = enabled;
@@ -171,7 +171,7 @@ public sealed class User
         UpdatedAt = DateTime.SpecifyKind(updatedAtUtc, DateTimeKind.Utc);
     }
 
-    /// <summary>API-12 profile update (email and role are immutable).</summary>
+    /// <summary>Profile update (email and role are immutable).</summary>
     public void UpdateProfile(ProfileDetails details, DateTime updatedAtUtc)
     {
         ArgumentNullException.ThrowIfNull(details);

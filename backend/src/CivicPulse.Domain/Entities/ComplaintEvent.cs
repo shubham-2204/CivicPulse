@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Complaint timeline row (DATABASE_SCHEMA §8.8). Append-only.</summary>
+/// <summary>Complaint timeline row. Append-only.</summary>
 public sealed class ComplaintEvent
 {
     private ComplaintEvent()

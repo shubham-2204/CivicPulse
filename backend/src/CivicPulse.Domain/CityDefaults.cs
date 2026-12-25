@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain;
 
-/// <summary>Jaipur map defaults used by SessionView (TRD §16.1 / API-02).</summary>
+/// <summary>Jaipur map defaults used by the session bootstrap payload.</summary>
 public static class CityDefaults
 {
     public const string Name = "Jaipur";

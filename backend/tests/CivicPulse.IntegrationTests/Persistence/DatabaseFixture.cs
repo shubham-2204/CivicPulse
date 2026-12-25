@@ -10,7 +10,7 @@ namespace CivicPulse.IntegrationTests.Persistence;
 
 /// <summary>
 /// Shared MySQL fixture: migrate once using the migration account, Respawn between tests,
-/// and run application/API tests under the DML-only runtime account (IMP-063, S-14, DBO-06).
+/// and run application/API tests under the DML-only runtime account.
 /// </summary>
 public sealed class DatabaseFixture : IAsyncLifetime
 {

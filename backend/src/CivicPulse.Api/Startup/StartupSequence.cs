@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Startup;
 
-/// <summary>TRD §30.4 ordered start-up: secrets → options → migrate → bootstrap → demo → summary.</summary>
+/// <summary>Ordered start-up: secrets → options → migrate → bootstrap → demo → summary.</summary>
 public static class StartupSequence
 {
     private static readonly Action<ILogger, string, bool, bool, string, Exception?> _logSummary =

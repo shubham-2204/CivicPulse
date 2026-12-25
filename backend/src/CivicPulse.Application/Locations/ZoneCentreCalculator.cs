@@ -1,7 +1,7 @@
 namespace CivicPulse.Application.Locations;
 
 /// <summary>
-/// Zone-centre mean of locality coordinates (TA-05 / TD-30; owner-approved baseline, OD-2).
+/// Zone-centre mean of locality coordinates.
 /// </summary>
 public static class ZoneCentreCalculator
 {

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-16 duplicate suggestions within 250 m (TRD §9.6, §18.2).</summary>
+/// <summary>Duplicate suggestions within 250 m.</summary>
 public sealed class FindSimilarComplaints
 {
     private static readonly ComplaintStatus[] _eligibleStatuses =

@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-18 edit refusal (TRD §9.6, TD-27).</summary>
+/// <summary>Refuse complaint edits; reports are not editable after submit.</summary>
 public sealed class RefuseComplaintEdit
 {
     private readonly IApplicationDbContext _db;

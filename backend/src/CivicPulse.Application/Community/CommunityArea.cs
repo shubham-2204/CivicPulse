@@ -5,8 +5,8 @@ using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>Resolved community area for API-34 and API-35 (BR-COM-05, EC-54).</summary>
-/// <remarks>Serialized as <c>area:{ lat, lon, radiusKm, source }</c> (TRD 9.10).</remarks>
+/// <summary>Resolved community area for the map and nearby feed.</summary>
+/// <remarks>Serialized as <c>area:{ lat, lon, radiusKm, source }</c>.</remarks>
 public sealed record CommunityArea(
     [property: JsonPropertyName("lat")] double? Latitude,
     [property: JsonPropertyName("lon")] double? Longitude,

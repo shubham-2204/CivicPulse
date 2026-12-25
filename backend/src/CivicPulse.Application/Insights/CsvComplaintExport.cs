@@ -4,7 +4,7 @@ using CivicPulse.Application.Locations;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>One CSV data row for API-41 (TRD §9.11, §17.6).</summary>
+/// <summary>One CSV data row for the complaint export.</summary>
 public sealed record CsvComplaintRow(
     string Reference,
     string Title,
@@ -21,7 +21,7 @@ public sealed record CsvComplaintRow(
     bool Overdue,
     bool Anonymous);
 
-/// <summary>UTF-8 BOM CSV writer with quoted, formula-safe cells (TD-26, BR-INS-06).</summary>
+/// <summary>UTF-8 BOM CSV writer with quoted, formula-safe cells.</summary>
 public static class CsvComplaintExport
 {
     public static readonly string[] Header =

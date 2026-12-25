@@ -16,7 +16,7 @@ using SkiaSharp;
 
 namespace CivicPulse.Infrastructure.Seeding;
 
-/// <summary>TRD §30.5 / §30.4 step 5: optional fictional demo accounts and complaints.</summary>
+/// <summary>Optional fictional demo accounts and complaints.</summary>
 public static class DemoDataSeeder
 {
     public const string CitizenEmail = "citizen@demo.civicpulse.invalid";

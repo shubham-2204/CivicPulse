@@ -26,7 +26,6 @@ public sealed class BootstrapAdministratorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-083")]
     public async Task CreatesAdministrator_AndSecondRunDoesNotOverwritePassword()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -77,7 +76,6 @@ public sealed class BootstrapAdministratorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-083")]
     public async Task EmailOfNonAdministrator_Refuses()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -112,7 +110,6 @@ public sealed class BootstrapAdministratorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-083")]
     public async Task NeitherEmailNorPassword_StartsWithoutAdmin()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

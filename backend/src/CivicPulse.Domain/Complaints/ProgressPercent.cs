@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Domain.Complaints;
 
-/// <summary>Stage progress for community cards (BR-COM-08). Not a time estimate.</summary>
+/// <summary>Stage progress for community cards. Not a time estimate.</summary>
 public static class ProgressPercent
 {
     public static int For(ComplaintStatus status) => status switch

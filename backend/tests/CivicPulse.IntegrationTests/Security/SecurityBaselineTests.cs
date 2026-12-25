@@ -18,7 +18,6 @@ public sealed class SecurityBaselineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-084")]
     public async Task Session_bootstrap_sets_cookie_path_httponly_and_samesite()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -43,7 +42,6 @@ public sealed class SecurityBaselineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-084")]
     public async Task Register_without_session_refuses_a_missing_csrf_token()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -70,7 +68,6 @@ public sealed class SecurityBaselineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-084")]
     public async Task Anonymous_preferences_accept_csrf()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -91,7 +88,6 @@ public sealed class SecurityBaselineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-084")]
     public async Task Auth_failure_problem_details_omit_stack_and_sql()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

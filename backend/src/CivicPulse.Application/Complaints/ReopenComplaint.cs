@@ -9,7 +9,7 @@ using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-31 reopen (T-09).</summary>
+/// <summary>Citizen reopen of a resolved complaint.</summary>
 public sealed class ReopenComplaint
 {
     private readonly ComplaintLockService _locks;

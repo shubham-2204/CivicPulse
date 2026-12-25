@@ -1,8 +1,8 @@
 namespace CivicPulse.Domain.Errors;
 
 /// <summary>
-/// Single source for every TRD 8.4 catalogue row: code, default English detail, and error class (TRD 6.3).
-/// Hindi translations live in the SPA (IMP-087). Field-level codes are not catalogue rows.
+/// Single source for every catalogue row: code, default English detail, and error class.
+/// Hindi translations live in the SPA. Field-level codes are not catalogue rows.
 /// </summary>
 public static class ErrorCodes
 {
@@ -196,7 +196,7 @@ public static class ErrorCodes
         "Please try again in a moment.",
         ErrorClass.Internal);
 
-    /// <summary>Every catalogue entry, in TRD 8.4 table order.</summary>
+    /// <summary>Every catalogue entry, in catalogue order.</summary>
     public static IReadOnlyList<ErrorEntry> All { get; } =
     [
         AuthRequired,

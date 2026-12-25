@@ -5,7 +5,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-32 soft delete (T-10).</summary>
+/// <summary>Citizen soft delete of a complaint.</summary>
 public sealed class SoftDeleteComplaint
 {
     private readonly ComplaintLockService _locks;

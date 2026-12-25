@@ -5,7 +5,7 @@ using Microsoft.Extensions.FileProviders;
 
 namespace CivicPulse.Api.Spa;
 
-/// <summary>Serves the nonce-bearing SPA entry page (TRD §11.5).</summary>
+/// <summary>Serves the nonce-bearing SPA entry page.</summary>
 public static class SpaEntryPageEndpoint
 {
     private static readonly FileExtensionContentTypeProvider _contentTypes = new();
@@ -20,7 +20,7 @@ public static class SpaEntryPageEndpoint
 
         // Catch-all after MapControllers: extensionless SPA routes and static assets.
         // Unknown /api paths are answered by UnknownApiNotFoundMiddleware.
-        // AllowAnonymous so the fallback auth policy never blocks missing static assets (TRD §11.5).
+        // AllowAnonymous so the fallback auth policy never blocks missing static assets.
         app.MapMethods(
                 "/",
                 ["GET", "HEAD"],

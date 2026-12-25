@@ -10,10 +10,9 @@ using Microsoft.Extensions.DependencyInjection;
 namespace CivicPulse.IntegrationTests.Api;
 
 /// <summary>
-/// Endpoint inventory (TRD 27.4, TRD 9.2, TRD 9.14, SC-E-03, TR-16, IMP-167). The running
-/// application's real endpoint table is compared with the 45 endpoints of TRD 9.2, so an endpoint that
-/// is added, renamed, removed or left without authorisation fails here, and no endpoint exists for
-/// an excluded item (EX-01 to EX-15, PERM-43 to PERM-48).
+/// Endpoint inventory. The running application's real endpoint table is compared with the
+/// 45 product endpoints, so an endpoint that is added, renamed, removed or left without
+/// authorisation fails here, and no endpoint exists for an excluded product area.
 /// </summary>
 [Collection("civicpulse-db")]
 public sealed partial class EndpointInventoryApiTests
@@ -28,54 +27,54 @@ public sealed partial class EndpointInventoryApiTests
         Administrator,
     }
 
-    /// <summary>The endpoint overview of TRD 9.2: id, method, route and access, in document order.</summary>
+    /// <summary>The product endpoint overview: name, method, route and access.</summary>
     private static readonly Expected[] _inventory =
     [
-        new("API-01", "GET", "/api/v1/health", Access.Anonymous),
-        new("API-02", "GET", "/api/v1/session", Access.Anonymous),
-        new("API-03", "POST", "/api/v1/auth/register", Access.Anonymous),
-        new("API-04", "POST", "/api/v1/auth/login", Access.Anonymous),
-        new("API-05", "POST", "/api/v1/auth/logout", Access.Anonymous),
-        new("API-06", "PUT", "/api/v1/preferences", Access.Anonymous),
-        new("API-07", "GET", "/api/v1/catalogue", Access.Anonymous),
-        new("API-08", "GET", "/api/v1/zones", Access.Anonymous),
-        new("API-09", "GET", "/api/v1/public/statistics", Access.Anonymous),
-        new("API-10", "GET", "/api/v1/public/tracking/{reference}", Access.Anonymous),
-        new("API-11", "GET", "/api/v1/profile", Access.SignedIn),
-        new("API-12", "PUT", "/api/v1/profile", Access.SignedIn),
-        new("API-13", "GET", "/api/v1/locations/localities", Access.SignedIn),
-        new("API-14", "GET", "/api/v1/locations/search", Access.SignedIn),
-        new("API-15", "GET", "/api/v1/locations/reverse", Access.SignedIn),
-        new("API-16", "GET", "/api/v1/complaints/similar", Access.Citizen),
-        new("API-17", "POST", "/api/v1/complaints", Access.Citizen),
-        new("API-18", "PUT", "/api/v1/complaints/{id}", Access.Citizen),
-        new("API-19", "GET", "/api/v1/me/complaints", Access.Citizen),
-        new("API-20", "GET", "/api/v1/me/complaints/deleted", Access.Citizen),
-        new("API-21", "GET", "/api/v1/officer/complaints", Access.Officer),
-        new("API-22", "GET", "/api/v1/admin/complaints", Access.Administrator),
-        new("API-23", "GET", "/api/v1/complaints/{id}", Access.SignedIn),
-        new("API-24", "GET", "/api/v1/complaints/{id}/evidence/{evidenceId}", Access.SignedIn),
-        new("API-25", "POST", "/api/v1/complaints/{id}/assign", Access.Administrator),
-        new("API-26", "POST", "/api/v1/complaints/{id}/reject", Access.Administrator),
-        new("API-27", "POST", "/api/v1/complaints/{id}/start", Access.Officer),
-        new("API-28", "POST", "/api/v1/complaints/{id}/progress", Access.Officer),
-        new("API-29", "POST", "/api/v1/complaints/{id}/resolve", Access.Officer),
-        new("API-30", "POST", "/api/v1/complaints/{id}/confirm", Access.Citizen),
-        new("API-31", "POST", "/api/v1/complaints/{id}/reopen", Access.Citizen),
-        new("API-32", "POST", "/api/v1/complaints/{id}/delete", Access.Citizen),
-        new("API-33", "POST", "/api/v1/complaints/{id}/restore", Access.Citizen),
-        new("API-34", "GET", "/api/v1/community/map", Access.SignedIn),
-        new("API-35", "GET", "/api/v1/community/feed", Access.SignedIn),
-        new("API-36", "GET", "/api/v1/community/issues/{id}", Access.SignedIn),
-        new("API-37", "POST", "/api/v1/community/issues/{id}/support", Access.Citizen),
-        new("API-38", "GET", "/api/v1/insights", Access.SignedIn),
-        new("API-39", "GET", "/api/v1/admin/dashboard", Access.Administrator),
-        new("API-40", "GET", "/api/v1/officer/dashboard", Access.Officer),
-        new("API-41", "GET", "/api/v1/exports/complaints.csv", Access.SignedIn),
-        new("API-42", "GET", "/api/v1/admin/officers", Access.Administrator),
-        new("API-43", "POST", "/api/v1/admin/officers", Access.Administrator),
-        new("API-44", "POST", "/api/v1/admin/officers/{id}/enable", Access.Administrator),
-        new("API-45", "POST", "/api/v1/admin/officers/{id}/disable", Access.Administrator),
+        new("health", "GET", "/api/v1/health", Access.Anonymous),
+        new("session", "GET", "/api/v1/session", Access.Anonymous),
+        new("register", "POST", "/api/v1/auth/register", Access.Anonymous),
+        new("login", "POST", "/api/v1/auth/login", Access.Anonymous),
+        new("logout", "POST", "/api/v1/auth/logout", Access.Anonymous),
+        new("preferences", "PUT", "/api/v1/preferences", Access.Anonymous),
+        new("catalogue", "GET", "/api/v1/catalogue", Access.Anonymous),
+        new("zones", "GET", "/api/v1/zones", Access.Anonymous),
+        new("public-statistics", "GET", "/api/v1/public/statistics", Access.Anonymous),
+        new("public-tracking", "GET", "/api/v1/public/tracking/{reference}", Access.Anonymous),
+        new("get-profile", "GET", "/api/v1/profile", Access.SignedIn),
+        new("update-profile", "PUT", "/api/v1/profile", Access.SignedIn),
+        new("localities", "GET", "/api/v1/locations/localities", Access.SignedIn),
+        new("address-search", "GET", "/api/v1/locations/search", Access.SignedIn),
+        new("reverse-geocode", "GET", "/api/v1/locations/reverse", Access.SignedIn),
+        new("similar", "GET", "/api/v1/complaints/similar", Access.Citizen),
+        new("submit", "POST", "/api/v1/complaints", Access.Citizen),
+        new("edit-refusal", "PUT", "/api/v1/complaints/{id}", Access.Citizen),
+        new("my-complaints", "GET", "/api/v1/me/complaints", Access.Citizen),
+        new("my-deleted", "GET", "/api/v1/me/complaints/deleted", Access.Citizen),
+        new("officer-list", "GET", "/api/v1/officer/complaints", Access.Officer),
+        new("admin-list", "GET", "/api/v1/admin/complaints", Access.Administrator),
+        new("detail", "GET", "/api/v1/complaints/{id}", Access.SignedIn),
+        new("evidence", "GET", "/api/v1/complaints/{id}/evidence/{evidenceId}", Access.SignedIn),
+        new("assign", "POST", "/api/v1/complaints/{id}/assign", Access.Administrator),
+        new("reject", "POST", "/api/v1/complaints/{id}/reject", Access.Administrator),
+        new("start", "POST", "/api/v1/complaints/{id}/start", Access.Officer),
+        new("progress", "POST", "/api/v1/complaints/{id}/progress", Access.Officer),
+        new("resolve", "POST", "/api/v1/complaints/{id}/resolve", Access.Officer),
+        new("confirm", "POST", "/api/v1/complaints/{id}/confirm", Access.Citizen),
+        new("reopen", "POST", "/api/v1/complaints/{id}/reopen", Access.Citizen),
+        new("delete", "POST", "/api/v1/complaints/{id}/delete", Access.Citizen),
+        new("restore", "POST", "/api/v1/complaints/{id}/restore", Access.Citizen),
+        new("community-map", "GET", "/api/v1/community/map", Access.SignedIn),
+        new("community-feed", "GET", "/api/v1/community/feed", Access.SignedIn),
+        new("community-issue", "GET", "/api/v1/community/issues/{id}", Access.SignedIn),
+        new("community-support", "POST", "/api/v1/community/issues/{id}/support", Access.Citizen),
+        new("insights", "GET", "/api/v1/insights", Access.SignedIn),
+        new("admin-dashboard", "GET", "/api/v1/admin/dashboard", Access.Administrator),
+        new("officer-dashboard", "GET", "/api/v1/officer/dashboard", Access.Officer),
+        new("csv-export", "GET", "/api/v1/exports/complaints.csv", Access.SignedIn),
+        new("list-officers", "GET", "/api/v1/admin/officers", Access.Administrator),
+        new("create-officer", "POST", "/api/v1/admin/officers", Access.Administrator),
+        new("enable-officer", "POST", "/api/v1/admin/officers/{id}/enable", Access.Administrator),
+        new("disable-officer", "POST", "/api/v1/admin/officers/{id}/disable", Access.Administrator),
     ];
 
     /// <summary>
@@ -84,59 +83,59 @@ public sealed partial class EndpointInventoryApiTests
     /// </summary>
     private static readonly string[] _testingOnly = ["GET /api/v1/__session-probe"];
 
-    /// <summary>The SPA entry routes of TRD 11.5; they are not API endpoints and serve GET and HEAD anonymously.</summary>
+    /// <summary>The SPA entry routes; they are not API endpoints and serve GET and HEAD anonymously.</summary>
     private static readonly string[] _spaEntryRoutes = ["/", "/{**path}"];
 
     /// <summary>
-    /// Items that have no endpoint (TRD 9.14, PRD 6.2). A mapped route whose words contain any
+    /// Product areas that have no endpoint. A mapped route whose words contain any
     /// fragment fails; whole-word fragments match a complete route word.
     /// </summary>
     private static readonly Excluded[] _excluded =
     [
-        new("EX-01", "notifications, e-mail, SMS, push", ["notif", "mail", "sms", "whatsapp", "push", "inbox", "subscri"], []),
-        new("EX-02", "escalation, schedules, reminders, background jobs", ["escalat", "schedul", "remind", "timer"], ["job", "jobs"]),
-        new("EX-03, PERM-43, PERM-44", "department, category and SLA administration", ["department", "categor", "target", "sla"], []),
-        new("EX-04, PERM-45", "officer edit, officer reset", ["reset", "password", "passwd"], []),
-        new("EX-05", "password change, verification, MFA, lock-out, throttling", ["verif", "otp", "mfa", "lockout", "unlock", "throttl", "ratelimit", "rate-limit"], []),
-        new("EX-06, PERM-48", "appeal, automatic closing", ["appeal", "autoclose", "auto-close"], []),
-        new("EX-07, PERM-46", "administrative audit viewer", ["audit", "administration", "admin-event"], ["events", "event"]),
-        new("EX-08", "chat and comments", ["chat", "comment", "message"], []),
-        new("EX-09", "reports, trends, performance, balancing", ["trend", "perform", "complian", "balanc"], ["reports", "report"]),
-        new("EX-10", "multi-city", ["tenant", "cities"], ["city"]),
-        new("EX-11", "merging linked complaints", ["merge", "linked"], []),
-        new("EX-12, PERM-47", "withdraw support, change anonymity, hard delete", ["withdraw", "unsupport", "anonymity", "hard", "purge", "permanent", "destroy"], []),
-        new("EX-13", "AI functions", ["predict", "classif", "chatbot", "autotag", "summar"], ["ai", "llm", "gpt"]),
-        new("EX-14", "account deletion, erasure, personal-data export", ["account", "erase", "erasure", "gdpr", "personal"], []),
-        new("EX-15", "container or cloud hosting", ["docker", "kubernetes", "render", "deploy"], []),
-        new("KL-24 (key rotation)", "key rotation", ["rotat"], []),
+        new("notifications", "notifications, e-mail, SMS, push", ["notif", "mail", "sms", "whatsapp", "push", "inbox", "subscri"], []),
+        new("escalation", "escalation, schedules, reminders, background jobs", ["escalat", "schedul", "remind", "timer"], ["job", "jobs"]),
+        new("catalogue-admin", "department, category and SLA administration", ["department", "categor", "target", "sla"], []),
+        new("officer-edit", "officer edit, officer reset", ["reset", "password", "passwd"], []),
+        new("password-recovery", "password change, verification, MFA, lock-out, throttling", ["verif", "otp", "mfa", "lockout", "unlock", "throttl", "ratelimit", "rate-limit"], []),
+        new("appeal", "appeal, automatic closing", ["appeal", "autoclose", "auto-close"], []),
+        new("audit-viewer", "administrative audit viewer", ["audit", "administration", "admin-event"], ["events", "event"]),
+        new("chat", "chat and comments", ["chat", "comment", "message"], []),
+        new("reports", "reports, trends, performance, balancing", ["trend", "perform", "complian", "balanc"], ["reports", "report"]),
+        new("multi-city", "multi-city", ["tenant", "cities"], ["city"]),
+        new("merge", "merging linked complaints", ["merge", "linked"], []),
+        new("support-withdraw", "withdraw support, change anonymity, hard delete", ["withdraw", "unsupport", "anonymity", "hard", "purge", "permanent", "destroy"], []),
+        new("ai", "AI functions", ["predict", "classif", "chatbot", "autotag", "summar"], ["ai", "llm", "gpt"]),
+        new("account-erasure", "account deletion, erasure, personal-data export", ["account", "erase", "erasure", "gdpr", "personal"], []),
+        new("hosting", "container or cloud hosting", ["docker", "kubernetes", "render", "deploy"], []),
+        new("key-rotation", "key rotation", ["rotat"], []),
     ];
 
     /// <summary>Requests (as a signed-in citizen) to items that must not exist: 404 or 405, never 2xx, 401 or 403.</summary>
     private static readonly Probe[] _probes =
     [
-        new("POST", "/api/v1/notifications", "EX-01"),
-        new("POST", "/api/v1/auth/forgot-password", "EX-05"),
-        new("POST", "/api/v1/auth/reset-password", "EX-05"),
-        new("POST", "/api/v1/profile/password", "EX-05"),
-        new("POST", "/api/v1/auth/verify-email", "EX-05"),
-        new("POST", "/api/v1/complaints/1/escalate", "EX-02"),
-        new("POST", "/api/v1/admin/departments", "EX-03, PERM-43"),
-        new("PUT", "/api/v1/admin/categories/1", "EX-03, PERM-44"),
-        new("DELETE", "/api/v1/admin/departments/1", "EX-03, PERM-44"),
-        new("PUT", "/api/v1/admin/officers/1", "EX-04, PERM-45"),
-        new("PATCH", "/api/v1/admin/officers/1", "EX-04, PERM-45"),
-        new("DELETE", "/api/v1/admin/officers/1", "EX-04, PERM-45"),
-        new("GET", "/api/v1/admin/audit", "EX-07, PERM-46"),
-        new("GET", "/api/v1/admin/events", "EX-07, PERM-46"),
-        new("POST", "/api/v1/complaints/1/hard-delete", "PERM-47"),
-        new("POST", "/api/v1/complaints/1/appeal", "EX-06, PERM-48"),
-        new("POST", "/api/v1/complaints/1/comments", "EX-08"),
-        new("POST", "/api/v1/complaints/1/merge", "EX-11"),
-        new("POST", "/api/v1/complaints/1/anonymity", "EX-12"),
-        new("DELETE", "/api/v1/community/issues/1/support", "EX-12"),
-        new("DELETE", "/api/v1/profile", "EX-14"),
-        new("GET", "/api/v1/me/export", "EX-14"),
-        new("GET", "/api/v1/exports/personal-data.csv", "EX-14"),
+        new("POST", "/api/v1/notifications", "notifications"),
+        new("POST", "/api/v1/auth/forgot-password", "password-recovery"),
+        new("POST", "/api/v1/auth/reset-password", "password-recovery"),
+        new("POST", "/api/v1/profile/password", "password-recovery"),
+        new("POST", "/api/v1/auth/verify-email", "password-recovery"),
+        new("POST", "/api/v1/complaints/1/escalate", "escalation"),
+        new("POST", "/api/v1/admin/departments", "catalogue-admin"),
+        new("PUT", "/api/v1/admin/categories/1", "catalogue-admin"),
+        new("DELETE", "/api/v1/admin/departments/1", "catalogue-admin"),
+        new("PUT", "/api/v1/admin/officers/1", "officer-edit"),
+        new("PATCH", "/api/v1/admin/officers/1", "officer-edit"),
+        new("DELETE", "/api/v1/admin/officers/1", "officer-edit"),
+        new("GET", "/api/v1/admin/audit", "audit-viewer"),
+        new("GET", "/api/v1/admin/events", "audit-viewer"),
+        new("POST", "/api/v1/complaints/1/hard-delete", "hard-delete"),
+        new("POST", "/api/v1/complaints/1/appeal", "appeal"),
+        new("POST", "/api/v1/complaints/1/comments", "chat"),
+        new("POST", "/api/v1/complaints/1/merge", "merge"),
+        new("POST", "/api/v1/complaints/1/anonymity", "support-withdraw"),
+        new("DELETE", "/api/v1/community/issues/1/support", "support-withdraw"),
+        new("DELETE", "/api/v1/profile", "account-erasure"),
+        new("GET", "/api/v1/me/export", "account-erasure"),
+        new("GET", "/api/v1/exports/personal-data.csv", "account-erasure"),
     ];
 
     private readonly DatabaseFixture _fixture;
@@ -147,21 +146,14 @@ public sealed partial class EndpointInventoryApiTests
     }
 
     [Fact]
-    [Trait("Req", "SC-E-03")]
-    [Trait("Req", "TR-16")]
     public void Inventory_table_is_the_45_endpoints_of_the_endpoint_overview()
     {
         Assert.Equal(45, _inventory.Length);
-        Assert.Equal(
-            Enumerable.Range(1, 45).Select(n => $"API-{n:00}"),
-            _inventory.Select(e => e.Id));
+        Assert.Equal(45, _inventory.Select(e => e.Id).Distinct().Count());
         Assert.Equal(45, _inventory.Select(e => $"{e.Method} {e.Route}").Distinct().Count());
     }
 
     [Fact]
-    [Trait("Req", "SC-E-03")]
-    [Trait("Req", "TR-16")]
-    [Trait("Req", "API-01")]
     public async Task Mapped_api_endpoints_are_exactly_the_45_of_the_endpoint_overview()
     {
         var mapped = await LoadMappedAsync();
@@ -179,7 +171,7 @@ public sealed partial class EndpointInventoryApiTests
 
         Assert.True(
             duplicates.Count == 0 && unexpected.Count == 0 && missing.Count == 0,
-            "The mapped /api endpoints differ from TRD 9.2."
+            "The mapped /api endpoints differ from the product inventory."
             + $"{Environment.NewLine}Not in the inventory: {Join(unexpected)}"
             + $"{Environment.NewLine}Missing from the application: {Join(missing)}"
             + $"{Environment.NewLine}Mapped twice: {Join(duplicates)}");
@@ -188,8 +180,6 @@ public sealed partial class EndpointInventoryApiTests
     }
 
     [Fact]
-    [Trait("Req", "SC-E-03")]
-    [Trait("Req", "TR-16")]
     public async Task Only_the_declared_testing_probe_and_the_spa_entry_pages_exist_beyond_the_inventory()
     {
         var mapped = await LoadMappedAsync();
@@ -212,8 +202,6 @@ public sealed partial class EndpointInventoryApiTests
     }
 
     [Fact]
-    [Trait("Req", "SC-E-03")]
-    [Trait("Req", "TR-16")]
     public async Task Every_mapped_endpoint_declares_authorisation_and_matches_its_access_of_the_endpoint_overview()
     {
         var mapped = await LoadMappedAsync();
@@ -233,7 +221,7 @@ public sealed partial class EndpointInventoryApiTests
             if (endpoint is not null && endpoint.AuthProblem is null && endpoint.Access != expected.Access)
             {
                 problems.Add(
-                    $"{expected.Id} {endpoint.Key}: access is {endpoint.Access}, TRD 9.2 says {expected.Access}.");
+                    $"{expected.Id} {endpoint.Key}: access is {endpoint.Access}, inventory says {expected.Access}.");
             }
         }
 
@@ -241,8 +229,6 @@ public sealed partial class EndpointInventoryApiTests
     }
 
     [Fact]
-    [Trait("Req", "SC-E-03")]
-    [Trait("Req", "PERM-47")]
     public async Task The_inventory_has_17_post_3_put_25_get_and_no_patch_or_delete()
     {
         var mapped = (await LoadMappedAsync()).Where(IsApi).Where(e => !IsTestingOnly(e)).ToList();
@@ -257,11 +243,6 @@ public sealed partial class EndpointInventoryApiTests
     }
 
     [Fact]
-    [Trait("Req", "SC-E-03")]
-    [Trait("Req", "EX-01")]
-    [Trait("Req", "EX-15")]
-    [Trait("Req", "PERM-43")]
-    [Trait("Req", "PERM-48")]
     public async Task No_mapped_route_serves_an_excluded_item()
     {
         var mapped = (await LoadMappedAsync()).Where(IsApi).ToList();
@@ -283,7 +264,7 @@ public sealed partial class EndpointInventoryApiTests
 
         Assert.True(hits.Count == 0, string.Join(Environment.NewLine, hits));
 
-        // The only export is the caller's own complaint CSV (API-41); the only officer writes are create, enable, disable.
+        // The only export is the caller's own complaint CSV; the only officer writes are create, enable, disable.
         Assert.Equal(
             ["GET /api/v1/exports/complaints.csv"],
             mapped.Where(e => e.Route.Contains("export", StringComparison.Ordinal)).Select(e => e.Key));
@@ -300,9 +281,6 @@ public sealed partial class EndpointInventoryApiTests
     }
 
     [Fact]
-    [Trait("Req", "SC-E-03")]
-    [Trait("Req", "PERM-47")]
-    [Trait("Req", "PERM-48")]
     public async Task Excluded_items_are_not_reachable_over_http()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -407,16 +385,16 @@ public sealed partial class EndpointInventoryApiTests
         if (policies.Count != 1
             || authorize.Any(a => !string.IsNullOrEmpty(a.Roles) || !string.IsNullOrEmpty(a.AuthenticationSchemes)))
         {
-            return (Access.Anonymous, "uses roles, schemes or several policies; TRD 10.3 allows exactly one named policy.");
+            return (Access.Anonymous, "uses roles, schemes or several policies; exactly one named policy is allowed.");
         }
 
         return _policyAccess.TryGetValue(policies[0], out var access)
             ? (access, null)
-            : (Access.Anonymous, $"uses the policy '{policies[0]}', which is not one of the four of TRD 10.3.");
+            : (Access.Anonymous, $"uses the policy '{policies[0]}', which is not one of the four named policies.");
     }
 
     /// <summary>
-    /// The four named policies of TRD 10.3. The empty name is a bare RequireAuthorization(): only the
+    /// The four named policies. The empty name is a bare RequireAuthorization(): only the
     /// Testing probe may use it, and the inventory comparison rejects it for any API endpoint.
     /// </summary>
     private static readonly Dictionary<string, Access> _policyAccess = new(StringComparer.Ordinal)

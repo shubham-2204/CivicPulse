@@ -7,12 +7,11 @@ using Microsoft.EntityFrameworkCore.Metadata;
 namespace CivicPulse.UnitTests.Persistence;
 
 /// <summary>
-/// IMP-054 to IMP-056: Fluent model shape (tables, keys, checks, indexes) without opening MySQL.
+/// Fluent model shape (tables, keys, checks, indexes) without opening MySQL.
 /// </summary>
 public sealed class EntityConfigurationModelTests
 {
     [Fact]
-    [Trait("Req", "IMP-054")]
     public void Account_tables_have_required_checks_indexes_and_restrict_fks()
     {
         var model = BuildModel();
@@ -37,7 +36,6 @@ public sealed class EntityConfigurationModelTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-055")]
     public void Complaints_table_has_lifecycle_checks_and_descending_created_index()
     {
         var model = BuildModel();
@@ -57,9 +55,8 @@ public sealed class EntityConfigurationModelTests
         Assert.Equal(
             [nameof(Complaint.CreatedAt), nameof(Complaint.Id)],
             createdIndex.Properties.Select(property => property.Name).ToArray());
-        // IsDescending(true,true) is declared in ComplaintConfiguration (DB §11.1).
-        // The Oracle provider may not surface DESC flags on the design model (DBO-04 / VC-05);
-        // migration SQL review in IMP-059 confirms emission.
+        // IsDescending(true,true) is declared in ComplaintConfiguration.
+        // The MySQL provider may not surface DESC flags on the design model.
 
         AssertAllForeignKeysRestrict(model, typeof(Complaint));
 
@@ -70,7 +67,6 @@ public sealed class EntityConfigurationModelTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-056")]
     public void Evidence_tables_separate_metadata_from_longblob_content()
     {
         var model = BuildModel();
@@ -92,8 +88,6 @@ public sealed class EntityConfigurationModelTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-054")]
-    [Trait("Req", "DBO-03")]
     public void Enum_properties_use_explicit_literal_converters()
     {
         var model = BuildModel();
@@ -107,7 +101,6 @@ public sealed class EntityConfigurationModelTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-057")]
     public void Event_and_support_tables_have_checks_indexes_and_restrict_fks()
     {
         var model = BuildModel();
@@ -143,7 +136,6 @@ public sealed class EntityConfigurationModelTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-058")]
     public void Catalogue_seed_has_nine_departments_and_sixteen_categories()
     {
         var model = BuildModel();

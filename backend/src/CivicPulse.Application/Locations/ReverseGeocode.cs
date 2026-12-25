@@ -5,7 +5,7 @@ using CivicPulse.Domain.Geography;
 
 namespace CivicPulse.Application.Locations;
 
-/// <summary>API-15 reverse lookup with gazetteer fallback (TRD §16.3).</summary>
+/// <summary>Reverse lookup with gazetteer fallback.</summary>
 public sealed class ReverseGeocode
 {
     public const int FallbackRadiusMeters = 2000;

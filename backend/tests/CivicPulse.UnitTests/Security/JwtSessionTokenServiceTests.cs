@@ -6,8 +6,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class JwtSessionTokenServiceTests
 {
     [Fact]
-    [Trait("Req", "IMP-070")]
-    [Trait("Req", "TD-07")]
     public async Task Issue_AndValidate_RoundTrip()
     {
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 6, 1, 12, 0, 0, TimeSpan.Zero));
@@ -25,7 +23,6 @@ public sealed class JwtSessionTokenServiceTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task ExpiredToken_IsInvalid()
     {
         var clock = new FakeTimeProvider(new DateTimeOffset(2026, 6, 1, 12, 0, 0, TimeSpan.Zero));
@@ -38,7 +35,6 @@ public sealed class JwtSessionTokenServiceTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task TamperedToken_IsInvalid()
     {
         var clock = new FakeTimeProvider(DateTimeOffset.UtcNow);

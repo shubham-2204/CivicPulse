@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// Forces the MySQL session time zone to <c>+00:00</c> on every opened connection (TRD 13.1, TD-17).
+/// Forces the MySQL session time zone to <c>+00:00</c> on every opened connection.
 /// Oracle Connector/NET has no connection-string time-zone option, so this is set in SQL.
 /// </summary>
 public sealed class SessionTimeZoneInterceptor : DbConnectionInterceptor

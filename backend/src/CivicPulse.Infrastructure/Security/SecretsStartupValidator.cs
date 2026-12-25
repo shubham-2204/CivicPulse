@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 namespace CivicPulse.Infrastructure.Security;
 
 /// <summary>
-/// TRD §12.3 / §30.4 step 1: refuse to start when session or fingerprint secrets are missing or weak.
+/// Refuse to start when session or fingerprint secrets are missing or weak.
 /// Messages name the setting only — never the value, prefix, length or hash.
 /// </summary>
 public static class SecretsStartupValidator

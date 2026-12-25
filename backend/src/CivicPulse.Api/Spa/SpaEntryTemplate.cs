@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace CivicPulse.Api.Spa;
 
 /// <summary>
-/// In-memory SPA index.html template with token rules (TRD §11.5, S-09 dispositions).
+/// In-memory SPA index.html template with nonce and base-href token rules.
 /// </summary>
 public sealed partial class SpaEntryTemplate
 {

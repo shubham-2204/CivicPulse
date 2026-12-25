@@ -12,8 +12,6 @@ public sealed class ComplaintStateMachineTests
     private static readonly ComplaintActorKind[] _allActors = Enum.GetValues<ComplaintActorKind>();
 
     [Fact]
-    [Trait("Req", "IMP-102")]
-    [Trait("Req", "BR-LIF-01")]
     public void Exhaustive_status_by_action_is_allowed_or_refused()
     {
         foreach (var status in _allStatuses)
@@ -41,8 +39,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-102")]
-    [Trait("Req", "FR-LIF-11")]
     [InlineData(ComplaintActorKind.Administrator, ComplaintStatus.Reported, new[] { ComplaintAction.Assign, ComplaintAction.Reject })]
     [InlineData(ComplaintActorKind.Administrator, ComplaintStatus.Assigned, new[] { ComplaintAction.Reassign })]
     [InlineData(ComplaintActorKind.AssignedOfficer, ComplaintStatus.Assigned, new[] { ComplaintAction.StartWork })]
@@ -58,7 +54,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void Available_when_deleted_only_owner_restore()
     {
         foreach (var actor in _allActors)
@@ -79,8 +74,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
-    [Trait("Req", "BR-LIF-15")]
     public void Progress_does_not_touch_updated_at()
     {
         var complaint = ComplaintBuilder.InProgress();
@@ -92,7 +85,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void Assign_from_reported_sets_officer_and_status()
     {
         var complaint = ComplaintBuilder.Reported();
@@ -106,7 +98,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void Reopen_clears_resolved_at()
     {
         var complaint = ComplaintBuilder.Resolved();
@@ -117,7 +108,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void SoftDelete_then_restore_round_trip()
     {
         var complaint = ComplaintBuilder.Reported();
@@ -132,7 +122,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void EventWriter_assign_sets_subject_and_user_note()
     {
         var transition = ComplaintStateMachine.Require(ComplaintAction.Assign, ComplaintStatus.Reported);
@@ -152,7 +141,6 @@ public sealed class ComplaintStateMachineTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-102")]
     public void EventWriter_system_notes_for_delete()
     {
         var transition = ComplaintStateMachine.Require(ComplaintAction.SoftDelete, ComplaintStatus.Closed);

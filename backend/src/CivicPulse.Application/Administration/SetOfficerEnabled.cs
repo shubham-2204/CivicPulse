@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Administration;
 
-/// <summary>API-44 enable and API-45 disable (TRD §9.12, §14.3; TA-11).</summary>
+/// <summary>Enable or disable an officer and write the administration event.</summary>
 public sealed class SetOfficerEnabled
 {
     private static readonly ComplaintStatus[] _activeWorkStatuses =

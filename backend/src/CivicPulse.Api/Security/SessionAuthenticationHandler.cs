@@ -11,7 +11,7 @@ using Microsoft.Extensions.Options;
 namespace CivicPulse.Api.Security;
 
 /// <summary>
-/// Cookie session authentication (TRD §10.2). Never redirects; failed cookies set SessionRejected.
+/// Cookie session authentication. Never redirects; failed cookies set SessionRejected.
 /// </summary>
 public sealed class SessionAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
@@ -48,7 +48,7 @@ public sealed class SessionAuthenticationHandler : AuthenticationHandler<Authent
             return AuthenticateResult.NoResult();
         }
 
-        // Resolve only when a cookie is present so anonymous probes (API-01) need no database.
+        // Resolve only when a cookie is present so the anonymous health probe needs no database.
         var db = Context.RequestServices.GetRequiredService<IApplicationDbContext>();
 
         var sessionId = token.SessionId;

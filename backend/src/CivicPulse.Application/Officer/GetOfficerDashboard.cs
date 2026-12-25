@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Officer;
 
-/// <summary>API-40 officer dashboard (TRD §9.11, §17.4, §17.5).</summary>
+/// <summary>Officer dashboard figures.</summary>
 public sealed class GetOfficerDashboard
 {
     public const int OpenWorkMax = 5000;

@@ -19,7 +19,6 @@ public sealed class ComplaintLockServiceTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-103")]
     public async Task Two_lock_service_actions_serialize_on_one_complaint()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -77,7 +76,6 @@ public sealed class ComplaintLockServiceTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-103")]
     public async Task Deleted_complaint_is_not_found_unless_restore_path()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

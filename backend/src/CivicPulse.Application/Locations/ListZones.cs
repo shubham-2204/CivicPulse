@@ -1,6 +1,6 @@
 namespace CivicPulse.Application.Locations;
 
-/// <summary>API-08 zones plus Other areas (TRD §9.4).</summary>
+/// <summary>Zones plus Other areas.</summary>
 public sealed class ListZones
 {
     private readonly IGazetteer _gazetteer;

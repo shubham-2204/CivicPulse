@@ -10,8 +10,6 @@ public sealed class SearchLocalitiesTests
     private readonly SearchLocalities _search = new(new JsonGazetteer(GazetteerTestFixture.Invented()));
 
     [Fact]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-13")]
     public void Starts_with_rank_beats_contains()
     {
         var result = _search.Execute("Mal");
@@ -20,7 +18,6 @@ public sealed class SearchLocalitiesTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Hindi_query_matches()
     {
         var result = _search.Execute("आमेर");
@@ -28,7 +25,6 @@ public sealed class SearchLocalitiesTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Alias_matches_like_a_name()
     {
         var starts = _search.Execute("royal");
@@ -40,14 +36,12 @@ public sealed class SearchLocalitiesTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Unknown_query_returns_empty()
     {
         Assert.Empty(_search.Execute("Nowhere Town").Items);
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Fewer_than_two_folded_characters_returns_empty()
     {
         Assert.Empty(_search.Execute("a").Items);
@@ -55,7 +49,6 @@ public sealed class SearchLocalitiesTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
     public void Query_over_150_is_validation_error()
     {
         var ex = Assert.Throws<ValidationException>(() => _search.Execute(new string('a', 151)));

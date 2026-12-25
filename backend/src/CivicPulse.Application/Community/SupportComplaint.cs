@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>API-37 community support (TRD §9.10, §18.4, TA-04).</summary>
+/// <summary>Community support for a complaint.</summary>
 public sealed class SupportComplaint
 {
     private readonly IApplicationDbContext _db;
@@ -77,7 +77,7 @@ public sealed class SupportComplaint
                 catch (DbUpdateException exception)
                     when (_errorClassifier.IsUniqueConstraintViolation(exception, UniqueConstraints.ComplaintSupportKey))
                 {
-                    // Idempotent success (VC-22); the failed insert must not be retried by a later save.
+                    // Duplicate support is idempotent; the failed insert must not be retried by a later save.
                     _db.ComplaintSupports.Entry(support).State = EntityState.Detached;
                 }
 

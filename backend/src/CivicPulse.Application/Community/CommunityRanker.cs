@@ -2,7 +2,7 @@ using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>Ranks community complaints and keeps one representative per issue (BR-COM-02, BR-COM-03).</summary>
+/// <summary>Ranks community complaints and keeps one representative per issue.</summary>
 public static class CommunityRanker
 {
     public static IReadOnlyList<T> SelectRepresentatives<T>(

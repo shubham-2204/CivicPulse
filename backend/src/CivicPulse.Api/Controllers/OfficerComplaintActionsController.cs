@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>Officer start, progress, and resolve actions on a complaint (TRD §9.9).</summary>
+/// <summary>Officer start, progress, and resolve actions on a complaint.</summary>
 [ApiController]
 [Route("api/v1/complaints")]
 public sealed class OfficerComplaintActionsController : ControllerBase

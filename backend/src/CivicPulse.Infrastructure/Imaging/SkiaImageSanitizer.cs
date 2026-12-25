@@ -7,11 +7,11 @@ using SkiaSharp;
 namespace CivicPulse.Infrastructure.Imaging;
 
 /// <summary>
-/// Header-first validation and Variant-B untagged re-encode (TRD §15.3–15.4, S07-B).
+/// Header-first validation and untagged re-encode that strips metadata.
 /// </summary>
 public sealed class SkiaImageSanitizer : IImageSanitizer
 {
-    // TA-01: "5 MB" means 5 MiB.
+    // "5 MB" means 5 MiB.
     public const int PhotoMaxBytes = 5 * 1024 * 1024;
     public const int PhotoMaxSidePixels = 5000;
     public const int PhotoMaxTotalPixels = 12_000_000;

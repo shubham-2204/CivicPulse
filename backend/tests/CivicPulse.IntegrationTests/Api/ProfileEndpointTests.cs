@@ -17,9 +17,6 @@ public sealed class ProfileEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-118")]
-    [Trait("Req", "API-11")]
-    [Trait("Req", "API-12")]
     public async Task Get_and_put_profile_ignore_email_role_mass_assignment()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

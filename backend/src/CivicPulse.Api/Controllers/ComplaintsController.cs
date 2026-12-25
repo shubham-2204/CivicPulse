@@ -12,7 +12,7 @@ using Microsoft.Net.Http.Headers;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>Complaint submit, similar, detail, evidence, and citizen actions (TRD §9.6–§9.9).</summary>
+/// <summary>Complaint submit, similar, detail, evidence, and citizen actions.</summary>
 [ApiController]
 [Route("api/v1/complaints")]
 public sealed class ComplaintsController : ControllerBase

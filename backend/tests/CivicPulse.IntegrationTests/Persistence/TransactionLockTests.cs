@@ -20,8 +20,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
-    [Trait("Req", "VC-25")]
     public async Task Two_transactions_on_one_row_serialize()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -84,7 +82,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
     public async Task Deadlock_is_retried_once_by_transaction_runner()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -147,7 +144,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
     public async Task Lock_wait_timeout_maps_to_service_unavailable()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -211,8 +207,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
-    [Trait("Req", "S-11")]
     public async Task Duplicate_key_1062_is_recognised()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -234,7 +228,6 @@ public sealed class TransactionLockTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-062")]
     public async Task Missing_complaint_lock_throws_not_found()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

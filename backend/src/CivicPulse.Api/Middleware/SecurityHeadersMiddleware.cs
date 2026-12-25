@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Middleware;
 
-/// <summary>TRD §11.5 security headers on every response, including a fresh CSP nonce.</summary>
+/// <summary>Security headers on every response, including a fresh CSP nonce.</summary>
 public sealed class SecurityHeadersMiddleware
 {
     private readonly RequestDelegate _next;

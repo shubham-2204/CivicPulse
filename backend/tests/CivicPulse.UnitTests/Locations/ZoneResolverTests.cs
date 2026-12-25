@@ -6,8 +6,6 @@ namespace CivicPulse.UnitTests.Locations;
 public sealed class ZoneResolverTests
 {
     [Fact]
-    [Trait("Req", "IMP-105")]
-    [Trait("Req", "BR-LOC-01")]
     public void Resolve_returns_nearest_zone_within_radius()
     {
         var gazetteer = new JsonGazetteer(InventedFixture());
@@ -20,7 +18,6 @@ public sealed class ZoneResolverTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Resolve_returns_other_when_outside_radius()
     {
         var gazetteer = new JsonGazetteer(InventedFixture());
@@ -33,7 +30,6 @@ public sealed class ZoneResolverTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
     public void Validator_rejects_unknown_zone_code()
     {
         var document = InventedFixture();

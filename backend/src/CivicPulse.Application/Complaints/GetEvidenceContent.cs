@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-24 evidence image bytes (TRD §9.8, §15.5).</summary>
+/// <summary>Evidence image bytes.</summary>
 public sealed class GetEvidenceContent
 {
     private readonly IApplicationDbContext _db;

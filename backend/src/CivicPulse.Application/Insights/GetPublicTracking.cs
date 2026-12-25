@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-10 public tracking by reference (TRD §9.4, §18.1).</summary>
+/// <summary>Public tracking by reference.</summary>
 public sealed class GetPublicTracking
 {
     private readonly IApplicationDbContext _db;

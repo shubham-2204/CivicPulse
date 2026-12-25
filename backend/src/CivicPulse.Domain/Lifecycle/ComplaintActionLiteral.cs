@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain.Lifecycle;
 
-/// <summary>API action strings in ComplaintDetail.actions (TRD §9.15).</summary>
+/// <summary>API action strings in ComplaintDetail.actions.</summary>
 public static class ComplaintActionLiteral
 {
     public static string ToApi(ComplaintAction action) => action switch

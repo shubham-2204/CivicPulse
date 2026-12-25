@@ -17,8 +17,6 @@ public sealed class SpaEntryPageTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
-    [Trait("Req", "IMP-084")]
     public async Task EntryPage_HeaderNonceMatchesBody_AndIsNotCached()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -65,7 +63,6 @@ public sealed class SpaEntryPageTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
     public async Task ExistingWwwrootAsset_IsServed()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -97,7 +94,6 @@ public sealed class SpaEntryPageTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
     public async Task MissingAssetWithExtension_ReturnsEmpty404_NotHtml()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -124,7 +120,6 @@ public sealed class SpaEntryPageTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-081")]
     public void MalformedTemplate_RefusesAtStartup()
     {
         var root = CreateContentRootWithTemplate(

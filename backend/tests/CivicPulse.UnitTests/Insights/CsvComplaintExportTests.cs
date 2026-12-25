@@ -6,9 +6,6 @@ namespace CivicPulse.UnitTests.Insights;
 public sealed class CsvComplaintExportTests
 {
     [Fact]
-    [Trait("Req", "IMP-155")]
-    [Trait("Req", "TD-26")]
-    [Trait("Req", "BR-INS-05")]
     public void Write_emits_bom_crlf_quoted_header_in_prd_order()
     {
         var bytes = CsvComplaintExport.Write(Array.Empty<CsvComplaintRow>());
@@ -40,8 +37,6 @@ public sealed class CsvComplaintExportTests
     [InlineData("\nLF")]
     [InlineData("say \"hi\", there")]
     [InlineData("सड़क")]
-    [Trait("Req", "EC-50")]
-    [Trait("Req", "BR-INS-06")]
     public void Write_quotes_and_neutralises_hostile_titles(string title)
     {
         var row = Sample(title);
@@ -52,7 +47,6 @@ public sealed class CsvComplaintExportTests
     }
 
     [Fact]
-    [Trait("Req", "TA-15")]
     public void Write_formats_timestamps_as_utc_with_z()
     {
         var created = new DateTime(2026, 12, 13, 9, 30, 0, DateTimeKind.Utc);
@@ -68,7 +62,6 @@ public sealed class CsvComplaintExportTests
     }
 
     [Fact]
-    [Trait("Req", "BR-INS-06")]
     public void Write_applies_formula_protection_to_numeric_cells()
     {
         var row = Sample("Road repair") with { Longitude = -1 };

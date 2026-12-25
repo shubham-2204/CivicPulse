@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Administration;
 
-/// <summary>API-43 create officer (TRD §9.12, §14.3).</summary>
+/// <summary>Create an officer account.</summary>
 public sealed class CreateOfficer
 {
     private readonly IApplicationDbContext _db;

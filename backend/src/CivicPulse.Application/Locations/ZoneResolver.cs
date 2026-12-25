@@ -3,7 +3,7 @@ using CivicPulse.Domain.Geography;
 namespace CivicPulse.Application.Locations;
 
 /// <summary>
-/// Nearest-locality zone assignment (PRD BR-LOC-01 to 03; TRD §16.1).
+/// Nearest-locality zone assignment.
 /// Within <see cref="ZoneRadiusMeters"/> → locality zone; otherwise OTHER.
 /// </summary>
 public sealed class ZoneResolver

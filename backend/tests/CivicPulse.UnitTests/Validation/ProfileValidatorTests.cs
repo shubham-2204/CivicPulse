@@ -7,7 +7,6 @@ public sealed class ProfileValidatorTests
     private static readonly DateOnly _today = new(2026, 12, 17);
 
     [Fact]
-    [Trait("Req", "IMP-118")]
     public void Accepts_minimal_valid_profile()
     {
         var errors = ProfileValidator.Validate(
@@ -27,7 +26,6 @@ public sealed class ProfileValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-118")]
     public void Rejects_future_dob_and_half_home_pair()
     {
         var errors = ProfileValidator.Validate(
@@ -48,7 +46,6 @@ public sealed class ProfileValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-118")]
     public void Rejects_invalid_phone_and_language()
     {
         var errors = ProfileValidator.Validate(

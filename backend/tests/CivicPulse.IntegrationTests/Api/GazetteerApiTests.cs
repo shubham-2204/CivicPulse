@@ -12,7 +12,7 @@ using SkiaSharp;
 
 namespace CivicPulse.IntegrationTests.Api;
 
-/// <summary>The shipped Jaipur gazetteer through the real API and MySQL (API-08, API-13, API-15, API-17, API-09).</summary>
+/// <summary>The shipped Jaipur gazetteer through the real API and MySQL.</summary>
 [Collection("civicpulse-db")]
 public sealed class GazetteerApiTests
 {
@@ -24,8 +24,6 @@ public sealed class GazetteerApiTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-08")]
     public async Task Zones_lists_twelve_populated_zones_with_hindi_names()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -43,8 +41,6 @@ public sealed class GazetteerApiTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-13")]
     [InlineData("Malviya Nag", "malviya-nagar")]
     [InlineData("Johri", "johari-bazar")]
     [InlineData("Mansarowar", "mansarovar")]
@@ -66,8 +62,6 @@ public sealed class GazetteerApiTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-13")]
     public async Task Locality_search_empty_short_unknown_and_too_long()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -88,9 +82,6 @@ public sealed class GazetteerApiTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-106")]
-    [Trait("Req", "API-15")]
-    [Trait("Req", "BR-LOC-07")]
     public async Task Reverse_lookup_falls_back_to_the_nearest_locality_when_the_geocoder_is_unreachable()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -113,9 +104,6 @@ public sealed class GazetteerApiTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-105")]
-    [Trait("Req", "API-17")]
-    [Trait("Req", "BR-LOC-03")]
     public async Task Submitted_complaint_stores_the_zone_of_the_nearest_locality()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -140,8 +128,6 @@ public sealed class GazetteerApiTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-154")]
-    [Trait("Req", "API-09")]
     public async Task Public_statistics_zone_count_follows_the_shipped_gazetteer()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

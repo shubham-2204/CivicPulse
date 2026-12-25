@@ -7,7 +7,7 @@ namespace CivicPulse.IntegrationTests.Contracts;
 /// <summary>
 /// Replaces values that change between runs (database ids, references, instants, trace ids)
 /// with stable placeholders so golden snapshots compare only the response shape and the
-/// deterministic values (TRD 27.5 / IMP-166).
+/// deterministic values.
 /// </summary>
 /// <remarks>
 /// Ids are renumbered per kind in order of first appearance, so the same complaint keeps the

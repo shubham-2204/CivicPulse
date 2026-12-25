@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-19 own active complaints with status counts (TRD §9.7, §17.1).</summary>
+/// <summary>Own active complaints with status counts.</summary>
 public sealed class ListMyComplaints
 {
     private readonly IApplicationDbContext _db;

@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-42 to API-45 officer management (TRD §9.12).</summary>
+/// <summary>Administrator officer list, create, enable, and disable.</summary>
 [ApiController]
 [Route("api/v1/admin/officers")]
 [Authorize(Policy = AuthPolicies.Administrator)]

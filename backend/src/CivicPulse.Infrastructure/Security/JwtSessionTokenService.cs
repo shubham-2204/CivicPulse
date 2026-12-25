@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace CivicPulse.Infrastructure.Security;
 
-/// <summary>HS256 session JWT: sub, jti, iat, exp only (TRD §10.2).</summary>
+/// <summary>HS256 session JWT: sub, jti, iat, exp only.</summary>
 public sealed class JwtSessionTokenService : ISessionTokenService
 {
     private const string SubClaim = "sub";

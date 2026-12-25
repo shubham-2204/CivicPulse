@@ -20,7 +20,6 @@ public sealed class OfficerWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-149")]
     public async Task Officer_endpoints_refuse_visitor_citizen_and_administrator()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -69,9 +68,6 @@ public sealed class OfficerWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-149")]
-    [Trait("Req", "PERM-22")]
-    [Trait("Req", "PERM-28")]
     public async Task Other_officer_unassigned_and_deleted_complaints_are_refused()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -147,8 +143,6 @@ public sealed class OfficerWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-149")]
-    [Trait("Req", "EC-34")]
     public async Task Start_racing_reassign_never_lets_the_previous_officer_keep_the_work()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -209,8 +203,6 @@ public sealed class OfficerWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-149")]
-    [Trait("Req", "EC-35")]
     public async Task Resolve_racing_owner_delete_leaves_a_consistent_outcome()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -263,9 +255,6 @@ public sealed class OfficerWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-149")]
-    [Trait("Req", "BR-ANO-02")]
-    [Trait("Req", "BR-ANO-03")]
     public async Task Officer_never_sees_anonymous_reporter_identity_or_fingerprint()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -325,7 +314,6 @@ public sealed class OfficerWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-150")]
     public async Task Full_lifecycle_T01_to_T11_including_reopen_and_reresolve()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -430,7 +418,6 @@ public sealed class OfficerWorkflowTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-150")]
     public async Task Status_action_actor_matrix_refuses_every_forbidden_cell()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

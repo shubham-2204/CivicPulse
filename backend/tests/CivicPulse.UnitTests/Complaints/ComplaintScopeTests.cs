@@ -7,7 +7,6 @@ namespace CivicPulse.UnitTests.Complaints;
 public sealed class ComplaintScopeTests
 {
     [Fact]
-    [Trait("Req", "IMP-103")]
     public void OwnActive_includes_fingerprint_match_and_excludes_deleted()
     {
         var items = new List<Complaint>
@@ -35,7 +34,6 @@ public sealed class ComplaintScopeTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-103")]
     public void AssignedTo_and_AllActive_filter_deleted()
     {
         var items = new List<Complaint>

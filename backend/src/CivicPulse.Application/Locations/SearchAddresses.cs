@@ -4,10 +4,10 @@ using CivicPulse.Domain.Geography;
 
 namespace CivicPulse.Application.Locations;
 
-/// <summary>API-14 local + external address search (TRD §16.3).</summary>
+/// <summary>Local plus external address search.</summary>
 public sealed class SearchAddresses
 {
-    /// <summary>API-14: fewer characters → empty list, no external call.</summary>
+    /// <summary>Fewer characters than the search minimum yield an empty list and skip the external call.</summary>
     public const int MinLength = 3;
 
     public const int LocalMax = 5;

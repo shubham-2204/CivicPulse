@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 namespace CivicPulse.Infrastructure.Configuration;
 
 /// <summary>
-/// TRD §30.4 step 2: non-secret options (admin pair shape, maps, geocoder, demo, locations).
+/// Start-up check of non-secret options (admin pair shape, maps, geocoder, demo, locations).
 /// Messages name settings only — never values.
 /// </summary>
 public sealed class OptionsStartupValidator :

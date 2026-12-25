@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-30 confirm (T-08).</summary>
+/// <summary>Citizen confirm of a resolved complaint.</summary>
 public sealed class ConfirmComplaint
 {
     private readonly ComplaintLockService _locks;

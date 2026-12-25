@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-06 language and theme switch (TRD §9.3).</summary>
+/// <summary>Language and theme switch.</summary>
 [ApiController]
 [Route("api/v1")]
 public sealed class PreferencesController : ControllerBase

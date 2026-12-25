@@ -20,7 +20,6 @@ public sealed class GeoDistanceTests
     [InlineData(251)]
     [InlineData(2000)]
     [InlineData(4500)]
-    [Trait("Req", "BR-DUP-07")]
     public void MetresBetween_KnownNorthOffset(double metres)
     {
         var actual = GeoDistance.MetresBetween(OriginLat, OriginLon, PointNorth(metres), OriginLon);
@@ -28,14 +27,12 @@ public sealed class GeoDistanceTests
     }
 
     [Fact]
-    [Trait("Req", "BR-DUP-07")]
     public void MetresBetween_SamePoint_IsZero()
     {
         Assert.Equal(0, GeoDistance.MetresBetween(OriginLat, OriginLon, OriginLat, OriginLon), 9);
     }
 
     [Fact]
-    [Trait("Req", "EC-23")]
     public void BoundingBox_WithinAntimeridian_SingleRange()
     {
         var box = GeoDistance.BoundingBox(OriginLat, OriginLon, 250);
@@ -46,7 +43,6 @@ public sealed class GeoDistanceTests
     }
 
     [Fact]
-    [Trait("Req", "EC-23")]
     public void BoundingBox_CrossingAntimeridian_TwoRanges()
     {
         // 5 km box around 179.99° E must wrap.
@@ -58,7 +54,6 @@ public sealed class GeoDistanceTests
     }
 
     [Fact]
-    [Trait("Req", "EC-23")]
     public void BoundingBox_NearPole_FullLongitude()
     {
         var box = GeoDistance.BoundingBox(89.9, 10.0, 1_000);

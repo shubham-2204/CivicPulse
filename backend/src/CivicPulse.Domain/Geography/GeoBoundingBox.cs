@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain.Geography;
 
-/// <summary>Latitude band plus one or two longitude ranges (TRD 18.2 wrap-around).</summary>
+/// <summary>Latitude band plus one or two longitude ranges for wrap-around.</summary>
 public sealed class GeoBoundingBox
 {
     public GeoBoundingBox(double minLatitude, double maxLatitude, IReadOnlyList<(double MinLon, double MaxLon)> longitudeRanges)
