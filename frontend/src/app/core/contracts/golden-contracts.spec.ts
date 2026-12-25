@@ -29,9 +29,18 @@ import type { InsightsCategoryCount, InsightsView } from './insights';
 import type { OfficerDashboardTiles, OfficerDashboardView } from './officer';
 import type { ApiProblem } from './problem';
 import type { PublicStatisticsView, PublicTimelineItem, PublicTrackingView } from './public';
+import type {
+  SessionCityView,
+  SessionLimitsView,
+  SessionMapLayerView,
+  SessionMapsView,
+  SessionPreferencesView,
+  SessionUserView,
+  SessionView,
+} from './session';
 
 /**
- * TD-43 / IMP-166: every golden snapshot written by the integration tests must carry exactly the
+ * Every golden snapshot written by the integration tests must carry exactly the
  * properties of its hand-written interface. Each key map is typed `Record<keyof T, true>`, so an
  * interface change fails type-checking and a snapshot change fails the key comparison.
  */
@@ -162,6 +171,64 @@ const problemKeys = {
   traceId: true,
   errors: true,
 } satisfies Keys<ApiProblem>;
+const sessionKeys = {
+  authenticated: true,
+  sessionExpired: true,
+  user: true,
+  preferences: true,
+  city: true,
+  maps: true,
+  limits: true,
+  demo: true,
+} satisfies Keys<SessionView>;
+const mapLayerKeys = {
+  urlTemplate: true,
+  attribution: true,
+  maxZoom: true,
+} satisfies Keys<SessionMapLayerView>;
+const limitsKeys = {
+  titleMinLength: true,
+  titleMaxLength: true,
+  descriptionMinLength: true,
+  descriptionMaxLength: true,
+  addressMinLength: true,
+  addressMaxLength: true,
+  noteMinLength: true,
+  noteMaxLength: true,
+  pageSize: true,
+  pageMax: true,
+  csvMaxRows: true,
+  communityWindow: true,
+  communityIssuesMax: true,
+  openWorkMax: true,
+  photoMaxBytes: true,
+  photoMaxSidePixels: true,
+  photoMaxTotalPixels: true,
+  radiusKmMin: true,
+  radiusKmMax: true,
+  radiusKmDefault: true,
+  duplicateSuggestionRadiusMeters: true,
+  duplicateLinkRadiusMeters: true,
+  sessionMinutes: true,
+  passwordMinLength: true,
+  passwordMaxLength: true,
+  passwordMaxUtf8Bytes: true,
+  zoneRadiusMeters: true,
+  reverseFallbackRadiusMeters: true,
+  earthRadiusMeters: true,
+} satisfies Keys<SessionLimitsView>;
+
+function expectSession(session: SessionView): void {
+  expectKeys(session, sessionKeys);
+  expectKeys<SessionPreferencesView>(session.preferences, { language: true, theme: true });
+  expectKeys<SessionCityView>(session.city, { name: true, centre: true, defaultRadiusKm: true });
+  expectKeys(session.city.centre, { lat: true, lon: true });
+  expectKeys<SessionMapsView>(session.maps, { street: true, satellite: true });
+  expectKeys(session.maps.street, mapLayerKeys);
+  expectKeys(session.maps.satellite, mapLayerKeys);
+  expectKeys(session.limits, limitsKeys);
+  expect(session.demo).toBeNull();
+}
 
 function expectListItems(items: ComplaintListItem[]): void {
   expectEachKeys(items, listItemKeys);
@@ -189,7 +256,7 @@ function withoutKey<T extends object, K extends keyof T>(keys: Keys<T>, key: K):
   return copy as Keys<Omit<T, K>>;
 }
 
-describe('golden contract fixtures (TD-43)', () => {
+describe('golden contract fixtures', () => {
   it('catalogue.get matches CatalogueView', () => {
     const catalogue = loadGoldenJson<CatalogueView>('catalogue.get');
     expectKeys(catalogue, { departments: true, categories: true });
@@ -373,5 +440,24 @@ describe('golden contract fixtures (TD-43)', () => {
     expectKeys(problem, problemKeys);
     expect(problem.code).toBe('VALIDATION_FAILED');
     expect(problem.errors?.['email']).toEqual(['INVALID_EMAIL']);
+  });
+
+  it('session.visitor.get matches SessionView without a user', () => {
+    const session = loadGoldenJson<SessionView>('session.visitor.get');
+    expectSession(session);
+    expect(session.authenticated).toBe(false);
+    expect(session.user).toBeNull();
+  });
+
+  it('session.citizen.get matches SessionView with a user and no email', () => {
+    const session = loadGoldenJson<SessionView>('session.citizen.get');
+    expectSession(session);
+    expect(session.authenticated).toBe(true);
+    expectKeys<SessionUserView>(session.user!, {
+      displayName: true,
+      role: true,
+      landingPath: true,
+    });
+    expect(session.user?.role).toBe('CITIZEN');
   });
 });

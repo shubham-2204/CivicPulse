@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Text;
 using System.Text.Json;
-using CivicPulse.Domain;
+using CivicPulse.Application.Insights;
 using CivicPulse.IntegrationTests.Officer;
 using CivicPulse.IntegrationTests.Persistence;
 using MySql.Data.MySqlClient;
@@ -20,9 +20,6 @@ public sealed class CsvExportTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-155")]
-    [Trait("Req", "API-41")]
-    [Trait("Req", "PERM-40")]
     public async Task Export_requires_sign_in_and_returns_csv_headers()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -77,9 +74,6 @@ public sealed class CsvExportTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-155")]
-    [Trait("Req", "EC-49")]
-    [Trait("Req", "BR-INS-01")]
     public async Task Export_is_role_scoped_and_capped_at_1000_newest_rows()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -140,15 +134,11 @@ public sealed class CsvExportTests
         }
 
         var capped = await ReadExportAsync(citizen, string.Empty);
-        Assert.Equal(Limits.CsvMaxRows, capped.Count - 1);
+        Assert.Equal(ExportComplaintsCsv.MaxRows, capped.Count - 1);
         Assert.DoesNotContain(capped, row => row[0] == "CP-CAP-DELETED");
     }
 
     [Fact]
-    [Trait("Req", "IMP-155")]
-    [Trait("Req", "EC-50")]
-    [Trait("Req", "BR-INS-04")]
-    [Trait("Req", "BR-INS-06")]
     public async Task Export_applies_filters_formula_protection_and_hostile_text()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

@@ -2,8 +2,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { PreferenceService } from '../../core/preference.service';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { AreaBarComponent } from './area-bar.component';
 
 const i18n = {
@@ -36,7 +36,7 @@ const zones = [
   },
 ];
 
-describe('AreaBarComponent (IMP-156)', () => {
+describe('AreaBarComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [AreaBarComponent],

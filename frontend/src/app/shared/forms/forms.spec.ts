@@ -2,11 +2,11 @@ import { provideZonelessChangeDetection, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { CpFormFieldComponent } from './cp-form-field.component';
 import { CpTextInputComponent } from './cp-text-input.component';
 import { CpTextareaComponent } from './cp-textarea.component';
-import { CpErrorSummaryComponent } from './cp-validation.component';
+import { CpErrorSummaryComponent } from './cp-error-summary.component';
 import { utf16Length } from './utf16-length';
 
 const translations = {
@@ -38,7 +38,7 @@ class FormFieldHost {
   readonly control = new FormControl('', { nonNullable: true });
 }
 
-describe('form components (IMP-091)', () => {
+describe('form components', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FormFieldHost, CpTextareaComponent, CpErrorSummaryComponent],

@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Locations;
 using Microsoft.AspNetCore.Authorization;
@@ -5,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-13, API-14, API-15 location search (TRD §9.5).</summary>
+/// <summary>Locality search, address search, and reverse geocoding.</summary>
 [ApiController]
 [Route("api/v1/locations")]
 [Authorize(Policy = AuthPolicies.AnyUser)]
@@ -53,17 +54,4 @@ public sealed class LocationsController : ControllerBase
             result.Lat,
             result.Lon));
     }
-
-    public sealed record LocalitySearchResponse(IReadOnlyList<LocalitySearchItem> Items);
-
-    public sealed record AddressSearchResponse(
-        IReadOnlyList<AddressSearchItem> Items,
-        bool ExternalAvailable);
-
-    public sealed record ReverseGeocodeResponse(
-        string Source,
-        string? Address,
-        NearestLocalityItem? NearestLocality,
-        double Lat,
-        double Lon);
 }

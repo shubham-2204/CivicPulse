@@ -12,7 +12,10 @@
       "schematics": {
         "@schematics/angular:component": {
           "type": "component",
-          "addTypeToClassName": false
+          "addTypeToClassName": false,
+          "inlineTemplate": false,
+          "inlineStyle": false,
+          "style": "css"
         },
         "@schematics/angular:directive": {
           "type": "directive",

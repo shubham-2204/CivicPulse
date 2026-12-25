@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { AdminActionPanelsComponent } from './admin-action-panels.component';
 
 const i18n = {
@@ -31,7 +31,7 @@ const i18n = {
   },
 };
 
-describe('AdminActionPanelsComponent (IMP-138)', () => {
+describe('AdminActionPanelsComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [AdminActionPanelsComponent],
@@ -89,6 +89,67 @@ describe('AdminActionPanelsComponent (IMP-138)', () => {
     const http = TestBed.inject(HttpTestingController);
     expect(fixture.nativeElement.textContent).not.toContain('Assign the right team');
     expect(fixture.nativeElement.textContent).not.toContain('Reject this report');
+    http.verify();
+  });
+
+  it('keeps the newest officer list when an earlier department response arrives last', async () => {
+    const fixture = TestBed.createComponent(AdminActionPanelsComponent);
+    fixture.componentRef.setInput('complaintId', 4);
+    fixture.componentRef.setInput('departmentId', 1);
+    fixture.componentRef.setInput('actions', ['assign', 'reject']);
+    fixture.detectChanges();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/v1/catalogue').flush({
+      departments: [
+        { id: 1, code: 'ROADS', name: 'Roads', enabled: true },
+        { id: 2, code: 'WATER', name: 'Water', enabled: true },
+        { id: 3, code: 'LIGHTS', name: 'Lights', enabled: true },
+      ],
+      categories: [],
+    });
+    await fixture.whenStable();
+    http
+      .expectOne((req) => req.url.includes('/api/v1/admin/officers'))
+      .flush({
+        items: [
+          {
+            id: 5,
+            displayName: 'Desk Officer',
+            email: 'desk@example.com',
+            department: { id: 1, name: 'Roads' },
+            enabled: true,
+            createdAt: '2026-01-01T00:00:00Z',
+          },
+        ],
+      });
+    await fixture.whenStable();
+
+    fixture.componentInstance.assignForm.controls.departmentId.setValue('2');
+    const first = http.expectOne(
+      (req) => req.url.includes('/api/v1/admin/officers') && req.params.get('departmentId') === '2',
+    );
+    fixture.componentInstance.assignForm.controls.departmentId.setValue('3');
+    expect(first.cancelled).toBe(true);
+    http
+      .expectOne(
+        (req) =>
+          req.url.includes('/api/v1/admin/officers') && req.params.get('departmentId') === '3',
+      )
+      .flush({
+        items: [
+          {
+            id: 9,
+            displayName: 'Newest Desk Officer',
+            email: 'newest@example.com',
+            department: { id: 3, name: 'Lights' },
+            enabled: true,
+            createdAt: '2026-01-01T00:00:00Z',
+          },
+        ],
+      });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.officers()[0]?.displayName).toBe('Newest Desk Officer');
     http.verify();
   });
 });

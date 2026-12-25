@@ -1,11 +1,14 @@
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Validation;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Accounts;
 
-/// <summary>API-12 update own profile (TRD §9.5).</summary>
+/// <summary>Update the caller's own profile.</summary>
 public sealed class UpdateProfile
 {
     private readonly IApplicationDbContext _db;
@@ -48,17 +51,18 @@ public sealed class UpdateProfile
             ?? throw new NotFoundException(ErrorCodes.ReportNotFound);
 
         user.UpdateProfile(
-            command.DisplayName!,
-            command.DateOfBirth,
-            command.Phone,
-            command.Address,
-            command.City,
-            command.PostalCode,
-            command.Neighbourhood,
-            LanguageLiteral.FromLiteral(command.Language!),
-            ThemePreferenceLiteral.FromLiteral(command.Theme!),
-            command.HomeLatitude,
-            command.HomeLongitude,
+            new ProfileDetails(
+                command.DisplayName!,
+                command.DateOfBirth,
+                command.Phone,
+                command.Address,
+                command.City,
+                command.PostalCode,
+                command.Neighbourhood,
+                LanguageLiteral.FromLiteral(command.Language!),
+                ThemePreferenceLiteral.FromLiteral(command.Theme!),
+                command.HomeLatitude,
+                command.HomeLongitude),
             now);
 
         await _db.SaveChangesAsync(cancellationToken);

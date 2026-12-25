@@ -3,7 +3,7 @@ using CivicPulse.Domain.Entities;
 
 namespace CivicPulse.Application.Accounts;
 
-/// <summary>Resolves reporter account id and fingerprint for complaint creation (TRD §12.4).</summary>
+/// <summary>Resolves reporter account id and fingerprint for complaint creation.</summary>
 public sealed class ReporterIdentity
 {
     private readonly IReporterFingerprint _fingerprint;

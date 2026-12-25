@@ -18,8 +18,6 @@ public sealed class EnsureAnonymousAccountTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-109")]
-    [Trait("Req", "VC-24")]
     public async Task Parallel_ensure_creates_one_account()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

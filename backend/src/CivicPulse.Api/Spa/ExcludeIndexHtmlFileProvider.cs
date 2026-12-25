@@ -3,7 +3,7 @@ using Microsoft.Extensions.Primitives;
 
 namespace CivicPulse.Api.Spa;
 
-/// <summary>Hides index.html from the static-file middleware (TRD §11.5).</summary>
+/// <summary>Hides index.html from the static-file middleware so the nonce-bearing entry page is served instead.</summary>
 public sealed class ExcludeIndexHtmlFileProvider : IFileProvider
 {
     private readonly IFileProvider _inner;

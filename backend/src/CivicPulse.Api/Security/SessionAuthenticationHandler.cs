@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text.Encodings.Web;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -11,7 +11,7 @@ using Microsoft.Extensions.Options;
 namespace CivicPulse.Api.Security;
 
 /// <summary>
-/// Cookie session authentication (TRD §10.2). Never redirects; failed cookies set SessionRejected.
+/// Cookie session authentication. Never redirects; failed cookies set SessionRejected.
 /// </summary>
 public sealed class SessionAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
@@ -41,35 +41,40 @@ public sealed class SessionAuthenticationHandler : AuthenticationHandler<Authent
             return AuthenticateResult.NoResult();
         }
 
-        var token = _tokens.Validate(cookie);
+        var token = await _tokens.ValidateAsync(cookie, Context.RequestAborted);
         if (!token.IsValid)
         {
             Context.Items[SessionItems.SessionRejected] = true;
             return AuthenticateResult.NoResult();
         }
 
-        // Resolve only when a cookie is present so anonymous probes (API-01) need no database.
+        // Resolve only when a cookie is present so the anonymous health probe needs no database.
         var db = Context.RequestServices.GetRequiredService<IApplicationDbContext>();
 
-        var session = await db.LoginSessions
-            .AsNoTracking()
-            .SingleOrDefaultAsync(row => row.Id == token.SessionId, Context.RequestAborted);
+        var sessionId = token.SessionId;
+        var row = await (
+                from session in db.LoginSessions.AsNoTracking()
+                join user in db.Users.AsNoTracking() on session.UserId equals user.Id
+                where session.Id == sessionId
+                select new SessionAuthRow(
+                    session.Id,
+                    session.UserId,
+                    session.RevokedAt,
+                    session.ExpiresAt,
+                    user.Id,
+                    user.Enabled,
+                    user.Role,
+                    user.DisplayName,
+                    user.Language,
+                    user.Theme))
+            .SingleOrDefaultAsync(Context.RequestAborted);
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;
-        if (session is null
-            || session.UserId != token.UserId
-            || session.RevokedAt is not null
-            || session.ExpiresAt <= now)
-        {
-            Context.Items[SessionItems.SessionRejected] = true;
-            return AuthenticateResult.NoResult();
-        }
-
-        var user = await db.Users
-            .AsNoTracking()
-            .SingleOrDefaultAsync(row => row.Id == session.UserId, Context.RequestAborted);
-
-        if (user is null || !user.Enabled)
+        if (row is null
+            || row.SessionUserId != token.UserId
+            || row.RevokedAt is not null
+            || row.ExpiresAt <= now
+            || !row.Enabled)
         {
             Context.Items[SessionItems.SessionRejected] = true;
             return AuthenticateResult.NoResult();
@@ -77,12 +82,12 @@ public sealed class SessionAuthenticationHandler : AuthenticationHandler<Authent
 
         var identity = new ClaimsIdentity(
             [
-                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString(CultureInfo.InvariantCulture)),
-                new Claim(ClaimTypes.Role, UserRoleLiteral.ToLiteral(user.Role)),
-                new Claim(ClaimTypes.Name, user.DisplayName),
-                new Claim(SessionIdClaimType, session.Id.ToString("D")),
-                new Claim("language", LanguageLiteral.ToLiteral(user.Language)),
-                new Claim("theme", ThemePreferenceLiteral.ToLiteral(user.Theme)),
+                new Claim(ClaimTypes.NameIdentifier, row.UserId.ToString(CultureInfo.InvariantCulture)),
+                new Claim(ClaimTypes.Role, UserRoleLiteral.ToLiteral(row.Role)),
+                new Claim(ClaimTypes.Name, row.DisplayName),
+                new Claim(SessionIdClaimType, row.SessionId.ToString("D")),
+                new Claim("language", LanguageLiteral.ToLiteral(row.Language)),
+                new Claim("theme", ThemePreferenceLiteral.ToLiteral(row.Theme)),
             ],
             SchemeName);
 
@@ -102,4 +107,16 @@ public sealed class SessionAuthenticationHandler : AuthenticationHandler<Authent
         Response.StatusCode = StatusCodes.Status403Forbidden;
         return Task.CompletedTask;
     }
+
+    private sealed record SessionAuthRow(
+        Guid SessionId,
+        long SessionUserId,
+        DateTime? RevokedAt,
+        DateTime ExpiresAt,
+        long UserId,
+        bool Enabled,
+        UserRole Role,
+        string DisplayName,
+        Language Language,
+        ThemePreference Theme);
 }

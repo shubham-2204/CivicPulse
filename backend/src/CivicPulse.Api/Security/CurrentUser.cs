@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Security.Claims;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Api.Security;
 

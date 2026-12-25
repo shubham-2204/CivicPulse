@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-21 officer assigned-work list (TRD §9.7).</summary>
+/// <summary>Officer assigned-work list.</summary>
 [ApiController]
 [Route("api/v1/officer/complaints")]
 [Authorize(Policy = AuthPolicies.Officer)]

@@ -12,33 +12,36 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { CatalogueCategory, CatalogueDepartment } from '../../core/contracts/catalogue';
 import type {
   SimilarComplaintItem,
   SubmissionAcknowledgement,
 } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { ErrorMapper } from '../../core/error-mapper';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { SessionService } from '../../core/session.service';
-import { CpPageHeaderComponent } from '../../layout/cp-page-header.component';
+import { ErrorMapper } from '../../core/errors/error-mapper';
+import {
+  inlineErrorContext,
+  navigateUnhandledProblem,
+} from '../../core/interceptors/problem.interceptor';
+import { SessionService } from '../../core/session/session.service';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
-import { CpSwitchComponent } from '../../shared/forms/cp-choice.component';
+import { CpSwitchComponent } from '../../shared/forms/cp-switch.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
 import { CpTextInputComponent } from '../../shared/forms/cp-text-input.component';
 import { CpTextareaComponent } from '../../shared/forms/cp-textarea.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
-import { ImageUploaderComponent } from '../../shared/media/image-uploader.component';
-import { MapPickerComponent } from '../../shared/map/map-picker.component';
+import { ImageUploaderComponent } from '../../shared/media/cp-image-uploader.component';
+import { MapPickerComponent } from '../../shared/map/cp-map-picker.component';
 import type { MapCoordinates } from '../../shared/map/map-types';
-import { Af03WizardRules } from './af03-wizard-rules';
+import { REPORT_WIZARD_RULES } from './report-wizard-rules';
 import { CategoryTilesComponent } from './category-tiles.component';
 import { DuplicateSuggestionsComponent } from './duplicate-suggestions.component';
 import { quickTitleKeysForCategory } from './quick-titles';
 import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.component';
 
-/** SCR-05 Report an issue — four-step wizard (IMP-123/124). AF-03 rules decided under OD-4. */
+/** Report an issue — four-step wizard. Step markers are not links; ?category= preselects without skipping step 1. */
 @Component({
   selector: 'cp-report-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,312 +61,11 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
     MapPickerComponent,
     DuplicateSuggestionsComponent,
   ],
-  template: `
-    <section class="cp-report">
-      <cp-page-header titleKey="report.title" descriptionKey="report.description" />
-      <cp-wizard-stepper [currentIndex]="stepIndex()" [errorSteps]="errorSteps()" />
-
-      @if (formErrorKey(); as err) {
-        <div #formError tabindex="-1">
-          <cp-message-banner tone="error" [bodyKey]="err" />
-        </div>
-      }
-
-      <aside class="cp-report__summary" aria-labelledby="report-live-summary">
-        <h2 id="report-live-summary">{{ 'report.liveSummary' | transloco }}</h2>
-        <ul>
-          <li>
-            {{ 'report.review.category' | transloco }}:
-            {{ selectedCategoryLabel() || ('common.notAvailable' | transloco) }}
-          </li>
-          <li>
-            {{ 'report.review.department' | transloco }}:
-            {{ selectedDepartmentName() || ('common.notAvailable' | transloco) }}
-          </li>
-          <li>
-            {{ 'report.review.targetTime' | transloco }}:
-            {{
-              selectedTargetHours() !== null
-                ? ('report.targetHours' | transloco: { hours: selectedTargetHours() })
-                : ('common.notAvailable' | transloco)
-            }}
-          </li>
-          <li>
-            {{ 'report.review.photo' | transloco }}:
-            {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}
-          </li>
-          <li>
-            {{ 'report.review.location' | transloco }}:
-            {{ locationForm.controls.address.value || ('common.notAvailable' | transloco) }}
-          </li>
-        </ul>
-      </aside>
-
-      @if (step() === 'service') {
-        <cp-category-tiles
-          [categories]="categories()"
-          [departments]="departments()"
-          [selectedId]="categoryId()"
-          (categorySelect)="selectCategory($event)"
-        />
-        @if (stepAttempted() && !categoryId()) {
-          <p id="report-error-category" class="cp-report__error" role="alert" tabindex="-1">
-            {{ 'report.errors.category' | transloco }}
-          </p>
-        }
-      }
-
-      @if (step() === 'details') {
-        <form class="cp-report__form" [formGroup]="detailsForm">
-          <cp-form-field
-            labelKey="report.fields.title"
-            controlId="report-title"
-            [required]="true"
-            [counterText]="titleCounter()"
-            [errorKey]="detailsClientError('title')"
-            [errorText]="serverError('title')"
-          >
-            <cp-text-input
-              controlId="report-title"
-              formControlName="title"
-              [invalid]="!!detailsClientError('title')"
-            />
-          </cp-form-field>
-          @if (quickTitleKeys().length) {
-            <div
-              class="cp-report__quick-titles"
-              role="group"
-              [attr.aria-label]="'report.quickTitlesLabel' | transloco"
-            >
-              <span class="cp-report__quick-titles-label">{{
-                'report.quickTitlesLabel' | transloco
-              }}</span>
-              <div class="cp-report__quick-titles-list">
-                @for (key of quickTitleKeys(); track key) {
-                  <cp-button
-                    variant="tertiary"
-                    size="sm"
-                    type="button"
-                    (click)="applyQuickTitle(key)"
-                  >
-                    {{ key | transloco }}
-                  </cp-button>
-                }
-              </div>
-            </div>
-          }
-          <cp-form-field
-            labelKey="report.fields.description"
-            controlId="report-description"
-            [required]="true"
-            [counterText]="descriptionCounter()"
-            [errorKey]="detailsClientError('description')"
-            [errorText]="serverError('description')"
-          >
-            <cp-textarea
-              controlId="report-description"
-              formControlName="description"
-              [maxLength]="limits.descriptionMaxLength"
-              [invalid]="!!detailsClientError('description')"
-            />
-          </cp-form-field>
-          <div>
-            <h2 class="cp-report__subhead">{{ 'report.fields.photo' | transloco }}</h2>
-            <cp-image-uploader [initialFile]="photo()" (fileChange)="onPhoto($event)" />
-            @if (stepAttempted() && !photo()) {
-              <p id="report-error-photo" class="cp-report__error" role="alert" tabindex="-1">
-                {{ 'report.errors.photo' | transloco }}
-              </p>
-            }
-          </div>
-        </form>
-      }
-
-      @if (step() === 'location') {
-        <form class="cp-report__form" [formGroup]="locationForm">
-          <p class="cp-report__note">{{ 'report.geocodeNotice' | transloco }}</p>
-          <cp-map-picker
-            [initial]="pin()"
-            (pinChange)="onPin($event)"
-            (addressSuggestion)="onAddressSuggestion($event)"
-          />
-          @if (Af03.duplicateSuggestionsPlacement === 'under-map-step-3') {
-            <cp-duplicate-suggestions
-              [items]="similar()"
-              [linkedId]="linkedId()"
-              (link)="linkedId.set($event)"
-              (unlink)="linkedId.set(null)"
-            />
-          }
-          <cp-form-field
-            labelKey="report.fields.address"
-            controlId="report-address"
-            [required]="true"
-            [errorKey]="locationClientError()"
-            [errorText]="serverError('address')"
-          >
-            <cp-text-input controlId="report-address" formControlName="address" />
-          </cp-form-field>
-          @if (stepAttempted() && !pin()) {
-            <p id="report-error-pin" class="cp-report__error" role="alert" tabindex="-1">
-              {{ 'report.errors.pin' | transloco }}
-            </p>
-          }
-        </form>
-      }
-
-      @if (step() === 'privacy') {
-        <div class="cp-report__form">
-          <cp-switch
-            controlId="report-anonymous"
-            labelKey="report.fields.anonymous"
-            [formControl]="privacyForm.controls.anonymous"
-          />
-          <p class="cp-report__note">{{ 'report.anonymousHelp' | transloco }}</p>
-          <section class="cp-report__checklist" aria-labelledby="report-checklist">
-            <h2 id="report-checklist">{{ 'report.checklistTitle' | transloco }}</h2>
-            <ul>
-              @for (item of checklist(); track item.key) {
-                <li>
-                  {{ item.labelKey | transloco }}:
-                  {{ (item.done ? 'report.checklistDone' : 'report.checklistNotYet') | transloco }}
-                </li>
-              }
-            </ul>
-          </section>
-          <section class="cp-report__review">
-            <h2>{{ 'report.reviewTitle' | transloco }}</h2>
-            <ul>
-              <li>{{ 'report.review.category' | transloco }}: {{ selectedCategoryLabel() }}</li>
-              <li>{{ 'report.review.department' | transloco }}: {{ selectedDepartmentName() }}</li>
-              <li>
-                {{ 'report.review.targetTime' | transloco }}:
-                {{
-                  selectedTargetHours() !== null
-                    ? ('report.targetHours' | transloco: { hours: selectedTargetHours() })
-                    : ('common.notAvailable' | transloco)
-                }}
-              </li>
-              <li>
-                {{ 'report.review.photo' | transloco }}:
-                {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}
-              </li>
-              <li>
-                {{ 'report.review.location' | transloco }}:
-                {{ locationForm.controls.address.value || ('common.notAvailable' | transloco) }}
-              </li>
-              <li>
-                {{
-                  privacyForm.controls.anonymous.value
-                    ? ('report.review.anonymous' | transloco)
-                    : ('report.review.named' | transloco)
-                }}
-              </li>
-            </ul>
-          </section>
-        </div>
-      }
-
-      <div class="cp-report__nav cp-actions-row">
-        @if (stepIndex() > 0) {
-          <cp-button variant="secondary" type="button" [disabled]="busy()" (click)="back()">
-            {{ 'report.back' | transloco }}
-          </cp-button>
-        }
-        @if (step() !== 'privacy') {
-          <cp-button variant="primary" type="button" [disabled]="busy()" (click)="next()">
-            {{ 'report.next' | transloco }}
-          </cp-button>
-        } @else {
-          <cp-button
-            variant="primary"
-            type="button"
-            [busy]="busy()"
-            [disabled]="busy()"
-            (click)="submit()"
-          >
-            {{ 'report.submit' | transloco }}
-          </cp-button>
-        }
-      </div>
-    </section>
-  `,
-  styles: `
-    .cp-report {
-      max-width: var(--cp-container-form);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-5);
-    }
-    .cp-report__form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-4);
-    }
-    .cp-report__subhead {
-      margin: 0 0 var(--cp-space-2);
-      font-size: var(--cp-font-size-h3);
-    }
-    .cp-report__quick-titles {
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-2);
-    }
-    .cp-report__quick-titles-label {
-      font-size: var(--cp-font-size-caption);
-      font-weight: var(--cp-font-weight-semibold);
-      color: var(--cp-color-text-secondary);
-    }
-    .cp-report__quick-titles-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--cp-space-2);
-    }
-    .cp-report__note {
-      margin: 0;
-      color: var(--cp-color-text-muted);
-      font-size: var(--cp-font-size-caption);
-    }
-    .cp-report__error {
-      margin: 0;
-      color: var(--cp-color-error-text);
-    }
-    .cp-report__review {
-      padding: var(--cp-space-4);
-      border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
-      border-radius: var(--cp-radius-md);
-      background: var(--cp-color-bg-sunken);
-    }
-    .cp-report__review h2 {
-      margin: 0 0 var(--cp-space-3);
-      font-size: var(--cp-font-size-h3);
-    }
-    .cp-report__review ul,
-    .cp-report__summary ul,
-    .cp-report__checklist ul {
-      margin: 0;
-      padding-inline-start: 1.25rem;
-    }
-    .cp-report__summary,
-    .cp-report__checklist {
-      padding: var(--cp-space-4);
-      border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
-      border-radius: var(--cp-radius-md);
-      background: var(--cp-color-bg-sunken);
-    }
-    .cp-report__summary h2,
-    .cp-report__checklist h2 {
-      margin: 0 0 var(--cp-space-3);
-      font-size: var(--cp-font-size-h3);
-    }
-    .cp-report__nav {
-      justify-content: flex-end;
-    }
-  `,
+  templateUrl: './report-page.component.html',
+  styleUrl: './report-page.component.css',
 })
 export class ReportPageComponent implements OnInit {
-  readonly Af03 = Af03WizardRules;
+  readonly wizardRules = REPORT_WIZARD_RULES;
 
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
@@ -592,7 +294,7 @@ export class ReportPageComponent implements OnInit {
       }
       form.append('photo', this.photo()!, this.photo()!.name);
 
-      const result = await firstValueFrom(this.api.submitComplaint(form));
+      const result = await firstValueFrom(this.api.submitComplaint(form, inlineErrorContext()));
       const acknowledgement: SubmissionAcknowledgement = {
         complaintId: result.id,
         reference: result.reference,
@@ -606,14 +308,13 @@ export class ReportPageComponent implements OnInit {
       if (error instanceof ApiProblemError) {
         const status = error.problem.status;
         if (status === 413 || status === 503 || status === 500) {
+          navigateUnhandledProblem(this.router, error);
           return;
         }
-        markProblemHandled(error);
         this.fieldErrors.set(error.problem.errors ?? null);
         this.formErrorKey.set('report.errors.submit');
         queueMicrotask(() => this.formError()?.nativeElement.focus());
       } else {
-        markProblemHandled(error);
         this.formErrorKey.set('report.errors.submit');
         queueMicrotask(() => this.formError()?.nativeElement.focus());
       }
@@ -705,7 +406,7 @@ export class ReportPageComponent implements OnInit {
 
   private async loadCatalogue(): Promise<void> {
     try {
-      const catalogue = await firstValueFrom(this.api.getCatalogue());
+      const catalogue = await firstValueFrom(this.api.getCatalogue(inlineErrorContext()));
       this.departments.set(catalogue.departments.filter((d) => d.enabled));
       this.categories.set(catalogue.categories);
       const code = this.route.snapshot.queryParamMap.get('category');
@@ -713,13 +414,12 @@ export class ReportPageComponent implements OnInit {
         const match = catalogue.categories.find((c) => c.code === code);
         if (match) {
           this.categoryId.set(match.id);
-          if (Af03WizardRules.skipServiceStepWhenCategoryQuery) {
+          if (REPORT_WIZARD_RULES.skipServiceStepWhenCategoryQuery) {
             this.step.set('details');
           }
         }
       }
-    } catch (error) {
-      markProblemHandled(error);
+    } catch {
       this.formErrorKey.set('report.errors.catalogue');
     }
   }

@@ -1,0 +1,82 @@
+:host {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cp-space-1);
+  max-width: 100%;
+}
+.cp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cp-space-2);
+  min-height: var(--cp-control-height-md);
+  min-width: var(--cp-touch-target);
+  max-width: 100%;
+  padding: var(--cp-space-1h, 0.375rem) var(--cp-space-4);
+  border-radius: var(--cp-radius-md);
+  border: var(--cp-border-width-1) solid transparent;
+  font: inherit;
+  font-size: var(--cp-font-size-button);
+  font-weight: var(--cp-font-weight-semibold);
+  line-height: var(--cp-line-height-button);
+  white-space: normal;
+  text-align: center;
+  cursor: pointer;
+}
+.cp-button:focus-visible {
+  outline: var(--cp-border-width-focus) solid var(--cp-color-focus-ring);
+  outline-offset: var(--cp-focus-offset);
+}
+.cp-button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  color: var(--cp-color-text-disabled);
+  background: var(--cp-color-bg-disabled);
+  border-color: var(--cp-color-border-disabled);
+}
+.cp-button--sm {
+  min-height: var(--cp-touch-target);
+  padding: var(--cp-space-1) var(--cp-space-3);
+  font-size: var(--cp-font-size-body-sm);
+}
+@media (min-width: 1024px) {
+  .cp-button--sm {
+    min-height: var(--cp-control-height-sm);
+  }
+}
+.cp-button--primary:not(:disabled) {
+  background: var(--cp-color-primary);
+  color: var(--cp-color-text-on-primary);
+}
+.cp-button--primary:not(:disabled):hover {
+  background: var(--cp-color-primary-hover);
+}
+.cp-button--primary:not(:disabled):active {
+  background: var(--cp-color-primary-active);
+}
+.cp-button--secondary:not(:disabled) {
+  background: transparent;
+  color: var(--cp-color-secondary);
+  border-color: var(--cp-color-secondary);
+}
+.cp-button--secondary:not(:disabled):hover {
+  background: var(--cp-color-secondary-subtle);
+}
+.cp-button--tertiary:not(:disabled) {
+  background: transparent;
+  color: var(--cp-color-primary);
+  text-decoration: none;
+}
+.cp-button--tertiary:not(:disabled):hover {
+  background: var(--cp-color-primary-subtle);
+  text-decoration: underline;
+}
+.cp-button--danger:not(:disabled) {
+  background: var(--cp-color-error-fg);
+  color: var(--cp-color-text-on-danger);
+}
+.cp-button__reason {
+  font-size: var(--cp-font-size-caption);
+  color: var(--cp-color-text-muted);
+}

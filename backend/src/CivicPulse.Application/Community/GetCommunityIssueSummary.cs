@@ -1,8 +1,8 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.Application.Community;
 
-/// <summary>API-36 community issue summary (TRD §9.10).</summary>
+/// <summary>Community issue summary.</summary>
 public sealed class GetCommunityIssueSummary
 {
     private readonly CommunityQuery _query;

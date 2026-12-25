@@ -3,7 +3,7 @@ using CivicPulse.Application.Security;
 namespace CivicPulse.Infrastructure.Security;
 
 /// <summary>
-/// BCrypt.Net-Next standard mode (TRD §10.6, TD-15). Production work factor 12; tests may use 4.
+/// BCrypt.Net-Next standard mode. Production work factor 12; tests may use 4.
 /// </summary>
 public sealed class BcryptPasswordHasher : IPasswordHasher
 {

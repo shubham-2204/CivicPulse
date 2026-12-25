@@ -1,0 +1,23 @@
+<nav class="cp-pagination" [attr.aria-label]="'common.pagination' | transloco">
+  <cp-button
+    variant="secondary"
+    icon="chevron-left"
+    [disabled]="page() <= 1"
+    [disabledReasonKey]="page() <= 1 ? 'common.firstPage' : null"
+    (click)="go(page() - 1)"
+  >
+    {{ 'common.previous' | transloco }}
+  </cp-button>
+  <p class="cp-pagination__status">
+    {{ 'common.pageStatus' | transloco: { page: page(), total: totalPages() } }}
+  </p>
+  <cp-button
+    variant="secondary"
+    icon="chevron-right"
+    [disabled]="page() >= totalPages()"
+    [disabledReasonKey]="page() >= totalPages() ? 'common.lastPage' : null"
+    (click)="go(page() + 1)"
+  >
+    {{ 'common.next' | transloco }}
+  </cp-button>
+</nav>

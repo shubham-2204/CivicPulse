@@ -1,7 +1,7 @@
 namespace CivicPulse.Infrastructure.Locations;
 
 /// <summary>
-/// JSON shape of the gazetteer file (TRD §16.1). The file's <c>meta</c> block and per-locality provenance
+/// JSON shape of the gazetteer file. The file's <c>meta</c> block and per-locality provenance
 /// fields other than those below are documentation only and are not bound.
 /// </summary>
 public sealed class GazetteerDocument

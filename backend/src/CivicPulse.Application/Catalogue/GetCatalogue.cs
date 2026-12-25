@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Catalogue;
 
-/// <summary>API-07 — departments and categories with target hours (TRD §9.4).</summary>
+/// <summary>Departments and categories with target hours.</summary>
 public sealed class GetCatalogue
 {
     private readonly IApplicationDbContext _db;

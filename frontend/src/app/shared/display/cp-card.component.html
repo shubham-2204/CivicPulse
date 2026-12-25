@@ -1,0 +1,33 @@
+@if (variant() === 'interactive' && routerLink(); as link) {
+  <a
+    class="cp-card cp-card--interactive"
+    [class.cp-card--selected]="selected()"
+    [routerLink]="link"
+  >
+    @if (headingKey()) {
+      <h3 class="cp-card__title">{{ headingKey()! | transloco }}</h3>
+    }
+    <ng-content />
+  </a>
+} @else if (variant() === 'interactive' && href()) {
+  <a
+    class="cp-card cp-card--interactive"
+    [class.cp-card--selected]="selected()"
+    [attr.href]="href()"
+  >
+    @if (headingKey()) {
+      <h3 class="cp-card__title">{{ headingKey()! | transloco }}</h3>
+    }
+    <ng-content />
+  </a>
+} @else {
+  <div class="cp-card" [class.cp-card--selected]="selected()">
+    @if (headingKey()) {
+      <header class="cp-card__header">
+        <h3 class="cp-card__title">{{ headingKey()! | transloco }}</h3>
+        <div class="cp-card__action"><ng-content select="[cardAction]" /></div>
+      </header>
+    }
+    <div class="cp-card__body"><ng-content /></div>
+  </div>
+}

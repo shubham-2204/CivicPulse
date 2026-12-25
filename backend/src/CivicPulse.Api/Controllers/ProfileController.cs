@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Accounts;
 using CivicPulse.Application.Security;
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-11 and API-12 own profile (TRD §9.5).</summary>
+/// <summary>Read and update the caller's own profile.</summary>
 [ApiController]
 [Route("api/v1/profile")]
 [Authorize(Policy = AuthPolicies.AnyUser)]
@@ -67,37 +68,5 @@ public sealed class ProfileController : ControllerBase
         _cookies.SetLanguage(Response, result.Language, _timeProvider);
         _cookies.SetTheme(Response, result.Theme, _timeProvider);
         return Ok(result);
-    }
-
-    public sealed class UpdateProfileRequest
-    {
-        public string? DisplayName { get; set; }
-
-        public DateOnly? DateOfBirth { get; set; }
-
-        public string? Phone { get; set; }
-
-        public string? Address { get; set; }
-
-        public string? City { get; set; }
-
-        public string? PostalCode { get; set; }
-
-        public string? Neighbourhood { get; set; }
-
-        public string? Language { get; set; }
-
-        public string? Theme { get; set; }
-
-        public double? HomeLatitude { get; set; }
-
-        public double? HomeLongitude { get; set; }
-
-        // Mass-assignment decoys — ignored if clients send them.
-        public string? Email { get; set; }
-
-        public string? Role { get; set; }
-
-        public long? Id { get; set; }
     }
 }

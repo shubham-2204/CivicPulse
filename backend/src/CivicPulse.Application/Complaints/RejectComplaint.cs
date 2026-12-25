@@ -1,9 +1,13 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-26 reject (T-04; TRD §9.9, §14.2).</summary>
+/// <summary>Administrator reject of a reported complaint.</summary>
 public sealed class RejectComplaint
 {
     private readonly ComplaintLockService _locks;

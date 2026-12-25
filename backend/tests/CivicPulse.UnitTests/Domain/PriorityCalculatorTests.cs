@@ -1,4 +1,5 @@
-using CivicPulse.Domain;
+using CivicPulse.Domain.Complaints;
+using CivicPulse.Domain.Enums;
 
 namespace CivicPulse.UnitTests.Domain;
 
@@ -10,7 +11,6 @@ public sealed class PriorityCalculatorTests
     [InlineData(4, ComplaintStatus.Assigned, Priority.Medium)]
     [InlineData(5, ComplaintStatus.InProgress, Priority.High)]
     [InlineData(9, ComplaintStatus.Resolved, Priority.High)]
-    [Trait("Req", "BR-PRI-02")]
     public void For_ReporterCountBands(int reporters, ComplaintStatus status, Priority expected)
     {
         Assert.Equal(expected, PriorityCalculator.For(reporters, status));
@@ -21,14 +21,12 @@ public sealed class PriorityCalculatorTests
     [InlineData(2)]
     [InlineData(5)]
     [InlineData(100)]
-    [Trait("Req", "BR-PRI-02")]
     public void For_Closed_IsAlwaysLow(int reporters)
     {
         Assert.Equal(Priority.Low, PriorityCalculator.For(reporters, ComplaintStatus.Closed));
     }
 
     [Fact]
-    [Trait("Req", "BR-PRI-02")]
     public void For_Rejected_UsesReporterCount()
     {
         Assert.Equal(Priority.High, PriorityCalculator.For(5, ComplaintStatus.Rejected));

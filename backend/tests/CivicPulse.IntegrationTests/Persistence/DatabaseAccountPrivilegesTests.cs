@@ -1,6 +1,8 @@
 using CivicPulse.Application.Security;
+using CivicPulse.Infrastructure.Configuration;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.Infrastructure.Security;
+using CivicPulse.Infrastructure.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,9 +22,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
-    [Trait("Req", "IMP-003")]
-    [Trait("Req", "IMP-060")]
     public async Task Runtime_and_migration_accounts_are_separate_and_enforce_least_privilege()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -64,7 +63,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
     public async Task Runtime_account_cannot_create_alter_drop_or_grant_privileges()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -90,7 +88,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
     public async Task Migration_account_can_execute_ddl_on_schema_but_cannot_grant_privileges()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -118,8 +115,6 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
-    [Trait("Req", "IMP-060")]
     public async Task Startup_never_falls_back_to_migration_account_or_runs_migrations_under_runtime_account()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -211,20 +206,17 @@ public sealed class DatabaseAccountPrivilegesTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-06")]
     public async Task Administrator_bootstrap_succeeds_under_least_privilege_runtime_account()
     {
         var ct = TestContext.Current.CancellationToken;
         await _fixture.ResetAsync(ct);
 
-        var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["Admin:Email"] = "bootstrap-dbo06@example.com",
-                ["Admin:Password"] = "BootstrapPass#2026",
-                ["Admin:DisplayName"] = "Bootstrap Admin",
-            })
-            .Build();
+        var adminOptions = new AdminOptions
+        {
+            Email = "bootstrap-dbo06@example.com",
+            Password = "BootstrapPass#2026",
+            DisplayName = "Bootstrap Admin",
+        };
 
         await using var provider = new ServiceCollection()
             .AddLogging()
@@ -232,9 +224,9 @@ public sealed class DatabaseAccountPrivilegesTests
             .AddCivicPulsePersistence(_fixture.ConnectionString)
             .BuildServiceProvider();
 
-        await BootstrapAdministrator.RunAsync(provider, configuration, _fixture.TimeProvider, ct);
+        await BootstrapAdministrator.RunAsync(provider, adminOptions, _fixture.TimeProvider, ct);
         // Second invocation is an idempotent no-op under the same DML-only runtime account.
-        await BootstrapAdministrator.RunAsync(provider, configuration, _fixture.TimeProvider, ct);
+        await BootstrapAdministrator.RunAsync(provider, adminOptions, _fixture.TimeProvider, ct);
 
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<CivicPulseDbContext>();

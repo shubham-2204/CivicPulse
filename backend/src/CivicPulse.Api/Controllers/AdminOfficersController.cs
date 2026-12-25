@@ -1,3 +1,4 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Api.Security;
 using CivicPulse.Application.Administration;
 using CivicPulse.Application.Security;
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-42 to API-45 officer management (TRD §9.12).</summary>
+/// <summary>Administrator officer list, create, enable, and disable.</summary>
 [ApiController]
 [Route("api/v1/admin/officers")]
 [Authorize(Policy = AuthPolicies.Administrator)]
@@ -45,7 +46,7 @@ public sealed class AdminOfficersController : ControllerBase
 
     [HttpPost]
     public async Task<IActionResult> Create(
-        [FromBody] CreateOfficerBody? body,
+        [FromBody] CreateOfficerRequest? body,
         CancellationToken cancellationToken = default)
     {
         var result = await _create.ExecuteAsync(
@@ -79,16 +80,5 @@ public sealed class AdminOfficersController : ControllerBase
             _currentUser.Role,
             cancellationToken);
         return Ok(result);
-    }
-
-    public sealed class CreateOfficerBody
-    {
-        public string? DisplayName { get; set; }
-
-        public string? Email { get; set; }
-
-        public string? Password { get; set; }
-
-        public long? DepartmentId { get; set; }
     }
 }

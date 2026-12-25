@@ -1,11 +1,13 @@
 using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Administration;
 
-/// <summary>API-44 enable and API-45 disable (TRD §9.12, §14.3; TA-11).</summary>
+/// <summary>Enable or disable an officer and write the administration event.</summary>
 public sealed class SetOfficerEnabled
 {
     private static readonly ComplaintStatus[] _activeWorkStatuses =
@@ -17,13 +19,13 @@ public sealed class SetOfficerEnabled
 
     private readonly IApplicationDbContext _db;
     private readonly ITransactionRunner _transactions;
-    private readonly IComplaintRowLock _rowLocks;
+    private readonly IRowLock _rowLocks;
     private readonly TimeProvider _timeProvider;
 
     public SetOfficerEnabled(
         IApplicationDbContext db,
         ITransactionRunner transactions,
-        IComplaintRowLock rowLocks,
+        IRowLock rowLocks,
         TimeProvider timeProvider)
     {
         _db = db;
@@ -61,7 +63,10 @@ public sealed class SetOfficerEnabled
         return _transactions.RunAsync(
             async ct =>
             {
-                await _rowLocks.LockUserForUpdateAsync(officerId, ct);
+                if (!await _rowLocks.TryLockUserForUpdateAsync(officerId, ct))
+                {
+                    throw new ValidationException(ErrorCodes.OfficerUnknown);
+                }
 
                 var officer = await _db.Users.SingleOrDefaultAsync(u => u.Id == officerId, ct);
                 if (officer is null || officer.Role != UserRole.Officer)

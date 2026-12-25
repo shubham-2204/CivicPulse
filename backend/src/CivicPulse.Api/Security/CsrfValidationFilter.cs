@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace CivicPulse.Api.Security;
 
 /// <summary>
-/// Global authorisation-stage CSRF filter (TRD §11.3). Runs after authn/authz, before model binding.
+/// Global authorisation-stage CSRF filter. Runs after authentication and authorisation, before model binding.
 /// </summary>
 public sealed class CsrfValidationFilter : IAsyncAuthorizationFilter, IOrderedFilter
 {

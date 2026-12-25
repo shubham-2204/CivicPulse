@@ -1,11 +1,11 @@
 using System.Security.Cryptography;
-using CivicPulse.Api.Options;
 using CivicPulse.Api.Security;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Api.Middleware;
 
-/// <summary>TRD §11.5 security headers on every response, including a fresh CSP nonce.</summary>
+/// <summary>Security headers on every response, including a fresh CSP nonce.</summary>
 public sealed class SecurityHeadersMiddleware
 {
     private readonly RequestDelegate _next;
@@ -76,33 +76,4 @@ public sealed class SecurityHeadersMiddleware
         + "form-action 'self'; "
         + "frame-ancestors 'none'; "
         + "object-src 'none'";
-}
-
-/// <summary>Derives HTTPS origins for CSP img-src from map URL templates.</summary>
-public static class MapTileOrigin
-{
-    public static string FromTemplate(string urlTemplate, string settingName)
-    {
-        if (string.IsNullOrWhiteSpace(urlTemplate))
-        {
-            throw new InvalidOperationException(
-                $"Configuration setting '{settingName}' is missing or invalid.");
-        }
-
-        var prefix = urlTemplate;
-        var brace = urlTemplate.IndexOf('{', StringComparison.Ordinal);
-        if (brace >= 0)
-        {
-            prefix = urlTemplate[..brace];
-        }
-
-        if (!Uri.TryCreate(prefix, UriKind.Absolute, out var uri)
-            || !string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
-        {
-            throw new InvalidOperationException(
-                $"Configuration setting '{settingName}' is missing or invalid.");
-        }
-
-        return uri.GetLeftPart(UriPartial.Authority);
-    }
 }

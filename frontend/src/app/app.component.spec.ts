@@ -6,10 +6,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { App } from './app.component';
-import { CookieProbe } from './core/cookie-probe';
-import { PreferenceService } from './core/preference.service';
-import { SessionService } from './core/session.service';
-import { provideTestTransloco, seedTranslations } from './testing/transloco-testing';
+import { CookieProbe } from './core/preferences/cookie-probe';
+import { PreferenceService } from './core/preferences/preference.service';
+import { SessionService } from './core/session/session.service';
+import { provideTestTransloco, seedTranslations } from '../testing/transloco-testing';
 
 const translations = {
   app: { name: 'CivicPulse', taglineOfficial: 'Citizen grievance redressal portal' },

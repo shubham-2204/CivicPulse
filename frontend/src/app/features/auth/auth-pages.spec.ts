@@ -3,8 +3,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { SessionService } from '../../core/session.service';
-import { provideTestTransloco } from '../../testing/transloco-testing';
+import { SessionService } from '../../core/session/session.service';
+import { provideTestTransloco } from '../../../testing/transloco-testing';
 import { RegisterPageComponent } from './register-page.component';
 import { SignInPageComponent } from './sign-in-page.component';
 
@@ -52,7 +52,7 @@ const authI18n = {
   forms: { required: '(required)', showPassword: 'Show', hidePassword: 'Hide' },
 };
 
-describe('auth pages (IMP-119)', () => {
+describe('auth pages', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
@@ -142,7 +142,7 @@ describe('auth pages (IMP-119)', () => {
   });
 });
 
-describe('sign-in demo box (IMP-164)', () => {
+describe('sign-in demo box', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [

@@ -16,10 +16,6 @@ public sealed class MigrationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-059")]
-    [Trait("Req", "IMP-060")]
-    [Trait("Req", "IMP-061")]
-    [Trait("Req", "VC-08")]
     public async Task Initial_migration_applies_seed_and_second_migrate_is_noop()
     {
         await using var provider = _fixture.CreateMigrationProvider();
@@ -63,7 +59,6 @@ public sealed class MigrationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-060")]
     public async Task Startup_migration_skips_testing_environment()
     {
         await using var provider = _fixture.CreateProvider();
@@ -71,8 +66,6 @@ public sealed class MigrationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-060")]
-    [Trait("Req", "DBO-06")]
     public async Task Startup_migration_applies_using_migration_connection_on_non_testing_environment()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -104,8 +97,6 @@ public sealed class MigrationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-060")]
-    [Trait("Req", "DBO-06")]
     public async Task Startup_migration_failure_names_connection_setting_only()
     {
         await using var provider = new ServiceCollection()

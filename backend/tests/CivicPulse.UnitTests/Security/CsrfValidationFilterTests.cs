@@ -1,5 +1,6 @@
 using CivicPulse.Api.Security;
-using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
@@ -12,7 +13,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class CsrfValidationFilterTests
 {
     [Theory]
-    [Trait("Req", "IMP-072")]
     [InlineData("GET")]
     [InlineData("HEAD")]
     [InlineData("OPTIONS")]
@@ -30,7 +30,6 @@ public sealed class CsrfValidationFilterTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-072")]
     [InlineData("POST")]
     [InlineData("PUT")]
     [InlineData("PATCH")]
@@ -49,7 +48,6 @@ public sealed class CsrfValidationFilterTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-072")]
     public async Task IgnoreAntiforgeryToken_SkipsGuard()
     {
         var guard = Substitute.For<ICsrfGuard>();
@@ -64,7 +62,6 @@ public sealed class CsrfValidationFilterTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-072")]
     public async Task GuardFailure_PropagatesForbidden()
     {
         var guard = Substitute.For<ICsrfGuard>();

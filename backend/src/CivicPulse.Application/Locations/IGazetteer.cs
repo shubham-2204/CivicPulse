@@ -1,6 +1,6 @@
 namespace CivicPulse.Application.Locations;
 
-/// <summary>Read-only city gazetteer (TRD §16.1), loaded from <c>Config/jaipur-places.json</c>.</summary>
+/// <summary>Read-only city gazetteer, loaded from <c>Config/jaipur-places.json</c>.</summary>
 public interface IGazetteer
 {
     GazetteerCity City { get; }

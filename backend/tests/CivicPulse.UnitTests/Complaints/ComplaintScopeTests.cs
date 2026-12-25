@@ -1,26 +1,28 @@
 using CivicPulse.Application.Complaints;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.UnitTests.Builders;
 
 namespace CivicPulse.UnitTests.Complaints;
 
 public sealed class ComplaintScopeTests
 {
     [Fact]
-    [Trait("Req", "IMP-103")]
     public void OwnActive_includes_fingerprint_match_and_excludes_deleted()
     {
         var items = new List<Complaint>
         {
-            Complaint.CreateForLifecycleTests(ComplaintStatus.Reported, id: 1, reporterId: 10, reporterFingerprint: "fp-a"),
-            Complaint.CreateForLifecycleTests(ComplaintStatus.Assigned, id: 2, reporterId: 99, reporterFingerprint: "fp-a"),
-            Complaint.CreateForLifecycleTests(
-                ComplaintStatus.Reported,
-                id: 3,
+            ComplaintBuilder.Reported(reporterId: 10, reporterFingerprint: "fp-a", id: 1),
+            ComplaintBuilder.Assigned(
+                officerId: 20,
+                reporterId: 99,
+                reporterFingerprint: "fp-a",
+                id: 2),
+            ComplaintBuilder.Reported(
                 reporterId: 10,
                 reporterFingerprint: "fp-a",
-                deletedAt: DateTime.UnixEpoch),
-            Complaint.CreateForLifecycleTests(ComplaintStatus.Reported, id: 4, reporterId: 11, reporterFingerprint: "fp-b"),
+                id: 3,
+                deletedAtUtc: DateTime.UnixEpoch),
+            ComplaintBuilder.Reported(reporterId: 11, reporterFingerprint: "fp-b", id: 4),
         }.AsQueryable();
 
         var scoped = ComplaintScope.OwnActive(items, userId: 10, reporterFingerprint: "fp-a")
@@ -32,18 +34,16 @@ public sealed class ComplaintScopeTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-103")]
     public void AssignedTo_and_AllActive_filter_deleted()
     {
         var items = new List<Complaint>
         {
-            Complaint.CreateForLifecycleTests(ComplaintStatus.Assigned, id: 1, assignedOfficerId: 5),
-            Complaint.CreateForLifecycleTests(
-                ComplaintStatus.Assigned,
+            ComplaintBuilder.Assigned(officerId: 5, id: 1),
+            ComplaintBuilder.Assigned(
+                officerId: 5,
                 id: 2,
-                assignedOfficerId: 5,
-                deletedAt: DateTime.UnixEpoch),
-            Complaint.CreateForLifecycleTests(ComplaintStatus.Assigned, id: 3, assignedOfficerId: 6),
+                deletedAtUtc: DateTime.UnixEpoch),
+            ComplaintBuilder.Assigned(officerId: 6, id: 3),
         }.AsQueryable();
 
         Assert.Equal([1L], ComplaintScope.AssignedTo(items, 5).Select(c => c.Id).ToArray());

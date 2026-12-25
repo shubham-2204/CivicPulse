@@ -1,17 +1,20 @@
-using CivicPulse.Application.Administration;
 using CivicPulse.Application.Complaints;
 using CivicPulse.Application.Locations;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Insights;
 
-/// <summary>API-38 role-scoped insights (TRD §9.11, §17.4).</summary>
+/// <summary>Role-scoped insights.</summary>
 public sealed class GetInsights
 {
+    public const int OpenWorkMax = 5000;
+
     private static readonly ComplaintStatus[] _openStatuses =
     [
         ComplaintStatus.Reported,
@@ -45,24 +48,10 @@ public sealed class GetInsights
         var (scope, active) = Scope(role, userId, fingerprint);
         var now = _timeProvider.GetUtcNow().UtcDateTime;
 
-        var reported = await active.CountAsync(c => c.Status == ComplaintStatus.Reported, cancellationToken);
-        var assigned = await active.CountAsync(c => c.Status == ComplaintStatus.Assigned, cancellationToken);
-        var inProgress = await active.CountAsync(c => c.Status == ComplaintStatus.InProgress, cancellationToken);
-        var resolved = await active.CountAsync(c => c.Status == ComplaintStatus.Resolved, cancellationToken);
-        var closed = await active.CountAsync(c => c.Status == ComplaintStatus.Closed, cancellationToken);
-        var rejected = await active.CountAsync(c => c.Status == ComplaintStatus.Rejected, cancellationToken);
+        var counts = await ComplaintStatusCounter.CountAsync(active, cancellationToken);
 
-        var openIds = await active
-            .Where(c => _openStatuses.Contains(c.Status))
-            .OrderBy(c => c.CreatedAt)
-            .ThenBy(c => c.Id)
-            .Take(Limits.OpenWorkMax)
-            .Select(c => c.Id)
-            .ToListAsync(cancellationToken);
-        var overdueCount = openIds.Count == 0
-            ? 0
-            : await active.CountAsync(
-                c => openIds.Contains(c.Id) && c.DueAt < now, cancellationToken);
+        var boundedOpen = ComplaintOpenWork.Bounded(active, _openStatuses, OpenWorkMax);
+        var overdueCount = await boundedOpen.CountAsync(c => c.DueAt < now, cancellationToken);
 
         var zones = await active
             .Where(c => c.ZoneCode != ZoneResolver.OtherZoneCode)
@@ -71,16 +60,18 @@ public sealed class GetInsights
             .CountAsync(cancellationToken);
         var averageHours = await AverageHoursAsync(role, userId, fingerprint, cancellationToken);
         var byCategory = await ByCategoryAsync(active, cancellationToken);
-        var byZone = await ByZoneAsync(active, cancellationToken);
+        var byZone = await ComplaintWorkloadQueries.ByZoneAsync(active, cancellationToken);
         IReadOnlyList<DepartmentWorkloadItem>? workload = null;
         if (role == UserRole.Administrator)
         {
-            workload = await DepartmentWorkloadAsync(active, openIds, now, cancellationToken);
+            var hasOpenWork = await boundedOpen.AnyAsync(cancellationToken);
+            workload = await ComplaintWorkloadQueries.DepartmentWorkloadAsync(
+                _db, active, boundedOpen, hasOpenWork, now, cancellationToken);
         }
 
         return new InsightsResult(
             scope,
-            new StatusCounts(reported, assigned, inProgress, resolved, closed, rejected),
+            counts,
             overdueCount,
             zones,
             averageHours,
@@ -155,72 +146,6 @@ public sealed class GetInsights
             })
             .OrderByDescending(x => x.Count)
             .ThenBy(x => x.Category.Name, StringComparer.Ordinal)
-            .ToArray();
-    }
-
-    private static async Task<IReadOnlyList<ZoneCountItem>> ByZoneAsync(
-        IQueryable<Complaint> active,
-        CancellationToken cancellationToken)
-    {
-        var rows = await active
-            .GroupBy(c => c.ZoneCode)
-            .Select(g => new { ZoneCode = g.Key, Count = g.Count() })
-            .ToListAsync(cancellationToken);
-
-        return rows
-            .OrderByDescending(x => x.Count)
-            .ThenBy(x => x.ZoneCode, StringComparer.Ordinal)
-            .Select(x => new ZoneCountItem(x.ZoneCode, x.Count))
-            .ToArray();
-    }
-
-    private async Task<IReadOnlyList<DepartmentWorkloadItem>> DepartmentWorkloadAsync(
-        IQueryable<Complaint> active,
-        List<long> openIds,
-        DateTime now,
-        CancellationToken cancellationToken)
-    {
-        var departments = await _db.Departments.AsNoTracking()
-            .Where(d => d.Enabled)
-            .OrderBy(d => d.Name)
-            .ToListAsync(cancellationToken);
-
-        var closedByDept = await active
-            .Where(c => c.Status == ComplaintStatus.Closed)
-            .GroupBy(c => c.DepartmentId)
-            .Select(g => new { DepartmentId = g.Key, Count = g.Count() })
-            .ToListAsync(cancellationToken);
-        var closedMap = closedByDept.ToDictionary(x => x.DepartmentId, x => x.Count);
-
-        Dictionary<long, (int Open, int Overdue)> openMap = [];
-        if (openIds.Count > 0)
-        {
-            var boundedOpen = active.Where(c => openIds.Contains(c.Id));
-            var openRows = await boundedOpen
-                .GroupBy(c => c.DepartmentId)
-                .Select(g => new
-                {
-                    DepartmentId = g.Key,
-                    Open = g.Count(),
-                    Overdue = g.Count(c => c.DueAt < now),
-                })
-                .ToListAsync(cancellationToken);
-            openMap = openRows.ToDictionary(x => x.DepartmentId, x => (x.Open, x.Overdue));
-        }
-
-        return departments
-            .Select(d =>
-            {
-                openMap.TryGetValue(d.Id, out var open);
-                closedMap.TryGetValue(d.Id, out var closed);
-                return new DepartmentWorkloadItem(
-                    new DepartmentRef(d.Id, d.Code, d.Name),
-                    open.Open,
-                    open.Overdue,
-                    closed);
-            })
-            .OrderByDescending(x => x.Open)
-            .ThenBy(x => x.Department.Name, StringComparer.Ordinal)
             .ToArray();
     }
 }

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 namespace CivicPulse.IntegrationTests.Persistence;
 
 /// <summary>
-/// Resolves the civicpulse_test runtime and migration connection strings (TRD 24.4, §33.7 DBO-06)
+/// Resolves the civicpulse_test runtime and migration connection strings
 /// without logging secrets.
 /// </summary>
 public static class TestDatabase
@@ -33,7 +33,7 @@ public static class TestDatabase
         {
             throw new InvalidOperationException(
                 "Set CIVICPULSE_Tests__ConnectionString or user-secrets Tests:ConnectionString "
-                + "to a MySQL runtime connection for the civicpulse_test schema (TRD 24.4).");
+                + "to a MySQL runtime connection for the civicpulse_test schema.");
         }
 
         return value;
@@ -46,7 +46,7 @@ public static class TestDatabase
         {
             throw new InvalidOperationException(
                 "Set CIVICPULSE_Tests__MigrationConnectionString or user-secrets Tests:MigrationConnectionString "
-                + "to the civicpulse_migrator connection for the civicpulse_test schema (DBO-06).");
+                + "to the civicpulse_migrator connection for the civicpulse_test schema.");
         }
 
         return value;

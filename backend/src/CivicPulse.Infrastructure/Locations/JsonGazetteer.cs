@@ -1,12 +1,13 @@
 using System.Text.Json;
 using CivicPulse.Application.Locations;
 using CivicPulse.Domain;
-using Microsoft.Extensions.Configuration;
+using CivicPulse.Infrastructure.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace CivicPulse.Infrastructure.Locations;
 
 /// <summary>
-/// Loads <c>Locations:FilePath</c> once (TRD §16.1). Empty path → empty gazetteer.
+/// Loads <c>Locations:FilePath</c> once. Empty path → empty gazetteer.
 /// </summary>
 public sealed class JsonGazetteer : IGazetteer
 {
@@ -15,10 +16,10 @@ public sealed class JsonGazetteer : IGazetteer
         PropertyNameCaseInsensitive = true,
     };
 
-    public JsonGazetteer(IConfiguration configuration)
+    public JsonGazetteer(IOptions<LocationsOptions> locations)
     {
-        ArgumentNullException.ThrowIfNull(configuration);
-        var configured = configuration["Locations:FilePath"];
+        ArgumentNullException.ThrowIfNull(locations);
+        var configured = locations.Value.FilePath;
         if (string.IsNullOrWhiteSpace(configured))
         {
             City = EmptyCity();
@@ -71,8 +72,8 @@ public sealed class JsonGazetteer : IGazetteer
             document.City?.Name ?? CityDefaults.Name,
             document.City?.Centre?.Lat ?? CityDefaults.CentreLatitude,
             document.City?.Centre?.Lon ?? CityDefaults.CentreLongitude,
-            document.City?.ZoneRadiusMeters ?? Limits.ZoneRadiusMeters,
-            document.City?.LocalityRadiusMeters ?? Limits.ReverseFallbackRadiusMeters,
+            document.City?.ZoneRadiusMeters ?? ZoneResolver.ZoneRadiusMeters,
+            document.City?.LocalityRadiusMeters ?? ReverseGeocode.FallbackRadiusMeters,
             document.City?.NameHi ?? CityDefaults.NameHi);
 
         var zones = document.Zones
@@ -105,8 +106,8 @@ public sealed class JsonGazetteer : IGazetteer
             CityDefaults.Name,
             CityDefaults.CentreLatitude,
             CityDefaults.CentreLongitude,
-            Limits.ZoneRadiusMeters,
-            Limits.ReverseFallbackRadiusMeters,
+            ZoneResolver.ZoneRadiusMeters,
+            ReverseGeocode.FallbackRadiusMeters,
             CityDefaults.NameHi);
 
     public GazetteerCity City { get; }

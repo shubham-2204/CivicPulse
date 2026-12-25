@@ -3,7 +3,7 @@
 .SYNOPSIS
   Production SPA build, copy into Api wwwroot, then backend Release build.
 .NOTES
-  TRD 30.3 / IMP-048. Exits non-zero on the first failure. Zero warnings required.
+  Exits non-zero on the first failure. Zero warnings required.
 #>
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest

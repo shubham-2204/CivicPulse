@@ -2,7 +2,8 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { provideTestTransloco, seedTranslations } from '../../testing/transloco-testing';
+import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
+import { CpBarListComponent } from './cp-bar-list.component';
 import { CpCardComponent } from './cp-card.component';
 import { CpDataTableComponent } from './cp-data-table.component';
 import { CpDetailListComponent } from './cp-detail-list.component';
@@ -19,14 +20,16 @@ const translations = {
     lastPage: 'Already on the last page',
     pagination: 'Pagination',
     notAvailable: 'Not available',
+    noData: 'No data',
   },
+  charts: { byZone: 'By zone' },
   kpi: { awaiting: 'Awaiting review' },
   table: { caption: 'Reports', reference: 'Reference', title: 'Title' },
   tabs: { active: 'Active reports', deleted: 'Deleted reports' },
   detail: { zone: 'Zone' },
 };
 
-describe('display components (IMP-093)', () => {
+describe('display components', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
@@ -36,6 +39,7 @@ describe('display components (IMP-093)', () => {
         CpPaginationComponent,
         CpTabsComponent,
         CpDetailListComponent,
+        CpBarListComponent,
       ],
       providers: [
         provideZonelessChangeDetection(),
@@ -77,7 +81,7 @@ describe('display components (IMP-093)', () => {
     expect((staticTile.nativeElement as HTMLElement).querySelector('a,button')).toBeNull();
   });
 
-  it('renders a linked KPI as one keyboard-reachable link with query and fragment (G-01)', async () => {
+  it('renders a linked KPI as one keyboard-reachable link with query and fragment', async () => {
     const query = TestBed.createComponent(CpKpiTileComponent);
     query.componentRef.setInput('variant', 'linked');
     query.componentRef.setInput('value', 3);
@@ -160,5 +164,35 @@ describe('display components (IMP-093)', () => {
     fixture.componentRef.setInput('items', [{ labelKey: 'detail.zone', value: null }]);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Not available');
+  });
+
+  it('prints bar values as text and an empty message', () => {
+    const fixture = TestBed.createComponent(CpBarListComponent);
+    fixture.componentRef.setInput('titleKey', 'charts.byZone');
+    fixture.componentRef.setInput('items', [
+      { label: 'Zone A', value: 10 },
+      { label: 'Zone B', value: 4 },
+    ]);
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Zone A');
+    expect(text).toContain('10');
+    expect((fixture.nativeElement as HTMLElement).querySelector('.cp-bar-list__fill')).toBeTruthy();
+
+    const empty = TestBed.createComponent(CpBarListComponent);
+    empty.componentRef.setInput('titleKey', 'charts.byZone');
+    empty.componentRef.setInput('items', []);
+    empty.detectChanges();
+    expect((empty.nativeElement as HTMLElement).textContent).toContain('No data');
+  });
+
+  it('shows workload numbers', () => {
+    const fixture = TestBed.createComponent(CpBarListComponent);
+    fixture.componentRef.setInput('titleKey', 'charts.byZone');
+    fixture.componentRef.setInput('workloadItems', [
+      { label: 'Roads', open: 5, overdue: 2, closed: 1 },
+    ]);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('5 / 2 / 1');
   });
 });

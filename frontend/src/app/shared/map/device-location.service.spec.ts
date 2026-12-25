@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { DeviceLocationError, DeviceLocationService } from './device-location.service';
 
-describe('DeviceLocationService (IMP-120)', () => {
+describe('DeviceLocationService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
   });

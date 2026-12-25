@@ -10,15 +10,15 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ApiClient } from '../../core/api-client';
+import { ApiClient } from '../../core/api/api-client';
 import type { CommunityIssueSummaryView } from '../../core/contracts/community';
 import type { ZonesView } from '../../core/contracts/locations';
-import { PreferenceService } from '../../core/preference.service';
-import { zoneDisplayName } from '../../core/zone-label';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
-import { SessionService } from '../../core/session.service';
-import { TimeFormat } from '../../core/time-format';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
+import { SessionService } from '../../core/session/session.service';
+import { TimeFormat } from '../../core/formatting/time-format';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import {
   CpDetailListComponent,
@@ -26,14 +26,8 @@ import {
 } from '../../shared/display/cp-detail-list.component';
 import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
-import {
-  CpPriorityChipComponent,
-  type ComplaintPriority,
-} from '../../shared/labels/cp-priority-chip.component';
-import {
-  CpStatusChipComponent,
-  type ComplaintStatus,
-} from '../../shared/labels/cp-status-chip.component';
+import { CpPriorityChipComponent } from '../../shared/labels/cp-priority-chip.component';
+import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import {
   CpProgressMeterComponent,
   type ProgressPercent,
@@ -43,9 +37,9 @@ import {
   CpTimelineComponent,
   type CpTimelineEvent,
 } from '../../shared/lifecycle/cp-timeline.component';
-import { CivicMapComponent } from '../../shared/map/civic-map.component';
+import { CivicMapComponent } from '../../shared/map/cp-civic-map.component';
 
-/** SCR-09 community issue summary (IMP-158). Back destination is PD while AF leaves it open. */
+/** Community issue summary. Citizens return to Nearby; staff return to the community map. */
 @Component({
   selector: 'cp-community-issue-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,122 +57,8 @@ import { CivicMapComponent } from '../../shared/map/civic-map.component';
     CpLoadingIndicatorComponent,
     CpMessageBannerComponent,
   ],
-  template: `
-    <section class="cp-issue">
-      <p>
-        <a [routerLink]="backPath()">{{ 'community.issue.back' | transloco }}</a>
-      </p>
-
-      @if (loading()) {
-        <cp-loading-indicator />
-      } @else if (issue(); as item) {
-        <h1 tabindex="-1">{{ item.title }} · {{ item.reference }}</h1>
-        <div class="cp-issue__chips">
-          <cp-status-chip [status]="asStatus(item.status)" size="lg" />
-          <cp-priority-chip [priority]="asPriority(item.priority)" />
-        </div>
-        <cp-stepper [status]="asStatus(item.status)" />
-        <cp-progress-meter
-          [percent]="asProgress(item.progressPercent)"
-          [status]="asStatus(item.status)"
-          [showExplanation]="true"
-        />
-
-        <div class="cp-issue__layout">
-          <div class="cp-issue__main">
-            <cp-detail-list [items]="facts()" />
-            <h2>{{ 'community.issue.timeline' | transloco }}</h2>
-            <cp-timeline variant="public" [events]="timeline()" />
-            <details class="cp-issue__priority">
-              <summary>{{ 'community.issue.priorityHelp' | transloco }}</summary>
-              <p>{{ 'community.issue.priorityBody' | transloco }}</p>
-            </details>
-          </div>
-          <aside class="cp-issue__aside">
-            <cp-civic-map
-              [pin]="{ lat: item.latitude, lon: item.longitude }"
-              [ariaLabel]="'community.issue.mapAria' | transloco"
-            />
-            @if (item.canSupport || item.supportedByMe) {
-              @if (item.supportedByMe || supported()) {
-                <cp-button
-                  variant="secondary"
-                  type="button"
-                  [disabled]="true"
-                  [ariaLabel]="
-                    'community.support.supportedNamed' | transloco: { title: item.title }
-                  "
-                >
-                  {{ 'community.support.supported' | transloco }}
-                </cp-button>
-              } @else {
-                <cp-button
-                  variant="primary"
-                  type="button"
-                  [busy]="supporting()"
-                  [ariaLabel]="'community.support.named' | transloco: { title: item.title }"
-                  (click)="onSupport()"
-                >
-                  {{ 'community.support.action' | transloco }}
-                </cp-button>
-              }
-            }
-            @if (supportError(); as err) {
-              <cp-message-banner tone="error" [bodyKey]="err" />
-            }
-            @if (item.canOpenFullReport) {
-              <p>
-                <a [routerLink]="['/complaints', item.complaintId]">{{
-                  'community.issue.openFull' | transloco
-                }}</a>
-              </p>
-            }
-          </aside>
-        </div>
-      }
-    </section>
-  `,
-  styles: `
-    .cp-issue h1 {
-      margin: var(--cp-space-3) 0;
-      font-size: var(--cp-font-size-h1);
-    }
-    .cp-issue__chips,
-    .cp-issue__layout {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--cp-space-3);
-    }
-    .cp-issue__layout {
-      margin-top: var(--cp-space-4);
-      align-items: start;
-    }
-    .cp-issue__main {
-      flex: 1 1 20rem;
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-4);
-    }
-    .cp-issue__aside {
-      flex: 0 0 22rem;
-      display: flex;
-      flex-direction: column;
-      gap: var(--cp-space-3);
-    }
-    .cp-issue__aside cp-civic-map {
-      height: 16rem;
-    }
-    .cp-issue__priority {
-      padding: var(--cp-space-4);
-      border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
-      border-radius: var(--cp-radius-md);
-      background: var(--cp-color-bg-surface);
-    }
-    .cp-issue__supported {
-      margin: 0;
-      font-weight: var(--cp-font-weight-semibold);
-    }
-  `,
+  templateUrl: './community-issue-page.component.html',
+  styleUrl: './community-issue-page.component.css',
 })
 export class CommunityIssuePageComponent implements OnInit {
   private readonly api = inject(ApiClient);
@@ -228,21 +108,13 @@ export class CommunityIssuePageComponent implements OnInit {
     }
     return item.publicTimeline.map((event) => ({
       code: event.eventCode,
-      status: (event.status as ComplaintStatus | null) ?? null,
+      status: event.status,
       occurredAt: event.at,
     }));
   });
 
   ngOnInit(): void {
     void this.load();
-  }
-
-  asStatus(status: string): ComplaintStatus {
-    return status as ComplaintStatus;
-  }
-
-  asPriority(priority: string): ComplaintPriority {
-    return (priority === 'HIGH' || priority === 'MEDIUM' ? priority : 'LOW') as ComplaintPriority;
   }
 
   asProgress(value: number): ProgressPercent {
@@ -259,7 +131,9 @@ export class CommunityIssuePageComponent implements OnInit {
     this.supporting.set(true);
     this.supportError.set(null);
     try {
-      const result = await firstValueFrom(this.api.supportCommunityIssue(item.complaintId));
+      const result = await firstValueFrom(
+        this.api.supportCommunityIssue(item.complaintId, inlineErrorContext()),
+      );
       this.supported.set(true);
       this.issue.set({
         ...item,
@@ -269,7 +143,6 @@ export class CommunityIssuePageComponent implements OnInit {
       });
     } catch (error) {
       if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
         const code = error.problem.code;
         this.supportError.set(
           code === 'SUPPORT_OWN' || code === 'SUPPORT_INACTIVE'
@@ -290,7 +163,7 @@ export class CommunityIssuePageComponent implements OnInit {
     }
     try {
       const [summary, zones] = await Promise.all([
-        firstValueFrom(this.api.getCommunityIssue(id)),
+        firstValueFrom(this.api.getCommunityIssue(id, inlineErrorContext())),
         firstValueFrom(this.api.getZones()).catch(() => null),
       ]);
       this.issue.set(summary);
@@ -312,9 +185,6 @@ export class CommunityIssuePageComponent implements OnInit {
               'code' in error.error
             ? String((error.error as { code?: string }).code)
             : undefined;
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
       if (code === 'REPORT_NOT_FOUND' || status === 404) {
         void this.router.navigate(['/error', 'report-missing']);
         return;

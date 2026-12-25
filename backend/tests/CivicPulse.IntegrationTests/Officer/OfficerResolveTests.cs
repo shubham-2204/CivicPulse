@@ -1,18 +1,15 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using CivicPulse.Application.Evidence;
-using CivicPulse.Application.Imaging;
-using CivicPulse.Application.Persistence;
-using CivicPulse.Domain;
 using CivicPulse.Domain.Entities;
+using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Persistence;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using SkiaSharp;
 
 namespace CivicPulse.IntegrationTests.Officer;
@@ -28,9 +25,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "API-29")]
-    [Trait("Req", "T-07")]
     public async Task Resolve_stores_repair_evidence_and_event()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -74,9 +68,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "T-07")]
-    [Trait("Req", "EC-41")]
     public async Task Resolve_follows_failure_order_and_allows_one_repair_per_cycle()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -200,8 +191,68 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "VC-26")]
+    public async Task Resolve_reports_the_earliest_failure_when_several_inputs_are_wrong()
+    {
+        await _fixture.ResetAsync(TestContext.Current.CancellationToken);
+        await using var factory = _fixture.CreateApiFactory();
+        using var admin = factory.CreateClient(new() { HandleCookies = true });
+        using var citizen = factory.CreateClient(new() { HandleCookies = true });
+        using var officerA = factory.CreateClient(new() { HandleCookies = true });
+        using var officerB = factory.CreateClient(new() { HandleCookies = true });
+
+        await OfficerTestSupport.SeedAdministratorAsync(factory);
+        await OfficerTestSupport.SignInAsync(admin, OfficerTestSupport.AdminEmail, OfficerTestSupport.AdminPassword);
+        var officerAId = await OfficerTestSupport.CreateOfficerAsync(
+            admin, "Combined A", "combined-a@example.com");
+        _ = await OfficerTestSupport.CreateOfficerAsync(admin, "Combined B", "combined-b@example.com");
+        await OfficerTestSupport.RegisterAndSignInCitizenAsync(citizen, "combined-citizen@example.com");
+        await OfficerTestSupport.SignInAsync(officerA, "combined-a@example.com", OfficerTestSupport.OfficerPassword);
+        await OfficerTestSupport.SignInAsync(officerB, "combined-b@example.com", OfficerTestSupport.OfficerPassword);
+
+        var assignedId = await OfficerTestSupport.SubmitAsync(citizen, "Combined failure order");
+        await OfficerTestSupport.AssignAsync(admin, assignedId, officerAId);
+        var notImage = "not-an-image"u8.ToArray();
+
+        await OfficerTestSupport.RefreshCsrfAsync(citizen);
+        using (var response = await PostResolveAsync(citizen, 999999, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.Forbidden, "ROLE_NOT_ALLOWED");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, 999999, "ab", photo: null))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.NotFound, "REPORT_NOT_FOUND");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerB);
+        using (var response = await PostResolveAsync(officerB, assignedId, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.Forbidden, "REPORT_NOT_AVAILABLE");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, assignedId, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.Conflict, "STATUS_CONFLICT");
+        }
+
+        await OfficerTestSupport.StartAsync(officerA, assignedId);
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, assignedId, "ab", notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.BadRequest, "NOTE_REQUIRED_UPDATE");
+        }
+
+        await OfficerTestSupport.RefreshCsrfAsync(officerA);
+        using (var response = await PostResolveAsync(officerA, assignedId, note: null, notImage))
+        {
+            await OfficerTestSupport.AssertProblemAsync(response, HttpStatusCode.BadRequest, "NOTE_REQUIRED_UPDATE");
+        }
+    }
+
+    [Fact]
     public async Task Fault_after_evidence_insert_rolls_back_resolve()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -210,8 +261,7 @@ public sealed class OfficerResolveTests
         {
             builder.ConfigureTestServices(services =>
             {
-                services.RemoveAll<EvidenceService>();
-                services.AddScoped<EvidenceService, FaultAfterEvidenceInsert>();
+                services.AddSingleton<SaveChangesInterceptor, ThrowAfterRepairEvidenceSaveInterceptor>();
             });
         });
 
@@ -241,8 +291,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "EC-35")]
     public async Task Delete_racing_resolve_leaves_a_consistent_outcome()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -301,8 +349,6 @@ public sealed class OfficerResolveTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-142")]
-    [Trait("Req", "EC-40")]
     public async Task Reopened_complaint_can_be_resolved_again_with_latest_repair()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -402,30 +448,35 @@ public sealed class OfficerResolveTests
         HttpClient Officer,
         long ComplaintId);
 
-    private sealed class FaultAfterEvidenceInsert : EvidenceService
+    private sealed class ThrowAfterRepairEvidenceSaveInterceptor : SaveChangesInterceptor
     {
-        public FaultAfterEvidenceInsert(
-            IApplicationDbContext db,
-            IImageSanitizer sanitizer,
-            TimeProvider timeProvider)
-            : base(db, sanitizer, timeProvider)
+        public override int SavedChanges(SaveChangesCompletedEventData eventData, int result)
         {
+            ThrowIfRepairSaved(eventData.Context);
+            return result;
         }
 
-        public override async Task<ComplaintEvidence> AddSanitizedAsync(
-            long complaintId,
-            EvidencePurpose purpose,
-            SanitizedImage sanitized,
+        public override ValueTask<int> SavedChangesAsync(
+            SaveChangesCompletedEventData eventData,
+            int result,
             CancellationToken cancellationToken = default)
         {
-            var stored = await base.AddSanitizedAsync(
-                complaintId, purpose, sanitized, cancellationToken);
-            if (purpose == EvidencePurpose.Repair)
+            ThrowIfRepairSaved(eventData.Context);
+            return ValueTask.FromResult(result);
+        }
+
+        private static void ThrowIfRepairSaved(DbContext? context)
+        {
+            if (context is null)
+            {
+                return;
+            }
+
+            if (context.ChangeTracker.Entries<ComplaintEvidence>()
+                .Any(entry => entry.Entity.Purpose == EvidencePurpose.Repair))
             {
                 throw new InvalidOperationException("injected after evidence insert");
             }
-
-            return stored;
         }
     }
 }

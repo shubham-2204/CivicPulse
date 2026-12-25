@@ -4,14 +4,15 @@ using System.Net;
 using System.Text.Json;
 using CivicPulse.Application.Locations;
 using CivicPulse.Domain;
-using Microsoft.Extensions.Configuration;
+using CivicPulse.Infrastructure.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace CivicPulse.Infrastructure.Geocoding;
 
 /// <summary>
-/// Photon geocoder with process-wide throttle, cache and SSRF controls (TRD §16.3, TD-24).
+/// Photon geocoder with process-wide throttle, cache and SSRF controls.
 /// </summary>
 public sealed partial class PhotonGeocoder : IGeocoder
 {
@@ -21,7 +22,7 @@ public sealed partial class PhotonGeocoder : IGeocoder
     public static readonly TimeSpan MinInterval = TimeSpan.FromSeconds(1);
 
     private readonly IHttpClientFactory _httpClientFactory;
-    private readonly IConfiguration _configuration;
+    private readonly GeocoderOptions _geocoder;
     private readonly ILogger<PhotonGeocoder> _logger;
     private readonly TimeProvider _timeProvider;
     private readonly object _gate = new();
@@ -30,12 +31,13 @@ public sealed partial class PhotonGeocoder : IGeocoder
 
     public PhotonGeocoder(
         IHttpClientFactory httpClientFactory,
-        IConfiguration configuration,
+        IOptions<GeocoderOptions> geocoder,
         ILogger<PhotonGeocoder> logger,
         TimeProvider timeProvider)
     {
         _httpClientFactory = httpClientFactory;
-        _configuration = configuration;
+        ArgumentNullException.ThrowIfNull(geocoder);
+        _geocoder = geocoder.Value;
         _logger = logger;
         _timeProvider = timeProvider;
     }
@@ -167,7 +169,7 @@ public sealed partial class PhotonGeocoder : IGeocoder
 
     private string RequireBaseUrl()
     {
-        var baseUrl = _configuration["Geocoder:BaseUrl"];
+        var baseUrl = _geocoder.BaseUrl;
         if (string.IsNullOrWhiteSpace(baseUrl))
         {
             throw new InvalidOperationException("Geocoder:BaseUrl is missing.");
@@ -386,6 +388,37 @@ public sealed partial class PhotonGeocoder : IGeocoder
             if (_read >= _maxBytes && _inner.ReadByte() >= 0)
             {
                 throw new InvalidOperationException("Geocoder response exceeded size cap.");
+            }
+
+            return n;
+        }
+
+        public override Task<int> ReadAsync(
+            byte[] buffer,
+            int offset,
+            int count,
+            CancellationToken cancellationToken) =>
+            ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
+
+        public override async ValueTask<int> ReadAsync(
+            Memory<byte> buffer,
+            CancellationToken cancellationToken = default)
+        {
+            if (_read >= _maxBytes)
+            {
+                throw new InvalidOperationException("Geocoder response exceeded size cap.");
+            }
+
+            var allowed = Math.Min(buffer.Length, _maxBytes - _read);
+            var n = await _inner.ReadAsync(buffer[..allowed], cancellationToken);
+            _read += n;
+            if (_read >= _maxBytes)
+            {
+                var extra = new byte[1];
+                if (await _inner.ReadAsync(extra, cancellationToken) > 0)
+                {
+                    throw new InvalidOperationException("Geocoder response exceeded size cap.");
+                }
             }
 
             return n;

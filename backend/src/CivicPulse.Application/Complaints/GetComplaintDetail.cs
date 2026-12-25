@@ -1,11 +1,12 @@
 using CivicPulse.Application.Access;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Domain;
+using CivicPulse.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicPulse.Application.Complaints;
 
-/// <summary>API-23 complaint detail with private timeline (TRD §9.8).</summary>
+/// <summary>Complaint detail with private timeline.</summary>
 public sealed class GetComplaintDetail
 {
     private readonly IApplicationDbContext _db;
@@ -50,6 +51,13 @@ public sealed class GetComplaintDetail
         var evidenceRows = await _db.ComplaintEvidence.AsNoTracking()
             .Where(e => e.ComplaintId == complaint.Id)
             .OrderBy(e => e.Id)
+            .Select(e => new EvidenceSourceRow(
+                e.Id,
+                e.Purpose,
+                e.ContentType,
+                e.Width,
+                e.Height,
+                e.CreatedAt))
             .ToListAsync(cancellationToken);
 
         var evidence = evidenceRows.Select(e => new EvidenceItem(
@@ -58,18 +66,27 @@ public sealed class GetComplaintDetail
             ImageContentTypeLiteral.ToLiteral(e.ContentType),
             e.Width,
             e.Height,
-            e.CreatedAt,
-            $"/api/v1/complaints/{complaint.Id}/evidence/{e.Id}")).ToArray();
+            e.CreatedAt)).ToArray();
 
         var events = await _db.ComplaintEvents.AsNoTracking()
             .Where(e => e.ComplaintId == complaint.Id)
             .OrderBy(e => e.CreatedAt)
             .ThenBy(e => e.Id)
+            .Select(e => new TimelineSourceRow(
+                e.Id,
+                e.EventCode,
+                e.ToStatus,
+                e.Note,
+                e.NoteKind,
+                e.SubjectName,
+                e.ActorUserId,
+                e.CreatedAt))
             .ToListAsync(cancellationToken);
 
         var actorIds = events.Select(e => e.ActorUserId).Distinct().ToArray();
         var actors = await _db.Users.AsNoTracking()
             .Where(u => actorIds.Contains(u.Id))
+            .Select(u => new ActorRow(u.Id, u.Email, u.DisplayName))
             .ToDictionaryAsync(u => u.Id, cancellationToken);
 
         var timeline = events.Select(e =>
@@ -126,4 +143,24 @@ public sealed class GetComplaintDetail
             timeline,
             actions);
     }
+
+    private sealed record EvidenceSourceRow(
+        long Id,
+        EvidencePurpose Purpose,
+        ImageContentType ContentType,
+        int Width,
+        int Height,
+        DateTime CreatedAt);
+
+    private sealed record TimelineSourceRow(
+        long Id,
+        ComplaintEventCode EventCode,
+        ComplaintStatus ToStatus,
+        string? Note,
+        NoteKind NoteKind,
+        string? SubjectName,
+        long ActorUserId,
+        DateTime CreatedAt);
+
+    private sealed record ActorRow(long Id, string Email, string DisplayName);
 }

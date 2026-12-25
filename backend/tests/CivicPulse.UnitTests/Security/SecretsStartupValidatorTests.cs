@@ -8,8 +8,6 @@ namespace CivicPulse.UnitTests.Security;
 public sealed class SecretsStartupValidatorTests
 {
     [Fact]
-    [Trait("Req", "IMP-068")]
-    [Trait("Req", "BR-ANO-08")]
     public void StrongDistinctKeys_Pass()
     {
         var config = Build(
@@ -21,7 +19,6 @@ public sealed class SecretsStartupValidatorTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-068")]
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
@@ -35,7 +32,6 @@ public sealed class SecretsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-068")]
     public void InvalidBase64_Fails()
     {
         var good = Convert.ToBase64String(Enumerable.Range(1, 32).Select(i => (byte)i).ToArray());
@@ -44,7 +40,6 @@ public sealed class SecretsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-068")]
     public void ShortDecoded_Fails()
     {
         var good = Convert.ToBase64String(Enumerable.Range(1, 32).Select(i => (byte)i).ToArray());
@@ -53,7 +48,6 @@ public sealed class SecretsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-068")]
     public void LowEntropy_Fails()
     {
         var good = Convert.ToBase64String(Enumerable.Range(1, 32).Select(i => (byte)i).ToArray());
@@ -62,7 +56,6 @@ public sealed class SecretsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-068")]
     public void PlaceholderPrintable_Fails()
     {
         var good = Convert.ToBase64String(Enumerable.Range(1, 32).Select(i => (byte)i).ToArray());
@@ -71,7 +64,6 @@ public sealed class SecretsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-068")]
     public void EqualKeys_Fail()
     {
         var key = Convert.ToBase64String(Enumerable.Range(1, 32).Select(i => (byte)i).ToArray());
@@ -80,7 +72,6 @@ public sealed class SecretsStartupValidatorTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-068")]
     public void Validate_ThrowsAfterCriticalPath()
     {
         var config = Build(string.Empty, string.Empty);

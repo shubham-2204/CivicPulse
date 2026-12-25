@@ -1,0 +1,79 @@
+<section class="cp-community">
+  <cp-page-header [titleKey]="titleKey()" descriptionKey="community.description" />
+
+  <cp-area-bar
+    [areaLabel]="areaLabel()"
+    [hasSavedHome]="hasSavedHome()"
+    [areaSet]="areaSet()"
+    [radiusKm]="radiusKm()"
+    [zones]="zones()"
+    [selectedZone]="selectedZone()"
+    (homeArea)="useHomeArea()"
+    (cleared)="clearArea()"
+    (radiusChange)="onRadius($event)"
+    (picked)="onPick($event)"
+    (zonePicked)="selectedZone.set($event)"
+  />
+
+  @if (areaError(); as err) {
+    <cp-message-banner tone="error" [bodyKey]="err" />
+  }
+  @if (loadError(); as err) {
+    <cp-message-banner tone="error" [bodyKey]="err" />
+  }
+
+  <div class="cp-community__layout">
+    <div class="cp-community__map">
+      <cp-civic-map
+        [centre]="mapCentre()"
+        [markers]="mapMarkers()"
+        [selectedMarkerId]="selectedId()"
+        [clustered]="true"
+        [showLayerSwitch]="true"
+        [layer]="layer()"
+        [ariaLabel]="'community.mapAria' | transloco"
+        (markerActivate)="onMarker($event)"
+        (layerChange)="layer.set($event)"
+      />
+      <cp-map-legend />
+    </div>
+
+    <div class="cp-community__feed">
+      <p class="cp-visually-hidden" aria-live="polite">{{ selectionAnnouncement() }}</p>
+      @if (loading()) {
+        <cp-loading-indicator />
+      } @else if (items().length === 0) {
+        <cp-empty-state messageKey="community.empty" />
+        <p class="cp-community__empty-actions">
+          <button type="button" class="cp-community__widen" (click)="focusRadius()">
+            {{ 'community.widen' | transloco }}
+          </button>
+          @if (isCitizen()) {
+            <a routerLink="/report">{{ 'community.report' | transloco }}</a>
+          }
+        </p>
+      } @else {
+        <ul class="cp-community__list">
+          @for (item of items(); track item.complaintId) {
+            <li>
+              <cp-community-issue-card
+                [item]="item"
+                [zoneLabel]="zoneLabel(item.zoneCode)"
+                [selected]="selectedId() === item.complaintId"
+                [showYours]="showYours(item)"
+                [showDistance]="areaHasCentre()"
+                [showSupport]="canSupport(item)"
+                [supporting]="supportingId() === item.complaintId"
+                [supportErrorKey]="supportErrors()[item.complaintId] ?? null"
+                (support)="onSupport(item)"
+              />
+            </li>
+          }
+        </ul>
+        @if (items().length >= cap) {
+          <p class="cp-community__cap">{{ 'community.capped' | transloco }}</p>
+        }
+      }
+    </div>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 namespace CivicPulse.Application.Persistence;
 
 /// <summary>
-/// Classifies provider-specific database exceptions without leaking driver types into Application (DBO-01).
+/// Classifies provider-specific database exceptions without leaking driver types into Application.
 /// </summary>
 public interface IDatabaseErrorClassifier
 {

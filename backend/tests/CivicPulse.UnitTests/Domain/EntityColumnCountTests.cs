@@ -5,12 +5,11 @@ using CivicPulse.Domain.Entities;
 namespace CivicPulse.UnitTests.Domain;
 
 /// <summary>
-/// IMP-052 / IMP-053: each entity's scalar property count matches DATABASE_SCHEMA §8 column counts.
+/// Each entity's scalar property count matches the mapped column counts.
 /// </summary>
 public sealed class EntityColumnCountTests
 {
     [Theory]
-    [Trait("Req", "IMP-052")]
     [InlineData(typeof(Department), 4)]
     [InlineData(typeof(Category), 6)]
     [InlineData(typeof(User), 19)]
@@ -21,7 +20,6 @@ public sealed class EntityColumnCountTests
     }
 
     [Theory]
-    [Trait("Req", "IMP-053")]
     [InlineData(typeof(Complaint), 22)]
     [InlineData(typeof(ComplaintEvidence), 8)]
     [InlineData(typeof(EvidenceContent), 2)]
@@ -57,6 +55,12 @@ public sealed class EntityColumnCountTests
         if (type == typeof(string) || type == typeof(byte[]))
         {
             return true;
+        }
+
+        // EF navigations are not schema columns.
+        if (type.IsClass)
+        {
+            return false;
         }
 
         return !typeof(IEnumerable).IsAssignableFrom(type);

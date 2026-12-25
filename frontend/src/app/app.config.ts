@@ -1,7 +1,8 @@
 import {
   ApplicationConfig,
-  APP_INITIALIZER,
+  inject,
   isDevMode,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
@@ -9,13 +10,13 @@ import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@ang
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { routes } from './app.routes';
+import { CivicPulseTranslocoLoader } from './core/i18n/transloco-loader';
 import { csrfRetryInterceptor } from './core/interceptors/csrf-retry.interceptor';
 import { problemInterceptor } from './core/interceptors/problem.interceptor';
-import { PreferenceService } from './core/preference.service';
-import { SessionService } from './core/session.service';
-import { CivicPulseTranslocoLoader } from './core/transloco-loader';
+import { PreferenceService } from './core/preferences/preference.service';
+import { SessionService } from './core/session/session.service';
 
-function bootstrapPreferencesAndSession(
+export function bootstrapPreferencesAndSession(
   preferences: PreferenceService,
   session: SessionService,
 ): () => Promise<void> {
@@ -60,11 +61,8 @@ export const appConfig: ApplicationConfig = {
       },
       loader: CivicPulseTranslocoLoader,
     }),
-    {
-      provide: APP_INITIALIZER,
-      multi: true,
-      useFactory: bootstrapPreferencesAndSession,
-      deps: [PreferenceService, SessionService],
-    },
+    provideAppInitializer(() =>
+      bootstrapPreferencesAndSession(inject(PreferenceService), inject(SessionService))(),
+    ),
   ],
 };

@@ -1,10 +1,20 @@
 using CivicPulse.Domain;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
 
 namespace CivicPulse.Application.Locations;
 
-/// <summary>API-13 gazetteer locality search (TRD §16.2).</summary>
+/// <summary>Gazetteer locality search.</summary>
 public sealed class SearchLocalities
 {
+    /// <summary>Upper bound on locality and address search query length.</summary>
+    public const int QueryMaxLength = 150;
+
+    /// <summary>Fewer folded characters than this yield an empty locality-search list.</summary>
+    public const int MinFoldedLength = 2;
+
+    public const int MaxResults = 5;
+
     private readonly IGazetteer _gazetteer;
 
     public SearchLocalities(IGazetteer gazetteer)
@@ -15,15 +25,15 @@ public sealed class SearchLocalities
     public LocalitySearchResult Execute(string? q)
     {
         var trimmed = q?.Trim() ?? string.Empty;
-        if (trimmed.Length > Limits.LocationQueryMaxLength)
+        if (trimmed.Length > QueryMaxLength)
         {
             throw new ValidationException(
                 ErrorCodes.ValidationFailed,
                 new Dictionary<string, string[]> { ["q"] = ["TOO_LONG"] });
         }
 
-        var foldedQuery = Fold.Apply(trimmed);
-        if (foldedQuery.Length < Limits.LocalitySearchMinFoldedLength)
+        var foldedQuery = SearchTextNormalizer.Normalize(trimmed);
+        if (foldedQuery.Length < MinFoldedLength)
         {
             return new LocalitySearchResult([]);
         }
@@ -36,12 +46,12 @@ public sealed class SearchLocalities
             {
                 zoneByCode.TryGetValue(locality.ZoneCode, out var zone);
                 var foldedNames = locality.Aliases
-                    .Select(Fold.Apply)
-                    .Prepend(Fold.Apply(locality.NameHi))
-                    .Prepend(Fold.Apply(locality.NameEn))
+                    .Select(SearchTextNormalizer.Normalize)
+                    .Prepend(SearchTextNormalizer.Normalize(locality.NameHi))
+                    .Prepend(SearchTextNormalizer.Normalize(locality.NameEn))
                     .ToArray();
-                var foldedZoneEn = Fold.Apply(zone?.NameEn);
-                var foldedZoneHi = Fold.Apply(zone?.NameHi);
+                var foldedZoneEn = SearchTextNormalizer.Normalize(zone?.NameEn);
+                var foldedZoneHi = SearchTextNormalizer.Normalize(zone?.NameHi);
                 var rank = Rank(foldedQuery, foldedNames, foldedZoneEn, foldedZoneHi);
                 if (rank is null)
                 {
@@ -69,7 +79,7 @@ public sealed class SearchLocalities
             .Select(row => row!)
             .OrderBy(row => row.Rank)
             .ThenBy(row => row.SortName, StringComparer.OrdinalIgnoreCase)
-            .Take(Limits.LocalitySearchMaxResults)
+            .Take(MaxResults)
             .Select(row => row.Item)
             .ToArray();
 

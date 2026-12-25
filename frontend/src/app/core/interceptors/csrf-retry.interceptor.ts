@@ -1,8 +1,8 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, switchMap, throwError } from 'rxjs';
-import { ApiClient } from '../api-client';
-import { CookieProbe } from '../cookie-probe';
+import { ApiClient } from '../api/api-client';
+import { CookieProbe } from '../preferences/cookie-probe';
 import type { ApiProblem } from '../contracts/problem';
 
 const RETRIED = 'X-CP-CSRF-Retry';

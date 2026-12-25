@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-41 CSV export of the caller's scope (TRD §9.11).</summary>
+/// <summary>CSV export of the caller's complaint scope.</summary>
 [ApiController]
 [Route("api/v1/exports")]
 [Authorize(Policy = AuthPolicies.AnyUser)]

@@ -1,0 +1,65 @@
+{
+  "authenticated": true,
+  "sessionExpired": false,
+  "user": {
+    "displayName": "Golden Citizen",
+    "role": "CITIZEN",
+    "landingPath": "/community"
+  },
+  "preferences": {
+    "language": "en",
+    "theme": "system"
+  },
+  "city": {
+    "name": "Jaipur",
+    "centre": {
+      "lat": 26.9124,
+      "lon": 75.7873
+    },
+    "defaultRadiusKm": 5
+  },
+  "maps": {
+    "street": {
+      "urlTemplate": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "attribution": "\u00A9 OpenStreetMap contributors",
+      "maxZoom": 19
+    },
+    "satellite": {
+      "urlTemplate": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "attribution": "Tiles \u00A9 Esri",
+      "maxZoom": 19
+    }
+  },
+  "limits": {
+    "titleMinLength": 5,
+    "titleMaxLength": 120,
+    "descriptionMinLength": 15,
+    "descriptionMaxLength": 2000,
+    "addressMinLength": 5,
+    "addressMaxLength": 250,
+    "noteMinLength": 5,
+    "noteMaxLength": 1000,
+    "pageSize": 10,
+    "pageMax": 10000,
+    "csvMaxRows": 1000,
+    "communityWindow": 1000,
+    "communityIssuesMax": 200,
+    "openWorkMax": 5000,
+    "photoMaxBytes": 5242880,
+    "photoMaxSidePixels": 5000,
+    "photoMaxTotalPixels": 12000000,
+    "radiusKmMin": 1,
+    "radiusKmMax": 50,
+    "radiusKmDefault": 5,
+    "duplicateSuggestionRadiusMeters": 250,
+    "duplicateLinkRadiusMeters": 150,
+    "sessionMinutes": 30,
+    "passwordMinLength": 10,
+    "passwordMaxLength": 72,
+    "passwordMaxUtf8Bytes": 72,
+    "zoneRadiusMeters": 4500,
+    "reverseFallbackRadiusMeters": 2000,
+    "earthRadiusMeters": 6371000
+  },
+  "demo": null
+}

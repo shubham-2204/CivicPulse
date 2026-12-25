@@ -7,8 +7,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 namespace CivicPulse.UnitTests.Api;
 
 /// <summary>
-/// Endpoint inventory / authorisation matrix seed (IMP-078, TRD §27.4).
-/// Extended as each API is mapped.
+/// Endpoint inventory and authorisation matrix.
 /// </summary>
 public sealed class EndpointInventoryTests
 {
@@ -62,8 +61,6 @@ public sealed class EndpointInventoryTests
     ];
 
     [Fact]
-    [Trait("Req", "IMP-078")]
-    [Trait("Req", "TD-36")]
     public void MappedEndpoints_MatchInventory_AndAnonymousSurface()
     {
         var mapped = DiscoverEndpoints().OrderBy(e => e.Template).ThenBy(e => e.Method).ToArray();
@@ -79,7 +76,6 @@ public sealed class EndpointInventoryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-139")]
     public void Inventory_HasNoAdministrationEventsReadPath()
     {
         foreach (var endpoint in DiscoverEndpoints())
@@ -96,7 +92,6 @@ public sealed class EndpointInventoryTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-078")]
     public void EveryMappedEndpoint_HasExplicitAuthAttribute()
     {
         foreach (var endpoint in DiscoverEndpoints())

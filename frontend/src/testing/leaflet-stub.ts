@@ -1,6 +1,6 @@
 /**
  * Minimal Leaflet surface for component tests that import map wrappers later.
- * Real Leaflet stays out of unit tests (IMP-101).
+ * Real Leaflet stays out of unit tests.
  */
 export class LeafletMapStub {
   private readonly handlers = new Map<string, Set<(...args: unknown[]) => void>>();

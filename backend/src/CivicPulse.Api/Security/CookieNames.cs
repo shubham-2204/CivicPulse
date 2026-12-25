@@ -1,6 +1,6 @@
 namespace CivicPulse.Api.Security;
 
-/// <summary>Authoritative cookie names (TRD §11.1).</summary>
+/// <summary>Authoritative cookie names.</summary>
 public static class CookieNames
 {
     public const string Session = "cp_session";

@@ -2,8 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using CivicPulse.Api.Security;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 
 namespace CivicPulse.IntegrationTests.Api;
 
@@ -18,8 +18,6 @@ public sealed class AuthEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-073")]
-    [Trait("Req", "API-02")]
     public async Task Session_Anonymous_IssuesCsrf_AndReturnsLimits()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -43,8 +41,6 @@ public sealed class AuthEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-074")]
-    [Trait("Req", "API-03")]
     public async Task Register_ThenDuplicate_ReturnsEmailAlreadyRegistered()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -78,8 +74,6 @@ public sealed class AuthEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-075")]
-    [Trait("Req", "API-04")]
     public async Task Login_Success_SetsSession_AndFailuresMatch()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -133,8 +127,6 @@ public sealed class AuthEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-076")]
-    [Trait("Req", "API-05")]
     public async Task Logout_RevokesSession_AndIsIdempotent()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -175,8 +167,6 @@ public sealed class AuthEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-077")]
-    [Trait("Req", "API-06")]
     public async Task Preferences_Anonymous_SetsCookies_AndSafePath()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -201,7 +191,6 @@ public sealed class AuthEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-078")]
     public async Task ProtectedProbe_WithoutSession_ReturnsAuthRequiredProblem()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

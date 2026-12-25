@@ -16,8 +16,6 @@ public sealed class CatalogueEndpointTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-104")]
-    [Trait("Req", "API-07")]
     public async Task Get_catalogue_returns_seeded_rows_and_cache_header()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

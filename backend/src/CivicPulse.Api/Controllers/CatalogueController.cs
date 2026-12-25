@@ -1,10 +1,11 @@
+using CivicPulse.Api.Contracts;
 using CivicPulse.Application.Catalogue;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-07 service catalogue (TRD §9.4).</summary>
+/// <summary>Service catalogue of departments and categories.</summary>
 [ApiController]
 [Route("api/v1")]
 public sealed class CatalogueController : ControllerBase
@@ -24,8 +25,4 @@ public sealed class CatalogueController : ControllerBase
         Response.Headers.CacheControl = "public, max-age=300";
         return Ok(new CatalogueResponse(result.Departments, result.Categories));
     }
-
-    public sealed record CatalogueResponse(
-        IReadOnlyList<CatalogueDepartment> Departments,
-        IReadOnlyList<CatalogueCategory> Categories);
 }

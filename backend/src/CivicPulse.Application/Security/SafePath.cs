@@ -1,6 +1,6 @@
 namespace CivicPulse.Application.Security;
 
-/// <summary>Same-site relative path guard for preference redirects (TRD §11.6, NFR-SEC-12).</summary>
+/// <summary>Same-site relative path guard for preference redirects.</summary>
 public static class SafePath
 {
     public const int MaxLength = 200;

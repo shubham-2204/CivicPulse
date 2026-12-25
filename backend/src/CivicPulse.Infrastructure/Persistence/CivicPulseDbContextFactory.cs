@@ -5,12 +5,13 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace CivicPulse.Infrastructure.Persistence;
 
 /// <summary>
-/// Design-time factory for <c>dotnet ef</c> (local tool 10.0.16; TRD §33.7 DBO-06).
+/// Design-time factory for <c>dotnet ef</c> (local tool 10.0.16).
 /// Uses the dedicated migration identity (<c>ConnectionStrings:Migration</c>) and never falls back
 /// to the runtime <c>ConnectionStrings:Default</c> account.
 /// </summary>
 public sealed class CivicPulseDbContextFactory : IDesignTimeDbContextFactory<CivicPulseDbContext>
 {
+    // Must match <UserSecretsId> in CivicPulse.Api.csproj; Infrastructure cannot reference Api to read it.
     private const string ApiUserSecretsId = "civicpulse-api-7f3c9e2a-4b1d-4e8f-9c6a-2d5e8f1a0b3c";
     private const string OfflineDesignTimePlaceholder =
         "Server=127.0.0.1;Port=3306;Database=civicpulse;User ID=civicpulse_migrator;Password=design-time;CharSet=utf8mb4";

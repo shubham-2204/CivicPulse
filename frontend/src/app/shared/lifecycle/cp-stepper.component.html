@@ -1,0 +1,23 @@
+<ol class="cp-stepper" [attr.aria-label]="'stepper.label' | transloco">
+  @for (stage of stages(); track stage.key; let i = $index) {
+    <li
+      class="cp-stepper__item"
+      [attr.data-state]="stage.state"
+      [attr.aria-current]="stage.state === 'current' ? 'step' : null"
+    >
+      <span class="cp-stepper__marker" aria-hidden="true">
+        @if (stage.state === 'completed') {
+          <cp-icon name="check" size="sm" />
+        } @else if (stage.state === 'rejected') {
+          <cp-icon name="close" size="sm" />
+        } @else {
+          {{ i + 1 }}
+        }
+      </span>
+      <span class="cp-stepper__label">
+        {{ stage.key | transloco }}
+        <span class="cp-visually-hidden">{{ 'stepper.state.' + stage.state | transloco }}</span>
+      </span>
+    </li>
+  }
+</ol>

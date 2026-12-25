@@ -14,7 +14,7 @@ export interface ShellNavItem {
   dividerBefore?: boolean;
 }
 
-/** DESIGN §12.1 navigation by role (AF-06 in-page hashes; AF-11 no staff Nearby feed). */
+/** Navigation by role. Home uses in-page hashes; staff do not get a Nearby feed item. */
 export function navItemsFor(role: ShellRole | null | undefined): ShellNavItem[] {
   switch (role) {
     case 'CITIZEN':
@@ -111,13 +111,13 @@ export function navItemsFor(role: ShellRole | null | undefined): ShellNavItem[] 
 
 /**
  * A sign-in-required item only points at /sign-in on the way to a page the visitor cannot
- * open yet, so /sign-in is never its own route (DESIGN §12.3).
+ * open yet, so /sign-in is never its own route.
  */
 export function isNavEntryCurrent(item: ShellNavItem, url: string): boolean {
   return !item.requiresSignIn && isNavItemCurrent(item.path, url);
 }
 
-/** Exact route match; /community ≠ /community/map (DESIGN §12.3). */
+/** Exact route match; /community ≠ /community/map. */
 export function isNavItemCurrent(itemPath: string | null, url: string): boolean {
   if (!itemPath || itemPath.includes('#')) {
     return false;
@@ -126,7 +126,7 @@ export function isNavItemCurrent(itemPath: string | null, url: string): boolean 
   if (itemPath === '/') {
     return path === '/';
   }
-  // Visitor track keeps current for /track/:reference (DESIGN §12.3).
+  // Visitor track keeps current for /track/:reference.
   if (itemPath === '/track') {
     return path === '/track' || path.startsWith('/track/');
   }

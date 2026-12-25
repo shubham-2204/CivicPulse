@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { CameraCaptureService, CameraError } from './camera-capture.service';
 
-describe('CameraCaptureService (IMP-122)', () => {
+describe('CameraCaptureService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
   });

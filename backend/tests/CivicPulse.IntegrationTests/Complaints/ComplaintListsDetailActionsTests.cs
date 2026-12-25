@@ -5,8 +5,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using CivicPulse.Infrastructure.Persistence;
 using CivicPulse.IntegrationTests.Contracts;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
@@ -24,8 +24,6 @@ public sealed class ComplaintListsDetailActionsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-113")]
-    [Trait("Req", "API-19")]
     public async Task Me_complaints_returns_page_counts_and_ignores_filter_for_counts()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -48,8 +46,6 @@ public sealed class ComplaintListsDetailActionsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-113")]
-    [Trait("Req", "API-20")]
     public async Task Me_deleted_lists_soft_deleted_only()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -80,8 +76,6 @@ public sealed class ComplaintListsDetailActionsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-114")]
-    [Trait("Req", "API-23")]
     public async Task Detail_returns_owner_shape_actions_and_golden()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -111,9 +105,6 @@ public sealed class ComplaintListsDetailActionsTests
     }
 
     [Fact]
-    [Trait("Req", "DBO-07")]
-    [Trait("Req", "IMP-114")]
-    [Trait("Req", "API-23")]
     public async Task Detail_timeline_distinguishes_named_and_anonymous_reported_events_and_hides_identity()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -232,8 +223,6 @@ public sealed class ComplaintListsDetailActionsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-115")]
-    [Trait("Req", "API-24")]
     public async Task Evidence_bytes_serve_headers_and_refuse_deleted()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -271,7 +260,6 @@ public sealed class ComplaintListsDetailActionsTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-116")]
     public async Task Confirm_reopen_delete_restore_follow_check_order()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);

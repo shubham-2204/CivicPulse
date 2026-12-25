@@ -1,0 +1,22 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-4);
+}
+.cp-action-panel-host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-3);
+  padding: var(--cp-space-4);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-surface);
+}
+.cp-admin-assign__title {
+  margin: 0;
+  font-size: var(--cp-font-size-h3);
+}
+.cp-admin-assign__officer {
+  width: 100%;
+  min-height: 2.5rem;
+}

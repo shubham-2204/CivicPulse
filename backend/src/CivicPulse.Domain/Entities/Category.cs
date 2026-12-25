@@ -1,6 +1,6 @@
 namespace CivicPulse.Domain.Entities;
 
-/// <summary>Complaint category (DATABASE_SCHEMA §8.2). Seed-only; private setters.</summary>
+/// <summary>Complaint category. Seed-only; private setters.</summary>
 public sealed class Category
 {
     private Category()

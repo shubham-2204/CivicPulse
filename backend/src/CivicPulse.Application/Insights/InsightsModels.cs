@@ -1,8 +1,15 @@
 using System.Text.Json.Serialization;
-using CivicPulse.Application.Administration;
 using CivicPulse.Application.Complaints;
 
 namespace CivicPulse.Application.Insights;
+
+public sealed record DepartmentWorkloadItem(
+    DepartmentRef Department,
+    int Open,
+    int Overdue,
+    int Closed);
+
+public sealed record ZoneCountItem(string ZoneCode, int Count);
 
 public sealed record InsightsCategoryCount(CategoryRef Category, int Count);
 

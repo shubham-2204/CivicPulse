@@ -15,8 +15,6 @@ public sealed class CivicPulseDbContextTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-051")]
-    [Trait("Req", "TD-17")]
     public async Task Opens_against_civicpulse_test_with_utc_session_and_utf8mb4()
     {
         await using var provider = _fixture.CreateProvider();

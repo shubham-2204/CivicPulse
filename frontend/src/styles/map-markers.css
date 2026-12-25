@@ -1,0 +1,66 @@
+/* Community markers and clusters. Leaflet injects these outside Angular. */
+.cp-community-marker-wrap,
+.cp-community-cluster-wrap {
+  background: transparent;
+  border: 0;
+}
+.cp-community-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0.4rem auto 0;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px #1a2330;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+.cp-community-marker__glyph {
+  transform: rotate(45deg);
+}
+.cp-community-marker[data-tone='high'] {
+  background: var(--cp-color-priority-high);
+}
+.cp-community-marker[data-tone='medium'] {
+  background: var(--cp-color-priority-medium);
+}
+.cp-community-marker[data-tone='low'] {
+  background: var(--cp-color-priority-low);
+}
+.cp-community-marker[data-tone='closed'] {
+  background: var(--cp-color-priority-closed);
+}
+.cp-community-marker--selected {
+  transform: rotate(-45deg) scale(1.25);
+  box-shadow:
+    0 0 0 3px var(--cp-color-focus-ring),
+    0 0 0 5px #1a2330;
+}
+.cp-community-marker__mine {
+  position: absolute;
+  top: -0.15rem;
+  right: -0.15rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--cp-color-bg-surface);
+  border: 2px solid var(--cp-color-text-primary);
+}
+.cp-community-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0.2rem auto 0;
+  border-radius: 50%;
+  background: var(--cp-color-primary);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px #fff;
+}

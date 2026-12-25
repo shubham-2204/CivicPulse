@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import en from '../../assets/i18n/en.json';
@@ -7,10 +7,15 @@ import hi from '../../assets/i18n/hi.json';
 const here = dirname(fileURLToPath(import.meta.url));
 
 function source(relative: string): string {
-  return readFileSync(join(here, relative), 'utf8');
+  const ts = readFileSync(join(here, relative), 'utf8');
+  const htmlPath = join(here, relative.replace(/\.ts$/, '.html'));
+  if (!existsSync(htmlPath)) {
+    return ts;
+  }
+  return `${ts}\n${readFileSync(htmlPath, 'utf8')}`;
 }
 
-describe('SLA, overdue and priority display checklist (IMP-163)', () => {
+describe('SLA, overdue and priority display checklist', () => {
   it('keeps due, overdue and priority labels in both languages', () => {
     expect(en.status.OVERDUE).toBeTruthy();
     expect(hi.status.OVERDUE).toBeTruthy();
@@ -26,7 +31,7 @@ describe('SLA, overdue and priority display checklist (IMP-163)', () => {
     expect(hi.report.targetHours).toBeTruthy();
   });
 
-  it('shows due date and overdue badge on the screens the PRD lists', () => {
+  it('shows due date and overdue badge on the screens that list due dates', () => {
     const track = source('public/track-page.component.ts');
     const report = source('reporting/report-page.component.ts');
     const categoryTiles = source('reporting/category-tiles.component.ts');
@@ -44,7 +49,7 @@ describe('SLA, overdue and priority display checklist (IMP-163)', () => {
     expect(report).toContain('dueAt: result.dueAt');
     expect(acknowledgement).toContain('ack.dueAt');
     expect(detail).toContain('cp-overdue-badge');
-    expect(detail).toContain('d.dueAt');
+    expect(detail).toContain('detail.dueAt');
     expect(myReports).toContain('cp-overdue-badge');
     expect(myReports).toContain('item.dueAt');
     expect(adminDashboard).toContain('item.dueAt');

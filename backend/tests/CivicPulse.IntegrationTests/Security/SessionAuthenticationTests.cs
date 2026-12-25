@@ -20,7 +20,6 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task ValidSessionCookie_Authenticates()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -41,13 +40,12 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task ExpiredClock_RejectsCookie()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
         // Dedicated clock so Advance does not move the shared fixture time for other tests.
         var clock = new Microsoft.Extensions.Time.Testing.FakeTimeProvider(DateTimeOffset.UtcNow);
-        await using var factory = Infrastructure.CivicPulseApiFactory.ForDatabase(
+        await using var factory = TestHost.CivicPulseApiFactory.ForDatabase(
             _fixture.ConnectionString,
             clock);
         using var client = factory.CreateClient(
@@ -67,7 +65,6 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task TamperedCookie_Rejects()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -87,7 +84,6 @@ public sealed class SessionAuthenticationTests
     }
 
     [Fact]
-    [Trait("Req", "IMP-070")]
     public async Task RevokedSession_Rejects()
     {
         await _fixture.ResetAsync(TestContext.Current.CancellationToken);
@@ -107,7 +103,7 @@ public sealed class SessionAuthenticationTests
     }
 
     private static async Task<string> SeedSessionAsync(
-        Infrastructure.CivicPulseApiFactory factory,
+        TestHost.CivicPulseApiFactory factory,
         int minutes,
         bool revoke = false)
     {

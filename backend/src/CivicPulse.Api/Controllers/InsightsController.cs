@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CivicPulse.Api.Controllers;
 
-/// <summary>API-38 role-scoped insights (TRD §9.11).</summary>
+/// <summary>Role-scoped insights.</summary>
 [ApiController]
 [Route("api/v1/insights")]
 [Authorize(Policy = AuthPolicies.AnyUser)]
