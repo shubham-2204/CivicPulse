@@ -426,7 +426,7 @@ FodyWeavers.xsd
 #*.lscache
 
 # ---------------------------------------------------------------------------
-# CivicPulse additions (TRD 29 "What is committed"; IMP-036 review)
+# CivicPulse additions
 # ---------------------------------------------------------------------------
 
 # Secrets and local environment files

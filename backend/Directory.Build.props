@@ -7,7 +7,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
-  <!-- Built-in .NET analyzers only (RULES CLN-53). Severities are set in .editorconfig. -->
+  <!-- Built-in .NET analyzers only. Severities are set in .editorconfig. -->
   <PropertyGroup>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
@@ -16,13 +16,13 @@
 
   <!-- IDE0005 (unnecessary usings) only runs in the build when the documentation file is generated
        (dotnet/roslyn#41640). CS1591 is switched off because XML documentation is written only where
-       public behaviour is not self-explanatory (RULES CLN-43). -->
+       public behaviour is not self-explanatory. -->
   <PropertyGroup>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
-  <!-- Threshold file of analyzer CA1502 (TRD 28.3, AR-06). -->
+  <!-- Threshold file of analyzer CA1502. -->
   <ItemGroup>
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)CodeMetricsConfig.txt" Link="CodeMetricsConfig.txt" />
   </ItemGroup>

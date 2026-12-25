@@ -1,12 +1,11 @@
 <Project>
 
-  <!-- Central package management. Versions are those of TRD 4.1 and 4.3.
-       A major or minor change of a framework row needs a TRD amendment. -->
+  <!-- Central package management. Versions are pinned for the current stack. -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
-  <ItemGroup Label="Runtime packages (TRD 4.1)">
+  <ItemGroup Label="Runtime packages">
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
     <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
@@ -19,7 +18,7 @@
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.16" />
   </ItemGroup>
 
-  <ItemGroup Label="Test packages (TRD 4.3)">
+  <ItemGroup Label="Test packages">
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />

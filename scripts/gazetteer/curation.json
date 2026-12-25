@@ -1,5 +1,5 @@
 {
-  "about": "Editorial input for build-gazetteer.mjs. Zones are the CivicPulse product model (PRD Appendix B), not official municipal zones. Each candidate names its coordinate source ('use'); the default is the first Nominatim hit cached in sources/nominatim.json. 'hi' is an editorial Devanagari rendering that the build cross-checks against OpenStreetMap and Wikidata Hindi names. Rejected candidates are kept with the reason.",
+  "about": "Editorial input for build-gazetteer.mjs. Zones are the CivicPulse product model, not official municipal zones. Each candidate names its coordinate source ('use'); the default is the first Nominatim hit cached in sources/nominatim.json. 'hi' is an editorial Devanagari rendering that the build cross-checks against OpenStreetMap and Wikidata Hindi names. Rejected candidates are kept with the reason.",
   "zones": [
     { "code": "WALLED_CITY", "nameEn": "Walled City", "nameHi": "परकोटा", "target": 22 },
     { "code": "HAWA_MAHAL_AMER", "nameEn": "Hawa Mahal–Amer", "nameHi": "हवामहल-आमेर", "target": 9 },
