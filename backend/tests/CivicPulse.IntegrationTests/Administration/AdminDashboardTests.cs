@@ -4,8 +4,8 @@ using System.Text.Json;
 using CivicPulse.Application.Persistence;
 using CivicPulse.Application.Security;
 using CivicPulse.Domain.Entities;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using MySql.Data.MySqlClient;
 

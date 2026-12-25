@@ -1,7 +1,7 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
-namespace CivicPulse.IntegrationTests.Infrastructure;
+namespace CivicPulse.IntegrationTests.TestHost;
 
 /// <summary>
 /// Sign-in, CSRF and multipart helpers (IMP-063). Extended as endpoints appear in later phases.

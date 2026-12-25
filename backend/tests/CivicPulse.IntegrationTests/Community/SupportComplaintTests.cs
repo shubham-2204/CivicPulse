@@ -5,8 +5,8 @@ using CivicPulse.Application.Community;
 using CivicPulse.Domain.Entities;
 using CivicPulse.Domain.Enums;
 using CivicPulse.Infrastructure.Persistence;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 

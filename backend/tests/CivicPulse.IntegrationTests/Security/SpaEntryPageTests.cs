@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace CivicPulse.IntegrationTests.Security;

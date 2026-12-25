@@ -11,7 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Time.Testing;
 
-namespace CivicPulse.IntegrationTests.Infrastructure;
+namespace CivicPulse.IntegrationTests.TestHost;
 
 /// <summary>
 /// WebApplicationFactory for civicpulse_test (IMP-063): Testing env, random keys, FakeTimeProvider.

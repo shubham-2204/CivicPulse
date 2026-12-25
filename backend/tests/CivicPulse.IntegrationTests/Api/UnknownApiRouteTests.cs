@@ -1,7 +1,7 @@
 using System.Text.Json;
-using CivicPulse.IntegrationTests.Infrastructure;
 using CivicPulse.IntegrationTests.Officer;
 using CivicPulse.IntegrationTests.Persistence;
+using CivicPulse.IntegrationTests.TestHost;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace CivicPulse.IntegrationTests.Api;

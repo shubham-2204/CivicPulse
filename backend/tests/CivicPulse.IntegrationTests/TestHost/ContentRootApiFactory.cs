@@ -7,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Time.Testing;
 
-namespace CivicPulse.IntegrationTests.Infrastructure;
+namespace CivicPulse.IntegrationTests.TestHost;
 
 /// <summary>
 /// API host whose content root is a temporary folder, so a test decides whether
