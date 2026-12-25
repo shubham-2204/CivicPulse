@@ -15,8 +15,7 @@ import { ApiClient } from '../../core/api/api-client';
 import type { CatalogueCategory, CatalogueDepartment } from '../../core/contracts/catalogue';
 import type { ZonesView } from '../../core/contracts/locations';
 import type { PublicStatisticsView } from '../../core/contracts/public';
-import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { SessionService } from '../../core/session/session.service';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -513,11 +512,8 @@ export class HomePageComponent implements OnInit {
     this.statsLoading.set(true);
     this.statsError.set(null);
     try {
-      this.stats.set(await firstValueFrom(this.api.getPublicStatistics()));
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
+      this.stats.set(await firstValueFrom(this.api.getPublicStatistics(inlineErrorContext())));
+    } catch {
       this.stats.set(null);
       this.statsError.set('home.statsFailed');
     } finally {
@@ -528,13 +524,10 @@ export class HomePageComponent implements OnInit {
   private async loadCatalogue(): Promise<void> {
     this.catalogueError.set(null);
     try {
-      const catalogue = await firstValueFrom(this.api.getCatalogue());
+      const catalogue = await firstValueFrom(this.api.getCatalogue(inlineErrorContext()));
       this.departments.set(catalogue.departments.filter((item) => item.enabled));
       this.categories.set(catalogue.categories);
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
+    } catch {
       this.categories.set([]);
       this.catalogueError.set('home.catalogueFailed');
     }
@@ -543,11 +536,8 @@ export class HomePageComponent implements OnInit {
   private async loadZones(): Promise<void> {
     this.zonesError.set(null);
     try {
-      this.zones.set(await firstValueFrom(this.api.getZones()));
-    } catch (error) {
-      if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
-      }
+      this.zones.set(await firstValueFrom(this.api.getZones(inlineErrorContext())));
+    } catch {
       this.zones.set(null);
       this.zonesError.set('home.zonesFailed');
     }

@@ -1,23 +1,32 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import {
+  HttpContext,
+  HttpContextToken,
+  HttpErrorResponse,
+  HttpInterceptorFn,
+} from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { ApiProblemError, type ApiProblem } from '../contracts/problem';
 import { SessionService } from '../session/session.service';
 
-const HANDLED = Symbol('cp.problemHandled');
+export type ErrorHandlingPolicy = 'global' | 'inline';
 
-export function markProblemHandled(error: unknown): void {
-  if (error instanceof ApiProblemError) {
-    (error as ApiProblemError & { [HANDLED]?: boolean })[HANDLED] = true;
-  }
+/** Default `global` keeps today's SCR-17 navigation for calls that never opt in. */
+export const ERROR_HANDLING = new HttpContextToken<ErrorHandlingPolicy>(() => 'global');
+
+export function inlineErrorContext(): HttpContext {
+  return new HttpContext().set(ERROR_HANDLING, 'inline');
 }
 
-export function isProblemHandled(error: unknown): boolean {
-  return (
-    error instanceof ApiProblemError &&
-    (error as ApiProblemError & { [HANDLED]?: boolean })[HANDLED] === true
-  );
+export function navigateUnhandledProblem(router: Router, error: unknown): void {
+  if (!(error instanceof ApiProblemError)) {
+    return;
+  }
+  const kind = kindFor(error.problem);
+  if (kind) {
+    void router.navigate(['/error', kind]);
+  }
 }
 
 export const problemInterceptor: HttpInterceptorFn = (req, next) => {
@@ -46,16 +55,12 @@ export const problemInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => apiError);
       }
 
-      // Defer so callers can markProblemHandled in the same turn before SCR-17 navigation.
-      setTimeout(() => {
-        if (isProblemHandled(apiError)) {
-          return;
-        }
+      if (req.context.get(ERROR_HANDLING) !== 'inline') {
         const kind = kindFor(problem);
         if (kind) {
           void router.navigate(['/error', kind]);
         }
-      }, 0);
+      }
 
       return throwError(() => apiError);
     }),

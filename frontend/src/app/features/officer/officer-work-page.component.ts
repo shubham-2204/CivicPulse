@@ -14,7 +14,7 @@ import { catchError, finalize, map, of, switchMap } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import type { ComplaintListItem } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { TimeFormat } from '../../core/formatting/time-format';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpPaginationComponent } from '../../shared/display/cp-pagination.component';
@@ -282,11 +282,14 @@ export class OfficerWorkPageComponent implements OnInit {
     this.loading.set(true);
     this.errorKey.set(null);
     return this.api
-      .listOfficerComplaints({
-        status: this.status() || null,
-        q: this.query() || null,
-        page: this.page(),
-      })
+      .listOfficerComplaints(
+        {
+          status: this.status() || null,
+          q: this.query() || null,
+          page: this.page(),
+        },
+        inlineErrorContext(),
+      )
       .pipe(
         map((result) => {
           this.items.set([...result.items]);
@@ -296,7 +299,6 @@ export class OfficerWorkPageComponent implements OnInit {
         catchError((error: unknown) => {
           this.items.set([]);
           if (error instanceof ApiProblemError) {
-            markProblemHandled(error);
             const code = error.problem.code;
             if (code === 'PAGE_INVALID' || code === 'STATUS_FILTER_INVALID') {
               this.errorKey.set(`errors.${code}`);

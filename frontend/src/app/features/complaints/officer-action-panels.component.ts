@@ -1,10 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../../core/api/api-client';
 import { ApiProblemError } from '../../core/contracts/problem';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import {
+  inlineErrorContext,
+  navigateUnhandledProblem,
+} from '../../core/interceptors/problem.interceptor';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
 import { CpFormFieldComponent } from '../../shared/forms/cp-form-field.component';
@@ -121,6 +125,7 @@ import { ImageUploaderComponent } from '../../shared/media/cp-image-uploader.com
 export class OfficerActionPanelsComponent {
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
 
   readonly complaintId = input.required<number>();
   readonly actions = input<string[]>([]);
@@ -158,7 +163,7 @@ export class OfficerActionPanelsComponent {
     }
     this.busy.set('start');
     try {
-      await firstValueFrom(this.api.startComplaint(this.complaintId(), note));
+      await firstValueFrom(this.api.startComplaint(this.complaintId(), note, inlineErrorContext()));
       this.startForm.reset({ note: '' });
       this.refreshed.emit();
     } catch (error) {
@@ -178,7 +183,9 @@ export class OfficerActionPanelsComponent {
     }
     this.busy.set('progress');
     try {
-      await firstValueFrom(this.api.progressComplaint(this.complaintId(), note));
+      await firstValueFrom(
+        this.api.progressComplaint(this.complaintId(), note, inlineErrorContext()),
+      );
       this.progressForm.reset({ note: '' });
       this.refreshed.emit();
     } catch (error) {
@@ -207,7 +214,9 @@ export class OfficerActionPanelsComponent {
       const form = new FormData();
       form.append('note', note);
       form.append('photo', photo, photo.name);
-      await firstValueFrom(this.api.resolveComplaint(this.complaintId(), form));
+      await firstValueFrom(
+        this.api.resolveComplaint(this.complaintId(), form, inlineErrorContext()),
+      );
       this.resolveForm.reset({ note: '' });
       this.photo.set(null);
       this.refreshed.emit();
@@ -231,13 +240,14 @@ export class OfficerActionPanelsComponent {
         error.problem.code === 'REPORT_NOT_FOUND' ||
         error.problem.code === 'ROLE_NOT_ALLOWED'
       ) {
+        navigateUnhandledProblem(this.router, error);
         return;
       }
       if (error.problem.code) {
-        markProblemHandled(error);
         this.inlineErrorKey.set(`errors.${error.problem.code}`);
         return;
       }
+      navigateUnhandledProblem(this.router, error);
     }
     this.inlineErrorKey.set('actions.actionFailed');
   }

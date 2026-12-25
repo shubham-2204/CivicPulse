@@ -17,7 +17,7 @@ import type { CommunityCardView, CommunityListView } from '../../core/contracts/
 import type { ZoneItemView, ZonesView } from '../../core/contracts/locations';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { zoneDisplayName } from '../../core/formatting/zone-label';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { PreferenceService } from '../../core/preferences/preference.service';
 import { CommunityAreaStore } from '../../core/session/community-area.store';
 import { SessionService } from '../../core/session/session.service';
@@ -356,7 +356,9 @@ export class CommunityPageComponent implements OnInit {
       return next;
     });
     try {
-      const result = await firstValueFrom(this.api.supportCommunityIssue(item.complaintId));
+      const result = await firstValueFrom(
+        this.api.supportCommunityIssue(item.complaintId, inlineErrorContext()),
+      );
       this.items.update((list) =>
         list.map((card) =>
           card.complaintId === item.complaintId
@@ -366,7 +368,6 @@ export class CommunityPageComponent implements OnInit {
       );
     } catch (error) {
       if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
         const code = error.problem.code;
         const key =
           code === 'SUPPORT_OWN' || code === 'SUPPORT_INACTIVE'
@@ -423,8 +424,8 @@ export class CommunityPageComponent implements OnInit {
     this.loadError.set(null);
     this.loading.set(true);
     const request = this.isMapEntry()
-      ? this.api.getCommunityMap(query)
-      : this.api.getNearbyFeed(query);
+      ? this.api.getCommunityMap(query, inlineErrorContext())
+      : this.api.getNearbyFeed(query, inlineErrorContext());
     return request.pipe(
       map((result: CommunityListView) => {
         this.items.set(result.items);
@@ -441,7 +442,6 @@ export class CommunityPageComponent implements OnInit {
       }),
       catchError((error: unknown) => {
         if (error instanceof ApiProblemError) {
-          markProblemHandled(error);
           if (error.problem.code === 'AREA_INVALID') {
             this.areaError.set('errors.AREA_INVALID');
           } else {

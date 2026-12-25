@@ -14,7 +14,7 @@ import type { OfficerListItem } from '../../core/contracts/admin';
 import type { CatalogueView } from '../../core/contracts/catalogue';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { ErrorMapper } from '../../core/errors/error-mapper';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
 import { CpCardComponent } from '../../shared/display/cp-card.component';
@@ -388,14 +388,13 @@ export class OfficersPageComponent implements OnInit {
     this.errorKey.set(null);
     try {
       const updated = pending.enable
-        ? await firstValueFrom(this.api.enableOfficer(pending.officer.id))
-        : await firstValueFrom(this.api.disableOfficer(pending.officer.id));
+        ? await firstValueFrom(this.api.enableOfficer(pending.officer.id, inlineErrorContext()))
+        : await firstValueFrom(this.api.disableOfficer(pending.officer.id, inlineErrorContext()));
       this.items.set(this.items().map((item) => (item.id === updated.id ? updated : item)));
       this.noticeKey.set('officers.updated');
       this.pending.set(null);
     } catch (error) {
       if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
         if (error.problem.code === 'OFFICER_HAS_ACTIVE_WORK') {
           this.errorKey.set('errors.OFFICER_HAS_ACTIVE_WORK');
         } else if (error.problem.code === 'OFFICER_UNKNOWN') {
@@ -425,12 +424,15 @@ export class OfficersPageComponent implements OnInit {
     try {
       const value = this.form.getRawValue();
       const created = await firstValueFrom(
-        this.api.createOfficer({
-          displayName: value.displayName.trim(),
-          email: value.email.trim(),
-          password: value.password,
-          departmentId: Number(value.departmentId),
-        }),
+        this.api.createOfficer(
+          {
+            displayName: value.displayName.trim(),
+            email: value.email.trim(),
+            password: value.password,
+            departmentId: Number(value.departmentId),
+          },
+          inlineErrorContext(),
+        ),
       );
       this.items.set(
         [...this.items(), created].sort((a, b) => a.displayName.localeCompare(b.displayName)),
@@ -440,7 +442,6 @@ export class OfficersPageComponent implements OnInit {
       this.noticeKey.set('officers.created');
     } catch (error) {
       if (error instanceof ApiProblemError) {
-        markProblemHandled(error);
         if (error.problem.code === 'VALIDATION_FAILED' && error.problem.errors) {
           this.serverErrors.set(error.problem.errors);
         } else if (error.problem.code === 'DEPARTMENT_INVALID') {

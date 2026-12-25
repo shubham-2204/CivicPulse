@@ -20,7 +20,10 @@ import type {
 } from '../../core/contracts/complaints';
 import { ApiProblemError } from '../../core/contracts/problem';
 import { ErrorMapper } from '../../core/errors/error-mapper';
-import { markProblemHandled } from '../../core/interceptors/problem.interceptor';
+import {
+  inlineErrorContext,
+  navigateUnhandledProblem,
+} from '../../core/interceptors/problem.interceptor';
 import { SessionService } from '../../core/session/session.service';
 import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
 import { CpButtonComponent } from '../../shared/actions/cp-button.component';
@@ -592,7 +595,7 @@ export class ReportPageComponent implements OnInit {
       }
       form.append('photo', this.photo()!, this.photo()!.name);
 
-      const result = await firstValueFrom(this.api.submitComplaint(form));
+      const result = await firstValueFrom(this.api.submitComplaint(form, inlineErrorContext()));
       const acknowledgement: SubmissionAcknowledgement = {
         complaintId: result.id,
         reference: result.reference,
@@ -606,14 +609,13 @@ export class ReportPageComponent implements OnInit {
       if (error instanceof ApiProblemError) {
         const status = error.problem.status;
         if (status === 413 || status === 503 || status === 500) {
+          navigateUnhandledProblem(this.router, error);
           return;
         }
-        markProblemHandled(error);
         this.fieldErrors.set(error.problem.errors ?? null);
         this.formErrorKey.set('report.errors.submit');
         queueMicrotask(() => this.formError()?.nativeElement.focus());
       } else {
-        markProblemHandled(error);
         this.formErrorKey.set('report.errors.submit');
         queueMicrotask(() => this.formError()?.nativeElement.focus());
       }
@@ -705,7 +707,7 @@ export class ReportPageComponent implements OnInit {
 
   private async loadCatalogue(): Promise<void> {
     try {
-      const catalogue = await firstValueFrom(this.api.getCatalogue());
+      const catalogue = await firstValueFrom(this.api.getCatalogue(inlineErrorContext()));
       this.departments.set(catalogue.departments.filter((d) => d.enabled));
       this.categories.set(catalogue.categories);
       const code = this.route.snapshot.queryParamMap.get('category');
@@ -718,8 +720,7 @@ export class ReportPageComponent implements OnInit {
           }
         }
       }
-    } catch (error) {
-      markProblemHandled(error);
+    } catch {
       this.formErrorKey.set('report.errors.catalogue');
     }
   }
