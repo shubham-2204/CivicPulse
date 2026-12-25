@@ -121,7 +121,7 @@
         (pinChange)="onPin($event)"
         (addressSuggestion)="onAddressSuggestion($event)"
       />
-      @if (Af03.duplicateSuggestionsPlacement === 'under-map-step-3') {
+      @if (wizardRules.duplicateSuggestionsPlacement === 'under-map-step-3') {
         <cp-duplicate-suggestions
           [items]="similar()"
           [linkedId]="linkedId()"

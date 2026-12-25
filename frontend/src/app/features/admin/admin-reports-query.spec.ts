@@ -1,6 +1,6 @@
-import { adminReportsQueryParams, parseAdminReportsQuery } from './pd01-admin-reports-query';
+import { adminReportsQueryParams, parseAdminReportsQuery } from './admin-reports-query';
 
-describe('pd01-admin-reports-query (IMP-135)', () => {
+describe('admin reports query', () => {
   it('parses status, category, search and page', () => {
     const parsed = parseAdminReportsQuery({
       get: (name) =>

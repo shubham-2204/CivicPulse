@@ -26,7 +26,7 @@ import type { CpSelectOption } from '../../shared/forms/cp-select.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
-import { officerWorkQueryParams, parseOfficerWorkQuery } from './pd01-officer-work-query';
+import { officerWorkQueryParams, parseOfficerWorkQuery } from './officer-work-query';
 
 const STATUS_KEYS = [
   'REPORTED',

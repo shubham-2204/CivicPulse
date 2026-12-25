@@ -31,10 +31,10 @@ import { AreaBarComponent, type AreaPick } from './area-bar.component';
 import { CommunityIssueCardComponent } from './community-issue-card.component';
 import { MapLegendComponent } from './map-legend.component';
 import {
-  communityQueryParams,
-  parseCommunityQuery,
-  type CommunityQuery,
-} from './pd01-community-query';
+  communityFeedQueryParams,
+  parseCommunityFeedQuery,
+  type CommunityFeedQuery,
+} from './community-feed-query';
 
 const COMMUNITY_CAP = 200;
 
@@ -91,7 +91,12 @@ export class CommunityPageComponent implements OnInit {
   readonly layer = signal<'street' | 'satellite'>('street');
   readonly supportingId = signal<number | null>(null);
   readonly supportErrors = signal<Record<number, string>>({});
-  readonly query = signal<CommunityQuery>({ lat: null, lon: null, radiusKm: null, invalid: false });
+  readonly query = signal<CommunityFeedQuery>({
+    lat: null,
+    lon: null,
+    radiusKm: null,
+    invalid: false,
+  });
 
   readonly mapMarkers = computed((): CivicMapMarker[] =>
     this.items().map((item) => ({
@@ -134,7 +139,7 @@ export class CommunityPageComponent implements OnInit {
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         switchMap((params) => {
-          const parsed = parseCommunityQuery(params);
+          const parsed = parseCommunityFeedQuery(params);
           this.query.set(parsed);
           return this.loadList();
         }),
@@ -250,7 +255,7 @@ export class CommunityPageComponent implements OnInit {
     }
 
     const params = this.route.snapshot.queryParamMap;
-    const parsed = parseCommunityQuery(params);
+    const parsed = parseCommunityFeedQuery(params);
     if (!parsed.invalid && parsed.lat === null && parsed.lon === null) {
       const sessionArea = this.areaStore.getArea();
       if (sessionArea) {
@@ -338,7 +343,7 @@ export class CommunityPageComponent implements OnInit {
   }): Promise<void> {
     await this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: communityQueryParams(next),
+      queryParams: communityFeedQueryParams(next),
     });
   }
 }

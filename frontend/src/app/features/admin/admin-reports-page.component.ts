@@ -32,7 +32,7 @@ import type { CpSelectOption } from '../../shared/forms/cp-select.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
-import { adminReportsQueryParams, parseAdminReportsQuery } from './pd01-admin-reports-query';
+import { adminReportsQueryParams, parseAdminReportsQuery } from './admin-reports-query';
 
 const STATUS_KEYS = [
   'REPORTED',

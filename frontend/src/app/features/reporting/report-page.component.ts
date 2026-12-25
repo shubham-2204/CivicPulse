@@ -35,7 +35,7 @@ import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banne
 import { ImageUploaderComponent } from '../../shared/media/cp-image-uploader.component';
 import { MapPickerComponent } from '../../shared/map/cp-map-picker.component';
 import type { MapCoordinates } from '../../shared/map/map-types';
-import { Af03WizardRules } from './af03-wizard-rules';
+import { REPORT_WIZARD_RULES } from './report-wizard-rules';
 import { CategoryTilesComponent } from './category-tiles.component';
 import { DuplicateSuggestionsComponent } from './duplicate-suggestions.component';
 import { quickTitleKeysForCategory } from './quick-titles';
@@ -65,7 +65,7 @@ import { WizardStepperComponent, type WizardStepId } from './wizard-stepper.comp
   styleUrl: './report-page.component.css',
 })
 export class ReportPageComponent implements OnInit {
-  readonly Af03 = Af03WizardRules;
+  readonly wizardRules = REPORT_WIZARD_RULES;
 
   private readonly api = inject(ApiClient);
   private readonly fb = inject(FormBuilder);
@@ -414,7 +414,7 @@ export class ReportPageComponent implements OnInit {
         const match = catalogue.categories.find((c) => c.code === code);
         if (match) {
           this.categoryId.set(match.id);
-          if (Af03WizardRules.skipServiceStepWhenCategoryQuery) {
+          if (REPORT_WIZARD_RULES.skipServiceStepWhenCategoryQuery) {
             this.step.set('details');
           }
         }

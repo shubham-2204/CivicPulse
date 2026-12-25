@@ -38,7 +38,7 @@ import type { CpSelectOption } from '../../shared/forms/cp-select.component';
 import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
 import { CpStatusChipComponent } from '../../shared/labels/cp-status-chip.component';
 import { CpTagComponent } from '../../shared/labels/cp-tag.component';
-import { parseReportsQuery, reportsQueryParams, type ReportsTab } from './pd01-reports-query';
+import { myReportsQueryParams, parseMyReportsQuery, type MyReportsTab } from './my-reports-query';
 
 const STATUS_KEYS: (keyof StatusCounts)[] = [
   'REPORTED',
@@ -90,7 +90,7 @@ export class MyReportsPageComponent implements OnInit {
     labelKey: `status.${key}`,
   }));
 
-  readonly tab = signal<ReportsTab>('active');
+  readonly tab = signal<MyReportsTab>('active');
   readonly status = signal('');
   readonly query = signal('');
   readonly page = signal(0);
@@ -115,7 +115,7 @@ export class MyReportsPageComponent implements OnInit {
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         switchMap((params) => {
-          const parsed = parseReportsQuery(params);
+          const parsed = parseMyReportsQuery(params);
           this.tab.set(parsed.tab);
           this.status.set(parsed.status);
           this.query.set(parsed.q);
@@ -235,13 +235,13 @@ export class MyReportsPageComponent implements OnInit {
   }
 
   private async writeQuery(next: {
-    tab: ReportsTab;
+    tab: MyReportsTab;
     status: string;
     q: string;
     page: number;
   }): Promise<void> {
     await this.router.navigate(['/reports'], {
-      queryParams: reportsQueryParams(next),
+      queryParams: myReportsQueryParams(next),
     });
   }
 
