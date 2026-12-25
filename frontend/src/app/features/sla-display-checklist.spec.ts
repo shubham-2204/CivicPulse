@@ -49,7 +49,7 @@ describe('SLA, overdue and priority display checklist (IMP-163)', () => {
     expect(report).toContain('dueAt: result.dueAt');
     expect(acknowledgement).toContain('ack.dueAt');
     expect(detail).toContain('cp-overdue-badge');
-    expect(detail).toContain('d.dueAt');
+    expect(detail).toContain('detail.dueAt');
     expect(myReports).toContain('cp-overdue-badge');
     expect(myReports).toContain('item.dueAt');
     expect(adminDashboard).toContain('item.dueAt');

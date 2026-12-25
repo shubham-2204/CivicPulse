@@ -91,41 +91,41 @@ export class ComplaintDetailPageComponent {
 
   readonly factItems = computed((): CpDetailListItem[] => {
     this.activeLang();
-    const d = this.detail();
-    if (!d) {
+    const detail = this.detail();
+    if (!detail) {
       return [];
     }
     return [
-      { labelKey: 'detail.category', value: this.categoryLabel(d) },
-      { labelKey: 'detail.department', value: this.departmentLabel(d) },
-      { labelKey: 'detail.address', value: d.address },
-      { labelKey: 'detail.zone', value: this.zoneLabel(d.zoneCode) },
+      { labelKey: 'detail.category', value: this.categoryLabel(detail) },
+      { labelKey: 'detail.department', value: this.departmentLabel(detail) },
+      { labelKey: 'detail.address', value: detail.address },
+      { labelKey: 'detail.zone', value: this.zoneLabel(detail.zoneCode) },
       {
         labelKey: 'detail.officer',
-        value: d.assignedOfficerName,
+        value: detail.assignedOfficerName,
         placeholderKey: 'detail.awaitingAssignment',
       },
-      { labelKey: 'detail.reportedBy', value: this.reportedByLabel(d.reportedBy) },
-      { labelKey: 'detail.createdAt', value: this.format.formatDateTime(d.createdAt) },
-      { labelKey: 'detail.dueAt', value: this.format.formatDateTime(d.dueAt) },
-      { labelKey: 'detail.lastUpdate', value: this.format.formatDateTime(d.updatedAt) },
+      { labelKey: 'detail.reportedBy', value: this.reportedByLabel(detail.reportedBy) },
+      { labelKey: 'detail.createdAt', value: this.format.formatDateTime(detail.createdAt) },
+      { labelKey: 'detail.dueAt', value: this.format.formatDateTime(detail.dueAt) },
+      { labelKey: 'detail.lastUpdate', value: this.format.formatDateTime(detail.updatedAt) },
       {
         labelKey: 'detail.resolvedAt',
-        value: d.resolvedAt ? this.format.formatDateTime(d.resolvedAt) : null,
+        value: detail.resolvedAt ? this.format.formatDateTime(detail.resolvedAt) : null,
       },
       {
         labelKey: 'detail.closedAt',
-        value: d.closedAt ? this.format.formatDateTime(d.closedAt) : null,
+        value: detail.closedAt ? this.format.formatDateTime(detail.closedAt) : null,
       },
     ];
   });
 
   readonly thumbItems = computed((): ImageThumbItem[] => {
-    const d = this.detail();
-    if (!d) {
+    const detail = this.detail();
+    if (!detail) {
       return [];
     }
-    return d.evidence.map((item) => ({
+    return detail.evidence.map((item) => ({
       id: String(item.id),
       url: item.url,
       captionKey: item.purpose === 'REPAIR' ? 'detail.evidenceRepair' : 'detail.evidenceOriginal',
@@ -144,14 +144,14 @@ export class ComplaintDetailPageComponent {
 
   readonly timelineEvents = computed((): CpTimelineEvent[] => {
     const lang = this.activeLang();
-    const d = this.detail();
-    if (!d) {
+    const detail = this.detail();
+    if (!detail) {
       return [];
     }
-    return d.timeline.map((event) => ({
+    return detail.timeline.map((event) => ({
       code: event.eventCode,
       status: event.toStatus,
-      note: this.resolveTimelineNote(event, d.anonymous, lang),
+      note: this.resolveTimelineNote(event, detail.anonymous, lang),
       actorDisplayName: event.actorName,
       occurredAt: event.createdAt,
     }));
