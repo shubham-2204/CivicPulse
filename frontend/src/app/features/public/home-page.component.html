@@ -1,0 +1,158 @@
+<div class="cp-home">
+  <section class="cp-home__intro" aria-labelledby="home-heading">
+    <div class="cp-home__intro-copy">
+      <h1 id="home-heading" tabindex="-1">{{ 'home.title' | transloco }}</h1>
+      <p>{{ 'home.intro' | transloco }}</p>
+      <div class="cp-home__actions">
+        @if (reportPath(); as path) {
+          <a class="cp-home__cta cp-home__cta--primary" [routerLink]="path">{{
+            'home.report' | transloco
+          }}</a>
+        }
+        <a class="cp-home__cta" routerLink="/track">{{ 'home.track' | transloco }}</a>
+      </div>
+    </div>
+    <form class="cp-home__track" (ngSubmit)="track()">
+      <label class="cp-home__track-label" for="cp-home-track">{{
+        'home.trackLabel' | transloco
+      }}</label>
+      <input
+        id="cp-home-track"
+        class="cp-home__track-input"
+        name="reference"
+        autocomplete="off"
+        [ngModel]="trackReference()"
+        (ngModelChange)="trackReference.set($event)"
+      />
+      <cp-button type="submit" variant="secondary">{{ 'home.trackAction' | transloco }}</cp-button>
+    </form>
+  </section>
+
+  <section class="cp-home__figures" aria-labelledby="home-figures">
+    <h2 id="home-figures">{{ 'home.figuresTitle' | transloco }}</h2>
+    @if (statsLoading()) {
+      <div class="cp-home__figures-loading">
+        <cp-loading-indicator />
+      </div>
+    } @else if (statsError(); as err) {
+      <cp-message-banner tone="error" [bodyKey]="err" />
+    } @else if (stats(); as data) {
+      <div class="cp-home__tiles">
+        <cp-kpi-tile labelKey="home.tileTotal" [value]="data.total" />
+        <cp-kpi-tile labelKey="home.tileAwaiting" [value]="data.awaitingReview" />
+        <cp-kpi-tile labelKey="home.tileWorking" [value]="data.beingWorkedOn" />
+        <cp-kpi-tile labelKey="home.tileResolved" [value]="data.resolved" />
+        <cp-kpi-tile
+          labelKey="home.tileResolvedPercent"
+          [value]="percentLabel(data.resolvedPercent)"
+        />
+        <div class="cp-home__average">
+          <cp-kpi-tile
+            labelKey="home.tileAverage"
+            [value]="averageLabel(data.averageHoursToClosure)"
+            unitKey="home.hoursUnit"
+          />
+          @if (data.averageHoursToClosure === null) {
+            <span class="cp-visually-hidden">{{ 'home.averageNoData' | transloco }}</span>
+          }
+        </div>
+        <cp-kpi-tile labelKey="home.tileCategories" [value]="data.categoryCount" />
+        <cp-kpi-tile labelKey="home.tileZones" [value]="data.zoneCount" />
+      </div>
+    }
+  </section>
+
+  <section id="services" class="cp-home__catalogue" aria-labelledby="home-services">
+    <h2 id="home-services">{{ 'home.catalogueTitle' | transloco }}</h2>
+    @if (catalogueError(); as err) {
+      <cp-message-banner tone="error" [bodyKey]="err" />
+    } @else {
+      <div class="cp-home__category-grid">
+        @for (category of categories(); track category.id) {
+          @if (catalogueLinksReport()) {
+            <a
+              class="cp-home__category"
+              [routerLink]="['/report']"
+              [queryParams]="{ category: category.code }"
+              [attr.aria-label]="categoryName(category)"
+              [attr.data-category-code]="category.code"
+              [attr.data-category-icon]="categoryIcon(category)"
+            >
+              <ng-container
+                [ngTemplateOutlet]="categoryBody"
+                [ngTemplateOutletContext]="{ $implicit: category }"
+              />
+            </a>
+          } @else {
+            <div
+              class="cp-home__category cp-home__category--info"
+              [attr.data-category-code]="category.code"
+              [attr.data-category-icon]="categoryIcon(category)"
+            >
+              <ng-container
+                [ngTemplateOutlet]="categoryBody"
+                [ngTemplateOutletContext]="{ $implicit: category }"
+              />
+            </div>
+          }
+        }
+        <ng-template #categoryBody let-category>
+          <span class="cp-home__category-icon" aria-hidden="true">
+            <cp-icon [name]="categoryIcon(category)" size="xl" />
+          </span>
+          <span class="cp-home__category-name">{{ categoryLabel(category.code) }}</span>
+          <span class="cp-home__category-dept">{{ departmentLabel(category.departmentId) }}</span>
+          <span class="cp-home__category-hours">{{
+            'report.targetHours' | transloco: { hours: category.targetHours }
+          }}</span>
+        </ng-template>
+      </div>
+    }
+  </section>
+
+  <section id="how-it-works" class="cp-home__how" aria-labelledby="home-how">
+    <h2 id="home-how">{{ 'home.howTitle' | transloco }}</h2>
+    <ol class="cp-home__steps">
+      <li>
+        <span class="cp-home__step-n" aria-hidden="true">1</span>
+        <h3>{{ 'home.howReport' | transloco }}</h3>
+        <p>{{ 'home.howReportBody' | transloco }}</p>
+      </li>
+      <li>
+        <span class="cp-home__step-n" aria-hidden="true">2</span>
+        <h3>{{ 'home.howAssign' | transloco }}</h3>
+        <p>{{ 'home.howAssignBody' | transloco }}</p>
+      </li>
+      <li>
+        <span class="cp-home__step-n" aria-hidden="true">3</span>
+        <h3>{{ 'home.howRepair' | transloco }}</h3>
+        <p>{{ 'home.howRepairBody' | transloco }}</p>
+      </li>
+      <li>
+        <span class="cp-home__step-n" aria-hidden="true">4</span>
+        <h3>{{ 'home.howVerify' | transloco }}</h3>
+        <p>{{ 'home.howVerifyBody' | transloco }}</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="cp-home__anon" aria-labelledby="home-anon">
+    <h2 id="home-anon">{{ 'home.anonTitle' | transloco }}</h2>
+    <p>{{ 'home.anonBody' | transloco }}</p>
+  </section>
+
+  <section class="cp-home__zones" aria-labelledby="home-zones">
+    <h2 id="home-zones">{{ 'home.zonesTitle' | transloco }}</h2>
+    @if (zonesError(); as err) {
+      <cp-message-banner tone="error" [bodyKey]="err" />
+    } @else {
+      <ul class="cp-home__zone-list">
+        @for (name of zoneNames(); track name) {
+          <li>
+            <span class="cp-home__zone-tag">{{ name }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
