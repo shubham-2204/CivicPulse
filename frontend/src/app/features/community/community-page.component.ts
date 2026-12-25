@@ -214,7 +214,7 @@ export class CommunityPageComponent implements OnInit {
   private readonly areaBar = viewChild(AreaBarComponent);
 
   readonly cap = COMMUNITY_CAP;
-  readonly isMapEntry = computed(() => this.route.snapshot.routeConfig?.path === 'community/map');
+  readonly isMapEntry = computed(() => this.route.snapshot.routeConfig?.path === 'map');
   readonly titleKey = computed(() =>
     this.isMapEntry() ? 'community.mapTitle' : 'community.feedTitle',
   );

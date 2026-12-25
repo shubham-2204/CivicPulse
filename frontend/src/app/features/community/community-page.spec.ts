@@ -169,7 +169,7 @@ describe('CommunityPageComponent (IMP-157)', () => {
           provide: ActivatedRoute,
           useValue: {
             queryParamMap: of(convertToParamMap({})),
-            snapshot: { queryParamMap: convertToParamMap({}), routeConfig: { path: 'community' } },
+            snapshot: { queryParamMap: convertToParamMap({}), routeConfig: { path: '' } },
           },
         },
         {
@@ -270,7 +270,7 @@ describe('CommunityPageComponent (IMP-157)', () => {
             queryParamMap: of(convertToParamMap({ lat: '26.9' })),
             snapshot: {
               queryParamMap: convertToParamMap({ lat: '26.9' }),
-              routeConfig: { path: 'community' },
+              routeConfig: { path: '' },
             },
           },
         },
