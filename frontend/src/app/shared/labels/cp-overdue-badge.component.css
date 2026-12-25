@@ -1,0 +1,13 @@
+.cp-overdue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-space-1h);
+  min-height: var(--cp-chip-height);
+  padding: 0 var(--cp-space-2);
+  border-radius: var(--cp-radius-pill);
+  border: var(--cp-border-width-1) solid var(--cp-color-status-overdue-border);
+  background: var(--cp-color-status-overdue-bg);
+  color: var(--cp-color-status-overdue-text);
+  font-size: var(--cp-font-size-label);
+  font-weight: var(--cp-font-weight-semibold);
+}
