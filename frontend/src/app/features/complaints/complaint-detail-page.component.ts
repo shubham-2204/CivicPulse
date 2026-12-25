@@ -1,12 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  OnInit,
-  signal,
-} from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -220,7 +213,7 @@ import { SubmissionAcknowledgementComponent } from './submission-acknowledgement
     }
   `,
 })
-export class ComplaintDetailPageComponent implements OnInit {
+export class ComplaintDetailPageComponent {
   private readonly api = inject(ApiClient);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -336,10 +329,8 @@ export class ComplaintDetailPageComponent implements OnInit {
       this.ack.set(state.acknowledgement);
       history.replaceState({ ...history.state, acknowledgement: undefined }, '');
     }
-  }
 
-  ngOnInit(): void {
-    this.route.paramMap.subscribe((params) => {
+    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       const id = Number(params.get('id'));
       if (!Number.isFinite(id) || id <= 0) {
         this.loadErrorKey.set('complaints.loadFailed');

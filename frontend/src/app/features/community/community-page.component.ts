@@ -2,11 +2,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   OnInit,
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -271,9 +273,11 @@ export class CommunityPageComponent implements OnInit {
     });
   });
 
+  private readonly destroyRef = inject(DestroyRef);
+
   ngOnInit(): void {
     void this.bootstrap();
-    this.route.queryParamMap.subscribe((params) => {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const parsed = parseCommunityQuery(params);
       this.query.set(parsed);
       void this.load();

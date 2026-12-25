@@ -2,10 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   OnInit,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -256,9 +258,11 @@ export class AdminReportsPageComponent implements OnInit {
     })),
   );
 
+  private readonly destroyRef = inject(DestroyRef);
+
   ngOnInit(): void {
     void this.loadCatalogue();
-    this.route.queryParamMap.subscribe((params) => {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const parsed = parseAdminReportsQuery(params);
       this.status.set(parsed.status);
       this.categoryId.set(parsed.categoryId);
