@@ -1,5 +1,14 @@
-import { expect, test, type Page } from '@playwright/test';
-import { citizenUser, stubSession as stubMockSession } from '../support/mock-api';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { attachCspViolationListener } from '../support/csp-guard';
+import {
+  citizenUser,
+  stubEmptyCommunityFeed,
+  stubMyComplaints,
+  stubProfile,
+  stubReverseGeocode,
+  stubSession as stubMockSession,
+  stubZones,
+} from '../support/mock-api';
 
 /**
  * Regression coverage for layout defects around links, the drawer, skip links and map stacking.
@@ -146,16 +155,7 @@ async function stubInsights(page: Page): Promise<void> {
       }),
     }),
   );
-  await page.route('**/api/v1/zones', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        zones: [],
-        other: { code: 'OTHER', nameEn: 'Other areas', nameHi: 'Other areas' },
-      }),
-    }),
-  );
+  await stubZones(page);
 }
 
 test.describe('DEF-06 sidebar current page', () => {
@@ -266,5 +266,108 @@ test.describe('DEF-05 map controls stay beneath dialogs', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('.cp-dialog')).toBeHidden();
     expect(await topmostIsInside(page, '.leaflet-control-zoom-in', '.leaflet-control')).toBe(true);
+  });
+});
+
+async function expectLoadedImage(image: Locator, src: string): Promise<void> {
+  await expect(image).toHaveAttribute('src', src);
+  await expect
+    .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+    .toBe(true);
+}
+
+for (const display of [
+  { deviceScaleFactor: 1, iconFile: 'marker-icon.png' },
+  { deviceScaleFactor: 2, iconFile: 'marker-icon-2x.png' },
+]) {
+  test.describe(`BUG-01 single-pin map marker (${display.deviceScaleFactor}x)`, () => {
+    test.use({ deviceScaleFactor: display.deviceScaleFactor });
+
+    test('account home location map renders the marker icon and shadow', async ({ page }) => {
+      await stubSession(page, true);
+      await stubProfile(page);
+      await stubZones(page);
+      await stubReverseGeocode(page);
+
+      await page.goto('/account');
+
+      await expectLoadedImage(
+        page.locator('img.leaflet-marker-icon'),
+        `/assets/leaflet/${display.iconFile}`,
+      );
+      await expectLoadedImage(
+        page.locator('img.leaflet-marker-shadow'),
+        '/assets/leaflet/marker-shadow.png',
+      );
+    });
+  });
+}
+
+/** Lets any render scheduled by the latest navigation finish before checking that nothing changed. */
+async function waitForNextFrames(page: Page): Promise<void> {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+}
+
+test.describe('BUG-04 route announcements', () => {
+  test.use({ viewport: { width: 1366, height: 900 } });
+
+  const VISUALLY_HIDDEN_SIZE = '1px';
+
+  async function expectRouteAnnounced(page: Page, heading: string): Promise<void> {
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeFocused();
+    await expect(page).toHaveTitle(`${heading} · CivicPulse`);
+    await expect(page.locator('.cdk-live-announcer-element')).toHaveText(heading);
+  }
+
+  async function openNearbyFeed(page: Page): Promise<void> {
+    await page.goto('/community');
+    await expectRouteAnnounced(page, 'Nearby feed');
+  }
+
+  async function openFromSidebar(page: Page, heading: string): Promise<void> {
+    await page.locator('.cp-nav--sidebar').getByRole('link', { name: heading }).click();
+    await expectRouteAnnounced(page, heading);
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await stubSession(page, true);
+    await stubInsights(page);
+    await stubProfile(page);
+    await stubReverseGeocode(page);
+    await stubEmptyCommunityFeed(page);
+    await stubMyComplaints(page);
+  });
+
+  test('changing the radius keeps focus on the radius input', async ({ page }) => {
+    await openNearbyFeed(page);
+    const radius = page.locator('#area-radius-num');
+
+    await radius.fill('8');
+    await radius.dispatchEvent('change');
+    await expect(page).toHaveURL(/radiusKm=8/);
+    await waitForNextFrames(page);
+
+    await expect(radius).toBeFocused();
+  });
+
+  test('each route updates the title and a visually hidden announcement', async ({ page }) => {
+    const violations = attachCspViolationListener(page);
+    await openNearbyFeed(page);
+
+    await openFromSidebar(page, 'My reports');
+    await openFromSidebar(page, 'Insights');
+    await openFromSidebar(page, 'Account');
+
+    const announcer = page.locator('.cdk-live-announcer-element');
+    await expect(announcer).toHaveCSS('position', 'absolute');
+    await expect(announcer).toHaveCSS('overflow', 'hidden');
+    await expect(announcer).toHaveCSS('width', VISUALLY_HIDDEN_SIZE);
+    await expect(announcer).toHaveCSS('height', VISUALLY_HIDDEN_SIZE);
+    expect(violations()).toEqual([]);
   });
 });

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { provideTestTransloco, seedTranslations } from '../../../testing/transloco-testing';
 import { CpOverdueBadgeComponent } from './cp-overdue-badge.component';
-import { CpPriorityChipComponent } from './cp-priority-chip.component';
+import { type ComplaintPriority, CpPriorityChipComponent } from './cp-priority-chip.component';
 import { CpStatusChipComponent, type ComplaintStatus } from './cp-status-chip.component';
 import { CpTagComponent } from './cp-tag.component';
 
@@ -47,6 +47,8 @@ const statuses: ComplaintStatus[] = [
   'CLOSED',
   'REJECTED',
 ];
+
+const INACTIVE_BAR_OPACITY = '0.25';
 
 describe('status and labelling', () => {
   beforeEach(async () => {
@@ -99,6 +101,38 @@ describe('status and labelling', () => {
       fixture.detectChanges();
       expect((fixture.nativeElement as HTMLElement).textContent).toContain(en.priority[priority]);
     }
+  });
+
+  it.each<{ priority: ComplaintPriority; bars: { d: string; opacity: string | null }[] }>([
+    {
+      priority: 'HIGH',
+      bars: [{ d: 'M6 19V11M12 19V8M18 19V5', opacity: null }],
+    },
+    {
+      priority: 'MEDIUM',
+      bars: [
+        { d: 'M6 19V11M12 19V8', opacity: null },
+        { d: 'M18 19V5', opacity: INACTIVE_BAR_OPACITY },
+      ],
+    },
+    {
+      priority: 'LOW',
+      bars: [
+        { d: 'M6 19V11', opacity: null },
+        { d: 'M12 19V8M18 19V5', opacity: INACTIVE_BAR_OPACITY },
+      ],
+    },
+  ])('renders the $priority priority chip as a three-bar meter', ({ priority, bars }) => {
+    const fixture = TestBed.createComponent(CpPriorityChipComponent);
+    fixture.componentRef.setInput('priority', priority);
+    fixture.detectChanges();
+
+    const host: HTMLElement = fixture.nativeElement;
+    const rendered = Array.from(host.querySelectorAll('svg path'), (path) => ({
+      d: path.getAttribute('d'),
+      opacity: path.getAttribute('opacity'),
+    }));
+    expect(rendered).toEqual(bars);
   });
 
   it('renders a neutral tag with its label', () => {

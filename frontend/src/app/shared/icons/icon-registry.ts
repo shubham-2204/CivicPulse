@@ -80,6 +80,30 @@ const categoryStroke = {
   'stroke-linejoin': 'round',
 } as const;
 
+const priorityBarStroke = {
+  ...stroke,
+  'stroke-linecap': 'round',
+} as const;
+
+const priorityTrackStroke = {
+  ...priorityBarStroke,
+  opacity: 0.25,
+} as const;
+
+const priorityBars = ['M6 19V11', 'M12 19V8', 'M18 19V5'] as const;
+
+function buildPriorityIconNodes(activeBars: 1 | 2 | 3): readonly CpIconNode[] {
+  const active: CpIconNode = {
+    tag: 'path',
+    attrs: { d: priorityBars.slice(0, activeBars).join(''), ...priorityBarStroke },
+  };
+  const inactiveBars = priorityBars.slice(activeBars);
+  if (inactiveBars.length === 0) {
+    return [active];
+  }
+  return [active, { tag: 'path', attrs: { d: inactiveBars.join(''), ...priorityTrackStroke } }];
+}
+
 function buildCategoryIconNodes(): Record<CpCategoryIconName, readonly CpIconNode[]> {
   const entries: [CpCategoryIconName, readonly CpIconNode[]][] = [];
   for (const [slug, shape] of Object.entries(CATEGORY_SVG_SHAPES) as [
@@ -136,36 +160,9 @@ export const CP_ICON_NODES: Record<CpIconName, readonly CpIconNode[]> = {
     { tag: 'circle', attrs: { cx: 12, cy: 13, r: 7, ...stroke } },
     { tag: 'path', attrs: { d: 'M12 10v3l2 2M9 4h6', ...stroke } },
   ],
-  'priority-high': [
-    {
-      tag: 'path',
-      attrs: {
-        d: 'M6 18V8M12 18V6M18 18V4',
-        ...stroke,
-        'stroke-linecap': 'round',
-      },
-    },
-  ],
-  'priority-medium': [
-    {
-      tag: 'path',
-      attrs: {
-        d: 'M6 18V10M12 18V8',
-        ...stroke,
-        'stroke-linecap': 'round',
-      },
-    },
-  ],
-  'priority-low': [
-    {
-      tag: 'path',
-      attrs: {
-        d: 'M6 18V12',
-        ...stroke,
-        'stroke-linecap': 'round',
-      },
-    },
-  ],
+  'priority-high': buildPriorityIconNodes(3),
+  'priority-medium': buildPriorityIconNodes(2),
+  'priority-low': buildPriorityIconNodes(1),
   check: [
     { tag: 'circle', attrs: { cx: 12, cy: 12, r: 8, ...stroke } },
     { tag: 'path', attrs: { d: 'M8 12l2.5 2.5L16 9', ...stroke } },

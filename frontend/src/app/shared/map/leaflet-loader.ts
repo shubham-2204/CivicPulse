@@ -2,6 +2,8 @@ import type * as LeafletNS from 'leaflet';
 
 export type LeafletModule = typeof LeafletNS;
 
+const LEAFLET_ASSET_BASE = '/assets/leaflet/';
+
 let leafletPromise: Promise<LeafletModule> | null = null;
 let clusterPromise: Promise<{
   MarkerClusterGroup: new (...args: unknown[]) => LeafletNS.Layer;
@@ -27,14 +29,11 @@ function ensureStylesheet(href: string): void {
 /** Loads Leaflet (+ CSS) once; call only from map screens. */
 export function loadLeaflet(): Promise<LeafletModule> {
   if (!leafletPromise) {
-    ensureStylesheet('/assets/leaflet/leaflet.css');
+    ensureStylesheet(`${LEAFLET_ASSET_BASE}leaflet.css`);
     leafletPromise = import('leaflet').then((mod) => {
       const L = ((mod as { default?: LeafletModule }).default ?? mod) as LeafletModule;
-      L.Icon.Default.mergeOptions({
-        iconRetinaUrl: '/assets/leaflet/marker-icon-2x.png',
-        iconUrl: '/assets/leaflet/marker-icon.png',
-        shadowUrl: '/assets/leaflet/marker-shadow.png',
-      });
+      // Leaflet prepends imagePath to its default marker icon filenames.
+      L.Icon.Default.mergeOptions({ imagePath: LEAFLET_ASSET_BASE });
       // leaflet.markercluster 2.0.0 reads the Leaflet namespace from globalThis.L.
       (globalThis as { L?: LeafletModule }).L = L;
       return L;
@@ -73,7 +72,7 @@ export async function loadMarkerCluster(): Promise<{
   if (!clusterPromise) {
     clusterPromise = (async () => {
       await loadLeaflet();
-      ensureStylesheet('/assets/leaflet/MarkerCluster.Default.css');
+      ensureStylesheet(`${LEAFLET_ASSET_BASE}MarkerCluster.Default.css`);
       const mod = await import('leaflet.markercluster');
       const Group =
         (mod as { MarkerClusterGroup?: new (...args: unknown[]) => LeafletNS.Layer })
