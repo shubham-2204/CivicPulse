@@ -1,0 +1,48 @@
+namespace CivicPulse.Application.Validation;
+
+/// <summary>Registration field rules in the order the form presents them.</summary>
+public static class RegisterCitizenValidator
+{
+    public const string PasswordsDoNotMatch = "PASSWORDS_DO_NOT_MATCH";
+    public const string PasswordRuleCode = "PASSWORD_RULE";
+    public const string EmailAlreadyRegistered = "EMAIL_ALREADY_REGISTERED";
+
+    public static IReadOnlyDictionary<string, string[]> Validate(
+        string? displayName,
+        string? email,
+        string? password,
+        string? passwordConfirmation)
+    {
+        var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
+
+        var name = displayName?.Trim() ?? string.Empty;
+        if (name.Length == 0)
+        {
+            errors["displayName"] = ["REQUIRED"];
+        }
+        else if (name.Length > 80)
+        {
+            errors["displayName"] = ["TOO_LONG"];
+        }
+
+        var normalizedEmail = email?.Trim() ?? string.Empty;
+        if (normalizedEmail.Length == 0 || normalizedEmail.Length > 190 || !EmailFormat.IsValid(normalizedEmail))
+        {
+            errors["email"] = ["INVALID_EMAIL"];
+        }
+
+        if (!PasswordRule.IsValid(password))
+        {
+            errors["password"] = [PasswordRuleCode];
+        }
+
+        if (!string.Equals(password, passwordConfirmation, StringComparison.Ordinal))
+        {
+            errors["passwordConfirmation"] = [PasswordsDoNotMatch];
+        }
+
+        return errors;
+    }
+
+    public static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
+}

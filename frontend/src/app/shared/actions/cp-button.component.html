@@ -1,0 +1,28 @@
+<button
+  class="cp-button"
+  [class.cp-button--primary]="variant() === 'primary'"
+  [class.cp-button--secondary]="variant() === 'secondary'"
+  [class.cp-button--tertiary]="variant() === 'tertiary'"
+  [class.cp-button--danger]="variant() === 'danger'"
+  [class.cp-button--sm]="size() === 'sm'"
+  [attr.type]="type()"
+  [disabled]="disabled() || busy()"
+  [attr.aria-busy]="busy() ? true : null"
+  [attr.aria-describedby]="disabledReasonId()"
+  [attr.aria-label]="ariaLabel()"
+>
+  @if (busy()) {
+    <cp-icon name="spinner" size="sm" />
+    <span>{{ 'common.sending' | transloco }}</span>
+  } @else {
+    @if (icon(); as iconName) {
+      <cp-icon [name]="iconName" size="sm" />
+    }
+    <span class="cp-button__label"><ng-content /></span>
+  }
+</button>
+@if (disabled() && disabledReasonKey()) {
+  <span class="cp-button__reason" [id]="disabledReasonId()">{{
+    disabledReasonKey()! | transloco
+  }}</span>
+}

@@ -1,0 +1,8 @@
+<span
+  class="cp-status-chip"
+  [class.cp-status-chip--lg]="size() === 'lg'"
+  [attr.data-status]="status()"
+>
+  <cp-icon [name]="icon()" size="sm" />
+  <span class="cp-status-chip__label">{{ labelKey() | transloco }}</span>
+</span>

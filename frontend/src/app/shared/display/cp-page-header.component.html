@@ -1,0 +1,9 @@
+<header class="cp-page-header">
+  <div class="cp-page-header__text">
+    <h1 class="cp-page-header__title" tabindex="-1">{{ titleKey() | transloco }}</h1>
+    @if (descriptionKey()) {
+      <p class="cp-page-header__desc">{{ descriptionKey()! | transloco }}</p>
+    }
+  </div>
+  <div class="cp-page-header__actions"><ng-content select="[pageActions]" /></div>
+</header>

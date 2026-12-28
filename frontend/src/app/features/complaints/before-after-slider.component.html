@@ -1,0 +1,29 @@
+<section class="cp-ba" [attr.aria-label]="'detail.beforeAfter' | transloco">
+  <div class="cp-ba__frame">
+    <img class="cp-ba__img" [src]="afterUrl()" [attr.alt]="'detail.after' | transloco" />
+    <img
+      class="cp-ba__img cp-ba__img--before"
+      [src]="beforeUrl()"
+      [attr.alt]="'detail.before' | transloco"
+      [style.clip-path]="'inset(0 ' + (100 - position()) + '% 0 0)'"
+    />
+    <div class="cp-ba__divider" [style.left.%]="position()" aria-hidden="true"></div>
+  </div>
+  <label class="cp-ba__label" for="cp-ba-range">
+    {{ 'detail.beforeAfterControl' | transloco }}
+  </label>
+  <input
+    id="cp-ba-range"
+    class="cp-ba__range"
+    type="range"
+    min="0"
+    max="100"
+    [value]="position()"
+    [attr.aria-valuetext]="'detail.beforeAfterValueText' | transloco: { percent: position() }"
+    (input)="onInput($event)"
+  />
+  <div class="cp-ba__captions">
+    <span>{{ 'detail.before' | transloco }}</span>
+    <span>{{ 'detail.after' | transloco }}</span>
+  </div>
+</section>

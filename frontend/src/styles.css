@@ -1,0 +1,10 @@
+/*
+ * Global stylesheet. The order matters: tokens first, then the rules that consume them.
+ * tokens.css is generated (npm run generate:tokens); the other partials are handwritten.
+ */
+@import './styles/tokens.css';
+@import '@angular/cdk/a11y-prebuilt.css';
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/map-markers.css';
+@import './styles/print.css';

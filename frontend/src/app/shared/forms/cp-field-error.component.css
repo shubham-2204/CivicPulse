@@ -1,0 +1,7 @@
+.cp-field-error {
+  margin: var(--cp-space-1) 0 0;
+  display: flex;
+  gap: var(--cp-space-2);
+  color: var(--cp-color-error-text);
+  font-size: var(--cp-font-size-caption);
+}

@@ -1,0 +1,20 @@
+using CivicPulse.Api.Contracts;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CivicPulse.Api.Controllers;
+
+/// <summary>Liveness probe. No database access.</summary>
+[ApiController]
+[Route("api/v1")]
+public sealed class HealthController : ControllerBase
+{
+    [HttpGet("health")]
+    [AllowAnonymous]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult Get()
+    {
+        Response.Headers.CacheControl = "no-store";
+        return Ok(new HealthResponse("UP"));
+    }
+}

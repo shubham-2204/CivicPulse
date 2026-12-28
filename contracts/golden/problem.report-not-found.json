@@ -1,0 +1,9 @@
+{
+  "type": "urn:civicpulse:error:REPORT_NOT_FOUND",
+  "title": "We could not complete that action",
+  "status": 404,
+  "detail": "This report could not be found.",
+  "instance": "/api/v1/complaints/999999999",
+  "code": "REPORT_NOT_FOUND",
+  "traceId": "TRACE-ID"
+}

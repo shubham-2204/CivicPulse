@@ -1,0 +1,234 @@
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using CivicPulse.Domain.Lifecycle;
+
+namespace CivicPulse.Domain.Entities;
+
+/// <summary>
+/// Complaint aggregate root with guarded lifecycle methods.
+/// </summary>
+public sealed class Complaint
+{
+    private Complaint()
+    {
+    }
+
+    public long Id { get; private set; }
+
+    public string Reference { get; private set; } = null!;
+
+    public string Title { get; private set; } = null!;
+
+    public string Description { get; private set; } = null!;
+
+    public string Address { get; private set; } = null!;
+
+    public double Latitude { get; private set; }
+
+    public double Longitude { get; private set; }
+
+    public long CategoryId { get; private set; }
+
+    public long DepartmentId { get; private set; }
+
+    public long ReporterId { get; private set; }
+
+    /// <summary>HMAC fingerprint; never projected into DTOs or logs.</summary>
+    public string ReporterFingerprint { get; private set; } = null!;
+
+    public bool Anonymous { get; private set; }
+
+    public ComplaintStatus Status { get; private set; }
+
+    public long? AssignedOfficerId { get; private set; }
+
+    public string ZoneCode { get; private set; } = null!;
+
+    public DateTime DueAt { get; private set; }
+
+    public long? IssueRootId { get; private set; }
+
+    public DateTime CreatedAt { get; private set; }
+
+    public DateTime UpdatedAt { get; private set; }
+
+    public DateTime? ResolvedAt { get; private set; }
+
+    public DateTime? ClosedAt { get; private set; }
+
+    public DateTime? DeletedAt { get; private set; }
+
+    public bool IsDeleted => DeletedAt is not null;
+
+    /// <summary>Create a newly reported complaint.</summary>
+    public static Complaint CreateReported(
+        string reference,
+        NewComplaintDetails details,
+        long departmentId,
+        long reporterId,
+        string reporterFingerprint,
+        string zoneCode,
+        DateTime dueAtUtc,
+        DateTime createdAtUtc)
+    {
+        ArgumentNullException.ThrowIfNull(details);
+        ArgumentException.ThrowIfNullOrWhiteSpace(reference);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Title);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Description);
+        ArgumentException.ThrowIfNullOrWhiteSpace(details.Address);
+        ArgumentException.ThrowIfNullOrWhiteSpace(reporterFingerprint);
+        ArgumentException.ThrowIfNullOrWhiteSpace(zoneCode);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(details.CategoryId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(departmentId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(reporterId);
+
+        var now = Utc(createdAtUtc);
+        return new Complaint
+        {
+            Reference = reference.Trim(),
+            Title = details.Title.Trim(),
+            Description = details.Description.Trim(),
+            Address = details.Address.Trim(),
+            Latitude = details.Latitude,
+            Longitude = details.Longitude,
+            CategoryId = details.CategoryId,
+            DepartmentId = departmentId,
+            ReporterId = reporterId,
+            ReporterFingerprint = reporterFingerprint,
+            Anonymous = details.Anonymous,
+            Status = ComplaintStatus.Reported,
+            AssignedOfficerId = null,
+            ZoneCode = zoneCode.Trim(),
+            DueAt = Utc(dueAtUtc),
+            IssueRootId = null,
+            CreatedAt = now,
+            UpdatedAt = now,
+            ResolvedAt = null,
+            ClosedAt = null,
+            DeletedAt = null,
+        };
+    }
+
+    /// <summary>Set after insert: the complaint's own id, or the linked issue root.</summary>
+    public void SetIssueRootId(long issueRootId)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(issueRootId);
+        IssueRootId = issueRootId;
+    }
+
+    /// <summary>Assign or reassign (event code follows current status).</summary>
+    public ComplaintTransition Assign(long departmentId, long officerId, DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var action = Status == ComplaintStatus.Assigned
+            ? ComplaintAction.Reassign
+            : ComplaintAction.Assign;
+        var transition = ComplaintStateMachine.Require(action, Status);
+
+        DepartmentId = departmentId;
+        AssignedOfficerId = officerId;
+        Status = transition.ToStatus;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Reject(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Reject, Status);
+        Status = transition.ToStatus;
+        AssignedOfficerId = null;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition StartWork(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.StartWork, Status);
+        Status = transition.ToStatus;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition PostProgress()
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.PostProgress, Status);
+        // Progress does not change status or updated_at.
+        return transition;
+    }
+
+    public ComplaintTransition Resolve(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Resolve, Status);
+        var now = Utc(utcNow);
+        Status = transition.ToStatus;
+        ResolvedAt = now;
+        Touch(now, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Confirm(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Confirm, Status);
+        var now = Utc(utcNow);
+        Status = transition.ToStatus;
+        ClosedAt = now;
+        Touch(now, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Reopen(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Reopen, Status);
+        Status = transition.ToStatus;
+        ResolvedAt = null;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition SoftDelete(DateTime utcNow)
+    {
+        EnsureNotDeleted();
+        var transition = ComplaintStateMachine.Require(ComplaintAction.SoftDelete, Status);
+        DeletedAt = Utc(utcNow);
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    public ComplaintTransition Restore(DateTime utcNow)
+    {
+        if (!IsDeleted)
+        {
+            throw new NotFoundException(ErrorCodes.ReportNotFound);
+        }
+
+        var transition = ComplaintStateMachine.Require(ComplaintAction.Restore, Status);
+        DeletedAt = null;
+        Touch(utcNow, transition.TouchUpdatedAt);
+        return transition;
+    }
+
+    private void EnsureNotDeleted()
+    {
+        if (IsDeleted)
+        {
+            throw new NotFoundException(ErrorCodes.ReportNotFound);
+        }
+    }
+
+    private void Touch(DateTime utcNow, bool touchUpdatedAt)
+    {
+        if (touchUpdatedAt)
+        {
+            UpdatedAt = Utc(utcNow);
+        }
+    }
+
+    private static DateTime Utc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
+}

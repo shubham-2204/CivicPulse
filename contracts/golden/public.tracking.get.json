@@ -1,0 +1,44 @@
+{
+  "reference": "CP-REF-1",
+  "title": "Road cave-in beside the school",
+  "category": {
+    "name": "Roads"
+  },
+  "department": {
+    "name": "Roads and Infrastructure"
+  },
+  "status": "CLOSED",
+  "zoneCode": "CIVIL_LINES",
+  "address": "Near the main gate entrance",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "dueAt": "2026-01-01T00:00:00Z",
+  "overdue": false,
+  "updatedAt": "2026-01-01T00:00:00Z",
+  "timeline": [
+    {
+      "eventCode": "REPORTED",
+      "status": "REPORTED",
+      "at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "eventCode": "ASSIGNED",
+      "status": "ASSIGNED",
+      "at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "eventCode": "WORK_STARTED",
+      "status": "IN_PROGRESS",
+      "at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "eventCode": "REPAIR_SUBMITTED",
+      "status": "RESOLVED",
+      "at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "eventCode": "CITIZEN_CONFIRMED",
+      "status": "CLOSED",
+      "at": "2026-01-01T00:00:00Z"
+    }
+  ]
+}

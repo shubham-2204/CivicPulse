@@ -1,0 +1,23 @@
+{
+  "type": "urn:civicpulse:error:VALIDATION_FAILED",
+  "title": "We could not complete that action",
+  "status": 400,
+  "detail": "Check the highlighted fields.",
+  "instance": "/api/v1/auth/register",
+  "code": "VALIDATION_FAILED",
+  "traceId": "TRACE-ID",
+  "errors": {
+    "displayName": [
+      "REQUIRED"
+    ],
+    "email": [
+      "INVALID_EMAIL"
+    ],
+    "password": [
+      "PASSWORD_RULE"
+    ],
+    "passwordConfirmation": [
+      "PASSWORDS_DO_NOT_MATCH"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+<section class="cp-insights">
+  <cp-page-header titleKey="insights.title">
+    <div pageActions>
+      <cp-button variant="secondary" [busy]="exporting()" (click)="exportCsv()">{{
+        'insights.exportCsv' | transloco
+      }}</cp-button>
+    </div>
+  </cp-page-header>
+
+  @if (scopeKey(); as key) {
+    <p class="cp-insights__scope">
+      <cp-tag [labelKey]="key" />
+    </p>
+  }
+
+  @if (exportError(); as err) {
+    <cp-message-banner tone="error" [bodyKey]="err" />
+  }
+
+  @if (loading()) {
+    <cp-loading-indicator />
+  } @else if (errorKey(); as err) {
+    <cp-message-banner tone="error" [bodyKey]="err" />
+  } @else if (insights(); as data) {
+    <div class="cp-insights__tiles">
+      @for (tile of statusTiles; track tile.key) {
+        <cp-kpi-tile
+          [labelKey]="tile.labelKey"
+          [value]="data.statusCounts[tile.key]"
+          [statusBorder]="tile.key"
+        />
+      }
+      <div class="cp-insights__average">
+        <cp-kpi-tile
+          labelKey="insights.tileAverage"
+          [value]="averageLabel(data.averageHoursToClosure)"
+          unitKey="insights.hoursUnit"
+        />
+        @if (!hasAverage(data.averageHoursToClosure)) {
+          <span class="cp-visually-hidden">{{ 'insights.averageNoData' | transloco }}</span>
+        }
+      </div>
+      <cp-kpi-tile labelKey="insights.tileOverdue" [value]="data.overdueCount" />
+      <cp-kpi-tile labelKey="insights.tileZones" [value]="data.zonesWithComplaints" />
+    </div>
+
+    <div class="cp-insights__charts">
+      <cp-bar-list titleKey="insights.byServiceTitle" [items]="serviceItems()" />
+      <cp-bar-list titleKey="insights.byZoneTitle" [items]="zoneItems()" />
+    </div>
+
+    @if (data.departmentWorkload) {
+      <cp-bar-list
+        titleKey="insights.workloadTitle"
+        descriptionKey="insights.workloadDesc"
+        [workloadItems]="workloadItems()"
+      />
+    }
+  }
+</section>

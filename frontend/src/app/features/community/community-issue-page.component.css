@@ -1,0 +1,39 @@
+.cp-issue h1 {
+  margin: var(--cp-space-3) 0;
+  font-size: var(--cp-font-size-h1);
+}
+.cp-issue__chips,
+.cp-issue__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-space-3);
+}
+.cp-issue__layout {
+  margin-top: var(--cp-space-4);
+  align-items: start;
+}
+.cp-issue__main {
+  flex: 1 1 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-4);
+}
+.cp-issue__aside {
+  flex: 0 0 22rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-3);
+}
+.cp-issue__aside cp-civic-map {
+  height: 16rem;
+}
+.cp-issue__priority {
+  padding: var(--cp-space-4);
+  border: var(--cp-border-width-1) solid var(--cp-color-border-subtle);
+  border-radius: var(--cp-radius-md);
+  background: var(--cp-color-bg-surface);
+}
+.cp-issue__supported {
+  margin: 0;
+  font-weight: var(--cp-font-weight-semibold);
+}

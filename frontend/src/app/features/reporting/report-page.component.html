@@ -1,0 +1,223 @@
+<section class="cp-report">
+  <cp-page-header titleKey="report.title" descriptionKey="report.description" />
+  <cp-wizard-stepper [currentIndex]="stepIndex()" [errorSteps]="errorSteps()" />
+
+  @if (formErrorKey(); as err) {
+    <div #formError tabindex="-1">
+      <cp-message-banner tone="error" [bodyKey]="err" />
+    </div>
+  }
+
+  <aside class="cp-report__summary" aria-labelledby="report-live-summary">
+    <h2 id="report-live-summary">{{ 'report.liveSummary' | transloco }}</h2>
+    <ul>
+      <li>
+        {{ 'report.review.category' | transloco }}:
+        {{ selectedCategoryLabel() || ('common.notAvailable' | transloco) }}
+      </li>
+      <li>
+        {{ 'report.review.department' | transloco }}:
+        {{ selectedDepartmentName() || ('common.notAvailable' | transloco) }}
+      </li>
+      <li>
+        {{ 'report.review.targetTime' | transloco }}:
+        {{
+          selectedTargetHours() !== null
+            ? ('report.targetHours' | transloco: { hours: selectedTargetHours() })
+            : ('common.notAvailable' | transloco)
+        }}
+      </li>
+      <li>
+        {{ 'report.review.photo' | transloco }}:
+        {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}
+      </li>
+      <li>
+        {{ 'report.review.location' | transloco }}:
+        {{ locationForm.controls.address.value || ('common.notAvailable' | transloco) }}
+      </li>
+    </ul>
+  </aside>
+
+  @if (step() === 'service') {
+    <cp-category-tiles
+      [categories]="categories()"
+      [departments]="departments()"
+      [selectedId]="categoryId()"
+      (categorySelect)="selectCategory($event)"
+    />
+    @if (stepAttempted() && !categoryId()) {
+      <p id="report-error-category" class="cp-report__error" role="alert" tabindex="-1">
+        {{ 'report.errors.category' | transloco }}
+      </p>
+    }
+  }
+
+  @if (step() === 'details') {
+    <form class="cp-report__form" [formGroup]="detailsForm">
+      <cp-form-field
+        labelKey="report.fields.title"
+        controlId="report-title"
+        [required]="true"
+        [counterText]="titleCounter()"
+        [errorKey]="detailsClientError('title')"
+        [errorText]="serverError('title')"
+      >
+        <cp-text-input
+          controlId="report-title"
+          formControlName="title"
+          [invalid]="!!detailsClientError('title')"
+        />
+      </cp-form-field>
+      @if (quickTitleKeys().length) {
+        <div
+          class="cp-report__quick-titles"
+          role="group"
+          [attr.aria-label]="'report.quickTitlesLabel' | transloco"
+        >
+          <span class="cp-report__quick-titles-label">{{
+            'report.quickTitlesLabel' | transloco
+          }}</span>
+          <div class="cp-report__quick-titles-list">
+            @for (key of quickTitleKeys(); track key) {
+              <cp-button variant="tertiary" size="sm" type="button" (click)="applyQuickTitle(key)">
+                {{ key | transloco }}
+              </cp-button>
+            }
+          </div>
+        </div>
+      }
+      <cp-form-field
+        labelKey="report.fields.description"
+        controlId="report-description"
+        [required]="true"
+        [counterText]="descriptionCounter()"
+        [errorKey]="detailsClientError('description')"
+        [errorText]="serverError('description')"
+      >
+        <cp-textarea
+          controlId="report-description"
+          formControlName="description"
+          [maxLength]="limits.descriptionMaxLength"
+          [invalid]="!!detailsClientError('description')"
+        />
+      </cp-form-field>
+      <div>
+        <h2 class="cp-report__subhead">{{ 'report.fields.photo' | transloco }}</h2>
+        <cp-image-uploader [initialFile]="photo()" (fileChange)="onPhoto($event)" />
+        @if (stepAttempted() && !photo()) {
+          <p id="report-error-photo" class="cp-report__error" role="alert" tabindex="-1">
+            {{ 'report.errors.photo' | transloco }}
+          </p>
+        }
+      </div>
+    </form>
+  }
+
+  @if (step() === 'location') {
+    <form class="cp-report__form" [formGroup]="locationForm">
+      <p class="cp-report__note">{{ 'report.geocodeNotice' | transloco }}</p>
+      <cp-map-picker
+        [initial]="pin()"
+        (pinChange)="onPin($event)"
+        (addressSuggestion)="onAddressSuggestion($event)"
+      />
+      @if (wizardRules.duplicateSuggestionsPlacement === 'under-map-step-3') {
+        <cp-duplicate-suggestions
+          [items]="similar()"
+          [linkedId]="linkedId()"
+          (link)="linkedId.set($event)"
+          (unlink)="linkedId.set(null)"
+        />
+      }
+      <cp-form-field
+        labelKey="report.fields.address"
+        controlId="report-address"
+        [required]="true"
+        [errorKey]="locationClientError()"
+        [errorText]="serverError('address')"
+      >
+        <cp-text-input controlId="report-address" formControlName="address" />
+      </cp-form-field>
+      @if (stepAttempted() && !pin()) {
+        <p id="report-error-pin" class="cp-report__error" role="alert" tabindex="-1">
+          {{ 'report.errors.pin' | transloco }}
+        </p>
+      }
+    </form>
+  }
+
+  @if (step() === 'privacy') {
+    <div class="cp-report__form">
+      <cp-switch
+        controlId="report-anonymous"
+        labelKey="report.fields.anonymous"
+        [formControl]="privacyForm.controls.anonymous"
+      />
+      <p class="cp-report__note">{{ 'report.anonymousHelp' | transloco }}</p>
+      <section class="cp-report__checklist" aria-labelledby="report-checklist">
+        <h2 id="report-checklist">{{ 'report.checklistTitle' | transloco }}</h2>
+        <ul>
+          @for (item of checklist(); track item.key) {
+            <li>
+              {{ item.labelKey | transloco }}:
+              {{ (item.done ? 'report.checklistDone' : 'report.checklistNotYet') | transloco }}
+            </li>
+          }
+        </ul>
+      </section>
+      <section class="cp-report__review">
+        <h2>{{ 'report.reviewTitle' | transloco }}</h2>
+        <ul>
+          <li>{{ 'report.review.category' | transloco }}: {{ selectedCategoryLabel() }}</li>
+          <li>{{ 'report.review.department' | transloco }}: {{ selectedDepartmentName() }}</li>
+          <li>
+            {{ 'report.review.targetTime' | transloco }}:
+            {{
+              selectedTargetHours() !== null
+                ? ('report.targetHours' | transloco: { hours: selectedTargetHours() })
+                : ('common.notAvailable' | transloco)
+            }}
+          </li>
+          <li>
+            {{ 'report.review.photo' | transloco }}:
+            {{ photo() ? ('common.yes' | transloco) : ('common.no' | transloco) }}
+          </li>
+          <li>
+            {{ 'report.review.location' | transloco }}:
+            {{ locationForm.controls.address.value || ('common.notAvailable' | transloco) }}
+          </li>
+          <li>
+            {{
+              privacyForm.controls.anonymous.value
+                ? ('report.review.anonymous' | transloco)
+                : ('report.review.named' | transloco)
+            }}
+          </li>
+        </ul>
+      </section>
+    </div>
+  }
+
+  <div class="cp-report__nav cp-actions-row">
+    @if (stepIndex() > 0) {
+      <cp-button variant="secondary" type="button" [disabled]="busy()" (click)="back()">
+        {{ 'report.back' | transloco }}
+      </cp-button>
+    }
+    @if (step() !== 'privacy') {
+      <cp-button variant="primary" type="button" [disabled]="busy()" (click)="next()">
+        {{ 'report.next' | transloco }}
+      </cp-button>
+    } @else {
+      <cp-button
+        variant="primary"
+        type="button"
+        [busy]="busy()"
+        [disabled]="busy()"
+        (click)="submit()"
+      >
+        {{ 'report.submit' | transloco }}
+      </cp-button>
+    }
+  </div>
+</section>

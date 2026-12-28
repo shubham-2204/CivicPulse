@@ -1,0 +1,59 @@
+using CivicPulse.Application.Complaints;
+using CivicPulse.Application.Locations;
+using CivicPulse.Application.Persistence;
+using CivicPulse.Domain.Enums;
+using Microsoft.EntityFrameworkCore;
+
+namespace CivicPulse.Application.Insights;
+
+/// <summary>City-wide public statistics.</summary>
+public sealed class GetPublicStatistics
+{
+    private readonly IApplicationDbContext _db;
+    private readonly IClosedComplaintAggregates _closedAggregates;
+    private readonly IGazetteer _gazetteer;
+
+    public GetPublicStatistics(
+        IApplicationDbContext db,
+        IClosedComplaintAggregates closedAggregates,
+        IGazetteer gazetteer)
+    {
+        _db = db;
+        _closedAggregates = closedAggregates;
+        _gazetteer = gazetteer;
+    }
+
+    public async Task<PublicStatisticsResult> ExecuteAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var active = ComplaintScope.AllActive(_db.Complaints.AsNoTracking())
+            .Where(c => c.Status != ComplaintStatus.Rejected);
+
+        var counts = await ComplaintStatusCounter.CountAsync(active, cancellationToken);
+        var awaitingReview = counts.Reported;
+        var beingWorkedOn = counts.Assigned + counts.InProgress;
+        var resolved = counts.Resolved + counts.Closed;
+        var total = awaitingReview + beingWorkedOn + resolved;
+        var resolvedPercent = total == 0
+            ? 0
+            : (int)Math.Round(resolved * 100d / total, MidpointRounding.AwayFromZero);
+
+        var seconds = await _closedAggregates.AverageClosureSecondsAsync(cancellationToken);
+        double? averageHours = seconds is null
+            ? null
+            : Math.Round(seconds.Value / 3600d, 1, MidpointRounding.AwayFromZero);
+
+        var categoryCount = await _db.Categories.AsNoTracking().CountAsync(cancellationToken);
+        var zoneCount = _gazetteer.Zones.Count;
+
+        return new PublicStatisticsResult(
+            total,
+            awaitingReview,
+            beingWorkedOn,
+            resolved,
+            resolvedPercent,
+            averageHours,
+            categoryCount,
+            zoneCount);
+    }
+}

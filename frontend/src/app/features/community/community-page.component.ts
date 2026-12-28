@@ -1,0 +1,349 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { catchError, finalize, firstValueFrom, map, of, switchMap } from 'rxjs';
+import { ApiClient } from '../../core/api/api-client';
+import type { CommunityCardView, CommunityListView } from '../../core/contracts/community';
+import type { ZoneItemView, ZonesView } from '../../core/contracts/locations';
+import { ApiProblemError } from '../../core/contracts/problem';
+import { zoneDisplayName } from '../../core/formatting/zone-label';
+import { inlineErrorContext } from '../../core/interceptors/problem.interceptor';
+import { PreferenceService } from '../../core/preferences/preference.service';
+import { CommunityAreaStore } from '../../core/session/community-area.store';
+import { SessionService } from '../../core/session/session.service';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
+import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';
+import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
+import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
+import { CivicMapComponent } from '../../shared/map/cp-civic-map.component';
+import type { CivicMapMarker, MapCoordinates } from '../../shared/map/map-types';
+import { AreaBarComponent, type AreaPick } from './area-bar.component';
+import { CommunityIssueCardComponent } from './community-issue-card.component';
+import { MapLegendComponent } from './map-legend.component';
+import {
+  communityFeedQueryParams,
+  parseCommunityFeedQuery,
+  type CommunityFeedQuery,
+} from './community-feed-query';
+
+const COMMUNITY_CAP = 200;
+
+/** Community map and nearby feed. Area filters live in the query string. */
+@Component({
+  selector: 'cp-community-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    TranslocoPipe,
+    RouterLink,
+    CpPageHeaderComponent,
+    AreaBarComponent,
+    CivicMapComponent,
+    MapLegendComponent,
+    CommunityIssueCardComponent,
+    CpEmptyStateComponent,
+    CpLoadingIndicatorComponent,
+    CpMessageBannerComponent,
+  ],
+  templateUrl: './community-page.component.html',
+  styleUrl: './community-page.component.css',
+})
+export class CommunityPageComponent implements OnInit {
+  private readonly api = inject(ApiClient);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly session = inject(SessionService);
+  private readonly areaStore = inject(CommunityAreaStore);
+  private readonly transloco = inject(TranslocoService);
+  private readonly preferences = inject(PreferenceService);
+  private readonly areaBar = viewChild(AreaBarComponent);
+
+  readonly cap = COMMUNITY_CAP;
+  readonly isMapEntry = computed(() => this.route.snapshot.routeConfig?.path === 'map');
+  readonly titleKey = computed(() =>
+    this.isMapEntry() ? 'community.mapTitle' : 'community.feedTitle',
+  );
+
+  readonly loading = signal(true);
+  readonly items = signal<CommunityCardView[]>([]);
+  readonly selectedId = signal<number | null>(null);
+  readonly areaError = signal<string | null>(null);
+  readonly loadError = signal<string | null>(null);
+  readonly hasSavedHome = signal(false);
+  readonly homeCoords = signal<MapCoordinates | null>(null);
+  readonly zones = signal<ZoneItemView[]>([]);
+  readonly zonesView = signal<ZonesView | null>(null);
+  readonly selectedZone = signal('');
+  readonly radiusKm = signal(5);
+  readonly areaSet = signal(false);
+  readonly areaHasCentre = signal(false);
+  readonly areaLabel = signal('');
+  readonly mapCentre = signal<MapCoordinates | null>(null);
+  readonly layer = signal<'street' | 'satellite'>('street');
+  readonly supportingId = signal<number | null>(null);
+  readonly supportErrors = signal<Record<number, string>>({});
+  readonly query = signal<CommunityFeedQuery>({
+    lat: null,
+    lon: null,
+    radiusKm: null,
+    invalid: false,
+  });
+
+  readonly mapMarkers = computed((): CivicMapMarker[] =>
+    this.items().map((item) => ({
+      id: item.complaintId,
+      lat: item.latitude,
+      lon: item.longitude,
+      title: item.title,
+      priority: item.priority,
+      status: item.status,
+      mine: this.isMapEntry() && this.isCitizen() && item.mine,
+      accessibleName: this.markerName(item),
+    })),
+  );
+
+  zoneLabel(code: string): string {
+    return zoneDisplayName(code, this.zonesView(), this.preferences.language());
+  }
+
+  readonly selectionAnnouncement = computed(() => {
+    const id = this.selectedId();
+    if (id == null) {
+      return '';
+    }
+    const index = this.items().findIndex((item) => item.complaintId === id);
+    if (index < 0) {
+      return '';
+    }
+    return this.transloco.translate('community.selected', {
+      n: index + 1,
+      m: this.items().length,
+    });
+  });
+
+  private readonly destroyRef = inject(DestroyRef);
+  private loadSeq = 0;
+
+  ngOnInit(): void {
+    void this.bootstrap();
+    this.route.queryParamMap
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        switchMap((params) => {
+          const parsed = parseCommunityFeedQuery(params);
+          this.query.set(parsed);
+          return this.loadList();
+        }),
+      )
+      .subscribe();
+  }
+
+  isCitizen(): boolean {
+    return this.session.user()?.role === 'CITIZEN';
+  }
+
+  showYours(item: CommunityCardView): boolean {
+    return this.isMapEntry() && this.isCitizen() && item.mine;
+  }
+
+  canSupport(item: CommunityCardView): boolean {
+    if (!this.isCitizen() || item.mine) {
+      return false;
+    }
+    if (item.supportedByMe) {
+      return true;
+    }
+    return item.status !== 'CLOSED' && item.status !== 'REJECTED';
+  }
+
+  onMarker(id: number): void {
+    this.selectedId.set(id);
+    const reduce =
+      typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = document.getElementById(`community-card-${id}`);
+    el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  focusRadius(): void {
+    this.areaBar()?.focusRadius();
+  }
+
+  async useHomeArea(): Promise<void> {
+    const home = this.homeCoords();
+    if (!home) {
+      return;
+    }
+    await this.writeQuery({ lat: home.lat, lon: home.lon, radiusKm: this.radiusKm() });
+  }
+
+  async clearArea(): Promise<void> {
+    this.areaStore.clear();
+    await this.writeQuery({ radiusKm: this.radiusKm() });
+  }
+
+  async onRadius(radiusKm: number): Promise<void> {
+    this.radiusKm.set(radiusKm);
+    const current = this.query();
+    await this.writeQuery({
+      lat: current.lat ? Number(current.lat) : null,
+      lon: current.lon ? Number(current.lon) : null,
+      radiusKm,
+    });
+  }
+
+  async onPick(pick: AreaPick): Promise<void> {
+    this.areaStore.setArea(pick.lat, pick.lon);
+    await this.writeQuery({ lat: pick.lat, lon: pick.lon, radiusKm: this.radiusKm() });
+  }
+
+  async onSupport(item: CommunityCardView): Promise<void> {
+    this.supportingId.set(item.complaintId);
+    this.supportErrors.update((current) => {
+      const next = { ...current };
+      delete next[item.complaintId];
+      return next;
+    });
+    try {
+      const result = await firstValueFrom(
+        this.api.supportCommunityIssue(item.complaintId, inlineErrorContext()),
+      );
+      this.items.update((list) =>
+        list.map((card) =>
+          card.complaintId === item.complaintId
+            ? { ...card, supportedByMe: true, supporterCount: result.supporterCount }
+            : card,
+        ),
+      );
+    } catch (error) {
+      if (error instanceof ApiProblemError) {
+        const code = error.problem.code;
+        const key =
+          code === 'SUPPORT_OWN' || code === 'SUPPORT_INACTIVE'
+            ? `errors.${code}`
+            : 'community.supportFailed';
+        this.supportErrors.update((current) => ({ ...current, [item.complaintId]: key }));
+      }
+    } finally {
+      this.supportingId.set(null);
+    }
+  }
+
+  private async bootstrap(): Promise<void> {
+    try {
+      const [profile, zones] = await Promise.all([
+        firstValueFrom(this.api.getProfile()),
+        firstValueFrom(this.api.getZones()),
+      ]);
+      if (profile.homeLatitude != null && profile.homeLongitude != null) {
+        this.hasSavedHome.set(true);
+        this.homeCoords.set({ lat: profile.homeLatitude, lon: profile.homeLongitude });
+      }
+      this.zones.set(zones.zones);
+      this.zonesView.set(zones);
+    } catch {
+      this.zones.set([]);
+      this.zonesView.set(null);
+    }
+
+    const params = this.route.snapshot.queryParamMap;
+    const parsed = parseCommunityFeedQuery(params);
+    if (!parsed.invalid && parsed.lat === null && parsed.lon === null) {
+      const sessionArea = this.areaStore.getArea();
+      if (sessionArea) {
+        await this.writeQuery({
+          lat: sessionArea.lat,
+          lon: sessionArea.lon,
+          radiusKm: parsed.radiusKm ? Number(parsed.radiusKm) : 5,
+        });
+      }
+    }
+  }
+
+  private loadList() {
+    const seq = ++this.loadSeq;
+    const query = this.query();
+    if (query.invalid) {
+      this.loading.set(false);
+      this.areaError.set('errors.AREA_INVALID');
+      this.items.set([]);
+      return of(null);
+    }
+    this.areaError.set(null);
+    this.loadError.set(null);
+    this.loading.set(true);
+    const request = this.isMapEntry()
+      ? this.api.getCommunityMap(query, inlineErrorContext())
+      : this.api.getNearbyFeed(query, inlineErrorContext());
+    return request.pipe(
+      map((result: CommunityListView) => {
+        this.items.set(result.items);
+        this.radiusKm.set(result.area.radiusKm);
+        this.areaHasCentre.set(result.area.lat != null && result.area.lon != null);
+        this.areaSet.set(result.area.source !== 'CITY');
+        this.areaLabel.set(this.labelFor(result));
+        if (result.area.lat != null && result.area.lon != null) {
+          this.mapCentre.set({ lat: result.area.lat, lon: result.area.lon });
+        } else {
+          this.mapCentre.set(this.session.city()?.centre ?? null);
+        }
+        return null;
+      }),
+      catchError((error: unknown) => {
+        if (error instanceof ApiProblemError) {
+          if (error.problem.code === 'AREA_INVALID') {
+            this.areaError.set('errors.AREA_INVALID');
+          } else {
+            this.loadError.set('community.loadFailed');
+          }
+        } else {
+          this.loadError.set('community.loadFailed');
+        }
+        this.items.set([]);
+        return of(null);
+      }),
+      finalize(() => {
+        if (seq === this.loadSeq) {
+          this.loading.set(false);
+        }
+      }),
+    );
+  }
+
+  private labelFor(result: CommunityListView): string {
+    if (result.area.source === 'CITY') {
+      return this.transloco.translate('community.area.city');
+    }
+    if (result.area.source === 'HOME') {
+      return this.transloco.translate('community.area.homeLabel', { km: result.area.radiusKm });
+    }
+    return this.transloco.translate('community.area.requestLabel', { km: result.area.radiusKm });
+  }
+
+  private markerName(item: CommunityCardView): string {
+    return this.transloco.translate('community.markerName', {
+      title: item.title,
+      priority: this.transloco.translate(`priority.${item.priority}`),
+      status: this.transloco.translate(`status.chip.${item.status}`),
+    });
+  }
+
+  private async writeQuery(next: {
+    lat?: number | null;
+    lon?: number | null;
+    radiusKm?: number | null;
+  }): Promise<void> {
+    await this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: communityFeedQueryParams(next),
+    });
+  }
+}

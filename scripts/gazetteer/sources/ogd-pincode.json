@@ -1,0 +1,4472 @@
+{
+ "source": "All India Pincode Directory, Department of Posts, via Open Government Data Platform India (api.data.gov.in resource 5c2f62fe-5afa-4119-a499-fec9d604d5bd)",
+ "filter": "district = JAIPUR",
+ "retrievedOn": "2026-12-19",
+ "licence": "Government Open Data License - India",
+ "offices": [
+  {
+   "office": "Roopwas B.O",
+   "type": "BO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 26.973791,
+   "lon": 75.982607
+  },
+  {
+   "office": "Rojda B.O",
+   "type": "BO",
+   "pincode": "302012",
+   "division": "Jaipur City Division",
+   "lat": 27.02475,
+   "lon": 75.649903
+  },
+  {
+   "office": "Bilwa B.O",
+   "type": "BO",
+   "pincode": "302022",
+   "division": "Jaipur City Division",
+   "lat": 26.730041,
+   "lon": 75.83887
+  },
+  {
+   "office": "Mundia Rampura B.O",
+   "type": "BO",
+   "pincode": "302041",
+   "division": "Jaipur City Division",
+   "lat": 26.920651,
+   "lon": 75.748382
+  },
+  {
+   "office": "Chanwandia BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Manoharpura BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mansar Khedi BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Palawalan Jatan BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Nayla BO",
+   "type": "BO",
+   "pincode": "303012",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.936194,
+   "lon": 75.995667
+  },
+  {
+   "office": "Korsina BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Deva Ka Bas BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Gudhaliya BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Chhandel Kalan BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kareda Khurd BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Nimodiya BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Biharipura",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.146781,
+   "lon": 75.700725
+  },
+  {
+   "office": "Chittora BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.637773,
+   "lon": 75.704438
+  },
+  {
+   "office": "Harsulia BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.676363,
+   "lon": 75.644812
+  },
+  {
+   "office": "Peepla BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.595086,
+   "lon": 75.731334
+  },
+  {
+   "office": "Sinodia BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.002314,
+   "lon": 75.258115
+  },
+  {
+   "office": "Dhani Boraj BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.914293,
+   "lon": 75.377652
+  },
+  {
+   "office": "Jorpura Sundariawas B.O",
+   "type": "BO",
+   "pincode": "303124",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sinodiya BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.910915,
+   "lon": 74.955948
+  },
+  {
+   "office": "Machwa BO",
+   "type": "BO",
+   "pincode": "303706",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.616915,
+   "lon": 84.163298
+  },
+  {
+   "office": "Barodiya BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 24.695514,
+   "lon": 73.638904
+  },
+  {
+   "office": "Radoli BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.643699,
+   "lon": 76.071099
+  },
+  {
+   "office": "Roopahedi Khurd BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.580421,
+   "lon": 74.528751
+  },
+  {
+   "office": "Gopalpura BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.755383,
+   "lon": 74.391669
+  },
+  {
+   "office": "Gangoti Kalan BO",
+   "type": "BO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.729914,
+   "lon": 75.372916
+  },
+  {
+   "office": "Sanwali BO",
+   "type": "BO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.817768,
+   "lon": 74.98809
+  },
+  {
+   "office": "Sanwarda BO",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.736267,
+   "lon": 72.584776
+  },
+  {
+   "office": "Ghatiyali BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.797862,
+   "lon": 75.277072
+  },
+  {
+   "office": "Narera BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 24.442781,
+   "lon": 76.457755
+  },
+  {
+   "office": "Nimera BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.51852,
+   "lon": 75.533493
+  },
+  {
+   "office": "Bobas B.O",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.925975,
+   "lon": 75.475254
+  },
+  {
+   "office": "Biharipura BO",
+   "type": "BO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.878948,
+   "lon": 75.261031
+  },
+  {
+   "office": "Doongrikalan BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.146981,
+   "lon": 75.464332
+  },
+  {
+   "office": "Ramjipura BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.230455,
+   "lon": 75.322269
+  },
+  {
+   "office": "Surmalikpur BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.997467,
+   "lon": 75.560421
+  },
+  {
+   "office": "Chandlai BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.686414,
+   "lon": 75.878085
+  },
+  {
+   "office": "Sambharia BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.738643,
+   "lon": 76.010177
+  },
+  {
+   "office": "Badodia BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.13772,
+   "lon": 76.836282
+  },
+  {
+   "office": "Ghasipura BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.041075,
+   "lon": 76.93982
+  },
+  {
+   "office": "Chhapra Kalan Shahpura BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 23.633227,
+   "lon": 85.514877
+  },
+  {
+   "office": "Nithara BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.350329,
+   "lon": 75.989863
+  },
+  {
+   "office": "Kant BO",
+   "type": "BO",
+   "pincode": "303002",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.180071,
+   "lon": 75.928905
+  },
+  {
+   "office": "Bhawani BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.926829,
+   "lon": 81.751355
+  },
+  {
+   "office": "Bajrangpura BO",
+   "type": "BO",
+   "pincode": "303119",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.533964,
+   "lon": 76.042092
+  },
+  {
+   "office": "Jawanpura BO",
+   "type": "BO",
+   "pincode": "303119",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.533964,
+   "lon": 76.042092
+  },
+  {
+   "office": "Hadota BO",
+   "type": "BO",
+   "pincode": "303702",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Niwana BO",
+   "type": "BO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Amloda BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Behlod BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.761411,
+   "lon": 75.878085
+  },
+  {
+   "office": "Chharsa BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Bhutera BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Hasteda BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Chatarpura BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.828204,
+   "lon": 75.896963
+  },
+  {
+   "office": "Jalsu BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.111853,
+   "lon": 75.629537
+  },
+  {
+   "office": "Raghunathpura BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.822097,
+   "lon": 75.475254
+  },
+  {
+   "office": "Chetawala BO",
+   "type": "BO",
+   "pincode": "303704",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.079639,
+   "lon": 75.779118
+  },
+  {
+   "office": "Khawa BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Alisar BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.250242,
+   "lon": 75.595154
+  },
+  {
+   "office": "Naupura BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 34.090303,
+   "lon": 74.825856
+  },
+  {
+   "office": "Govindpura Baseri BO",
+   "type": "BO",
+   "pincode": "303803",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.361577,
+   "lon": 75.763313
+  },
+  {
+   "office": "Chaturbhuj BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.702421,
+   "lon": 76.243567
+  },
+  {
+   "office": "Pawana BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.406583,
+   "lon": 76.628291
+  },
+  {
+   "office": "Nawalpura BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bagwara BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bilochi BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kalyanpura Kalan BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Khelana BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Thikariya BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sujatnagar BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bhankari BO",
+   "type": "BO",
+   "pincode": "303110",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Panchudala BO",
+   "type": "BO",
+   "pincode": "303110",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bansa BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Dholi BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jagatpura BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mahar Kalan BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Malera",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.234996,
+   "lon": 75.815514
+  },
+  {
+   "office": "Kuthada BO",
+   "type": "BO",
+   "pincode": "303102",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.960405,
+   "lon": 76.165332
+  },
+  {
+   "office": "High Court S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302005",
+   "division": "Jaipur City Division",
+   "lat": 26.900471,
+   "lon": 75.800939
+  },
+  {
+   "office": "Krishi Upaj Mandi S.O",
+   "type": "PO",
+   "pincode": "302003",
+   "division": "Jaipur City Division",
+   "lat": 26.91525,
+   "lon": 75.8472778
+  },
+  {
+   "office": "Gandhi Nagar S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302015",
+   "division": "Jaipur City Division",
+   "lat": 26.873427,
+   "lon": 75.799251
+  },
+  {
+   "office": "Malviya Nagar S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302017",
+   "division": "Jaipur City Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "S.M.S.Hospital S.O",
+   "type": "PO",
+   "pincode": "302004",
+   "division": "Jaipur City Division",
+   "lat": 26.9048264,
+   "lon": 75.8170327
+  },
+  {
+   "office": "Amba Bari S.O",
+   "type": "PO",
+   "pincode": "302039",
+   "division": "Jaipur City Division",
+   "lat": 26.943194,
+   "lon": 75.773889
+  },
+  {
+   "office": "Jaisinghpura Khore S.O",
+   "type": "PO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "Jhotwara S.O",
+   "type": "PO",
+   "pincode": "302012",
+   "division": "Jaipur City Division",
+   "lat": 26.9447222,
+   "lon": 75.7430556
+  },
+  {
+   "office": "Sitapura Industrial Area S.O",
+   "type": "PO",
+   "pincode": "302022",
+   "division": "Jaipur City Division",
+   "lat": 26.7791667,
+   "lon": 75.8383333
+  },
+  {
+   "office": "Vidhyadhar Nagar S.O",
+   "type": "PO",
+   "pincode": "302039",
+   "division": "Jaipur City Division",
+   "lat": 26.9653611,
+   "lon": 75.7727778
+  },
+  {
+   "office": "Bad Ke Balaji S.O",
+   "type": "PO",
+   "pincode": "302042",
+   "division": "Jaipur City Division",
+   "lat": 26.853545,
+   "lon": 75.636444
+  },
+  {
+   "office": "Sun City  S.O",
+   "type": "PO",
+   "pincode": "302048",
+   "division": "Jaipur City Division",
+   "lat": 27.047906,
+   "lon": 75.756643
+  },
+  {
+   "office": "A C Jobner SO",
+   "type": "PO",
+   "pincode": "303329",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.9719722,
+   "lon": 75.3807222
+  },
+  {
+   "office": "Chittora Renwal SO",
+   "type": "PO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.6971111,
+   "lon": 75.6755556
+  },
+  {
+   "office": "Naraina SO",
+   "type": "PO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.79219444,
+   "lon": 75.20652778
+  },
+  {
+   "office": "Renwal SO",
+   "type": "PO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.6338611,
+   "lon": 75.70025
+  },
+  {
+   "office": "Watika SO",
+   "type": "PO",
+   "pincode": "303905",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.7098333,
+   "lon": 75.8951111
+  },
+  {
+   "office": "Amarsar SO",
+   "type": "PO",
+   "pincode": "303601",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.3668889,
+   "lon": 75.8332778
+  },
+  {
+   "office": "Bhabroo SO",
+   "type": "PO",
+   "pincode": "303119",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.4631944,
+   "lon": 76.0389167
+  },
+  {
+   "office": "Kaladera SO",
+   "type": "PO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.187,
+   "lon": 75.6229722
+  },
+  {
+   "office": "Luniawas B.O",
+   "type": "BO",
+   "pincode": "302031",
+   "division": "Jaipur City Division",
+   "lat": 26.869891,
+   "lon": 75.892244
+  },
+  {
+   "office": "Saiwar B.O",
+   "type": "BO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 27.010615,
+   "lon": 75.947776
+  },
+  {
+   "office": "Jhajwar BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jhar BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Padasoli BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Benada BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Doodhali BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.229727,
+   "lon": 76.535095
+  },
+  {
+   "office": "Burthal BO",
+   "type": "BO",
+   "pincode": "303012",
+   "division": "Jaipur Moffusil Division",
+   "lat": 48.632452,
+   "lon": 7.737629
+  },
+  {
+   "office": "Awania BO",
+   "type": "BO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Rampura Unti BO",
+   "type": "BO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kadera BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kothoon BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sanwalia BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Thali BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": 37.351931,
+   "lon": 122.01136
+  },
+  {
+   "office": "Jhujharpura",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.657234,
+   "lon": 75.930389
+  },
+  {
+   "office": "Ladera BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 37.398531,
+   "lon": 122.19872
+  },
+  {
+   "office": "Sirohi Kalan BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.683313,
+   "lon": 75.031909
+  },
+  {
+   "office": "Bhaislana BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jorpura BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.64042,
+   "lon": 85.59915
+  },
+  {
+   "office": "Kodi BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 10.238114,
+   "lon": 77.489182
+  },
+  {
+   "office": "Durjania Was BO",
+   "type": "BO",
+   "pincode": "303706",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Achalpura BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.292818,
+   "lon": 78.904777
+  },
+  {
+   "office": "Jhapda Kalan BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 29.639311,
+   "lon": 75.223111
+  },
+  {
+   "office": "Kashipura BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 29.210423,
+   "lon": 78.961884
+  },
+  {
+   "office": "Khera Raniwas BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.633788,
+   "lon": 76.13729
+  },
+  {
+   "office": "Ramnagar BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 29.394764,
+   "lon": 79.1265
+  },
+  {
+   "office": "Theekariya Gujran BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.571494,
+   "lon": 76.100101
+  },
+  {
+   "office": "Theekariya Meena BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.562234,
+   "lon": 76.123298
+  },
+  {
+   "office": "Jagdishpura",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.635173,
+   "lon": 76.158197
+  },
+  {
+   "office": "Dabach BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 31.755983,
+   "lon": 35.20209
+  },
+  {
+   "office": "Dosara BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.3,
+   "lon": 75.3
+  },
+  {
+   "office": "Jhag BO",
+   "type": "BO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.717427,
+   "lon": 75.463603
+  },
+  {
+   "office": "Chainpura BO",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.872844,
+   "lon": 76.1117
+  },
+  {
+   "office": "Chakwada BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.610177,
+   "lon": 75.513112
+  },
+  {
+   "office": "Choru BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.960404,
+   "lon": 76.165331
+  },
+  {
+   "office": "Kudli BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 14.004254,
+   "lon": 75.6739
+  },
+  {
+   "office": "Lasadiya BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 24.257906,
+   "lon": 74.240733
+  },
+  {
+   "office": "Mehandwas BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.074497,
+   "lon": 75.712394
+  },
+  {
+   "office": "Shardulpura BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.857833,
+   "lon": 75.265406
+  },
+  {
+   "office": "Teja Ka Bas BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.89408,
+   "lon": 75.226178
+  },
+  {
+   "office": "Ugariwas BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.85854,
+   "lon": 75.401694
+  },
+  {
+   "office": "Baseri Khurd BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.184474,
+   "lon": 75.416992
+  },
+  {
+   "office": "Bhainsawa BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.079263,
+   "lon": 75.5102
+  },
+  {
+   "office": "Doongri Khurd BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.16191,
+   "lon": 75.490303
+  },
+  {
+   "office": "Vidhani BO",
+   "type": "BO",
+   "pincode": "302022",
+   "division": "Jaipur City Division",
+   "lat": 26.774535,
+   "lon": 75.879538
+  },
+  {
+   "office": "Khori BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.77109,
+   "lon": 73.323449
+  },
+  {
+   "office": "Kant BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.109158,
+   "lon": 75.595347
+  },
+  {
+   "office": "Saiwad BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.453435,
+   "lon": 76.407857
+  },
+  {
+   "office": "Hanutpura BO",
+   "type": "BO",
+   "pincode": "303601",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.376084,
+   "lon": 75.792378
+  },
+  {
+   "office": "Nayan BO",
+   "type": "BO",
+   "pincode": "303601",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.358268,
+   "lon": 75.828701
+  },
+  {
+   "office": "Dantil BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.668945,
+   "lon": 76.013078
+  },
+  {
+   "office": "Footalo BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.016378,
+   "lon": 76.938379
+  },
+  {
+   "office": "Jaichandpura BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.761411,
+   "lon": 75.878085
+  },
+  {
+   "office": "Deogudha BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.109722,
+   "lon": 75.664447
+  },
+  {
+   "office": "Jairampura BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.073235,
+   "lon": 75.694259
+  },
+  {
+   "office": "Nangal Ladi BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.066726,
+   "lon": 75.582978
+  },
+  {
+   "office": "Radahkishanpura BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.079448,
+   "lon": 75.594619
+  },
+  {
+   "office": "Khore Shyamdas BO",
+   "type": "BO",
+   "pincode": "303704",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.091365,
+   "lon": 75.829573
+  },
+  {
+   "office": "Kharkara BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.936798,
+   "lon": 76.366623
+  },
+  {
+   "office": "Chinoi BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Jaisinghpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.551862,
+   "lon": 75.960839
+  },
+  {
+   "office": "Ramsinghpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Chitanu Kalan BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Veelpur BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Talba Bihajar BO",
+   "type": "BO",
+   "pincode": "303003",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Daulatpura BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Manpura Machedi BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sewapura BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Banar BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Barnagar BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bhonawas BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Rampura BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bhainslana BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Dantil BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Raghunathpura BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Karoli BO",
+   "type": "BO",
+   "pincode": "303110",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Shivsinghpura BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bhopawa BO",
+   "type": "BO",
+   "pincode": "303807",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.724073,
+   "lon": 75.286551
+  },
+  {
+   "office": "Loharwada BO",
+   "type": "BO",
+   "pincode": "303807",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.796899,
+   "lon": 74.951566
+  },
+  {
+   "office": "Airport Sanganer S.O",
+   "type": "PO",
+   "pincode": "302029",
+   "division": "Jaipur City Division",
+   "lat": 25.8275,
+   "lon": 75.8055556
+  },
+  {
+   "office": "C.P.M.G S.O",
+   "type": "PO",
+   "pincode": "302001",
+   "division": "Jaipur City Division",
+   "lat": 26.9139722,
+   "lon": 75.7996667
+  },
+  {
+   "office": "Jaipur City S.O",
+   "type": "PO",
+   "pincode": "302003",
+   "division": "Jaipur City Division",
+   "lat": 26.91525,
+   "lon": 75.8260278
+  },
+  {
+   "office": "Kishanpole Bazar S.O",
+   "type": "PO",
+   "pincode": "302002",
+   "division": "Jaipur City Division",
+   "lat": 26.9223333,
+   "lon": 75.8182222
+  },
+  {
+   "office": "Legislative Assembly S.O",
+   "type": "PO",
+   "pincode": "302005",
+   "division": "Jaipur City Division",
+   "lat": 26.8918333,
+   "lon": 75.7975278
+  },
+  {
+   "office": "Station Road S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302006",
+   "division": "Jaipur City Division",
+   "lat": 26.922301,
+   "lon": 75.798962
+  },
+  {
+   "office": "Tripolia Bazar S.O",
+   "type": "PO",
+   "pincode": "302002",
+   "division": "Jaipur City Division",
+   "lat": 26.9235,
+   "lon": 75.8256667
+  },
+  {
+   "office": "Durgapura S.O",
+   "type": "PO",
+   "pincode": "302018",
+   "division": "Jaipur City Division",
+   "lat": 26.8472222,
+   "lon": 75.7933333
+  },
+  {
+   "office": "Jagatpura S.O",
+   "type": "PO",
+   "pincode": "302017",
+   "division": "Jaipur City Division",
+   "lat": 26.8360833,
+   "lon": 75.8303333
+  },
+  {
+   "office": "Bani Park S.O",
+   "type": "PO",
+   "pincode": "302016",
+   "division": "Jaipur City Division",
+   "lat": 27.4096944,
+   "lon": 71.5566111
+  },
+  {
+   "office": "Crpf Campus  Lalwas S.O",
+   "type": "PO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 26.9666111,
+   "lon": 75.8820556
+  },
+  {
+   "office": "Jaipur R.S. S.O",
+   "type": "PO",
+   "pincode": "302006",
+   "division": "Jaipur City Division",
+   "lat": 26.9185833,
+   "lon": 75.7902222
+  },
+  {
+   "office": "Murlipura S.O",
+   "type": "PO",
+   "pincode": "302039",
+   "division": "Jaipur City Division",
+   "lat": 26.9758333,
+   "lon": 75.74
+  },
+  {
+   "office": "Pratap Nagar Housing Board S.O",
+   "type": "PO",
+   "pincode": "302033",
+   "division": "Jaipur City Division",
+   "lat": 26.7668333,
+   "lon": 75.8069167
+  },
+  {
+   "office": "Pratap Nagar Sector 11 S.O",
+   "type": "PO",
+   "pincode": "302033",
+   "division": "Jaipur City Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "Raj Bhawan S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302006",
+   "division": "Jaipur City Division",
+   "lat": 26.906462,
+   "lon": 75.78405
+  },
+  {
+   "office": "Road No 5 Vkia S.O",
+   "type": "PO",
+   "pincode": "302013",
+   "division": "Jaipur City Division",
+   "lat": 26.9785278,
+   "lon": 75.7748889
+  },
+  {
+   "office": "Vaishali Nagar S.O",
+   "type": "PO",
+   "pincode": "302021",
+   "division": "Jaipur City Division",
+   "lat": 26.9116667,
+   "lon": 75.74
+  },
+  {
+   "office": "Chaksu SO",
+   "type": "PO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.6026389,
+   "lon": 75.9454444
+  },
+  {
+   "office": "Jobner SO",
+   "type": "PO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.9721111,
+   "lon": 75.3856944
+  },
+  {
+   "office": "Madhorajpura SO",
+   "type": "PO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.5780278,
+   "lon": 75.6447222
+  },
+  {
+   "office": "Andhi SO",
+   "type": "PO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.0553056,
+   "lon": 76.1601667
+  },
+  {
+   "office": "Etwa Bhopji SO",
+   "type": "PO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.831,
+   "lon": 74.8118889
+  },
+  {
+   "office": "Gathwadi SO",
+   "type": "PO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.1396667,
+   "lon": 75.9760833
+  },
+  {
+   "office": "Jahota SO",
+   "type": "PO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.1104722,
+   "lon": 75.684
+  },
+  {
+   "office": "Kotputli SO",
+   "type": "PO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.703,
+   "lon": 76.1994444
+  },
+  {
+   "office": "PaotaJaipur SO",
+   "type": "PO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.5860833,
+   "lon": 76.0740278
+  },
+  {
+   "office": "Samod SO",
+   "type": "PO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.2007778,
+   "lon": 75.80975
+  },
+  {
+   "office": "Udaipuria SO",
+   "type": "PO",
+   "pincode": "303807",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.2197778,
+   "lon": 75.7153333
+  },
+  {
+   "office": "Bilod B.O",
+   "type": "BO",
+   "pincode": "302038",
+   "division": "Jaipur City Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Rahori B.O",
+   "type": "BO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 26.96502,
+   "lon": 75.995667
+  },
+  {
+   "office": "Neendar Banar B.O",
+   "type": "BO",
+   "pincode": "302012",
+   "division": "Jaipur City Division",
+   "lat": 27.014451,
+   "lon": 75.703751
+  },
+  {
+   "office": "Mahapura B.O",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.847506,
+   "lon": 75.669538
+  },
+  {
+   "office": "Neota B.O",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.803096,
+   "lon": 75.678991
+  },
+  {
+   "office": "Dhankya B.O",
+   "type": "BO",
+   "pincode": "302041",
+   "division": "Jaipur City Division",
+   "lat": 26.912182,
+   "lon": 75.585157
+  },
+  {
+   "office": "Dhula BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kacholiya BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Khatipura BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Dantli BO",
+   "type": "BO",
+   "pincode": "302017",
+   "division": "Jaipur City Division",
+   "lat": 26.823612,
+   "lon": 75.908579
+  },
+  {
+   "office": "Kunthada Khurd BO",
+   "type": "BO",
+   "pincode": "303012",
+   "division": "Jaipur Moffusil Division",
+   "lat": 19.288078,
+   "lon": 78.472353
+  },
+  {
+   "office": "Khandel BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Tyod BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Salt Colony BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Jawli",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.837302,
+   "lon": 74.995466
+  },
+  {
+   "office": "Astikalan BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Itawa BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Turkyawas BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Begas BO",
+   "type": "BO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Garwasi BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Shaakar Khawda BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Gohandi BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.688121,
+   "lon": 75.590982
+  },
+  {
+   "office": "Mohabatpura BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.259228,
+   "lon": 79.157675
+  },
+  {
+   "office": "BHAPURA BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 30.3904,
+   "lon": 77.10655556
+  },
+  {
+   "office": "Dantri BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.633248,
+   "lon": 75.101994
+  },
+  {
+   "office": "Dhandholi BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.52658,
+   "lon": 75.141404
+  },
+  {
+   "office": "Padasoli BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.64256,
+   "lon": 75.142133
+  },
+  {
+   "office": "Sewa BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.667261,
+   "lon": 77.446532
+  },
+  {
+   "office": "Bassi Naga BO",
+   "type": "BO",
+   "pincode": "303706",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.981809,
+   "lon": 75.500008
+  },
+  {
+   "office": "Bhamori BO",
+   "type": "BO",
+   "pincode": "303706",
+   "division": "Jaipur Moffusil Division",
+   "lat": 22.708681,
+   "lon": 76.276151
+  },
+  {
+   "office": "Mundota BO",
+   "type": "BO",
+   "pincode": "303706",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.015607,
+   "lon": 75.575702
+  },
+  {
+   "office": "Roopa Hedi Kalan BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.681632,
+   "lon": 76.094294
+  },
+  {
+   "office": "Bhankrota BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.871458,
+   "lon": 75.695872
+  },
+  {
+   "office": "Chandamakalan BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.50308,
+   "lon": 75.6606
+  },
+  {
+   "office": "Kansel BO",
+   "type": "BO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.732586,
+   "lon": 75.498552
+  },
+  {
+   "office": "Gidhani BO",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.724072,
+   "lon": 75.28655
+  },
+  {
+   "office": "Ladana BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.659837,
+   "lon": 75.582251
+  },
+  {
+   "office": "Mandawari BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.557028,
+   "lon": 75.348505
+  },
+  {
+   "office": "Parwan BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.505067,
+   "lon": 75.605532
+  },
+  {
+   "office": "Akoda BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.421873,
+   "lon": 76.140693
+  },
+  {
+   "office": "Gudha Bersal BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.874851,
+   "lon": 75.380663
+  },
+  {
+   "office": "Malyawas BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.653272,
+   "lon": 76.211699
+  },
+  {
+   "office": "Rojdi BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.113891,
+   "lon": 75.805455
+  },
+  {
+   "office": "Harsoli BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.141046,
+   "lon": 75.414078
+  },
+  {
+   "office": "Khedi Milk BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 17.7607,
+   "lon": 77.593463
+  },
+  {
+   "office": "Lalasar BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.216072,
+   "lon": 75.498552
+  },
+  {
+   "office": "Mundiagaarh BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.539868,
+   "lon": 76.218943
+  },
+  {
+   "office": "Badapadampura BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.725862,
+   "lon": 75.941343
+  },
+  {
+   "office": "Teetaria BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.95613,
+   "lon": 75.222381
+  },
+  {
+   "office": "Goner BO",
+   "type": "BO",
+   "pincode": "302022",
+   "division": "Jaipur City Division",
+   "lat": 26.886463,
+   "lon": 75.834122
+  },
+  {
+   "office": "Let Ka Bas BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.193032,
+   "lon": 73.88749
+  },
+  {
+   "office": "Badi Jori BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.000485,
+   "lon": 76.892274
+  },
+  {
+   "office": "Nathawala BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 23.633225,
+   "lon": 85.514875
+  },
+  {
+   "office": "Rampura BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.041478,
+   "lon": 76.898038
+  },
+  {
+   "office": "Jaje Kalan BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.20238,
+   "lon": 72.21038
+  },
+  {
+   "office": "Bidara BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.453435,
+   "lon": 76.407857
+  },
+  {
+   "office": "Rajpurawas Tala BO",
+   "type": "BO",
+   "pincode": "303002",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.993567,
+   "lon": 76.72788
+  },
+  {
+   "office": "Bhuranpura B.O",
+   "type": "BO",
+   "pincode": "303002",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.218158,
+   "lon": 75.996863
+  },
+  {
+   "office": "Hanutia BO",
+   "type": "BO",
+   "pincode": "303601",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.334871,
+   "lon": 75.83887
+  },
+  {
+   "office": "Raipur BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 21.251384,
+   "lon": 81.629641
+  },
+  {
+   "office": "Bagawas Ahiran BO",
+   "type": "BO",
+   "pincode": "303119",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.536917,
+   "lon": 76.071099
+  },
+  {
+   "office": "Bagawas Choriyasi BO",
+   "type": "BO",
+   "pincode": "303119",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.533964,
+   "lon": 76.042092
+  },
+  {
+   "office": "Sirsali BO",
+   "type": "BO",
+   "pincode": "303702",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.761411,
+   "lon": 75.878085
+  },
+  {
+   "office": "Amarpura BO",
+   "type": "BO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Kanwarpura BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Tala BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.732591,
+   "lon": 76.152288
+  },
+  {
+   "office": "Dhodsar BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Kanipura BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.477011,
+   "lon": 78.387067
+  },
+  {
+   "office": "Bandha Jamwaramgarh BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Mathasula BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 23.983539,
+   "lon": 74.174245
+  },
+  {
+   "office": "Dhola Ka Bas BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.174959,
+   "lon": 75.545138
+  },
+  {
+   "office": "Kanarpura BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.660681,
+   "lon": 76.140528
+  },
+  {
+   "office": "Raithal BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.568015,
+   "lon": 72.594419
+  },
+  {
+   "office": "Goverdhanpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 24.721786,
+   "lon": 74.303021
+  },
+  {
+   "office": "Chandwaji BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Chonp BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Rundal BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Chhardera BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Deota BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sarund BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "SUKLAWAS",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Fatehpura Khurd BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jaisinghpura BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jodhpura BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Suderpura Dhadha BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "KAIRODI BO",
+   "type": "BO",
+   "pincode": "303110",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Jatanwali BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Naya Bas BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Hathnoda BO",
+   "type": "BO",
+   "pincode": "303807",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.808524,
+   "lon": 75.072797
+  },
+  {
+   "office": "Beelwadi BO",
+   "type": "BO",
+   "pincode": "303102",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.260803,
+   "lon": 75.066956
+  },
+  {
+   "office": "Chhitoli BO",
+   "type": "BO",
+   "pincode": "303102",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.610178,
+   "lon": 75.513113
+  },
+  {
+   "office": "Sothana BO",
+   "type": "BO",
+   "pincode": "303102",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.797863,
+   "lon": 75.277073
+  },
+  {
+   "office": "Govind Nagar S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302002",
+   "division": "Jaipur City Division",
+   "lat": 26.936954,
+   "lon": 75.839596
+  },
+  {
+   "office": "N.C.R.Building S.O",
+   "type": "PO",
+   "pincode": "302005",
+   "division": "Jaipur City Division",
+   "lat": 26.9072778,
+   "lon": 75.8041944
+  },
+  {
+   "office": "Rajasthan Secretariate S.O",
+   "type": "PO",
+   "pincode": "302005",
+   "division": "Jaipur City Division",
+   "lat": 26.9030833,
+   "lon": 75.8001944
+  },
+  {
+   "office": "Jhalana Doongri S.O",
+   "type": "PO",
+   "pincode": "302004",
+   "division": "Jaipur City Division",
+   "lat": 26.8711667,
+   "lon": 75.8205556
+  },
+  {
+   "office": "Krishna Mandir S.O",
+   "type": "PO",
+   "pincode": "302004",
+   "division": "Jaipur City Division",
+   "lat": 26.9002222,
+   "lon": 75.825
+  },
+  {
+   "office": "Mrec Jaipur S.O",
+   "type": "PO",
+   "pincode": "302017",
+   "division": "Jaipur City Division",
+   "lat": 26.86126,
+   "lon": 75.813989
+  },
+  {
+   "office": "Harmada S.O",
+   "type": "PO",
+   "pincode": "302013",
+   "division": "Jaipur City Division",
+   "lat": 26.8820556,
+   "lon": 72.8154722
+  },
+  {
+   "office": "Vishwakarma Industrial Area S.O",
+   "type": "PO",
+   "pincode": "302013",
+   "division": "Jaipur City Division",
+   "lat": 26.9890833,
+   "lon": 75.7885278
+  },
+  {
+   "office": "Bindayaka S.O.",
+   "type": "PO",
+   "pincode": "302041",
+   "division": "Jaipur City Division",
+   "lat": 26.9402778,
+   "lon": 75.8005556
+  },
+  {
+   "office": "Kookas S.O",
+   "type": "PO",
+   "pincode": "302038",
+   "division": "Jaipur City Division",
+   "lat": 27.050998,
+   "lon": 75.905675
+  },
+  {
+   "office": "Nangal Jaisabohara S.O",
+   "type": "PO",
+   "pincode": "302012",
+   "division": "Jaipur City Division",
+   "lat": 26.975584,
+   "lon": 75.733509
+  },
+  {
+   "office": "Bagru SO",
+   "type": "PO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.81,
+   "lon": 75.5420556
+  },
+  {
+   "office": "Phulera SO",
+   "type": "PO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.8720556,
+   "lon": 75.2369722
+  },
+  {
+   "office": "Shivdaspura SO",
+   "type": "PO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.7089633,
+   "lon": 75.8950866
+  },
+  {
+   "office": "Karansar SO",
+   "type": "PO",
+   "pincode": "303123",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.732591,
+   "lon": 76.152288
+  },
+  {
+   "office": "Chomu SO",
+   "type": "PO",
+   "pincode": "303702",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.1677778,
+   "lon": 75.7102778
+  },
+  {
+   "office": "Med SO",
+   "type": "PO",
+   "pincode": "303003",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.4328056,
+   "lon": 76.2370556
+  },
+  {
+   "office": "NIMS University SO",
+   "type": "PO",
+   "pincode": "303121",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "Pragpura SO",
+   "type": "PO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.6068056,
+   "lon": 76.0885
+  },
+  {
+   "office": "Rajnauta SO",
+   "type": "PO",
+   "pincode": "303110",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.6071389,
+   "lon": 76.1784167
+  },
+  {
+   "office": "Dhand B.O",
+   "type": "BO",
+   "pincode": "302038",
+   "division": "Jaipur City Division",
+   "lat": 27.072774,
+   "lon": 75.935617
+  },
+  {
+   "office": "Jaisinghpura Bas B.O",
+   "type": "BO",
+   "pincode": "302026",
+   "division": "Jaipur City Division",
+   "lat": 26.836755,
+   "lon": 75.699747
+  },
+  {
+   "office": "Indergarh B.O",
+   "type": "BO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 25.728291,
+   "lon": 76.232836
+  },
+  {
+   "office": "Langariyawas B.O",
+   "type": "BO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 25.728283,
+   "lon": 76.232988
+  },
+  {
+   "office": "Saipura B.O",
+   "type": "BO",
+   "pincode": "302027",
+   "division": "Jaipur City Division",
+   "lat": 26.987974,
+   "lon": 75.937615
+  },
+  {
+   "office": "Badwa BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Dharampura BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": 20.54014,
+   "lon": 73.179212
+  },
+  {
+   "office": "Hansmahal BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jatwara BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mohanpura BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Toda Bhata BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Faliawas BO",
+   "type": "BO",
+   "pincode": "303012",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.803213,
+   "lon": 75.990071
+  },
+  {
+   "office": "Habaspura BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Manda Bhim Singh BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kazipura BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Mokhampura BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Luniawas BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Nangal Govind BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Ajairajpura BO",
+   "type": "BO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.732591,
+   "lon": 76.152288
+  },
+  {
+   "office": "DEHMI KALAN",
+   "type": "BO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Akodiya BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Malpuria BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sawai Madhosinghpura BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Silki Doongari BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Tamariya BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.516521,
+   "lon": 75.83887
+  },
+  {
+   "office": "Heerapura BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.889968,
+   "lon": 75.727733
+  },
+  {
+   "office": "Pahandia BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Nanan BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Rasili BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.570967,
+   "lon": 75.357772
+  },
+  {
+   "office": "Sali BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 18.17928,
+   "lon": 98.243175
+  },
+  {
+   "office": "Bhadwa BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.062359,
+   "lon": 75.228548
+  },
+  {
+   "office": "Dheendha BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 34.000952,
+   "lon": 72.88847
+  },
+  {
+   "office": "Mundoti BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.650519,
+   "lon": 75.041401
+  },
+  {
+   "office": "Murlipura B.O",
+   "type": "BO",
+   "pincode": "303124",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.977602,
+   "lon": 75.763919
+  },
+  {
+   "office": "Bichi BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.539267,
+   "lon": 75.689893
+  },
+  {
+   "office": "Jhardla BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.6,
+   "lon": 74.2
+  },
+  {
+   "office": "Dhamana BO",
+   "type": "BO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 24.809918,
+   "lon": 71.778559
+  },
+  {
+   "office": "Mandore BO",
+   "type": "BO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.341492,
+   "lon": 73.04634
+  },
+  {
+   "office": "Mandi BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 31.708165,
+   "lon": 76.931367
+  },
+  {
+   "office": "Pachala BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.952277,
+   "lon": 76.216045
+  },
+  {
+   "office": "Bagawas BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.178638,
+   "lon": 75.453376
+  },
+  {
+   "office": "Khajalpura BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.690997,
+   "lon": 75.966644
+  },
+  {
+   "office": "Khijuria Brahmin BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.526139,
+   "lon": 75.966645
+  },
+  {
+   "office": "Yaarlipura BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.977602,
+   "lon": 75.763919
+  },
+  {
+   "office": "Dadiya BO",
+   "type": "BO",
+   "pincode": "302029",
+   "division": "Jaipur City Division",
+   "lat": 27.725946,
+   "lon": 75.213908
+  },
+  {
+   "office": "Mohanpura BO",
+   "type": "BO",
+   "pincode": "303905",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.823767,
+   "lon": 75.740056
+  },
+  {
+   "office": "Devan BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 33.647547,
+   "lon": 73.508612
+  },
+  {
+   "office": "Devipura BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.000487,
+   "lon": 76.892276
+  },
+  {
+   "office": "Labana BO",
+   "type": "BO",
+   "pincode": "303002",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.11057,
+   "lon": 75.962656
+  },
+  {
+   "office": "Radawas BO",
+   "type": "BO",
+   "pincode": "303601",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.310227,
+   "lon": 75.843954
+  },
+  {
+   "office": "Dangaarwara BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 30.12,
+   "lon": 78.74
+  },
+  {
+   "office": "Antela BO",
+   "type": "BO",
+   "pincode": "303119",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.506394,
+   "lon": 76.053696
+  },
+  {
+   "office": "Tankarda BO",
+   "type": "BO",
+   "pincode": "303702",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Dhanota BO",
+   "type": "BO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.761411,
+   "lon": 75.878085
+  },
+  {
+   "office": "Raopura BO",
+   "type": "BO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 22.303319,
+   "lon": 73.200229
+  },
+  {
+   "office": "Tigaria BO",
+   "type": "BO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Dantala Meena BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.161043,
+   "lon": 76.053696
+  },
+  {
+   "office": "Dhola BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Khora Lad Khani BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.732591,
+   "lon": 76.152288
+  },
+  {
+   "office": "Anantpura BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.124149,
+   "lon": 75.755319
+  },
+  {
+   "office": "Nangal Turkan BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.052922,
+   "lon": 75.960113
+  },
+  {
+   "office": "Punana BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.077182,
+   "lon": 75.541863
+  },
+  {
+   "office": "Anantpura BO",
+   "type": "BO",
+   "pincode": "303704",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.124149,
+   "lon": 75.755319
+  },
+  {
+   "office": "Bhurthal BO",
+   "type": "BO",
+   "pincode": "303704",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.268644,
+   "lon": 76.651379
+  },
+  {
+   "office": "Mahangi BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 24.687108,
+   "lon": 86.554869
+  },
+  {
+   "office": "Raisar BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.051003,
+   "lon": 73.481364
+  },
+  {
+   "office": "Pratapura BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.582113,
+   "lon": 78.534851
+  },
+  {
+   "office": "Gonera BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.800504,
+   "lon": 76.198516
+  },
+  {
+   "office": "Gopalpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.755383,
+   "lon": 74.391669
+  },
+  {
+   "office": "Kujota BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.659192,
+   "lon": 76.114599
+  },
+  {
+   "office": "Molaheda BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.735475,
+   "lon": 76.229445
+  },
+  {
+   "office": "Nangal Panditpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.668588,
+   "lon": 76.207353
+  },
+  {
+   "office": "Paniyala BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.798536,
+   "lon": 76.242119
+  },
+  {
+   "office": "Sangteda BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bhamod BO",
+   "type": "BO",
+   "pincode": "303003",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Naurangpura BO",
+   "type": "BO",
+   "pincode": "303003",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Paldi BO",
+   "type": "BO",
+   "pincode": "303003",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Teori BO",
+   "type": "BO",
+   "pincode": "303003",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Banethi BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Beri BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Purshottampura BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Raikaranpura BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bhuri Baraja BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bhalloji BO",
+   "type": "BO",
+   "pincode": "303110",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mandha BO",
+   "type": "BO",
+   "pincode": "303110",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Gulab Bari BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Indra Bazar S.O",
+   "type": "PO",
+   "pincode": "302001",
+   "division": "Jaipur City Division",
+   "lat": 26.9183611,
+   "lon": 75.8132222
+  },
+  {
+   "office": "Purani Basti S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302001",
+   "division": "Jaipur City Division",
+   "lat": 26.930833,
+   "lon": 75.815487
+  },
+  {
+   "office": "NDC Jaipur GPO",
+   "type": "PO",
+   "pincode": "302049",
+   "division": "Jaipur City Division",
+   "lat": 26.917791,
+   "lon": 75.803439
+  },
+  {
+   "office": "Jamdoli S.O",
+   "type": "PO",
+   "pincode": "302031",
+   "division": "Jaipur City Division",
+   "lat": 26.9118889,
+   "lon": 70.6024722
+  },
+  {
+   "office": "Muhana S.O",
+   "type": "PO",
+   "pincode": "302029",
+   "division": "Jaipur City Division",
+   "lat": 26.806861,
+   "lon": 75.749681
+  },
+  {
+   "office": "Bhankrota S.O",
+   "type": "PO",
+   "pincode": "302026",
+   "division": "Jaipur City Division",
+   "lat": 26.8718333,
+   "lon": 75.6981944
+  },
+  {
+   "office": "Dwarikapuri S.O",
+   "type": "PO",
+   "pincode": "302016",
+   "division": "Jaipur City Division",
+   "lat": 26.9493611,
+   "lon": 75.8027222
+  },
+  {
+   "office": "Mahindra World City S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302037",
+   "division": "Jaipur City Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "P.W.D.Office S.O",
+   "type": "PO",
+   "pincode": "302006",
+   "division": "Jaipur City Division",
+   "lat": 26.915,
+   "lon": 75.7853889
+  },
+  {
+   "office": "Panchyawala S.O",
+   "type": "PO",
+   "pincode": "302034",
+   "division": "Jaipur City Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "S.F.S.Mansarovar S.O",
+   "type": "PO",
+   "pincode": "302020",
+   "division": "Jaipur City Division",
+   "lat": 26.8388889,
+   "lon": 75.7705556
+  },
+  {
+   "office": "Sanganer Bazar S.O",
+   "type": "PO",
+   "pincode": "302029",
+   "division": "Jaipur City Division",
+   "lat": 26.8111111,
+   "lon": 75.7833333
+  },
+  {
+   "office": "Sindhi Colony S.O",
+   "type": "PO",
+   "pincode": "302016",
+   "division": "Jaipur City Division",
+   "lat": 26.9363889,
+   "lon": 75.7900833
+  },
+  {
+   "office": "Bhanpur kalan S.O",
+   "type": "PO",
+   "pincode": "302046",
+   "division": "Jaipur City Division",
+   "lat": 26.92098,
+   "lon": 75.79422
+  },
+  {
+   "office": "Govindpura S.O.",
+   "type": "PO",
+   "pincode": "302044",
+   "division": "Jaipur City Division",
+   "lat": 26.953393,
+   "lon": 75.702683
+  },
+  {
+   "office": "NDC Mansarowar",
+   "type": "PO",
+   "pincode": "302047",
+   "division": "Jaipur City Division",
+   "lat": 26.84961,
+   "lon": 75.76349
+  },
+  {
+   "office": "Kaveri Path Mansarovar SO",
+   "type": "PO",
+   "pincode": "302020",
+   "division": "Jaipur City Division",
+   "lat": 26.8750079,
+   "lon": 75.753425
+  },
+  {
+   "office": "Kanota SO",
+   "type": "PO",
+   "pincode": "303012",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.8718333,
+   "lon": 75.9474167
+  },
+  {
+   "office": "Bassi chak SO",
+   "type": "PO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Dudu SO",
+   "type": "PO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.6798056,
+   "lon": 75.2299722
+  },
+  {
+   "office": "Kalwad SO",
+   "type": "PO",
+   "pincode": "303706",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.9883889,
+   "lon": 75.5838056
+  },
+  {
+   "office": "Kotkhawada SO",
+   "type": "PO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.6446111,
+   "lon": 76.0857222
+  },
+  {
+   "office": "Mozmabad SO",
+   "type": "PO",
+   "pincode": "303009",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.66338889,
+   "lon": 75.36852778
+  },
+  {
+   "office": "Vedaant Gyan Valley SO",
+   "type": "PO",
+   "pincode": "303122",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "HINGONIA S.O",
+   "type": "PO",
+   "pincode": "303124",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.0332058,
+   "lon": 75.4609717
+  },
+  {
+   "office": "Achrol SO",
+   "type": "PO",
+   "pincode": "303002",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.1328889,
+   "lon": 75.9566111
+  },
+  {
+   "office": "Jaitpura I A SO",
+   "type": "PO",
+   "pincode": "303704",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.08625,
+   "lon": 75.6554722
+  },
+  {
+   "office": "Khejroli SO",
+   "type": "PO",
+   "pincode": "303803",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.1222778,
+   "lon": 75.1398611
+  },
+  {
+   "office": "Morija SO",
+   "type": "PO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.1520833,
+   "lon": 75.8085278
+  },
+  {
+   "office": "Basna B.O",
+   "type": "BO",
+   "pincode": "302038",
+   "division": "Jaipur City Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Nangal Soosawatan B.O",
+   "type": "BO",
+   "pincode": "302028",
+   "division": "Jaipur City Division",
+   "lat": 27.003906,
+   "lon": 75.910031
+  },
+  {
+   "office": "Natata B.O",
+   "type": "BO",
+   "pincode": "302028",
+   "division": "Jaipur City Division",
+   "lat": 27.015022,
+   "lon": 75.920194
+  },
+  {
+   "office": "Toda Meena B.O",
+   "type": "BO",
+   "pincode": "302038",
+   "division": "Jaipur City Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mahapura B.O",
+   "type": "BO",
+   "pincode": "302026",
+   "division": "Jaipur City Division",
+   "lat": 26.847506,
+   "lon": 75.669538
+  },
+  {
+   "office": "Khora Bisal B.O",
+   "type": "BO",
+   "pincode": "302012",
+   "division": "Jaipur City Division",
+   "lat": 27.028781,
+   "lon": 75.716796
+  },
+  {
+   "office": "Kishanpura B.O",
+   "type": "BO",
+   "pincode": "302012",
+   "division": "Jaipur City Division",
+   "lat": 27.025781,
+   "lon": 75.687716
+  },
+  {
+   "office": "Lakhana B.O",
+   "type": "BO",
+   "pincode": "303905",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.732558,
+   "lon": 75.771528
+  },
+  {
+   "office": "Akhepura B.O",
+   "type": "BO",
+   "pincode": "302013",
+   "division": "Jaipur City Division",
+   "lat": 27.029594,
+   "lon": 75.82289
+  },
+  {
+   "office": "Newar BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Rajpura BO",
+   "type": "BO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Deogaon BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Lalgarh BO",
+   "type": "BO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jeetawal BO",
+   "type": "BO",
+   "pincode": "303012",
+   "division": "Jaipur Moffusil Division",
+   "lat": 24.800533,
+   "lon": 74.555116
+  },
+  {
+   "office": "Papad BO",
+   "type": "BO",
+   "pincode": "303012",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.029802,
+   "lon": 79.377529
+  },
+  {
+   "office": "Asalpur BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bichoon BO",
+   "type": "BO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kishanpura BO",
+   "type": "BO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 75.101
+  },
+  {
+   "office": "Gadota BO",
+   "type": "BO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mahlan BO",
+   "type": "BO",
+   "pincode": "303007",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mandlia Meda BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Thoomli Ka Bas BO",
+   "type": "BO",
+   "pincode": "303901",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.526885,
+   "lon": 75.881265
+  },
+  {
+   "office": "Dabla Kalan BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 29.356088,
+   "lon": 74.442304
+  },
+  {
+   "office": "Panwalia BO",
+   "type": "BO",
+   "pincode": "303904",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.12,
+   "lon": 78.84
+  },
+  {
+   "office": "Gagardoo BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Gehlota BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.652671,
+   "lon": 72.429123
+  },
+  {
+   "office": "Harsoli BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.141046,
+   "lon": 75.414078
+  },
+  {
+   "office": "Khudiyala BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.521986,
+   "lon": 72.687548
+  },
+  {
+   "office": "Rehlana BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sakhoon BO",
+   "type": "BO",
+   "pincode": "303008",
+   "division": "Jaipur Moffusil Division",
+   "lat": 37.391607,
+   "lon": 122.0797
+  },
+  {
+   "office": "Bhojpura BO",
+   "type": "BO",
+   "pincode": "303328",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.621973,
+   "lon": 75.613534
+  },
+  {
+   "office": "Kalakh BO",
+   "type": "BO",
+   "pincode": "303124",
+   "division": "Jaipur Moffusil Division",
+   "lat": 30.716021,
+   "lon": 75.785112
+  },
+  {
+   "office": "Pachar BO",
+   "type": "BO",
+   "pincode": "303706",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.252388,
+   "lon": 75.352878
+  },
+  {
+   "office": "Arp Dhelana BO",
+   "type": "BO",
+   "pincode": "303908",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Didawata BO",
+   "type": "BO",
+   "pincode": "303006",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.498389,
+   "lon": 75.735574
+  },
+  {
+   "office": "Mamana BO",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.808523,
+   "lon": 75.072796
+  },
+  {
+   "office": "Marwa BO",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.796898,
+   "lon": 74.951565
+  },
+  {
+   "office": "Srirampura BO",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.260802,
+   "lon": 75.066955
+  },
+  {
+   "office": "Neemli",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.525991,
+   "lon": 76.018914
+  },
+  {
+   "office": "Jarawata",
+   "type": "BO",
+   "pincode": "303348",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.462392,
+   "lon": 75.588821
+  },
+  {
+   "office": "Kishorpura BO",
+   "type": "BO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.109158,
+   "lon": 75.595347
+  },
+  {
+   "office": "Boraj BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.876261,
+   "lon": 75.440299
+  },
+  {
+   "office": "Hirnoda BO",
+   "type": "BO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.876745,
+   "lon": 75.335388
+  },
+  {
+   "office": "Kishangarh Renwal BO",
+   "type": "BO",
+   "pincode": "303603",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.162299,
+   "lon": 75.357878
+  },
+  {
+   "office": "Kumariawas BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.15956,
+   "lon": 73.768378
+  },
+  {
+   "office": "Toontoli BO",
+   "type": "BO",
+   "pincode": "303903",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.625252,
+   "lon": 75.801096
+  },
+  {
+   "office": "Chimanpura BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.890434,
+   "lon": 76.333337
+  },
+  {
+   "office": "Chhapra Khurd BO",
+   "type": "BO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.454781,
+   "lon": 75.956484
+  },
+  {
+   "office": "Jaitpura Khinchi BO",
+   "type": "BO",
+   "pincode": "303002",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.993567,
+   "lon": 76.72788
+  },
+  {
+   "office": "Kali Pahadi BO",
+   "type": "BO",
+   "pincode": "303002",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.133843,
+   "lon": 75.498552
+  },
+  {
+   "office": "Markhi BO",
+   "type": "BO",
+   "pincode": "303601",
+   "division": "Jaipur Moffusil Division",
+   "lat": 28.041897,
+   "lon": 77.903175
+  },
+  {
+   "office": "Birsana BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 30.115206,
+   "lon": 78.732919
+  },
+  {
+   "office": "Sankotra BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.088254,
+   "lon": 76.160984
+  },
+  {
+   "office": "Thali BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 37.351931,
+   "lon": 76.10008
+  },
+  {
+   "office": "Tholai BO",
+   "type": "BO",
+   "pincode": "303001",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.025968,
+   "lon": 76.114599
+  },
+  {
+   "office": "Luhakna Khurd BO",
+   "type": "BO",
+   "pincode": "303119",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Khadi Bagh BO",
+   "type": "BO",
+   "pincode": "303702",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Charanwas BO",
+   "type": "BO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Nangal Koju BO",
+   "type": "BO",
+   "pincode": "303804",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Bobadi BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.161043,
+   "lon": 76.053696
+  },
+  {
+   "office": "Surana BO",
+   "type": "BO",
+   "pincode": "303120",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.732591,
+   "lon": 76.152288
+  },
+  {
+   "office": "Dhoblai BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Malikpur BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.739159,
+   "lon": 76.123605
+  },
+  {
+   "office": "Manda Bhinda BO",
+   "type": "BO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.196742,
+   "lon": 75.533493
+  },
+  {
+   "office": "Bhato Ki Gali BO",
+   "type": "BO",
+   "pincode": "303701",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Rambura Dabari BO",
+   "type": "BO",
+   "pincode": "303704",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.105249,
+   "lon": 75.735052
+  },
+  {
+   "office": "Booj BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.953292,
+   "lon": 76.079801
+  },
+  {
+   "office": "Lalwas BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.98023,
+   "lon": 76.151666
+  },
+  {
+   "office": "Manota BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.014,
+   "lon": 76.0123
+  },
+  {
+   "office": "Samred Kalan BO",
+   "type": "BO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.106347,
+   "lon": 76.082701
+  },
+  {
+   "office": "Jaisinghpura BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.551862,
+   "lon": 75.960839
+  },
+  {
+   "office": "Sandarsar BO",
+   "type": "BO",
+   "pincode": "303801",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.239773,
+   "lon": 75.614989
+  },
+  {
+   "office": "Bilanderpur BO",
+   "type": "BO",
+   "pincode": "303803",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.357879,
+   "lon": 75.74151
+  },
+  {
+   "office": "Kariri BO",
+   "type": "BO",
+   "pincode": "303803",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.885954,
+   "lon": 76.903801
+  },
+  {
+   "office": "Singot Kalan BO",
+   "type": "BO",
+   "pincode": "303803",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.31363,
+   "lon": 75.661538
+  },
+  {
+   "office": "Singot Khurd BO",
+   "type": "BO",
+   "pincode": "303803",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.304628,
+   "lon": 75.671719
+  },
+  {
+   "office": "Kalyanpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.679666,
+   "lon": 76.159694
+  },
+  {
+   "office": "Kansli BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.68917,
+   "lon": 76.137431
+  },
+  {
+   "office": "Keshwana BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.370656,
+   "lon": 72.494404
+  },
+  {
+   "office": "Mohanpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.823767,
+   "lon": 75.740056
+  },
+  {
+   "office": "Mordha BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.809201,
+   "lon": 76.262395
+  },
+  {
+   "office": "Sunderpura BO",
+   "type": "BO",
+   "pincode": "303108",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Bishangarh BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Dev Ka Harwada BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Lakher BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Sirohi BO",
+   "type": "BO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Jodhula BO",
+   "type": "BO",
+   "pincode": "303003",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Cheethwari BO",
+   "type": "BO",
+   "pincode": "303805",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Chimanpura BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Kharab BO",
+   "type": "BO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Buchara BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Panditpura BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Taskola BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Torda Kalan BO",
+   "type": "BO",
+   "pincode": "303106",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Dwarikapura BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Pathredi BO",
+   "type": "BO",
+   "pincode": "303107",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Mahar Khurd BO",
+   "type": "BO",
+   "pincode": "303806",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Nangal Bharda BO",
+   "type": "BO",
+   "pincode": "303807",
+   "division": "Jaipur Moffusil Division",
+   "lat": 25.736268,
+   "lon": 72.584777
+  },
+  {
+   "office": "Arjun Lal Sethi Nagar S.O",
+   "type": "PO",
+   "pincode": "302004",
+   "division": "Jaipur City Division",
+   "lat": 26.9050278,
+   "lon": 75.8419722
+  },
+  {
+   "office": "Janta Colony S.O",
+   "type": "PO",
+   "pincode": "302004",
+   "division": "Jaipur City Division",
+   "lat": 26.90575,
+   "lon": 75.8350833
+  },
+  {
+   "office": "Rajasthan University S.O",
+   "type": "PO",
+   "pincode": "302004",
+   "division": "Jaipur City Division",
+   "lat": 26.8905556,
+   "lon": 75.8144444
+  },
+  {
+   "office": "Tonk Road SO",
+   "type": "PO",
+   "pincode": "302015",
+   "division": "Jaipur City Division",
+   "lat": 26.886748,
+   "lon": 75.802484
+  },
+  {
+   "office": "Amer S.O",
+   "type": "PO",
+   "pincode": "302028",
+   "division": "Jaipur City Division",
+   "lat": 26.983,
+   "lon": 75.8666944
+  },
+  {
+   "office": "Collectorate S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302016",
+   "division": "Jaipur City Division",
+   "lat": 26.925485,
+   "lon": 75.792714
+  },
+  {
+   "office": "Khatipura S.O",
+   "type": "PO",
+   "pincode": "302012",
+   "division": "Jaipur City Division",
+   "lat": 26.9244722,
+   "lon": 75.7486389
+  },
+  {
+   "office": "Mansarovar S.O",
+   "type": "PO",
+   "pincode": "302020",
+   "division": "Jaipur City Division",
+   "lat": 26.8763889,
+   "lon": 75.7602778
+  },
+  {
+   "office": "Shyam Nagar S.O (Jaipur)",
+   "type": "PO",
+   "pincode": "302019",
+   "division": "Jaipur City Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "Banskho SO",
+   "type": "PO",
+   "pincode": "303305",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.8319444,
+   "lon": 76.1514167
+  },
+  {
+   "office": "Bassi SO Jaipur",
+   "type": "PO",
+   "pincode": "303301",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "Badhal SO",
+   "type": "PO",
+   "pincode": "303602",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.2558056,
+   "lon": 75.4373611
+  },
+  {
+   "office": "Phagi SO",
+   "type": "PO",
+   "pincode": "303005",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.292818,
+   "lon": 75.5570833
+  },
+  {
+   "office": "Phulera Bazar SO",
+   "type": "PO",
+   "pincode": "303338",
+   "division": "Jaipur Moffusil Division",
+   "lat": null,
+   "lon": null
+  },
+  {
+   "office": "Govindgarh SO Jaipur",
+   "type": "PO",
+   "pincode": "303712",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "Jamwaramgarh SO",
+   "type": "PO",
+   "pincode": "303109",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.0206111,
+   "lon": 76.0109722
+  },
+  {
+   "office": "Manoharpur SO Jaipur",
+   "type": "PO",
+   "pincode": "303104",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.91925,
+   "lon": 75.7196389
+  },
+  {
+   "office": "Nareda SO",
+   "type": "PO",
+   "pincode": "303105",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.7266389,
+   "lon": 76.1020833
+  },
+  {
+   "office": "Virat Nagar SO",
+   "type": "PO",
+   "pincode": "303102",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.4256111,
+   "lon": 76.05725
+  },
+  {
+   "office": "Jaipur G.P.O.",
+   "type": "HO",
+   "pincode": "302001",
+   "division": "Jaipur City Division",
+   "lat": 26.9175278,
+   "lon": 75.8036667
+  },
+  {
+   "office": "Jawahar Nagar H.O",
+   "type": "HO",
+   "pincode": "302004",
+   "division": "Jaipur City Division",
+   "lat": 26.8911111,
+   "lon": 75.8408333
+  },
+  {
+   "office": "Shastri Nagar H.O",
+   "type": "HO",
+   "pincode": "302016",
+   "division": "Jaipur City Division",
+   "lat": 26.9402778,
+   "lon": 75.8005556
+  },
+  {
+   "office": "Sambhar Lake HO",
+   "type": "HO",
+   "pincode": "303604",
+   "division": "Jaipur Moffusil Division",
+   "lat": 26.9100833,
+   "lon": 75.1814722
+  },
+  {
+   "office": "Shahpura HO",
+   "type": "HO",
+   "pincode": "303103",
+   "division": "Jaipur Moffusil Division",
+   "lat": 27.3852778,
+   "lon": 75.9597778
+  }
+ ]
+}

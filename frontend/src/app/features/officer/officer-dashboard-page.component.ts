@@ -1,0 +1,66 @@
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { firstValueFrom } from 'rxjs';
+import { ApiClient } from '../../core/api/api-client';
+import type { OfficerDashboardView } from '../../core/contracts/officer';
+import { TimeFormat } from '../../core/formatting/time-format';
+import { CpPageHeaderComponent } from '../../shared/display/cp-page-header.component';
+import { formatAverageHours } from '../../shared/display/average-hours';
+import { CpKpiTileComponent } from '../../shared/display/cp-kpi-tile.component';
+import { CpEmptyStateComponent } from '../../shared/feedback/cp-empty-state.component';
+import { CpLoadingIndicatorComponent } from '../../shared/feedback/cp-loading-indicator.component';
+import { CpMessageBannerComponent } from '../../shared/feedback/cp-message-banner.component';
+import { CpOverdueBadgeComponent } from '../../shared/labels/cp-overdue-badge.component';
+
+/** Officer dashboard. Tiles link into the filtered work queues. */
+@Component({
+  selector: 'cp-officer-dashboard-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    RouterLink,
+    TranslocoPipe,
+    CpPageHeaderComponent,
+    CpKpiTileComponent,
+    CpEmptyStateComponent,
+    CpLoadingIndicatorComponent,
+    CpMessageBannerComponent,
+    CpOverdueBadgeComponent,
+  ],
+  templateUrl: './officer-dashboard-page.component.html',
+  styleUrl: './officer-dashboard-page.component.css',
+})
+export class OfficerDashboardPageComponent implements OnInit {
+  private readonly api = inject(ApiClient);
+  private readonly transloco = inject(TranslocoService);
+  readonly format = inject(TimeFormat);
+
+  readonly loading = signal(true);
+  readonly errorKey = signal<string | null>(null);
+  readonly dashboard = signal<OfficerDashboardView | null>(null);
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  averageLabel(value: number | null | undefined): string {
+    return formatAverageHours(value);
+  }
+
+  categoryLabel(code: string): string {
+    return this.transloco.translate(`catalogue.categories.${code}`);
+  }
+
+  private async load(): Promise<void> {
+    this.loading.set(true);
+    this.errorKey.set(null);
+    try {
+      this.dashboard.set(await firstValueFrom(this.api.getOfficerDashboard()));
+    } catch {
+      this.dashboard.set(null);
+      this.errorKey.set('officerDashboard.loadFailed');
+    } finally {
+      this.loading.set(false);
+    }
+  }
+}

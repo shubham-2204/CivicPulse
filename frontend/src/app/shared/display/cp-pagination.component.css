@@ -1,0 +1,13 @@
+.cp-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cp-target-gap);
+}
+.cp-pagination__status {
+  margin: 0;
+  min-width: 8rem;
+  text-align: center;
+  font-size: var(--cp-font-size-body-sm);
+}

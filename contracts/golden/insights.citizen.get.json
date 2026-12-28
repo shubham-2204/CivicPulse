@@ -1,0 +1,38 @@
+{
+  "scope": "OWN",
+  "statusCounts": {
+    "REPORTED": 1,
+    "ASSIGNED": 0,
+    "IN_PROGRESS": 1,
+    "RESOLVED": 0,
+    "CLOSED": 1,
+    "REJECTED": 0
+  },
+  "overdueCount": 1,
+  "zonesWithComplaints": 1,
+  "averageHoursToClosure": 10,
+  "byCategory": [
+    {
+      "category": {
+        "id": 1,
+        "code": "ROADS",
+        "name": "Roads"
+      },
+      "count": 2
+    },
+    {
+      "category": {
+        "id": 16,
+        "code": "DAMAGED_FOOTPATHS",
+        "name": "Damaged footpaths"
+      },
+      "count": 1
+    }
+  ],
+  "byZone": [
+    {
+      "zoneCode": "CIVIL_LINES",
+      "count": 3
+    }
+  ]
+}

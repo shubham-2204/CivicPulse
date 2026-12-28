@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CivicPulse.Api/CivicPulse.Api.csproj" />
+    <Project Path="src/CivicPulse.Application/CivicPulse.Application.csproj" />
+    <Project Path="src/CivicPulse.Domain/CivicPulse.Domain.csproj" />
+    <Project Path="src/CivicPulse.Infrastructure/CivicPulse.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CivicPulse.IntegrationTests/CivicPulse.IntegrationTests.csproj" />
+    <Project Path="tests/CivicPulse.UnitTests/CivicPulse.UnitTests.csproj" />
+  </Folder>
+</Solution>

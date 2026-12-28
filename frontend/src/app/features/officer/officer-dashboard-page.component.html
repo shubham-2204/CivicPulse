@@ -1,0 +1,105 @@
+<section class="cp-officer-dashboard">
+  <cp-page-header titleKey="officerDashboard.title" descriptionKey="officerDashboard.description" />
+
+  @if (loading()) {
+    <cp-loading-indicator />
+  } @else if (errorKey(); as err) {
+    <cp-message-banner tone="error" [bodyKey]="err" />
+  } @else if (dashboard(); as data) {
+    <div class="cp-officer-dashboard__tiles">
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="officerDashboard.tileNew"
+        [value]="data.tiles.newAssignments"
+        routerLink="/officer/work"
+        [queryParams]="{ status: 'ASSIGNED' }"
+        statusBorder="ASSIGNED"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="officerDashboard.tileInProgress"
+        [value]="data.tiles.inProgress"
+        routerLink="/officer/work"
+        [queryParams]="{ status: 'IN_PROGRESS' }"
+        statusBorder="IN_PROGRESS"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="officerDashboard.tileAwaiting"
+        [value]="data.tiles.awaitingCitizenCheck"
+        routerLink="/officer/work"
+        [queryParams]="{ status: 'RESOLVED' }"
+        statusBorder="RESOLVED"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="officerDashboard.tileOverdue"
+        [value]="data.tiles.overdue"
+        routerLink="/officer/dashboard"
+        fragment="needs-attention-heading"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="officerDashboard.tileClosed"
+        [value]="data.tiles.verifiedClosed"
+        routerLink="/officer/work"
+        [queryParams]="{ status: 'CLOSED' }"
+        statusBorder="CLOSED"
+      />
+      <cp-kpi-tile
+        variant="linked"
+        labelKey="officerDashboard.tileAverage"
+        [value]="averageLabel(data.tiles.averageHoursToClosure)"
+        unitKey="officerDashboard.hoursUnit"
+        routerLink="/insights"
+      />
+    </div>
+
+    <div class="cp-officer-dashboard__lists">
+      <section class="cp-officer-dashboard__card" aria-labelledby="needs-attention-heading">
+        <h2 id="needs-attention-heading" tabindex="-1">
+          {{ 'officerDashboard.needsAttention' | transloco }}
+        </h2>
+        @if (data.needsAttention.length === 0) {
+          <cp-empty-state messageKey="officerDashboard.emptyAttention" />
+        } @else {
+          <ul class="cp-officer-dashboard__rows">
+            @for (item of data.needsAttention; track item.id) {
+              <li>
+                <a [routerLink]="['/complaints', item.id]">
+                  <span class="cp-officer-dashboard__ref">{{ item.reference }}</span>
+                  <span>{{ item.title }}</span>
+                  <span>{{ categoryLabel(item.category.code) }}</span>
+                  <span>{{ format.formatDateTime(item.dueAt) }}</span>
+                  @if (item.overdue) {
+                    <cp-overdue-badge />
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section class="cp-officer-dashboard__card" aria-labelledby="latest-heading">
+        <h2 id="latest-heading">{{ 'officerDashboard.latest' | transloco }}</h2>
+        @if (data.latest.length === 0) {
+          <cp-empty-state messageKey="officerDashboard.emptyLatest" />
+        } @else {
+          <ul class="cp-officer-dashboard__rows">
+            @for (item of data.latest; track item.id) {
+              <li>
+                <a [routerLink]="['/complaints', item.id]">
+                  <span class="cp-officer-dashboard__ref">{{ item.reference }}</span>
+                  <span>{{ item.title }}</span>
+                  <span>{{ categoryLabel(item.category.code) }}</span>
+                  <span>{{ format.formatDateTime(item.dueAt) }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</section>

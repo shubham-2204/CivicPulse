@@ -1,0 +1,78 @@
+@if (inlineErrorKey(); as err) {
+  <cp-message-banner tone="error" [bodyKey]="err" />
+}
+
+@if (canAssign()) {
+  <section class="cp-action-panel-host">
+    <h3 class="cp-admin-assign__title">{{ 'actions.assignTitle' | transloco }}</h3>
+    <div [formGroup]="assignForm">
+      <cp-form-field
+        labelKey="actions.department"
+        controlId="admin-assign-department"
+        [required]="true"
+      >
+        <cp-select
+          controlId="admin-assign-department"
+          formControlName="departmentId"
+          [options]="departmentOptions()"
+        />
+      </cp-form-field>
+      @if (noEnabledOfficer()) {
+        <p>{{ 'actions.noEnabledOfficer' | transloco }}</p>
+        <a routerLink="/admin/officers">{{ 'actions.officersLink' | transloco }}</a>
+      } @else {
+        <cp-form-field
+          labelKey="actions.officer"
+          controlId="admin-assign-officer"
+          [required]="true"
+          [errorKey]="officerError()"
+        >
+          <select
+            id="admin-assign-officer"
+            class="cp-admin-assign__officer"
+            [formControl]="assignForm.controls.officerId"
+          >
+            <option value="">{{ 'forms.choose' | transloco }}</option>
+            @for (officer of officers(); track officer.id) {
+              <option [value]="officer.id">{{ officer.displayName }}</option>
+            }
+          </select>
+        </cp-form-field>
+        <cp-form-field
+          labelKey="actions.assignReason"
+          controlId="admin-assign-reason"
+          [required]="true"
+          [errorKey]="assignError()"
+        >
+          <cp-textarea controlId="admin-assign-reason" formControlName="note" />
+        </cp-form-field>
+      }
+    </div>
+    @if (!noEnabledOfficer()) {
+      <cp-button variant="primary" [busy]="busy() === 'assign'" (click)="assign()">
+        {{ 'actions.assignSubmit' | transloco }}
+      </cp-button>
+    }
+  </section>
+}
+
+<cp-action-panel
+  actionId="reject"
+  [actions]="actions()"
+  titleKey="actions.rejectTitle"
+  explanationKey="actions.rejectExplain"
+>
+  <div [formGroup]="rejectForm">
+    <cp-form-field
+      labelKey="actions.rejectReason"
+      controlId="admin-reject-reason"
+      [required]="true"
+      [errorKey]="rejectError()"
+    >
+      <cp-textarea controlId="admin-reject-reason" formControlName="note" />
+    </cp-form-field>
+  </div>
+  <cp-button panelActions variant="danger" [busy]="busy() === 'reject'" (click)="reject()">
+    {{ 'actions.rejectSubmit' | transloco }}
+  </cp-button>
+</cp-action-panel>

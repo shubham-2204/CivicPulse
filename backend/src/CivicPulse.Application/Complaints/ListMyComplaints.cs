@@ -1,0 +1,61 @@
+using CivicPulse.Application.Persistence;
+using CivicPulse.Application.Security;
+using CivicPulse.Domain.Enums;
+using CivicPulse.Domain.Errors;
+using CivicPulse.Domain.Exceptions;
+using Microsoft.EntityFrameworkCore;
+
+namespace CivicPulse.Application.Complaints;
+
+/// <summary>Own active complaints with status counts.</summary>
+public sealed class ListMyComplaints
+{
+    private readonly IApplicationDbContext _db;
+    private readonly IReporterFingerprint _fingerprint;
+    private readonly IComplaintTextSearch _textSearch;
+    private readonly TimeProvider _timeProvider;
+
+    public ListMyComplaints(
+        IApplicationDbContext db,
+        IReporterFingerprint fingerprint,
+        IComplaintTextSearch textSearch,
+        TimeProvider timeProvider)
+    {
+        _db = db;
+        _fingerprint = fingerprint;
+        _textSearch = textSearch;
+        _timeProvider = timeProvider;
+    }
+
+    public async Task<MyComplaintsResult> ExecuteAsync(
+        long userId,
+        UserRole role,
+        ComplaintFilter filter,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+
+        if (role != UserRole.Citizen)
+        {
+            throw new ForbiddenException(ErrorCodes.RoleNotAllowed);
+        }
+
+        ListQuery.Validate(filter);
+        var fingerprint = _fingerprint.ForAccount(userId);
+        var scope = ComplaintScope.OwnActive(_db.Complaints.AsNoTracking(), userId, fingerprint);
+
+        var counts = await ComplaintStatusCounter.CountAsync(scope, cancellationToken);
+
+        var filtered = ListQuery.Apply(scope, filter, _textSearch);
+        var totalItems = await filtered.CountAsync(cancellationToken);
+        var rows = await filtered
+            .Skip(filter.Page * ListQuery.PageSize)
+            .Take(ListQuery.PageSize)
+            .Rows()
+            .ToListAsync(cancellationToken);
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var items = await ComplaintListHydrator.MapAsync(_db, rows, now, cancellationToken);
+        return new MyComplaintsResult(ListQuery.ToPage(items, filter.Page, totalItems), counts);
+    }
+}

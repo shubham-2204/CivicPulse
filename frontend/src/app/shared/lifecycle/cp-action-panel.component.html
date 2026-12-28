@@ -1,0 +1,10 @@
+@if (allowed()) {
+  <section class="cp-action-panel" [attr.aria-labelledby]="headingId">
+    <h3 class="cp-action-panel__title" [id]="headingId">{{ titleKey() | transloco }}</h3>
+    @if (explanationKey()) {
+      <p class="cp-action-panel__explain">{{ explanationKey()! | transloco }}</p>
+    }
+    <div class="cp-action-panel__fields"><ng-content /></div>
+    <div class="cp-action-panel__actions"><ng-content select="[panelActions]" /></div>
+  </section>
+}
