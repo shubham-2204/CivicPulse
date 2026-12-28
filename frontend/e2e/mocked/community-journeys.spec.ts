@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { attachCspViolationListener } from '../support/csp-guard';
-import { citizenUser, officerUser, stubSession } from '../support/mock-api';
+import { citizenUser, officerUser, stubEmptyCommunityFeed, stubSession } from '../support/mock-api';
 
 /**
  * Community map, nearby feed, and issue summary.
@@ -193,3 +193,57 @@ test.describe('community journeys', () => {
     await expect(page.getByText('1 of 2 selected')).toBeVisible();
   });
 });
+
+const MIN_TOUCH_TARGET_PX = 44;
+const MAX_ALIGNMENT_OFFSET_PX = 1;
+
+interface ActionLayout {
+  textTop: number;
+  height: number;
+  color: string;
+}
+
+function measureAction(action: Locator): Promise<ActionLayout> {
+  return action.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return {
+      textTop: range.getBoundingClientRect().top,
+      height: element.getBoundingClientRect().height,
+      color: getComputedStyle(element).color,
+    };
+  });
+}
+
+for (const viewport of [
+  { name: 'desktop', width: 1366, height: 900 },
+  { name: 'tablet', width: 820, height: 1180 },
+  { name: 'mobile', width: 390, height: 844 },
+]) {
+  test.describe(`empty nearby feed actions (${viewport.name})`, () => {
+    test.use({ viewport: { width: viewport.width, height: viewport.height } });
+
+    test('widen and report actions are aligned, touch-sized and share one colour', async ({
+      page,
+    }) => {
+      await stubCommunity(page);
+      await stubEmptyCommunityFeed(page, 1);
+
+      await page.goto('/community?radiusKm=1');
+      const main = page.getByRole('main');
+      const widen = main.getByRole('button', { name: 'Widen the area' });
+      const report = main.getByRole('link', { name: 'Report an issue' });
+      await expect(widen).toBeVisible();
+      await expect(report).toBeVisible();
+
+      const widenLayout = await measureAction(widen);
+      const reportLayout = await measureAction(report);
+      expect(Math.abs(widenLayout.textTop - reportLayout.textTop)).toBeLessThanOrEqual(
+        MAX_ALIGNMENT_OFFSET_PX,
+      );
+      expect(widenLayout.height).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_PX);
+      expect(reportLayout.height).toBeGreaterThanOrEqual(MIN_TOUCH_TARGET_PX);
+      await expect(report).toHaveCSS('color', widenLayout.color);
+    });
+  });
+}

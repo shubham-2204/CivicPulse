@@ -45,11 +45,17 @@
       } @else if (items().length === 0) {
         <cp-empty-state messageKey="community.empty" />
         <p class="cp-community__empty-actions">
-          <button type="button" class="cp-community__widen" (click)="focusRadius()">
+          <button
+            type="button"
+            class="cp-community__empty-action cp-community__widen"
+            (click)="focusRadius()"
+          >
             {{ 'community.widen' | transloco }}
           </button>
           @if (isCitizen()) {
-            <a routerLink="/report">{{ 'community.report' | transloco }}</a>
+            <a class="cp-community__empty-action" routerLink="/report">{{
+              'community.report' | transloco
+            }}</a>
           }
         </p>
       } @else {
